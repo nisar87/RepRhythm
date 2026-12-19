@@ -79,6 +79,10 @@ or the planned time otherwise. It is labelled an estimate and never added to the
 Each starter exercise has a start/finish pose file in `packages/mannequin/catalog-poses/<id>.ts`,
 validated (joint ranges, floor contact, props) and rendered for a visual check with
 `tsx catalog-poses/tool.ts render <id>`. `tool.ts apply` writes only `media.pose` into the catalog JSON,
-leaving reviewed fields untouched. Known limits of a 2-D side/front figure: no foreshortening (flyes and
-sideways arm moves are approximations), no dedicated props for some machines (Smith, trap bar, cardio
-machines are drawn from generic parts). Poses ship with `motionChecked: false` and are part of review.
+leaving reviewed fields untouched; a test keeps every file valid and in sync with the catalog (129/129).
+The renderer can shorten a limb that points at the viewer (`foreshorten`, `foreshortenLower`), cuff one
+leg (`near_ankle` etc.), and measures front-view hip/shoulder ranges from the torso, so side-lying and
+seated-abduction moves can be drawn. Remaining 2-D limits: flyes and other sideways arm sweeps are
+projections; barbell/EZ/lat bars look alike end-on; Smith, trap bar, landmine, preacher and cardio
+machines are drawn from generic parts; clamshell and seated band abduction show only a small opening.
+Poses ship with `motionChecked: false` and are part of review.
