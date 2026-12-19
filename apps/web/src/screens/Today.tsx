@@ -131,7 +131,7 @@ export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: 
       {view.state === 'preparing_program' && <p>Preparing your plan…</p>}
       <ErrorNote error={error} />
 
-      {sheet === 'why' && w && <WhySheet setting={w.setting} today={[...w.explanation, ...w.droppedItems.filter((d) => !/Removed today/.test(d.reason)).map((d) => `${d.name}: ${d.reason}.`)]} onClose={() => setSheet(null)} />}
+      {sheet === 'why' && w && <WhySheet setting={w.setting} today={[...w.explanation, ...droppedLines(w.droppedItems)]} onClose={() => setSheet(null)} />}
       {sheet === 'list' && w && (
         <Sheet onClose={() => setSheet(null)}>
           <h2 style={{ marginTop: 0 }}>{w.title}</h2>
@@ -329,4 +329,22 @@ function dayLabel(date: string, today: string) {
   if (days === 1) return 'yesterday’s';
   if (days > 1 && days < 7) return `${weekdayName(date)}’s`;
   return `${shortDate(date)}’s`;
+}
+
+/** Short grouped lines for the Why sheet: one sentence per cause, not one per exercise. */
+function droppedLines(items: { name: string; reason: string }[]): string[] {
+  const groups = new Map<string, string[]>();
+  for (const d of items) {
+    if (/Removed today/.test(d.reason)) continue;
+    const r = /^Sets moved to (.+)$/.exec(d.reason);
+    const key = r ? `moved:${r[1]}` : /restriction/.test(d.reason) ? 'limit' : /setting|equipment/.test(d.reason) ? 'kit' : d.reason;
+    groups.set(key, [...(groups.get(key) ?? []), d.name]);
+  }
+  return [...groups].map(([key, names]) => {
+    const list = names.join(', ');
+    if (key.startsWith('moved:')) return `${list}: sets moved to ${key.slice(6)}.`;
+    if (key === 'limit') return `Left out for your limits: ${list}.`;
+    if (key === 'kit') return `Not possible with this kit: ${list}.`;
+    return `${list}: ${key}.`;
+  });
 }
