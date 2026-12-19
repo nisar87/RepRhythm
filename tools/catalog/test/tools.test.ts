@@ -90,7 +90,7 @@ describe('claude client', () => {
   });
   it('routes to the proxy with the dev tools key', () => {
     const cfg = resolveConfig({ CLAUDE_PROXY_URL: 'https://staging.example/admin/claude', DEV_TOOLS_KEY: 'k' } as NodeJS.ProcessEnv);
-    expect(cfg).toMatchObject({ mode: 'proxy', url: 'https://staging.example/admin/claude', headers: { 'x-dev-tools-key': 'k' } });
+    expect(cfg).toMatchObject({ mode: 'proxy', url: 'https://staging.example/admin/claude', headers: { 'x-dev-key': 'k' } });
     expect(() => resolveConfig({} as NodeJS.ProcessEnv)).toThrow();
   });
   it('extracts JSON and surfaces refusals', () => {
