@@ -961,6 +961,116 @@
     }
   },
   {
+    "id": "close_grip_push_up",
+    "version": 1,
+    "familyId": "push_up",
+    "name": "Close-Grip Push-Up",
+    "aliases": [
+      "Narrow push-up",
+      "Triceps push-up"
+    ],
+    "description": "Push-up with the hands about shoulder-width or a little narrower and elbows tucked, shifting more work to the triceps. Hands on a bench or wall make it easier.",
+    "patterns": [
+      "horizontal_push",
+      "elbow_extension"
+    ],
+    "primaryTargets": [
+      "triceps",
+      "chest"
+    ],
+    "secondaryTargets": [
+      "front_delts",
+      "abs"
+    ],
+    "equipment": [],
+    "settings": [
+      "home",
+      "gym"
+    ],
+    "roles": [
+      "secondary",
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "floor_transition",
+      "wrist_extension_load"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "push_up",
+    "substitutions": [
+      {
+        "to": "incline_push_up",
+        "why": "Easier push-up with hands raised."
+      },
+      {
+        "to": "push_up",
+        "why": "Standard push-up."
+      },
+      {
+        "to": "rope_triceps_pushdown",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym pushdown."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Hands on the floor (or a bench to make it easier) just inside shoulder-width.",
+        "Body in one straight line from head to heels."
+      ],
+      "cues": [
+        "Elbows brush the ribs on the way down.",
+        "Press the floor away until arms are straight."
+      ],
+      "mistakes": [
+        "Hips sagging.",
+        "Elbows flaring out wide."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Straight plank on hands placed just inside shoulder-width, arms straight.",
+        "finish": "Chest lowered near the floor, elbows tucked beside the ribs, body straight."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.5,
+        "issues": [
+          "demandTags: missing floor_transition (hands-on-floor version gets down to and up from the floor).",
+          "demandTags: missing wrist_extension_load (body weight on extended wrists).",
+          "duplicates: same exercise as existing 'Push-Ups - Close Triceps Position'; the bench option also overlaps 'Incline Push-Up Close-Grip'.",
+          "aliases: 'Diamond-style push-up' is misleading; a diamond push-up has hands touching, not shoulder-width or a little narrower.",
+          "settings: bodyweight with no equipment could also list gym (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:41:56.522Z"
+      }
+    }
+  },
+  {
     "id": "dead_bug",
     "version": 1,
     "familyId": "dead_bug",
@@ -1835,6 +1945,420 @@
         "model": "claude-opus-5-5",
         "promptVersion": "autocheck-v1",
         "checkedAt": "2026-12-19T04:26:17.283Z"
+      }
+    }
+  },
+  {
+    "id": "long_band_curl",
+    "version": 1,
+    "familyId": "band_curl",
+    "name": "Long Band Biceps Curl",
+    "aliases": [
+      "Banded curl"
+    ],
+    "description": "Stand on a long band and curl the ends up to the shoulders. Simple home biceps work.",
+    "patterns": [
+      "elbow_flexion"
+    ],
+    "primaryTargets": [
+      "biceps"
+    ],
+    "secondaryTargets": [
+      "forearms"
+    ],
+    "equipment": [
+      [
+        "long_loop_band",
+        "tube_band_handles"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "biceps_curl",
+    "substitutions": [
+      {
+        "to": "dumbbell_curl",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym dumbbell curl."
+      },
+      {
+        "to": "cable_curl",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym cable curl."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand on the band with feet hip-width, one end in each hand, palms facing forward."
+      ],
+      "cues": [
+        "Keep elbows pinned at your sides.",
+        "Curl up to the shoulders, then lower slowly."
+      ],
+      "mistakes": [
+        "Swinging the hips to lift.",
+        "Letting the elbows drift forward."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing on a band, arms straight down at the sides, palms forward.",
+        "finish": "Hands curled up to the shoulders, elbows still at the sides."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.9,
+        "issues": [],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:41:56.522Z"
+      }
+    }
+  },
+  {
+    "id": "long_band_lateral_raise",
+    "version": 1,
+    "familyId": "band_lateral_raise",
+    "name": "Long Band Lateral Raise",
+    "aliases": [
+      "Banded lateral raise"
+    ],
+    "description": "Stand on a long band and raise the hands out to the sides to shoulder height. Targets the side of the shoulders.",
+    "patterns": [
+      "shoulder_raise"
+    ],
+    "primaryTargets": [
+      "side_delts"
+    ],
+    "secondaryTargets": [
+      "upper_back"
+    ],
+    "equipment": [
+      [
+        "long_loop_band",
+        "tube_band_handles"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "lateral_raise",
+    "substitutions": [
+      {
+        "to": "dumbbell_lateral_raise",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym dumbbell raise."
+      },
+      {
+        "to": "cable_lateral_raise",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym cable raise."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand on the middle of the band, one end in each hand at your sides, elbows slightly bent."
+      ],
+      "cues": [
+        "Lift the hands out to the sides up to shoulder height.",
+        "Lead with the elbows, not the hands.",
+        "Lower slowly."
+      ],
+      "mistakes": [
+        "Swinging the body to lift.",
+        "Raising above shoulder height with shrugged shoulders."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing on a band, arms by the sides holding the ends, elbows softly bent.",
+        "finish": "Arms raised out to the sides at shoulder height, band stretched, shoulders relaxed."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.88,
+        "issues": [],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:41:56.522Z"
+      }
+    }
+  },
+  {
+    "id": "long_band_overhead_press",
+    "version": 1,
+    "familyId": "band_overhead_press",
+    "name": "Long Band Overhead Press",
+    "aliases": [
+      "Banded shoulder press"
+    ],
+    "description": "Stand on a long band and press both ends overhead. Light, joint-friendly vertical press for home.",
+    "patterns": [
+      "vertical_push"
+    ],
+    "primaryTargets": [
+      "front_delts"
+    ],
+    "secondaryTargets": [
+      "triceps",
+      "side_delts"
+    ],
+    "equipment": [
+      [
+        "long_loop_band",
+        "tube_band_handles"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "overhead_loading"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "overhead_press",
+    "substitutions": [
+      {
+        "to": "pike_push_up",
+        "why": "Bodyweight vertical press."
+      },
+      {
+        "to": "seated_dumbbell_shoulder_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym dumbbell press."
+      },
+      {
+        "to": "machine_shoulder_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym machine press."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand on the band with feet hip-width and hold the ends at shoulder height, palms forward.",
+        "Brace your stomach and squeeze your glutes so the lower back stays neutral."
+      ],
+      "cues": [
+        "Press straight up until the arms are long beside the ears.",
+        "Keep ribs down; do not lean back.",
+        "Lower to shoulder height under control."
+      ],
+      "mistakes": [
+        "Arching the lower back to finish the press.",
+        "Shrugging the shoulders up to the ears."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing on a band, hands at shoulder height holding the band, elbows under the wrists.",
+        "finish": "Arms pressed straight overhead, band taut, ribs down, body upright."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.72,
+        "issues": [
+          "demandTags: missing overhead_loading (band resistance is pressed and held overhead).",
+          "roles: 'primary' is generous for a light band press; acceptable, but 'secondary'/'accessory' may fit better (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:41:56.522Z"
+      }
+    }
+  },
+  {
+    "id": "long_band_overhead_triceps_extension",
+    "version": 1,
+    "familyId": "band_triceps_extension",
+    "name": "Long Band Overhead Triceps Extension",
+    "aliases": [
+      "Banded overhead extension"
+    ],
+    "description": "Anchor the band under one foot behind you and straighten the arms overhead. Works the triceps in a stretched position.",
+    "patterns": [
+      "elbow_extension"
+    ],
+    "primaryTargets": [
+      "triceps"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band",
+        "tube_band_handles"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "overhead_loading"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "triceps_overhead",
+    "substitutions": [
+      {
+        "to": "close_grip_push_up",
+        "why": "Bodyweight triceps push."
+      },
+      {
+        "to": "overhead_cable_triceps_extension",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym overhead cable extension."
+      },
+      {
+        "to": "rope_triceps_pushdown",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym pushdown."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand in a split stance with the band under the back foot.",
+        "Hold the band behind your head with both hands, elbows pointing up."
+      ],
+      "cues": [
+        "Straighten the arms overhead, keeping elbows close to the head.",
+        "Lower behind the head slowly."
+      ],
+      "mistakes": [
+        "Flaring the elbows wide.",
+        "Arching the lower back."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Split stance, band under the back foot, hands behind the head, elbows bent and pointing up.",
+        "finish": "Arms straight overhead, band taut, elbows near the ears."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.7,
+        "issues": [
+          "demandTags: missing overhead_loading (arms extend under band tension overhead).",
+          "description: says 'under one foot behind you' while setup says split stance under the back foot; consistent, but wording could be clearer (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:41:56.522Z"
       }
     }
   },
@@ -2723,10 +3247,6 @@
       ]
     },
     "media": {
-      "alt": {
-        "start": "Lying on the back, knees bent, feet flat hip-width, mini band just above the knees, arms by the sides, hips on the floor.",
-        "finish": "Hips lifted so shoulders, hips and knees form a straight line, knees pressed out against the band, feet flat."
-      },
       "pose": {
         "schemaVersion": 1,
         "view": "side",
@@ -2812,6 +3332,10 @@
         },
         "depth": 7,
         "motion": "hips"
+      },
+      "alt": {
+        "start": "Lying on the back, knees bent, feet flat hip-width, mini band just above the knees, arms by the sides, hips on the floor.",
+        "finish": "Hips lifted so shoulders, hips and knees form a straight line, knees pressed out against the band, feet flat."
       }
     },
     "provenance": {

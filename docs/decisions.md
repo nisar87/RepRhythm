@@ -20,3 +20,13 @@ guessable patterns are never issued; numbers are stored as HMAC (`rr-account-v2`
 at 5 per IP and 30 globally per hour; phones already signed in are unaffected by the cap. Known trade-off:
 someone guessing on purpose can block new-phone sign-ins for an hour, and with many users a slow guessing
 attack could eventually hit an account. Revisit if the pilot grows beyond a small invited group.
+
+## D-10 — Training doses follow published guidance
+Template defaults (`packages/planning/src/templates.ts`, `templates-v2`) are checked by `test/volume.test.ts`
+against the ACSM 2026 resistance-training position stand: every major muscle trained at least twice a week,
+about 10 weekly sets per muscle for hypertrophy (indirect sets count half), and 2–3 sets of heavier work for
+strength. Main lifts use 6–10 reps with ~2–3 min rest; accessories 10–15 reps with 60–90 s; sets stop about
+1–3 reps short of failure (ACSM found training to failure is not needed for most adults). Gym plans of 4+ days
+meet the floors; 2–3 day plans and home-only plans trade some volume for the time and kit available.
+`scripts/volume-audit.ts` prints the weekly sets and frequency per muscle for every template.
+Claude-written programs must pass the same validator; exercises still come only from the reviewed catalog.

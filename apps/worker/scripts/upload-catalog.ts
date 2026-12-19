@@ -21,8 +21,8 @@ const items = process.argv.slice(2).flatMap((f) => (JSON.parse(readFileSync(f, '
   return { exercise: e, flagged: ac?.verdict === 'flag', priority: Math.max(0, priority) };
 });
 let written = 0;
-for (let i = 0; i < items.length; i += 40) {
-  const res = await fetch(`${BASE}/v1/dev/catalog/upsert`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-dev-key': KEY }, body: JSON.stringify({ items: items.slice(i, i + 40) }) });
+for (let i = 0; i < items.length; i += 12) {
+  const res = await fetch(`${BASE}/v1/dev/catalog/upsert`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-dev-key': KEY }, body: JSON.stringify({ items: items.slice(i, i + 12) }) });
   const j = (await res.json()) as { written?: number; error?: unknown };
   if (!res.ok) throw new Error(JSON.stringify(j));
   written += j.written ?? 0;
