@@ -247,6 +247,9 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .strengths .pick-grid { margin-top: 8px; }
 .followup { display: flex; align-items: center; gap: 10px; margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 10px 12px; }
 .followup > div { flex: 1; }
+.followup.limit-fu { display: block; margin: 6px 0 4px; }
+.followup.limit-fu > div { margin-top: 10px; }
+.followup.limit-fu .seg { vertical-align: middle; }
 .more-eq { margin-top: 10px; }
 .more-eq > .ghost { padding-left: 0; }
 .eq-list { display: grid; grid-template-columns: 1fr; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 6px 12px; }

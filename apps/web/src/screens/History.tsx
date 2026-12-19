@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { ErrorNote, shortDate } from '../ui.js';
+import { BodySection } from './BodyLog.js';
 
-interface Item { id: string; localDate: string; status: string; oneTap: boolean; effort: string | null; title: string; setting: string; setCount: number; exercises: string[] }
+interface Item { id: string; localDate: string; status: string; oneTap: boolean; effort: string | null; title: string; setting: string; setCount: number; exercises: string[]; energy: { lowKcal: number; highKcal: number; minutes: number; basis: 'actual' | 'planned' } | null }
 interface StrengthEx { exerciseId: string; name: string; sessions: { localDate: string; loadKg: number; reps: number; e1rm: number }[] }
 interface Week { weekStart: string; planned: number; done: number; partial: number; skipped: number }
 
@@ -15,6 +16,7 @@ export function HistoryScreen() {
   const [error, setError] = useState<unknown>(null);
   const [loaded, setLoaded] = useState(false);
   const [strength, setStrength] = useState<StrengthEx[]>([]);
+  const [units, setUnits] = useState<'metric' | 'imperial'>('metric');
 
   const load = async (before: string | null) => {
     try {
@@ -30,6 +32,7 @@ export function HistoryScreen() {
   useEffect(() => {
     void load(null);
     api<{ weeks: Week[] }>('GET', '/me/consistency').then((r) => setWeeks(r.weeks)).catch(() => undefined);
+    api<{ profile: { units?: 'metric' | 'imperial' } | null }>('GET', '/me/profile').then((r) => setUnits(r.profile?.units ?? 'metric')).catch(() => undefined);
     api<{ exercises: StrengthEx[] }>('GET', '/me/strength').then((r) => setStrength(r.exercises)).catch(() => undefined);
   }, []);
 
@@ -79,6 +82,7 @@ export function HistoryScreen() {
           </div>
         </>
       )}
+      <BodySection units={units} />
       {items.length > 0 && <h2 style={{ margin: '18px 0 8px' }}>Workouts</h2>}
       <ul className="plain">
         {items.map((i) => (
@@ -89,6 +93,7 @@ export function HistoryScreen() {
               {i.effort ? ` · felt ${i.effort.replace('_', ' ')}` : ''}
             </div>
             {i.setCount > 0 && <div className="muted small">{i.exercises.join(', ')}</div>}
+            {i.energy && <div className="muted small" title="Estimate from body weight and time. Not added to your calorie target.">≈ {i.energy.lowKcal}–{i.energy.highKcal} kcal · estimate, {i.energy.minutes} min {i.energy.basis === 'actual' ? 'start to finish' : 'planned'}</div>}
           </li>
         ))}
       </ul>

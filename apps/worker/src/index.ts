@@ -16,6 +16,7 @@ import { workoutRoutes } from './routes/workouts.js';
 import { nutritionRoutes } from './routes/nutrition.js';
 import { adminFeedbackRoutes, feedbackRoutes } from './routes/feedback.js';
 import { reminderRoutes } from './routes/reminders.js';
+import { bodyRoutes } from './routes/body.js';
 import { runReminders } from './reminders.js';
 import type { Env } from './env.js';
 import { devRoutes, reviewRoutes } from './routes/review.js';
@@ -43,6 +44,7 @@ app.route('/v1/me', workoutRoutes);
 app.route('/v1/me', nutritionRoutes);
 app.route('/v1/me', feedbackRoutes);
 app.route('/v1/me', reminderRoutes);
+app.route('/v1/me', bodyRoutes);
 app.route('/v1/admin/feedback', adminFeedbackRoutes);
 
 app.route('/v1/review', reviewRoutes);

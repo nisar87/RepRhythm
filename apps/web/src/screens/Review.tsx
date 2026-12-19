@@ -1,3 +1,4 @@
+import { GapsPanel } from './Gaps.js';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DEMAND_TAGS, type DemandTag, type Exercise } from '@reprhythm/contracts';
 import { renderPair } from '@reprhythm/mannequin';
@@ -214,6 +215,7 @@ export function ReviewScreen({ onBack }: { onBack?: () => void } = {}) {
       {onBack && <button type="button" className="ghost back-link" onClick={onBack}>‹ Settings</button>}
       <h1 style={{ marginTop: 4 }}>Exercise review</h1>
       <SummaryLine summary={summary} />
+      <GapsPanel />
 
       <Chips<SettingFilter>
         label="Setting"

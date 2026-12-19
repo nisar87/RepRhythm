@@ -22,11 +22,13 @@ function toDraft(p: ProfileResponse): ProfileDraft {
     long: bandSel(e.bandLevels.long, e.items.includes('long_loop_band') || e.items.includes('tube_band_handles')),
   };
   const f = p.profile;
+  const limits = p.restrictions.filter((r) => r.status === 'active' && r.code !== 'pain_injury');
   return {
     ageYears: f.ageYears, experience: f.experience, yearsTrained: f.yearsTrained, goals: f.goals, startingPoint: f.startingPoint,
     priorities: areasFromTargets(f.focusAreas), weekdays: f.weekdays, sessionMinutes: f.sessionMinutes, defaultSetting: f.defaultSetting,
     gym: kit(p.equipment.gym), home: kit(p.equipment.home),
-    restrictions: p.restrictions.filter((r) => r.status === 'active' && r.code !== 'pain_injury').map((r) => r.code),
+    restrictions: limits.map((r) => r.code),
+    limitInfo: Object.fromEntries(limits.map((r) => [r.code, { temporary: r.duration === 'temporary', clinician: r.clinicianProvided, note: r.note ?? '' }])),
     units: f.units, heightCm: f.heightCm, weightKg: f.weightKg, equationSex: f.equationSex, baselineActivity: f.baselineActivity,
   };
 }
@@ -50,7 +52,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
         name={me.preferredName ?? ''}
         initial={toDraft(data)}
         revision={data.revision}
-        existing={data.restrictions.filter((r) => r.status === 'active' && r.code !== 'pain_injury').map((r) => ({ id: r.id, code: r.code as RestrictionCode }))}
+        existing={data.restrictions.filter((r) => r.status === 'active' && r.code !== 'pain_injury').map((r) => ({ id: r.id, code: r.code as RestrictionCode, duration: r.duration, clinicianProvided: r.clinicianProvided, note: r.note }))}
         onDone={() => { setEditing(false); void load(); }}
         onCancel={() => setEditing(false)}
       />
@@ -59,6 +61,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
 
   const pains = data?.restrictions.filter((r) => r.status === 'active' && r.code === 'pain_injury') ?? [];
   const dislikes = data?.hidden.filter((h) => h.reason === 'dislike') ?? [];
+  const limits = data?.restrictions.filter((r) => r.status === 'active' && r.code !== 'pain_injury') ?? [];
 
   return (
     <div>
@@ -83,6 +86,21 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
               </li>
             ))}
           </ul>
+        </div>
+      )}
+
+      {limits.length > 0 && (
+        <div className="card">
+          <b>Working around</b>
+          <ul className="plain">
+            {limits.map((r) => (
+              <li key={r.id} className="spread">
+                <span>{LIMIT_LABEL[r.code] ?? humanize(r.code)} <span className="muted small">· {r.duration === 'temporary' ? 'for now' : 'ongoing'}{r.clinicianProvided ? ' · doctor’s limits' : ''} · since {r.startedOn}</span></span>
+                {r.duration === 'temporary' && <button onClick={() => api('POST', `/me/restrictions/${r.id}/resolve`, {}).then(load).catch(setError)}>It’s resolved</button>}
+              </li>
+            ))}
+          </ul>
+          <p className="muted small" style={{ margin: 0 }}>Change these under Edit my setup.</p>
         </div>
       )}
 
@@ -368,3 +386,5 @@ function Reminders() {
     </div>
   );
 }
+
+const LIMIT_LABEL: Record<string, string> = { avoid_heavy_straining: 'Avoid heavy straining', high_blood_pressure: 'High blood pressure', no_jumping: 'No jumping', no_floor_work: 'No floor exercises', blood_sugar: 'Blood sugar condition', other: 'Other' };

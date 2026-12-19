@@ -18,6 +18,19 @@ export const ACTIVITY_FACTOR = {
 /** Mixed resistance training including rest between sets (Compendium of Physical Activities 2024, ~3.5–5 METs). */
 export const TRAINING_MET = 4.0;
 
+/**
+ * Optional session energy estimate (PRG-02): a rounded range, never added to the
+ * daily target. Gross kcal = MET × kg × hours, with the Compendium 2024 range for
+ * resistance training including rest (3.5–5 METs). Duration is the actual time
+ * between start and finish when known (capped at 3 h), otherwise the plan's.
+ */
+export function sessionEnergyRange(weightKg: number | null, minutes: number | null, basis: 'actual' | 'planned'): { lowKcal: number; highKcal: number; minutes: number; basis: 'actual' | 'planned'; source: string } | null {
+  if (!weightKg || !minutes || minutes < 5) return null;
+  const m = Math.min(minutes, 180);
+  const kcal = (met: number) => Math.round((met * weightKg * (m / 60)) / 10) * 10;
+  return { lowKcal: kcal(3.5), highKcal: kcal(5), minutes: Math.round(m), basis, source: 'Compendium of Physical Activities 2024: resistance training, 3.5–5 METs' };
+}
+
 export type NutritionInputs = Pick<ProfileData, 'ageYears' | 'heightCm' | 'weightKg' | 'equationSex' | 'baselineActivity' | 'primaryGoal' | 'experience' | 'weekdays' | 'sessionMinutes'>;
 
 export type MissingInput = 'heightCm' | 'weightKg' | 'equationSex' | 'baselineActivity';

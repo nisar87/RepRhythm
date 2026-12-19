@@ -11,3 +11,4 @@ export * from './nutrition.js';
 export * from './reminders.js';
 export * from './priority.js';
 export * from './explain.js';
+export * from './gaps.js';

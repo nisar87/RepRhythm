@@ -155,6 +155,41 @@ reviewRoutes.post('/bulk-approve', async (c) => {
 // ---------------------------------------------------------------------------
 // Staging-only tooling, protected by DEV_TOOLS_KEY (never enabled in pilot).
 
+// ─── Runtime coverage gaps (spec §5) ───────────────────────────────────────
+const GAP_STATES = ['open', 'queued', 'draft_created', 'reviewed', 'resolved', 'rejected', 'snoozed'] as const;
+const GapState = z.enum(GAP_STATES);
+interface GapRow { gap_key: string; data: string; count: number; state: string; first_seen: string; last_seen: string; catalog_revision: number; note: string | null }
+const presentGap = (r: GapRow) => ({ key: r.gap_key, scenario: JSON.parse(r.data) as unknown, count: r.count, state: r.state, firstSeen: r.first_seen, lastSeen: r.last_seen, catalogRevision: r.catalog_revision, note: r.note });
+
+async function listGaps(env: Env, states: string[]) {
+  const rows = await env.DB.prepare(`SELECT gap_key, data, count, state, first_seen, last_seen, catalog_revision, note FROM catalog_gaps WHERE state IN (${states.map(() => '?').join(',')}) ORDER BY count DESC, last_seen DESC LIMIT 200`)
+    .bind(...states)
+    .all<GapRow>();
+  return rows.results.map(presentGap);
+}
+
+async function setGapState(env: Env, key: string, state: z.infer<typeof GapState>, note: string | null) {
+  const rev = await env.DB.prepare("SELECT value FROM catalog_meta WHERE key = 'revision'").first<{ value: string }>();
+  const res = await env.DB.prepare('UPDATE catalog_gaps SET state = ?, note = COALESCE(?, note), state_revision = ?, state_changed_at = ? WHERE gap_key = ?')
+    .bind(state, note, Number(rev?.value ?? 0), nowIso(), key)
+    .run();
+  if (!res.meta.changes) fail(404, 'not_found', 'Unknown gap');
+}
+
+reviewRoutes.get('/gaps', async (c) => {
+  const q = c.req.query('state');
+  const states = q ? q.split(',').filter((s): s is (typeof GAP_STATES)[number] => (GAP_STATES as readonly string[]).includes(s)) : ['open', 'queued', 'draft_created', 'reviewed'];
+  const counts = await c.env.DB.prepare('SELECT state, COUNT(*) AS n FROM catalog_gaps GROUP BY state').all<{ state: string; n: number }>();
+  return c.json({ counts: Object.fromEntries(counts.results.map((r) => [r.state, r.n])), items: await listGaps(c.env, states.length ? states : ['open']) });
+});
+
+const GapStateBody = z.object({ key: z.string().min(3).max(300), state: GapState, note: z.string().trim().max(200).nullable().default(null) });
+reviewRoutes.post('/gaps/state', async (c) => {
+  const b = await parseBody(c, GapStateBody);
+  await setGapState(c.env, b.key, b.state, b.note);
+  return c.json({ ok: true });
+});
+
 export const devRoutes = new Hono<AppEnv>();
 
 devRoutes.use('*', async (c, next) => {
@@ -200,4 +235,12 @@ devRoutes.post('/catalog/upsert', async (c) => {
 devRoutes.get('/catalog/export', async (c) => {
   const rows = await c.env.DB.prepare('SELECT data, status, flagged, priority FROM catalog_exercises ORDER BY id').all<{ data: string; status: string; flagged: number; priority: number }>();
   return c.json({ items: rows.results.map((r) => ({ exercise: JSON.parse(r.data), flagged: r.flagged === 1, priority: r.priority })) });
+});
+
+/** Queued gaps for the offline draft batch (tools/catalog draft-gaps --runtime). */
+devRoutes.get('/gaps', async (c) => c.json({ items: await listGaps(c.env, (c.req.query('state') ?? 'queued').split(',')) }));
+devRoutes.post('/gaps/state', async (c) => {
+  const b = await parseBody(c, GapStateBody);
+  await setGapState(c.env, b.key, b.state, b.note);
+  return c.json({ ok: true });
 });

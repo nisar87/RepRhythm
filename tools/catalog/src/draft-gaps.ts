@@ -2,6 +2,13 @@
  * Ask Claude for DRAFT exercise variants that fill coverage gaps.
  *
  *   tsx src/draft-gaps.ts --batch bands-01 [--limit 8] [--per-gap 3] [--focus loop_bands|all] [--dry-run]
+ *   tsx src/draft-gaps.ts --batch runtime-01 --runtime gaps.json [--dry-run]
+ *
+ * With --runtime, the gaps come from the app's runtime gap queue instead of the
+ * coverage report: save the reviewer-queued gaps with
+ *   curl -H "x-dev-key: …" $BASE/v1/dev/gaps?state=queued > gaps.json
+ * Each gap is generalized (setting, kit category, role, movement, muscle);
+ * gaps the catalog can already cover are listed for review instead of drafted.
  *
  * Reads content/catalog/coverage-report.json (run `coverage` first), sends one
  * request per gap with the gap description, controlled vocabularies (via the
@@ -107,6 +114,62 @@ export function selectGaps(report: { gaps: { loopBandGaps: GapRequest[]; otherGa
   return [...list].sort((a, b) => a.count - b.count).slice(0, limit);
 }
 
+/** A generalized runtime gap as exported by GET /v1/dev/gaps. */
+export interface RuntimeGap {
+  key: string;
+  scenario: { setting: 'gym' | 'home'; kit: string[]; pattern: MovementPattern; target: Target; cause: string };
+}
+
+/** Equipment each coarse kit category stands for (mirrors packages/planning/src/gaps.ts). */
+const CATEGORY_ITEMS: Record<string, string[]> = {
+  bodyweight: ['bodyweight', 'floor_mat', 'wall'],
+  chair: ['chair'], step: ['step_or_box'], bench: ['flat_bench', 'adjustable_bench'],
+  mini_band: ['mini_loop_band'], long_band: ['long_loop_band', 'tube_band_handles'], anchor: ['door_anchor', 'rated_anchor_point'],
+  dumbbell: ['dumbbell'], kettlebell: ['kettlebell'], barbell: ['barbell', 'ez_bar', 'trap_bar', 'squat_rack', 'bench_press_station', 'weight_plate'],
+  pullup_bar: ['pullup_bar'], dip_station: ['dip_station'], cable: ['cable_station', 'dual_cable_crossover', 'lat_pulldown'], suspension: ['suspension_trainer'],
+  cardio: ['treadmill', 'stationary_bike', 'rowing_machine', 'elliptical', 'stair_climber', 'jump_rope'],
+};
+const MACHINE_ITEM = /machine|press$|^leg_|_curl$|pec_deck|hack_squat|smith|back_extension_bench|preacher_bench|landmine/;
+const usableWith = (kit: string[]) => {
+  const items = new Set(kit.flatMap((k) => CATEGORY_ITEMS[k] ?? []));
+  const machines = kit.includes('machines');
+  return (e: Exercise) => e.equipment.every((group) => group.some((id) => items.has(id) || (machines && MACHINE_ITEM.test(id))));
+};
+
+const KIT_FAMILY: [string, EquipmentFamily][] = [
+  ['cable', 'cable'], ['machines', 'machine'], ['barbell', 'barbell'], ['dumbbell', 'dumbbell'], ['kettlebell', 'kettlebell'],
+  ['long_band', 'long_band'], ['mini_band', 'mini_band'], ['suspension', 'suspension'],
+];
+
+/**
+ * Turn runtime gaps into draft requests. Gaps where the catalog already holds
+ * two or more variations for that pattern and muscle with any kit the person
+ * had are not drafted: those need review or tagging, not new content. Otherwise
+ * the draft uses the most capable kit they had.
+ */
+export function runtimeGapRequests(gaps: RuntimeGap[], existing: Exercise[]): { requests: (GapRequest & { key: string })[]; coveredByExisting: { key: string; ids: string[] }[] } {
+  const requests: (GapRequest & { key: string })[] = [];
+  const coveredByExisting: { key: string; ids: string[] }[] = [];
+  const seen = new Set<string>();
+  for (const g of gaps) {
+    const { pattern, target, kit } = g.scenario;
+    // Every kind of kit the person had counts: covered if any of them has two or more options.
+    const usable = usableWith(kit);
+    const families: EquipmentFamily[] = [...KIT_FAMILY.filter(([k]) => kit.includes(k)).map(([, f]) => f), 'bodyweight'];
+    const matchFor = (fam: EquipmentFamily) => existing.filter((e) => e.patterns.includes(pattern) && (e.primaryTargets.includes(target) || e.secondaryTargets.includes(target)) && equipmentFamily(e.equipment) === fam && usable(e) && (g.scenario.setting === 'gym' || e.settings.includes('home')));
+    const ranked = families.map((f) => ({ f, m: matchFor(f) })).sort((a, b) => b.m.length - a.m.length);
+    const best = ranked[0]!;
+    const fam = best.m.length >= 2 ? best.f : families[0]!;
+    const matches = best.m.length >= 2 ? best.m : matchFor(fam);
+    const tag = `${pattern}/${target}/${fam}`;
+    if (seen.has(tag)) continue;
+    seen.add(tag);
+    if (matches.length >= 2) coveredByExisting.push({ key: g.key, ids: matches.map((m) => m.id).slice(0, 8) });
+    else requests.push({ key: g.key, pattern, target, equipmentFamily: fam, count: matches.length });
+  }
+  return { requests, coveredByExisting };
+}
+
 export interface Rejection {
   id: string;
   name: string;
@@ -168,10 +231,21 @@ async function main(args: string[]): Promise<void> {
   const perGap = Number(argValue(args, '--per-gap') ?? 3);
   const focus = argValue(args, '--focus') ?? 'loop_bands';
 
-  const reportPath = join(CATALOG_DIR, 'coverage-report.json');
-  if (!existsSync(reportPath)) throw new Error('coverage-report.json missing: run the coverage script first');
-  const gaps = selectGaps(readJson(reportPath), focus, limit);
   const existing = allRecords(loadCatalog());
+  const runtimePath = argValue(args, '--runtime');
+  let gaps: GapRequest[];
+  if (runtimePath) {
+    const file = readJson(runtimePath) as { items: RuntimeGap[] };
+    const r = runtimeGapRequests(file.items, existing);
+    for (const c of r.coveredByExisting) console.log(`covered by existing records (review/tag instead): ${c.key} → ${c.ids.join(', ')}`);
+    gaps = r.requests.slice(0, limit);
+    console.log(`runtime gaps: ${file.items.length}, to draft: ${gaps.length}. After review, mark them with POST /v1/dev/gaps/state {key, state: 'draft_created'}:`);
+    for (const g of r.requests.slice(0, limit)) console.log(`  ${g.key}`);
+  } else {
+    const reportPath = join(CATALOG_DIR, 'coverage-report.json');
+    if (!existsSync(reportPath)) throw new Error('coverage-report.json missing: run the coverage script first');
+    gaps = selectGaps(readJson(reportPath), focus, limit);
+  }
   const outPath = join(DRAFTS_DIR, `${batchName}.json`);
   const prior = existsSync(outPath) ? z.array(Exercise).parse(readJson(outPath)) : [];
   const existingOther = existing.filter((e) => !prior.some((p) => p.id === e.id));

@@ -15,6 +15,7 @@ import { GENERIC_WARMUP_SECONDS, itemSeconds, type Prescription } from './durati
 import { suggestNext, type ExerciseHistoryEntry } from './progression.js';
 import { RESTRICTION_RULES } from './policy.js';
 import { patternAccepts } from './templates.js';
+import type { GapEvent } from './gaps.js';
 
 export interface BuildInput {
   program: ProgramBody;
@@ -38,6 +39,8 @@ export interface BuiltWorkout {
   title: string;
   items: WorkoutItem[];
   dropped: { key: string; name: string; reason: string }[];
+  /** Planned items nothing here could fill, for the catalog gap queue (no personal data). */
+  gaps: GapEvent[];
   explanation: string[];
   estimatedMinutes: number;
   fitsCap: boolean;
@@ -137,7 +140,8 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
   const dropped: BuiltWorkout['dropped'] = [];
   const items: WorkoutItem[] = [];
 
-  const unfilled: { item: ProgramItem; name: string; substitutedFrom: string | null; at: number }[] = [];
+  const unfilled: { item: ProgramItem; name: string; substitutedFrom: string | null; at: number; reason: string | null }[] = [];
+  const gaps: GapEvent[] = [];
   const make = (item: ProgramItem, exercise: Exercise, substitutedFrom: string | null, standIn: boolean): WorkoutItem => {
     const p = standIn ? standInPrescription(item) : prescriptionFor(item, input.week, input.program.lighterWeek, readiness);
     const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels));
@@ -180,7 +184,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
     const { exercise, substitutedFrom, reason } = resolveItemExercise(item, { ...input, ctx: { ...input.ctx, exclude: inUse } });
     if (!exercise) {
       const name = substitutedFrom ? input.catalog.get(substitutedFrom)?.name ?? substitutedFrom : item.key;
-      unfilled.push({ item, name, substitutedFrom, at: items.length });
+      unfilled.push({ item, name, substitutedFrom, at: items.length, reason: reason ?? null });
       dropped.push({ key: item.key, name, reason: `No compatible option (${REASON_TEXT[reason ?? ''] ?? 'unavailable'})` });
       continue;
     }
@@ -197,7 +201,11 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
   let inserted = 0;
   for (const u of unfilled) {
     const { item, name } = u;
-    if (item.role === 'warmup' || item.role === 'conditioning') continue;
+    const gap = (outcome: GapEvent['outcome']) => gaps.push({ role: item.role, pattern: item.pattern, target: item.targets[0]!, reason: u.reason, outcome });
+    if (item.role === 'warmup' || item.role === 'conditioning') {
+      gap('lost');
+      continue;
+    }
     let host = closestHost(items, item, input.catalog, input.ctx.setting, true);
     if (!host) {
       const inUse = new Set([...(input.ctx.exclude ?? []), ...items.map((i) => i.exerciseId)]);
@@ -208,13 +216,18 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
         explanation.push(`${alt.name} stands in for ${name}: nothing here can load that movement, so the same muscles get lighter work.`);
         const i = dropped.findIndex((x) => x.key === item.key);
         if (i >= 0) dropped.splice(i, 1);
+        gap('stand_in');
         continue;
       }
       host = closestHost(items, item, input.catalog, input.ctx.setting, false);
     }
-    if (!host) continue;
+    if (!host) {
+      gap('lost');
+      continue;
+    }
     const exercise = input.catalog.get(host.exerciseId)!;
     const add = Math.min(prescriptionFor(item, input.week, input.program.lighterWeek, readiness).sets, MAX_SETS_PER_EXERCISE - host.sets);
+    gap(add > 0 ? 'moved' : 'lost');
     if (add <= 0) continue;
     host.sets += add;
     host.estimatedSeconds = itemSeconds(exercise, { sets: host.sets, repsMin: host.repsMin, repsMax: host.repsMax, durationSeconds: host.durationSeconds, restSeconds: host.restSeconds });
@@ -264,6 +277,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
     title: slot.title,
     items,
     dropped,
+    gaps,
     explanation,
     estimatedMinutes: Math.max(5, Math.round(total() / 60)),
     fitsCap,

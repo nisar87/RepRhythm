@@ -61,3 +61,13 @@ describe('recovery guide (NUT-02)', () => {
     expect(sugar.limits.fluids).toBeNull();
   });
 });
+
+import { sessionEnergyRange } from '../src/index.js';
+describe('session energy estimate (PRG-02)', () => {
+  it('is a rounded range from 3.5–5 METs, only with weight and time', () => {
+    expect(sessionEnergyRange(80, 60, 'actual')).toMatchObject({ lowKcal: 280, highKcal: 400, minutes: 60, basis: 'actual' });
+    expect(sessionEnergyRange(null, 60, 'planned')).toBeNull();
+    expect(sessionEnergyRange(80, 2, 'actual')).toBeNull();
+    expect(sessionEnergyRange(80, 600, 'actual')!.minutes).toBe(180);
+  });
+});

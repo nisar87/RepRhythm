@@ -1,0 +1,30 @@
+# Checks every push and pull request: types, unit tests, catalog integrity,
+# illustrations and the web build. No secrets are used; nothing is deployed.
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests (planning, contracts, catalog tools, mannequin, worker)
+        run: pnpm test
+      - name: Catalog schema, duplicates and rights
+        run: pnpm catalog:validate
+      - name: Exercise illustrations validate
+        run: pnpm --filter @reprhythm/mannequin exec tsx catalog-poses/tool.ts check
+      - name: Coverage report (advisory until review starts)
+        run: pnpm catalog:coverage
+      - name: Web build
+        run: pnpm --filter @reprhythm/web build

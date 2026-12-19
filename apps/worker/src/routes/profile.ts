@@ -172,7 +172,7 @@ profileRoutes.delete('/account', async (c) => {
   const id = c.get('account').id;
   const db = c.env.DB;
   await db.prepare("UPDATE accounts SET status = 'deleting', updated_at = ? WHERE id = ?").bind(nowIso(), id).run();
-  const tables = ['reminder_dispatches', 'push_subscriptions', 'reminder_settings', 'feedback', 'nutrition_snapshots', 'set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions'];
+  const tables = ['body_logs', 'reminder_dispatches', 'push_subscriptions', 'reminder_settings', 'feedback', 'nutrition_snapshots', 'set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions'];
   await db.batch([...tables.map((t) => db.prepare(`DELETE FROM ${t} WHERE account_id = ?`).bind(id)), db.prepare('DELETE FROM accounts WHERE id = ?').bind(id)]);
   const left = await db.prepare('SELECT (SELECT COUNT(*) FROM workouts WHERE account_id = ?) + (SELECT COUNT(*) FROM accounts WHERE id = ?) AS n').bind(id, id).first<{ n: number }>();
   if (left?.n) fail(503, 'temporarily_unavailable', 'Deletion is still in progress. Try again.');
@@ -183,7 +183,7 @@ profileRoutes.get('/export', async (c) => {
   const id = c.get('account').id;
   const db = c.env.DB;
   const pick = (sql: string) => db.prepare(sql).bind(id);
-  const [acc, prof, eq, rs, hid, progs, ws, sets, nut, fb, rem] = await db.batch([
+  const [acc, prof, eq, rs, hid, progs, ws, sets, nut, fb, rem, body] = await db.batch([
     pick('SELECT preferred_name, created_at FROM accounts WHERE id = ?'),
     pick('SELECT data FROM profiles WHERE account_id = ?'),
     pick('SELECT data FROM equipment_settings WHERE account_id = ?'),
@@ -195,9 +195,10 @@ profileRoutes.get('/export', async (c) => {
     pick('SELECT method, inputs, targets, created_at FROM nutrition_snapshots WHERE account_id = ?'),
     pick('SELECT kind, message, screen, contact_ok, created_at FROM feedback WHERE account_id = ?'),
     pick('SELECT daily, missed_prompt, time, updated_at FROM reminder_settings WHERE account_id = ?'),
+    pick('SELECT local_date, weight_kg, waist_cm FROM body_logs WHERE account_id = ? ORDER BY local_date'),
   ]);
   return c.json(
-    { exportedAt: nowIso(), account: acc!.results[0], profile: prof!.results, equipment: eq!.results, restrictions: rs!.results, hidden: hid!.results, programs: progs!.results, workouts: ws!.results, sets: sets!.results, nutritionSnapshots: nut!.results, feedback: fb!.results, reminders: rem!.results },
+    { exportedAt: nowIso(), account: acc!.results[0], profile: prof!.results, equipment: eq!.results, restrictions: rs!.results, hidden: hid!.results, programs: progs!.results, workouts: ws!.results, sets: sets!.results, nutritionSnapshots: nut!.results, feedback: fb!.results, reminders: rem!.results, bodyLogs: body!.results },
     200,
     { 'content-disposition': 'attachment; filename="reprhythm-export.json"' },
   );

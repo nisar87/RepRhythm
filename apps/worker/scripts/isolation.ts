@@ -60,6 +60,14 @@ const remB = (await call('GET', '/me/reminders', undefined, b)).json;
 check(remB.daily === false && remB.time !== '06:30', "B's reminders are not A's");
 const nutB = JSON.stringify((await call('GET', '/me/nutrition', undefined, b)).json) + JSON.stringify((await call('GET', '/me/export', undefined, b)).json);
 check(!nutB.includes('feedback from Alpha only') && !nutB.includes('06:30'), "B's nutrition and export never include A's feedback or reminders");
+await call('PUT', `/me/body-logs/${ta.localDate}`, { weightKg: 81.3, waistCm: 88.8 }, a);
+const bodyB = (await call('GET', '/me/body-logs', undefined, b)).json;
+check(bodyB.items.length === 0, "B can't see A's body measurements");
+await call('DELETE', `/me/body-logs/${ta.localDate}`, undefined, b);
+const bodyA = (await call('GET', '/me/body-logs', undefined, a)).json;
+check(bodyA.items.length === 1 && bodyA.items[0].weightKg === 81.3, "B can't delete A's body measurements");
+const expA = JSON.stringify((await call('GET', '/me/export', undefined, a)).json);
+check(expA.includes('88.8'), "A's export includes A's body measurements");
 const adm = await call('GET', '/admin/accounts', undefined, b);
 check(adm.status === 403 || adm.status === 401, `normal user cannot list accounts (${adm.status})`);
 

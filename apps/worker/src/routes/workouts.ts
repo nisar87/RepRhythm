@@ -9,9 +9,10 @@ import { CORRECTION_WINDOW_DAYS, addDays, daysBetween, findSubstitutes, nextSlot
 import type { AppEnv, Env } from '../env.js';
 import { allowUnreviewed, getCatalog } from '../catalog.js';
 import { historyRecords, loadUserState, planningContext, type DayOverride, type UserState, type WorkoutRow } from '../state.js';
+import { recordGaps } from '../gaps.js';
 import { buildForDay, deriveToday, ensureTemplateProgram, getOverride, plannedWorkout, todayFor, workoutFromRow } from '../service.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
-import { itemSeconds } from '@reprhythm/planning';
+import { itemSeconds, sessionEnergyRange } from '@reprhythm/planning';
 
 /** Internal lookups need the day's workout, not the name prompt. */
 const INTERNAL_NAME = '_';
@@ -106,7 +107,9 @@ workoutRoutes.post('/days/:date/adapt', async (c) => {
   } else {
     await saveOverride(c.env, acc.id, date, next, ov.revision);
   }
-  return c.json(await today(c.env, acc.id, null));
+  const view = await today(c.env, acc.id, null);
+  if (body.setting && view.workout) c.executionCtx.waitUntil(noteGaps(c.env, state, view.workout.slotIndex, date).catch(() => undefined));
+  return c.json(view);
 });
 
 /** Undo today's adaptations while no work is recorded. */
@@ -326,8 +329,18 @@ workoutRoutes.post('/days/:date/start', async (c) => {
     const row = await c.env.DB.prepare('SELECT id, status, revision FROM workouts WHERE account_id = ? AND local_date = ?').bind(acc.id, date).first<{ id: string; status: string; revision: number }>();
     return c.json({ workoutId: row!.id, status: row!.status, revision: row!.revision });
   }
+  c.executionCtx.waitUntil(noteGaps(c.env, state, w.slotIndex, date).catch(() => undefined));
   return c.json({ workoutId: id, status: 'active', revision: 1 });
 });
+
+/** Rebuild the day's plan and record any coverage gaps (no personal data). */
+async function noteGaps(env: Env, state: UserState, slotIndex: number, date: string) {
+  const catalog = await getCatalog(env);
+  const ov = await getOverride(env, state.accountId, date);
+  const week = Math.min(state.program!.body.blockWeeks, Math.max(1, Math.floor(daysBetween(state.program!.startDate, date) / 7) + 1));
+  const b = buildForDay(env, state, catalog.view, slotIndex, week, ov.data);
+  if (b) await recordGaps(env, state, b.built, b.setting, ov.data.minutesCap ?? state.profile!.sessionMinutes);
+}
 
 const SetBody = z.object({
   id: z.string().min(8).max(64),
@@ -436,18 +449,23 @@ workoutRoutes.get('/history', async (c) => {
   const before = c.req.query('before');
   const limit = Math.min(30, Number(c.req.query('limit') ?? '20') || 20);
   const rows = await c.env.DB.prepare(
-    `SELECT w.id, w.local_date, w.status, w.one_tap, w.effort_feedback, w.snapshot,
+    `SELECT w.id, w.local_date, w.status, w.one_tap, w.effort_feedback, w.snapshot, w.started_at, w.finished_at,
             (SELECT COUNT(*) FROM set_logs s WHERE s.workout_id = w.id AND s.deleted_at IS NULL) AS set_count,
             (SELECT group_concat(DISTINCT s.item_key) FROM set_logs s WHERE s.workout_id = w.id AND s.deleted_at IS NULL) AS logged_keys
        FROM workouts w WHERE w.account_id = ? AND (? IS NULL OR w.local_date < ?)
       ORDER BY w.local_date DESC LIMIT ?`,
-  ).bind(acc.id, before ?? null, before ?? null, limit).all<{ id: string; local_date: string; status: string; one_tap: number; effort_feedback: string | null; snapshot: string; set_count: number; logged_keys: string | null }>();
+  ).bind(acc.id, before ?? null, before ?? null, limit).all<{ id: string; local_date: string; status: string; one_tap: number; effort_feedback: string | null; snapshot: string; set_count: number; logged_keys: string | null; started_at: string | null; finished_at: string | null }>();
+  const prof = await c.env.DB.prepare('SELECT data FROM profiles WHERE account_id = ?').bind(acc.id).first<{ data: string }>();
+  const weightKg = prof ? ((JSON.parse(prof.data) as { weightKg?: number | null }).weightKg ?? null) : null;
   const items = rows.results.map((r) => {
     const s = JSON.parse(r.snapshot) as Workout;
     // Only exercises with logged sets; the snapshot holds any swaps made during the workout.
     const logged = new Set((r.logged_keys ?? '').split(',').filter(Boolean));
     const exercises = s.items.filter((i) => logged.has(i.key)).map((i) => i.name);
-    return { id: r.id, localDate: r.local_date, status: r.status, oneTap: r.one_tap === 1, effort: r.effort_feedback, title: s.title, setting: s.setting, setCount: r.set_count, exercises };
+    // Energy only for real sessions with recorded work; one-tap or skipped days get none.
+    const actual = r.started_at && r.finished_at ? (Date.parse(r.finished_at) - Date.parse(r.started_at)) / 60000 : null;
+    const energy = r.status !== 'skipped' && r.set_count > 0 ? (actual && actual >= 5 && actual <= 240 ? sessionEnergyRange(weightKg, actual, 'actual') : sessionEnergyRange(weightKg, s.estimatedMinutes, 'planned')) : null;
+    return { id: r.id, localDate: r.local_date, status: r.status, oneTap: r.one_tap === 1, effort: r.effort_feedback, title: s.title, setting: s.setting, setCount: r.set_count, exercises, energy };
   });
   return c.json({ items, nextBefore: items.length === limit ? items[items.length - 1]!.localDate : null });
 });

@@ -74,3 +74,20 @@ export function weekdayName(localDate: string) {
 export function shortDate(localDate: string) {
   return new Date(`${localDate}T12:00:00Z`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 }
+
+/** Number box that keeps what you typed while you type it. */
+export function NumBox({ id, value, onChange, unit, width = 96 }: { id: string; value: number | null; onChange: (v: number | null) => void; unit: string; width?: number }) {
+  const [text, setText] = useState(value === null ? '' : String(value));
+  useEffect(() => {
+    if (value === null && text !== '') return;
+    if (value !== null && Number(text) !== value) setText(String(value));
+  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <span className="numbox">
+      <input id={id} inputMode="decimal" style={{ width }} value={text}
+        onChange={(e) => { const t = e.target.value.replace(/[^\d.]/g, '').slice(0, 5); setText(t); onChange(t === '' || Number.isNaN(Number(t)) ? null : Number(t)); }} />
+      <span className="muted">{unit}</span>
+    </span>
+  );
+}
+

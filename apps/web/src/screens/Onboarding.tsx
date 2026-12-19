@@ -7,7 +7,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { FULL_GYM_PRESET, type EquipmentId, type Experience, type Goal, type RestrictionCode, type Target } from '@reprhythm/contracts';
 import { AREA_TARGET, PRIORITY_AREAS, areaForTarget, type PriorityArea } from '@reprhythm/planning';
 import { api } from '../api.js';
-import { ErrorNote, WEEKDAYS, humanize } from '../ui.js';
+import { ErrorNote, NumBox, WEEKDAYS, humanize } from '../ui.js';
 import { BodyMap } from '../BodyMap.js';
 import { EquipmentPicker, HOME_BASE, kitPayload, isStandardGym, type PlaceKit } from '../EquipmentPicker.js';
 import { BalancePicto, BothPicto, CalendarPicto, ClockPicto, EquipPicto, ExperiencePicto, GoalPicto, GymPicto, HomePicto, LimitPicto, RulerPicto, StartPicto, TargetPicto, type StartingPoint } from '../Pictos.js';
@@ -28,6 +28,8 @@ export interface ProfileDraft {
   gym: PlaceKit | null;
   home: PlaceKit | null;
   restrictions: RestrictionCode[];
+  /** Per selected limit: for now or ongoing, from a clinician, private note. */
+  limitInfo: Partial<Record<RestrictionCode, LimitInfo>>;
   units: 'metric' | 'imperial';
   heightCm: number | null;
   weightKg: number | null;
@@ -57,6 +59,48 @@ const LIMITS: { value: RestrictionCode; label: string; does: string }[] = [
   { value: 'no_floor_work', label: 'No floor exercises', does: 'Nothing lying on the floor; standing or bench versions instead.' },
   { value: 'blood_sugar', label: 'Blood sugar condition', does: 'Recorded. Follow your doctor on food and timing.' },
 ];
+export interface LimitInfo { temporary: boolean; clinician: boolean; note: string }
+const DEFAULT_LIMIT: LimitInfo = { temporary: false, clinician: false, note: '' };
+/** Limits where a clinician may have set exercise limits: ask once, kindly. */
+const CLINICAL: ReadonlySet<RestrictionCode> = new Set(['high_blood_pressure', 'blood_sugar', 'avoid_heavy_straining']);
+export const restrictionInput = (code: RestrictionCode, i: LimitInfo | undefined) => ({
+  code,
+  duration: i?.temporary ? 'temporary' : 'ongoing',
+  note: i?.note.trim() ? i.note.trim().slice(0, 280) : null,
+  clinicianProvided: !!i?.clinician,
+});
+const sameLimit = (i: LimitInfo, r: { duration?: string; clinicianProvided?: boolean; note?: string | null }) =>
+  (i.temporary ? 'temporary' : 'ongoing') === (r.duration ?? 'ongoing') && i.clinician === !!r.clinicianProvided && (i.note.trim() || null) === (r.note ?? null);
+
+/** Shown under a chosen limit: for now or ongoing; a doctor's limits; a private note. */
+function LimitFollowUp({ code, info, onChange }: { code: RestrictionCode; info: LimitInfo; onChange: (i: LimitInfo) => void }) {
+  const [noteOpen, setNoteOpen] = useState(info.note !== '');
+  return (
+    <div className="followup limit-fu">
+      <div className="seg" role="group" aria-label="How long">
+        <button type="button" className={info.temporary ? 'on' : ''} aria-pressed={info.temporary} onClick={() => onChange({ ...info, temporary: true })}>For now</button>
+        <button type="button" className={!info.temporary ? 'on' : ''} aria-pressed={!info.temporary} onClick={() => onChange({ ...info, temporary: false })}>Ongoing</button>
+      </div>
+      {CLINICAL.has(code) && (
+        <div>
+          <span className="small" style={{ marginRight: 8 }}>Doctor gave you limits?</span>
+          <span className="seg" role="group" aria-label="Doctor's limits">
+            <button type="button" className={info.clinician ? 'on' : ''} aria-pressed={info.clinician} onClick={() => { onChange({ ...info, clinician: true }); setNoteOpen(true); }}>Yes</button>
+            <button type="button" className={!info.clinician ? 'on' : ''} aria-pressed={!info.clinician} onClick={() => onChange({ ...info, clinician: false })}>No</button>
+          </span>
+          {info.clinician && <p className="small" style={{ margin: '6px 0 0' }}>Their limits come first. Skip anything they rule out with Swap → “I’d rather not”.</p>}
+        </div>
+      )}
+      {noteOpen ? (
+        <input style={{ marginTop: 8 }} aria-label="Private note" maxLength={280} placeholder={info.clinician ? 'What did they say? (private)' : 'Note (optional, only you see it)'} value={info.note} onChange={(e) => onChange({ ...info, note: e.target.value })} />
+      ) : (
+        <button type="button" className="ghost small" style={{ marginTop: 6 }} onClick={() => setNoteOpen(true)}>+ Add a private note</button>
+      )}
+      {info.temporary && <p className="muted small" style={{ margin: '6px 0 0' }}>Mark it resolved in Settings when it’s better.</p>}
+    </div>
+  );
+}
+
 const ACTIVITY: { value: NonNullable<ProfileDraft['baselineActivity']>; label: string }[] = [
   { value: 'mostly_sitting', label: 'Mostly sitting' }, { value: 'on_feet_some', label: 'On my feet some' },
   { value: 'on_feet_most', label: 'On my feet most' }, { value: 'physical_job', label: 'Physical job' },
@@ -69,7 +113,7 @@ const MINUTES = [30, 45, 60, 75, 90];
 
 export const emptyDraft = (): ProfileDraft => ({
   ageYears: null, experience: null, yearsTrained: null, goals: [], startingPoint: null, priorities: null, weekdays: [0, 2, 4], sessionMinutes: 60,
-  defaultSetting: 'gym', gym: null, home: null, restrictions: [], units: 'metric', heightCm: null, weightKg: null, equationSex: null, baselineActivity: null,
+  defaultSetting: 'gym', gym: null, home: null, restrictions: [], limitInfo: {}, units: 'metric', heightCm: null, weightKg: null, equationSex: null, baselineActivity: null,
 });
 
 export const areasFromTargets = (t: readonly Target[]): PriorityArea[] => [...new Set(t.map(areaForTarget).filter((a): a is PriorityArea => !!a))].slice(0, 2);
@@ -87,7 +131,7 @@ export function toPayload(d: ProfileDraft, revision: number) {
       ...(d.gym ? [{ setting: 'gym', ...kitPayload(d.gym) }] : []),
       ...(d.home ? [{ setting: 'home', ...kitPayload(d.home) }] : []),
     ],
-    restrictions: d.restrictions.map((code) => ({ code, duration: 'ongoing', note: null, clinicianProvided: false })),
+    restrictions: d.restrictions.map((code) => restrictionInput(code, d.limitInfo[code])),
   };
 }
 
@@ -109,7 +153,7 @@ const loadSaved = (): { d: ProfileDraft; step: StepId } | null => {
   }
 };
 
-export function Onboarding({ name, onDone, onCancel, initial, revision = 0, existing = [] }: { name: string; onDone: () => void; onCancel?: () => void; initial?: ProfileDraft; revision?: number; existing?: { id: string; code: RestrictionCode }[] }) {
+export function Onboarding({ name, onDone, onCancel, initial, revision = 0, existing = [] }: { name: string; onDone: () => void; onCancel?: () => void; initial?: ProfileDraft; revision?: number; existing?: { id: string; code: RestrictionCode; duration?: string; clinicianProvided?: boolean; note?: string | null }[] }) {
   const editing = revision > 0;
   const saved = editing ? null : loadSaved();
   const [d, setD] = useState<ProfileDraft>(initial ?? saved?.d ?? emptyDraft());
@@ -145,8 +189,16 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0, exis
     try {
       await api('PUT', '/me/profile', toPayload(d, revision));
       if (editing) {
-        for (const code of d.restrictions) if (!existing.some((r) => r.code === code)) await api('POST', '/me/restrictions', { code, duration: 'ongoing', note: null, clinicianProvided: false });
-        for (const r of existing) if (!d.restrictions.includes(r.code)) await api('POST', `/me/restrictions/${r.id}/resolve`, {});
+        for (const r of existing) {
+          const info = d.limitInfo[r.code];
+          const changed = d.restrictions.includes(r.code) && info && !sameLimit(info, r);
+          if (!d.restrictions.includes(r.code) || changed) await api('POST', `/me/restrictions/${r.id}/resolve`, {});
+        }
+        for (const code of d.restrictions) {
+          const old = existing.find((r) => r.code === code);
+          const info = d.limitInfo[code];
+          if (!old || (info && !sameLimit(info, old))) await api('POST', '/me/restrictions', restrictionInput(code, info));
+        }
       }
       localStorage.removeItem(STORE);
       // Personalise in the background; Today already has a starter plan.
@@ -303,12 +355,15 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0, exis
             {LIMITS.map((l) => {
               const on = d.restrictions.includes(l.value);
               return (
-                <button key={l.value} type="button" className={`pick wide ${on ? 'on' : ''}`} aria-pressed={on}
-                  onClick={() => set({ restrictions: on ? d.restrictions.filter((x) => x !== l.value) : [...d.restrictions, l.value] })}>
-                  <LimitPicto code={l.value} size={44} />
-                  <span className="wide-text"><b>{l.label}</b>{on && <span className="small">{l.does}</span>}</span>
-                  <span className={`tick ${on ? 'on' : ''}`} aria-hidden>{on ? '✓' : ''}</span>
-                </button>
+                <div key={l.value}>
+                  <button type="button" className={`pick wide ${on ? 'on' : ''}`} aria-pressed={on}
+                    onClick={() => set({ restrictions: on ? d.restrictions.filter((x) => x !== l.value) : [...d.restrictions, l.value] })}>
+                    <LimitPicto code={l.value} size={44} />
+                    <span className="wide-text"><b>{l.label}</b>{on && <span className="small">{l.does}</span>}</span>
+                    <span className={`tick ${on ? 'on' : ''}`} aria-hidden>{on ? '✓' : ''}</span>
+                  </button>
+                  {on && <LimitFollowUp code={l.value} info={d.limitInfo[l.value] ?? DEFAULT_LIMIT} onChange={(i) => set({ limitInfo: { ...d.limitInfo, [l.value]: i } })} />}
+                </div>
               );
             })}
           </div>
@@ -339,22 +394,6 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0, exis
 const SHORT: Partial<Record<EquipmentId, string>> = { mini_loop_band: 'Mini bands', long_loop_band: 'Long bands', dumbbell: 'Dumbbells', pullup_bar: 'Pull-up bar', step_or_box: 'Step', door_anchor: 'Door anchor' };
 
 const CalendarInline = () => <span style={{ verticalAlign: 'middle', display: 'inline-block' }}><CalendarPicto size={20} /></span>;
-
-/** Number box that keeps what you typed while you type it. */
-function NumBox({ id, value, onChange, unit, width = 96 }: { id: string; value: number | null; onChange: (v: number | null) => void; unit: string; width?: number }) {
-  const [text, setText] = useState(value === null ? '' : String(value));
-  useEffect(() => {
-    if (value === null && text !== '') return;
-    if (value !== null && Number(text) !== value) setText(String(value));
-  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
-  return (
-    <span className="numbox">
-      <input id={id} inputMode="decimal" style={{ width }} value={text}
-        onChange={(e) => { const t = e.target.value.replace(/[^\d.]/g, '').slice(0, 5); setText(t); onChange(t === '' || Number.isNaN(Number(t)) ? null : Number(t)); }} />
-      <span className="muted">{unit}</span>
-    </span>
-  );
-}
 
 function BodyStep({ d, set }: { d: ProfileDraft; set: (p: Partial<ProfileDraft>) => void }) {
   const imp = d.units === 'imperial';
