@@ -8,6 +8,7 @@ export const ERROR_CODES = [
   'quota_exhausted',
   'unsupported_scenario',
   'temporarily_unavailable',
+  'internal',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 

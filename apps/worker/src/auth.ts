@@ -1,0 +1,182 @@
+/**
+ * Account-number sign-in (D-01).
+ * - The number is never stored; only HMAC(pepper, digits).
+ * - Wrong numbers count against a per-IP and a global hourly budget.
+ * - A device keeps a random session token (stored hashed).
+ */
+import { Hono, type MiddlewareHandler } from 'hono';
+import { z } from 'zod';
+import { formatAccountNumber, generateAccountNumber, isValidAccountNumber, normalizeAccountNumber, PreferredName } from '@reprhythm/contracts';
+import type { AppEnv, AuthedAccount, Env } from './env.js';
+import { fail, hmacHex, newId, nowIso, parseBody, randomToken, sha256Hex } from './util.js';
+
+export const MAX_FAILURES_PER_IP_HOUR = 10;
+export const MAX_FAILURES_GLOBAL_HOUR = 300;
+
+const hourNow = () => Math.floor(Date.now() / 3_600_000);
+
+async function failureCount(db: D1Database, bucket: string): Promise<number> {
+  const row = await db.prepare('SELECT count FROM auth_failures WHERE bucket = ? AND window_start = ?').bind(bucket, hourNow()).first<{ count: number }>();
+  return row?.count ?? 0;
+}
+
+async function recordFailure(db: D1Database, buckets: string[]): Promise<void> {
+  const h = hourNow();
+  await db.batch([
+    ...buckets.map((b) =>
+      db.prepare('INSERT INTO auth_failures (bucket, window_start, count) VALUES (?, ?, 1) ON CONFLICT(bucket, window_start) DO UPDATE SET count = count + 1').bind(b, h),
+    ),
+    db.prepare('DELETE FROM auth_failures WHERE window_start < ?').bind(h - 24),
+  ]);
+}
+
+export async function numberHash(env: Env, digits: string): Promise<string> {
+  if (!env.ACCOUNT_PEPPER || env.ACCOUNT_PEPPER.length < 32) fail(503, 'temporarily_unavailable', 'Sign-in is not configured');
+  return hmacHex(env.ACCOUNT_PEPPER, `rr-account-v1:${digits}`);
+}
+
+async function issueSession(db: D1Database, accountId: string): Promise<string> {
+  const token = randomToken();
+  const now = nowIso();
+  await db.prepare('INSERT INTO device_sessions (token_hash, account_id, created_at, last_seen_at) VALUES (?, ?, ?, ?)').bind(await sha256Hex(token), accountId, now, now).run();
+  return token;
+}
+
+/** Creates an account with a fresh number. Returns the number ONCE. */
+export async function createAccount(env: Env, opts: { role: AuthedAccount['role']; label: string | null }): Promise<{ id: string; number: string }> {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const number = generateAccountNumber();
+    const id = newId('acc_');
+    const now = nowIso();
+    try {
+      await env.DB.prepare('INSERT INTO accounts (id, number_hash, number_hint, role, label, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, await numberHash(env, number), number.slice(-4), opts.role, opts.label, now, now)
+        .run();
+      return { id, number: formatAccountNumber(number) };
+    } catch (e) {
+      if (!String(e).includes('UNIQUE')) throw e;
+    }
+  }
+  return fail(503, 'temporarily_unavailable', 'Could not allocate a number');
+}
+
+/** Replace a lost/exposed number. History is untouched; all devices are signed out. */
+export async function replaceNumber(env: Env, accountId: string): Promise<string> {
+  const number = generateAccountNumber();
+  const now = nowIso();
+  const res = await env.DB.batch([
+    env.DB.prepare("UPDATE accounts SET number_hash = ?, number_hint = ?, updated_at = ? WHERE id = ? AND status = 'active'").bind(await numberHash(env, number), number.slice(-4), now, accountId),
+    env.DB.prepare('UPDATE device_sessions SET revoked_at = ? WHERE account_id = ? AND revoked_at IS NULL').bind(now, accountId),
+  ]);
+  if (!res[0]?.meta.changes) fail(404, 'not_found', 'Account not found');
+  return formatAccountNumber(number);
+}
+
+export const requireAccount: MiddlewareHandler<AppEnv> = async (c, next) => {
+  const header = c.req.header('authorization') ?? '';
+  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  if (token.length < 20) return fail(401, 'invalid_auth', 'Please enter your RepRhythm number');
+  const row = await c.env.DB.prepare(
+    `SELECT a.id, a.preferred_name, a.role, a.onboarded_at, a.status, s.last_seen_at, s.token_hash
+       FROM device_sessions s JOIN accounts a ON a.id = s.account_id
+      WHERE s.token_hash = ? AND s.revoked_at IS NULL`,
+  )
+    .bind(await sha256Hex(token))
+    .first<{ id: string; preferred_name: string | null; role: AuthedAccount['role']; onboarded_at: string | null; status: string; last_seen_at: string; token_hash: string }>();
+  if (!row || row.status !== 'active') return fail(401, 'invalid_auth', 'Please enter your RepRhythm number');
+  if (Date.now() - Date.parse(row.last_seen_at) > 86_400_000) {
+    c.executionCtx.waitUntil(c.env.DB.prepare('UPDATE device_sessions SET last_seen_at = ? WHERE token_hash = ?').bind(nowIso(), row.token_hash).run());
+  }
+  c.set('account', { id: row.id, preferredName: row.preferred_name, role: row.role, onboardedAt: row.onboarded_at });
+  await next();
+};
+
+export const requireRole = (...roles: AuthedAccount['role'][]): MiddlewareHandler<AppEnv> => async (c, next) => {
+  if (!roles.includes(c.get('account').role)) fail(403, 'forbidden', 'Not allowed');
+  await next();
+};
+
+export const authRoutes = new Hono<AppEnv>();
+
+authRoutes.post('/enter', async (c) => {
+  const { number } = await parseBody(c, z.object({ number: z.string().max(40) }));
+  const digits = normalizeAccountNumber(number);
+  if (!digits || !isValidAccountNumber(digits)) {
+    // A typo the check digit catches is not a guess; don't count it.
+    return fail(400, 'invalid_input', 'That number doesn’t look right. Check the digits and try again.');
+  }
+  const ipHash = await sha256Hex(`ip:${c.req.header('cf-connecting-ip') ?? 'unknown'}`);
+  const ipBucket = `ip:${ipHash.slice(0, 32)}`;
+  const [ipFails, globalFails] = await Promise.all([failureCount(c.env.DB, ipBucket), failureCount(c.env.DB, 'global')]);
+  if (ipFails >= MAX_FAILURES_PER_IP_HOUR || globalFails >= MAX_FAILURES_GLOBAL_HOUR) {
+    return fail(429, 'rate_limited', 'Too many attempts. Please wait an hour and try again.', 3600);
+  }
+  const account = await c.env.DB.prepare("SELECT id, preferred_name, onboarded_at FROM accounts WHERE number_hash = ? AND status = 'active'")
+    .bind(await numberHash(c.env, digits))
+    .first<{ id: string; preferred_name: string | null; onboarded_at: string | null }>();
+  if (!account) {
+    await recordFailure(c.env.DB, [ipBucket, 'global']);
+    return fail(401, 'invalid_auth', 'We couldn’t find that number. Check it with the person who gave it to you.');
+  }
+  const token = await issueSession(c.env.DB, account.id);
+  return c.json({ token, needsName: !account.preferred_name, needsOnboarding: !account.onboarded_at });
+});
+
+export const sessionRoutes = new Hono<AppEnv>();
+
+
+sessionRoutes.get('/', (c) => {
+  const a = c.get('account');
+  return c.json({ preferredName: a.preferredName, role: a.role, needsName: !a.preferredName, needsOnboarding: !a.onboardedAt });
+});
+
+sessionRoutes.post('/name', async (c) => {
+  const { preferredName } = await parseBody(c, z.object({ preferredName: PreferredName }));
+  await c.env.DB.prepare('UPDATE accounts SET preferred_name = ?, updated_at = ? WHERE id = ?').bind(preferredName, nowIso(), c.get('account').id).run();
+  return c.json({ preferredName });
+});
+
+sessionRoutes.post('/sign-out', async (c) => {
+  const token = (c.req.header('authorization') ?? '').slice(7).trim();
+  await c.env.DB.prepare('UPDATE device_sessions SET revoked_at = ? WHERE token_hash = ?').bind(nowIso(), await sha256Hex(token)).run();
+  return c.json({ ok: true });
+});
+
+/** First admin. Works only while no admin exists and the secret code matches. */
+export const bootstrapRoute = new Hono<AppEnv>();
+bootstrapRoute.post('/', async (c) => {
+  const { code, label } = await parseBody(c, z.object({ code: z.string().min(16).max(128), label: z.string().max(40).optional() }));
+  const expected = c.env.BOOTSTRAP_CODE;
+  if (!expected || expected.length < 16) return fail(404, 'not_found', 'Not available');
+  const admin = await c.env.DB.prepare("SELECT 1 AS x FROM accounts WHERE role = 'admin' LIMIT 1").first();
+  if (admin) return fail(404, 'not_found', 'Not available');
+  if ((await sha256Hex(code)) !== (await sha256Hex(expected))) {
+    await recordFailure(c.env.DB, ['global']);
+    return fail(401, 'invalid_auth', 'Code not recognised');
+  }
+  const created = await createAccount(c.env, { role: 'admin', label: label ?? 'Owner' });
+  return c.json({ number: created.number });
+});
+
+export const adminAccountRoutes = new Hono<AppEnv>();
+adminAccountRoutes.use('*', requireAccount, requireRole('admin'));
+
+adminAccountRoutes.get('/', async (c) => {
+  const rows = await c.env.DB.prepare(
+    `SELECT a.id, a.label, a.preferred_name, a.number_hint, a.role, a.status, a.created_at, a.onboarded_at,
+            (SELECT MAX(last_seen_at) FROM device_sessions s WHERE s.account_id = a.id AND s.revoked_at IS NULL) AS last_seen
+       FROM accounts a ORDER BY a.created_at`,
+  ).all();
+  return c.json({ accounts: rows.results });
+});
+
+adminAccountRoutes.post('/', async (c) => {
+  const { label, role } = await parseBody(c, z.object({ label: z.string().trim().min(1).max(40), role: z.enum(['user', 'reviewer']).default('user') }));
+  const created = await createAccount(c.env, { role, label });
+  return c.json(created);
+});
+
+adminAccountRoutes.post('/:id/replace-number', async (c) => {
+  const number = await replaceNumber(c.env, c.req.param('id'));
+  return c.json({ number });
+});

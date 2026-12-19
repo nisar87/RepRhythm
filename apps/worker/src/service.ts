@@ -1,0 +1,287 @@
+/** Planning service: program lifecycle, Today derivation and workout building. */
+import type { Program, ProgramBody, Setting, TodayView, Workout } from '@reprhythm/contracts';
+import {
+  POLICY_VERSION,
+  TEMPLATE_VERSION,
+  buildWorkout,
+  composeFromTemplate,
+  localDateInZone,
+  resolveDay,
+  templateIdFor,
+  validateProgram,
+  type BuiltWorkout,
+  type CatalogView,
+} from '@reprhythm/planning';
+import type { Env } from './env.js';
+import { allowUnreviewed, getCatalog } from './catalog.js';
+import { composeWithClaude, PROMPT_VERSION } from './claude.js';
+import { historyLookup, historyRecords, planningContext, type DayOverride, type UserState, type WorkoutRow } from './state.js';
+import { canonical, fail, newId, nowIso, sha256Hex } from './util.js';
+
+/** Inputs whose change makes the program itself stale (D2). Equipment and weekday moves are handled by the builder. */
+export async function programSignature(state: UserState): Promise<string> {
+  const p = state.profile!;
+  return sha256Hex(
+    canonical({
+      v: [POLICY_VERSION, TEMPLATE_VERSION, PROMPT_VERSION],
+      goals: [...p.goals].sort(),
+      primaryGoal: p.primaryGoal,
+      focus: [...p.focusAreas].sort(),
+      experience: p.experience,
+      days: p.weekdays.length,
+      minutes: Math.round(p.sessionMinutes / 15) * 15,
+      settings: [state.equipment.gym ? 'gym' : null, state.equipment.home ? 'home' : null],
+    }),
+  );
+}
+
+function contexts(env: Env, state: UserState) {
+  const allow = allowUnreviewed(env);
+  return { gymCtx: planningContext(state, 'gym', allow), homeCtx: planningContext(state, 'home', allow) };
+}
+
+async function storeProgram(env: Env, state: UserState, body: ProgramBody, meta: { source: Program['source']; templateId: string | null; model: string | null; signature: string; release: string; startDate: string }): Promise<Program> {
+  const id = newId('prg_');
+  const now = nowIso();
+  const revision = (state.program?.revision ?? 0) + 1;
+  const stmts = [];
+  if (state.program) stmts.push(env.DB.prepare("UPDATE programs SET status = 'superseded' WHERE id = ? AND status = 'active'").bind(state.program.id));
+  stmts.push(
+    env.DB.prepare(
+      `INSERT INTO programs (id, account_id, revision, status, source, template_id, model, prompt_version, catalog_release, policy_version, input_signature, start_date, body, created_at)
+       VALUES (?, ?, ?, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).bind(id, state.accountId, revision, meta.source, meta.templateId, meta.model, meta.model ? PROMPT_VERSION : null, meta.release, POLICY_VERSION, meta.signature, meta.startDate, JSON.stringify(body), now),
+  );
+  await env.DB.batch(stmts);
+  const program: Program = { id, revision, status: 'active', source: meta.source, templateId: meta.templateId, model: meta.model, promptVersion: meta.model ? PROMPT_VERSION : null, catalogRelease: meta.release, policyVersion: POLICY_VERSION, inputSignature: meta.signature, startDate: meta.startDate, body, createdAt: now };
+  state.program = program;
+  return program;
+}
+
+export function todayFor(state: UserState, tzOverride?: string | null): { date: string; tz: string } {
+  const tz = tzOverride || state.profile?.timeZone || 'UTC';
+  return { date: localDateInZone(new Date(), tz), tz };
+}
+
+/** Ensures a valid template program exists right away (never blocks on Claude). */
+export async function ensureTemplateProgram(env: Env, state: UserState, catalog: { view: CatalogView; release: string }): Promise<{ program: Program; created: boolean }> {
+  const signature = await programSignature(state);
+  if (state.program && state.program.inputSignature === signature) return { program: state.program, created: false };
+  const p = state.profile!;
+  const { gymCtx, homeCtx } = contexts(env, state);
+  const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view });
+  if (body.slots.length === 0) fail(422, 'unsupported_scenario', 'Not enough reviewed exercises for your equipment yet');
+  const { date } = todayFor(state);
+  const program = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience), model: null, signature, release: catalog.release, startDate: state.program?.startDate && state.program.inputSignature === signature ? state.program.startDate : date });
+  return { program, created: true };
+}
+
+export type PrepareOutcome =
+  | { status: 'reused'; program: Program }
+  | { status: 'generated'; program: Program; model: string }
+  | { status: 'template'; program: Program; reason: string };
+
+function monthStart(): string {
+  const d = new Date();
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString();
+}
+
+/**
+ * Personalise with Claude when it can materially improve the plan: no Claude
+ * program yet for these inputs, or an explicit request. Reuses otherwise.
+ */
+export async function personaliseProgram(env: Env, state: UserState, opts: { force: boolean }): Promise<PrepareOutcome> {
+  const catalog = await getCatalog(env);
+  const { program } = await ensureTemplateProgram(env, state, catalog);
+  const signature = await programSignature(state);
+  if (!opts.force && program.source !== 'template' && program.inputSignature === signature) return { status: 'reused', program };
+  if (!env.ANTHROPIC_API_KEY) return { status: 'template', program, reason: 'claude_unconfigured' };
+
+  const cap = Number(env.GENERATION_CAP_PER_MONTH ?? '10');
+  const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM generation_requests WHERE account_id = ? AND created_at >= ? AND status IN ('succeeded','rejected','uncertain','failed')")
+    .bind(state.accountId, monthStart())
+    .first<{ n: number }>();
+  if ((used?.n ?? 0) >= cap) return { status: 'template', program, reason: 'budget_exhausted' };
+
+  const reqId = newId('gen_');
+  const now = nowIso();
+  // Unique index on (account_id) WHERE status='running' dedupes devices/taps.
+  await env.DB.prepare("DELETE FROM generation_requests WHERE account_id = ? AND status = 'running' AND created_at < ?").bind(state.accountId, new Date(Date.now() - 10 * 60_000).toISOString()).run();
+  try {
+    await env.DB.prepare("INSERT INTO generation_requests (id, account_id, kind, input_signature, status, created_at, updated_at) VALUES (?, ?, 'program', ?, 'running', ?, ?)").bind(reqId, state.accountId, signature, now, now).run();
+  } catch {
+    return { status: 'template', program, reason: 'already_running' };
+  }
+  const finish = (status: string, outcome: string, extra: { model?: string; inTok?: number; outTok?: number } = {}) =>
+    env.DB.prepare('UPDATE generation_requests SET status = ?, outcome = ?, model = ?, input_tokens = ?, output_tokens = ?, updated_at = ? WHERE id = ?')
+      .bind(status, outcome, extra.model ?? null, extra.inTok ?? null, extra.outTok ?? null, nowIso(), reqId)
+      .run();
+
+  const p = state.profile!;
+  const { gymCtx, homeCtx } = contexts(env, state);
+  const restrictionStamp = () =>
+    env.DB.prepare('SELECT COUNT(*) AS n, MAX(updated_at) AS t FROM restrictions WHERE account_id = ?').bind(state.accountId).first<{ n: number; t: string | null }>().then((r) => `${r?.n ?? 0}:${r?.t ?? ''}`);
+  const stampBefore = await restrictionStamp();
+  try {
+    const result = await composeWithClaude(env, {
+      goals: p.goals,
+      primaryGoal: p.primaryGoal,
+      focusAreas: p.focusAreas,
+      experience: p.experience,
+      yearsTrained: p.yearsTrained,
+      daysPerWeek: p.weekdays.length,
+      sessionMinutes: p.sessionMinutes,
+      defaultSetting: p.defaultSetting,
+      restrictionCodes: state.restrictions.filter((r) => r.status === 'active').map((r) => r.code),
+      reasonCode: state.program && state.program.source !== 'template' ? 'user_request' : 'initial_block',
+      trainingSummary: trainingSummary(state),
+      templateSuggestion: program.body,
+      gymCtx,
+      homeCtx,
+      catalog: catalog.view,
+    });
+    const checked = validateProgram(result.raw, { catalog: catalog.view, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist: result.allowlist });
+    if (!checked.ok) {
+      await finish('rejected', checked.issues.slice(0, 5).map((i) => i.code).join(','), { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
+      return { status: 'template', program, reason: 'validation_failed' };
+    }
+    // Commit only if inputs did not change while generating (stale output is discarded).
+    const fresh = await env.DB.prepare('SELECT revision FROM profiles WHERE account_id = ?').bind(state.accountId).first<{ revision: number }>();
+    if ((fresh?.revision ?? 0) !== state.profileRevision || (await restrictionStamp()) !== stampBefore) {
+      await finish('rejected', 'stale_inputs', { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
+      return { status: 'template', program, reason: 'stale_inputs' };
+    }
+    const stored = await storeProgram(env, state, checked.body, { source: 'claude', templateId: null, model: result.model, signature, release: catalog.release, startDate: program.startDate });
+    await finish('succeeded', 'ok', { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
+    return { status: 'generated', program: stored, model: result.model };
+  } catch (e) {
+    const code = e instanceof Error ? e.message : 'error';
+    const uncertain = /timeout|ECONN|aborted|network/i.test(code);
+    await finish(uncertain ? 'uncertain' : 'failed', code.slice(0, 60));
+    return { status: 'template', program, reason: 'provider_error' };
+  }
+}
+
+/** Compact, non-identifying evidence for block renewal. */
+function trainingSummary(state: UserState): Record<string, unknown> | null {
+  if (!state.workouts.length) return null;
+  const credited = state.workouts.filter((w) => w.status === 'completed' || w.status === 'partial');
+  const top = new Map<string, { best: number; sets: number }>();
+  for (const s of state.sets) {
+    if (s.loadKg === null || s.reps === null) continue;
+    const e1rm = s.loadKg * (1 + s.reps / 30);
+    const cur = top.get(s.exerciseId) ?? { best: 0, sets: 0 };
+    top.set(s.exerciseId, { best: Math.max(cur.best, Math.round(e1rm)), sets: cur.sets + 1 });
+  }
+  return {
+    sessionsLogged: credited.length,
+    skipped: state.workouts.filter((w) => w.status === 'skipped').length,
+    tooHardCount: state.workouts.filter((w) => w.effort_feedback === 'too_hard').length,
+    easyCount: state.workouts.filter((w) => w.effort_feedback === 'easy').length,
+    exercises: Object.fromEntries([...top.entries()].slice(0, 20).map(([id, v]) => [id, { estimatedTopKg: v.best, setsLogged: v.sets }])),
+    hiddenCount: state.hidden.length,
+  };
+}
+
+export async function getOverride(env: Env, accountId: string, date: string): Promise<{ data: DayOverride; revision: number }> {
+  const row = await env.DB.prepare('SELECT data, revision FROM day_overrides WHERE account_id = ? AND local_date = ?').bind(accountId, date).first<{ data: string; revision: number }>();
+  return row ? { data: JSON.parse(row.data) as DayOverride, revision: row.revision } : { data: {}, revision: 0 };
+}
+
+export function buildForDay(env: Env, state: UserState, catalog: CatalogView, slotIndex: number, week: number, override: DayOverride): { built: BuiltWorkout; setting: Setting } | null {
+  const p = state.profile!;
+  const program = state.program!;
+  let setting: Setting = override.setting ?? p.defaultSetting;
+  let ctx = planningContext(state, setting, allowUnreviewed(env));
+  if (!ctx) {
+    setting = setting === 'gym' ? 'home' : 'gym';
+    ctx = planningContext(state, setting, allowUnreviewed(env));
+  }
+  if (!ctx) return null;
+  const built = buildWorkout({
+    program: program.body,
+    slotIndex,
+    week,
+    ctx,
+    catalog,
+    historyFor: historyLookup(state),
+    bandLevels: { mini: state.equipment[setting]?.bandLevels.mini ?? [], long: state.equipment[setting]?.bandLevels.long ?? [] },
+    minutesCap: override.minutesCap ?? null,
+    readiness: override.readiness ?? 'normal',
+    swaps: override.swaps ?? {},
+    removed: new Set(override.removed ?? []),
+  });
+  return { built, setting };
+}
+
+export function workoutFromRow(row: WorkoutRow, state: UserState): Workout {
+  const snap = JSON.parse(row.snapshot) as Workout;
+  return {
+    ...snap,
+    id: row.id,
+    status: row.status,
+    revision: row.revision,
+    startedAt: row.started_at,
+    finishedAt: row.finished_at,
+    oneTap: row.one_tap === 1,
+    effortFeedback: (row.effort_feedback as Workout['effortFeedback']) ?? null,
+    sets: state.sets.filter((s) => s.workoutId === row.id).sort((a, b) => (a.itemKey === b.itemKey ? a.setIndex - b.setIndex : 0)),
+  };
+}
+
+export function plannedWorkout(state: UserState, date: string, tz: string, slotIndex: number, built: BuiltWorkout, setting: Setting, minutesCap: number | null): Workout {
+  return {
+    id: `planned:${date}`,
+    localDate: date,
+    timeZone: tz,
+    programId: state.program!.id,
+    slotIndex,
+    slotCode: built.slotCode,
+    title: built.title,
+    setting,
+    minutesCap,
+    status: 'planned',
+    revision: 0,
+    estimatedMinutes: built.estimatedMinutes,
+    items: built.items,
+    droppedItems: built.dropped,
+    explanation: built.explanation,
+    sets: [],
+    startedAt: null,
+    finishedAt: null,
+    oneTap: false,
+    effortFeedback: null,
+  };
+}
+
+export async function deriveToday(env: Env, state: UserState, preferredName: string | null, isReviewer: boolean, tzParam: string | null): Promise<TodayView> {
+  const { date, tz } = todayFor(state, tzParam);
+  const base: TodayView = { preferredName, localDate: date, timeZone: tz, state: 'needs_onboarding', workout: null, nextTraining: null, reconciliation: null, program: null, isReviewer };
+  if (!preferredName) return { ...base, state: 'needs_name' };
+  if (!state.profile) return base;
+  if (!state.program) return { ...base, state: 'preparing_program' };
+  const catalog = await getCatalog(env);
+  const program = state.program;
+  const day = resolveDay({ startDate: program.startDate, slotCount: program.body.slots.length, blockWeeks: program.body.blockWeeks }, state.profile.weekdays, historyRecords(state), date);
+  const slotTitle = (i: number) => program.body.slots[i % program.body.slots.length]?.title ?? 'Workout';
+  const programInfo = { id: program.id, summary: program.body.summary, week: day.week, blockWeeks: program.body.blockWeeks, source: program.source };
+  const reconciliation = day.reconciliationDate ? { localDate: day.reconciliationDate, title: slotTitle(day.slotIndex) } : null;
+  const nextTraining = day.nextTrainingDate ? { localDate: day.nextTrainingDate, title: slotTitle(day.slotIndex) } : null;
+
+  const row = state.workouts.find((w) => w.local_date === date);
+  // A workout started before midnight keeps its date and stays resumable.
+  const carried = state.workouts.find((w) => w.status === 'active' && w.local_date < date);
+  if (carried) return { ...base, state: 'active', workout: workoutFromRow(carried, state), program: programInfo, reconciliation: null, nextTraining };
+  if (row) {
+    const w = workoutFromRow(row, state);
+    const st = row.status === 'active' ? 'active' : row.status === 'skipped' ? 'rest' : 'done';
+    return { ...base, state: st, workout: w, program: programInfo, reconciliation, nextTraining };
+  }
+  const ov = await getOverride(env, state.accountId, date);
+  if (day.kind === 'rest' && !ov.data.setting && !ov.data.minutesCap && !(ov.data as { trainAnyway?: boolean }).trainAnyway) {
+    return { ...base, state: 'rest', program: programInfo, reconciliation, nextTraining };
+  }
+  const b = buildForDay(env, state, catalog.view, day.slotIndex, day.week, ov.data);
+  if (!b) return { ...base, state: 'needs_onboarding' };
+  return { ...base, state: 'workout', workout: plannedWorkout(state, date, tz, day.slotIndex, b.built, b.setting, ov.data.minutesCap ?? null), program: programInfo, reconciliation, nextTraining };
+}

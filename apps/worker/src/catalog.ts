@@ -1,0 +1,41 @@
+/**
+ * Catalog access. Records are validated when written (import/review), so
+ * reads only JSON.parse. Parsed catalog is cached per isolate and refreshed
+ * when catalog_meta.revision changes (one tiny query per request).
+ */
+import type { Exercise } from '@reprhythm/contracts';
+import { catalogView, type CatalogView } from '@reprhythm/planning';
+import type { Env } from './env.js';
+
+interface Cached {
+  revision: string;
+  view: CatalogView;
+}
+let cache: Cached | null = null;
+
+export async function catalogRevision(db: D1Database): Promise<string> {
+  const row = await db.prepare("SELECT value FROM catalog_meta WHERE key = 'revision'").first<{ value: string }>();
+  return row?.value ?? '0';
+}
+
+export async function getCatalog(env: Env): Promise<{ view: CatalogView; release: string }> {
+  const revision = await catalogRevision(env.DB);
+  if (!cache || cache.revision !== revision) {
+    const rows = await env.DB.prepare("SELECT data FROM catalog_exercises WHERE status NOT IN ('rejected','retired','imported')").all<{ data: string }>();
+    const exercises = rows.results.map((r) => JSON.parse(r.data) as Exercise);
+    cache = { revision, view: catalogView(exercises) };
+  }
+  return { view: cache.view, release: `cat-r${revision}` };
+}
+
+export function allowUnreviewed(env: Env): boolean {
+  return env.ENVIRONMENT !== 'pilot' && env.ALLOW_UNREVIEWED === 'true';
+}
+
+export async function bumpCatalogRevision(db: D1Database): Promise<D1PreparedStatement> {
+  return db.prepare("UPDATE catalog_meta SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT) WHERE key = 'revision'");
+}
+
+export function _resetCatalogCacheForTests() {
+  cache = null;
+}

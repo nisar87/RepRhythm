@@ -1,0 +1,449 @@
+/**
+ * Today, day-level adaptations and the workout lifecycle.
+ * Routine flows here never call Claude (AI-01).
+ */
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { LocalDate, Setting, type Restriction, type Workout, type WorkoutItem } from '@reprhythm/contracts';
+import { CORRECTION_WINDOW_DAYS, addDays, daysBetween, findSubstitutes, nextSlotIndex, resolveDay, type PlanningContext } from '@reprhythm/planning';
+import type { AppEnv, Env } from '../env.js';
+import { allowUnreviewed, getCatalog } from '../catalog.js';
+import { historyRecords, loadUserState, planningContext, type DayOverride, type UserState, type WorkoutRow } from '../state.js';
+import { buildForDay, deriveToday, getOverride, plannedWorkout, todayFor, workoutFromRow } from '../service.js';
+import { fail, newId, nowIso, parseBody } from '../util.js';
+import { itemSeconds } from '@reprhythm/planning';
+
+/** Internal lookups need the day's workout, not the name prompt. */
+const INTERNAL_NAME = '_';
+
+export const workoutRoutes = new Hono<AppEnv>();
+
+
+async function today(env: Env, accountId: string, tz: string | null) {
+  const acc = await env.DB.prepare('SELECT preferred_name, role FROM accounts WHERE id = ?').bind(accountId).first<{ preferred_name: string | null; role: string }>();
+  const state = await loadUserState(env, accountId);
+  return deriveToday(env, state, acc?.preferred_name ?? null, acc?.role === 'admin' || acc?.role === 'reviewer', tz);
+}
+
+workoutRoutes.get('/today', async (c) => {
+  const tz = c.req.query('tz') ?? null;
+  return c.json(await today(c.env, c.get('account').id, tz && tz.length < 64 ? tz : null));
+});
+
+function assertDate(date: string, state: UserState, allowPastDays = 0): void {
+  if (!LocalDate.safeParse(date).success) fail(400, 'invalid_input', 'Bad date');
+  const { date: t } = todayFor(state);
+  const diff = daysBetween(date, t);
+  if (diff < 0 || diff > allowPastDays) fail(400, 'invalid_input', 'That day can’t be changed here');
+}
+
+async function saveOverride(env: Env, accountId: string, date: string, data: DayOverride, expectedRevision: number): Promise<void> {
+  const now = nowIso();
+  const res =
+    expectedRevision === 0
+      ? await env.DB.prepare('INSERT INTO day_overrides (account_id, local_date, data, revision, updated_at) VALUES (?, ?, ?, 1, ?) ON CONFLICT DO NOTHING').bind(accountId, date, JSON.stringify(data), now).run()
+      : await env.DB.prepare('UPDATE day_overrides SET data = ?, revision = revision + 1, updated_at = ? WHERE account_id = ? AND local_date = ? AND revision = ?').bind(JSON.stringify(data), now, accountId, date, expectedRevision).run();
+  if (!res.meta.changes) fail(409, 'revision_conflict', 'Today changed on another device. Reloading…');
+}
+
+function activeRow(state: UserState, date: string): WorkoutRow | undefined {
+  return state.workouts.find((w) => w.local_date === date && w.status === 'active');
+}
+
+/** Rebuilds only the items of an active workout that have no recorded sets. */
+async function rebuildActive(env: Env, state: UserState, row: WorkoutRow, override: DayOverride, expectedRevision: number): Promise<void> {
+  const catalog = await getCatalog(env);
+  const current = workoutFromRow(row, state);
+  const logged = new Set(current.sets.map((s) => s.itemKey));
+  const week = Math.min(state.program!.body.blockWeeks, Math.floor(daysBetween(state.program!.startDate, row.local_date) / 7) + 1);
+  const b = buildForDay(env, state, catalog.view, row.slot_index, week, override);
+  if (!b) fail(400, 'invalid_input', 'No equipment saved for that setting');
+  const rebuilt = new Map(b!.built.items.map((i) => [i.key, i]));
+  const items: WorkoutItem[] = [];
+  for (const it of current.items) {
+    if (logged.has(it.key)) items.push(it);
+    else if (rebuilt.has(it.key)) items.push(rebuilt.get(it.key)!);
+  }
+  const snapshot: Workout = { ...current, setting: b!.setting, minutesCap: override.minutesCap ?? null, items, droppedItems: b!.built.dropped.filter((d) => !logged.has(d.key)), explanation: b!.built.explanation, estimatedMinutes: b!.built.estimatedMinutes, sets: [] };
+  await updateSnapshot(env, state.accountId, row.id, snapshot, expectedRevision);
+}
+
+async function updateSnapshot(env: Env, accountId: string, workoutId: string, snapshot: Workout, expectedRevision: number) {
+  const { sets: _s, ...rest } = snapshot;
+  void _s;
+  const res = await env.DB.prepare('UPDATE workouts SET snapshot = ?, revision = revision + 1, updated_at = ? WHERE id = ? AND account_id = ? AND revision = ?').bind(JSON.stringify(rest), nowIso(), workoutId, accountId, expectedRevision).run();
+  if (!res.meta.changes) fail(409, 'revision_conflict', 'This workout changed on another device. Reloading…');
+}
+
+const AdaptBody = z.object({
+  setting: Setting.optional(),
+  minutesCap: z.number().int().min(10).max(180).nullable().optional(),
+  readiness: z.enum(['normal', 'lighter']).optional(),
+  trainAnyway: z.boolean().optional(),
+  expectedRevision: z.number().int().min(0),
+});
+
+workoutRoutes.post('/days/:date/adapt', async (c) => {
+  const body = await parseBody(c, AdaptBody);
+  const date = c.req.param('date');
+  const acc = c.get('account');
+  const state = await loadUserState(c.env, acc.id);
+  assertDate(date, state);
+  const ov = await getOverride(c.env, acc.id, date);
+  const next: DayOverride & { trainAnyway?: boolean } = { ...ov.data };
+  if (body.setting) {
+    if (!state.equipment[body.setting]) fail(400, 'invalid_input', `Add your ${body.setting} equipment in Profile first`);
+    next.setting = body.setting;
+    next.swaps = {}; // swaps were chosen for the other setting
+  }
+  if (body.minutesCap !== undefined) next.minutesCap = body.minutesCap;
+  if (body.readiness) next.readiness = body.readiness;
+  if (body.trainAnyway !== undefined) next.trainAnyway = body.trainAnyway;
+  const row = activeRow(state, date);
+  if (row) {
+    await rebuildActive(c.env, state, row, next, body.expectedRevision);
+    await c.env.DB.prepare('INSERT INTO day_overrides (account_id, local_date, data, revision, updated_at) VALUES (?, ?, ?, 1, ?) ON CONFLICT(account_id, local_date) DO UPDATE SET data = excluded.data, revision = revision + 1, updated_at = excluded.updated_at').bind(acc.id, date, JSON.stringify(next), nowIso()).run();
+  } else {
+    await saveOverride(c.env, acc.id, date, next, ov.revision);
+  }
+  return c.json(await today(c.env, acc.id, null));
+});
+
+/** Undo today's adaptations while no work is recorded. */
+workoutRoutes.post('/days/:date/reset', async (c) => {
+  const date = c.req.param('date');
+  const acc = c.get('account');
+  const state = await loadUserState(c.env, acc.id);
+  assertDate(date, state);
+  if (state.workouts.some((w) => w.local_date === date)) fail(409, 'revision_conflict', 'This workout has already started');
+  await c.env.DB.prepare('DELETE FROM day_overrides WHERE account_id = ? AND local_date = ?').bind(acc.id, date).run();
+  return c.json(await today(c.env, acc.id, null));
+});
+
+function currentWorkout(state: UserState, view: Awaited<ReturnType<typeof deriveToday>>): Workout {
+  if (!view.workout) fail(409, 'invalid_input', 'No workout today');
+  return view.workout!;
+}
+
+async function contextFor(env: Env, state: UserState, setting: 'gym' | 'home'): Promise<PlanningContext> {
+  const ctx = planningContext(state, setting, allowUnreviewed(env));
+  if (!ctx) fail(400, 'invalid_input', 'No equipment saved for that setting');
+  return ctx!;
+}
+
+function exercisePreview(e: import('@reprhythm/contracts').Exercise) {
+  return { id: e.id, name: e.name, level: e.level, setup: e.instructions.setup, cues: e.instructions.cues, pose: e.media.pose ?? null, alt: e.media.alt ?? null, status: e.review.status, equipment: e.equipment };
+}
+
+workoutRoutes.get('/days/:date/swap-options', async (c) => {
+  const date = c.req.param('date');
+  const itemKey = c.req.query('itemKey') ?? '';
+  const acc = c.get('account');
+  const state = await loadUserState(c.env, acc.id);
+  const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
+  const w = currentWorkout(state, { ...view, state: view.state });
+  if (w.localDate !== date) fail(400, 'invalid_input', 'Only today can be swapped');
+  const item = w.items.find((i) => i.key === itemKey);
+  if (!item) fail(404, 'not_found', 'Exercise not in this workout');
+  const catalog = await getCatalog(c.env);
+  const from = catalog.view.get(item!.exerciseId);
+  if (!from) fail(404, 'not_found', 'Exercise not found');
+  const ctx = await contextFor(c.env, state, w.setting);
+  const swappedAway = new Set([item!.exerciseId, ...w.items.map((i) => i.exerciseId)]);
+  const options = findSubstitutes({ from: from!, role: item!.role, ctx: { ...ctx, exclude: swappedAway }, catalog: catalog.view, limit: 4 });
+  return c.json({ itemKey, options: options.map(exercisePreview) });
+});
+
+const SwapBody = z.object({ itemKey: z.string().max(40), exerciseId: z.string().max(80), expectedRevision: z.number().int().min(0) });
+
+async function applySwap(env: Env, state: UserState, date: string, itemKey: string, exerciseId: string, expectedRevision: number) {
+  const catalog = await getCatalog(env);
+  const view = await deriveToday(env, state, INTERNAL_NAME, false, null);
+  const w = currentWorkout(state, view);
+  const item = w.items.find((i) => i.key === itemKey);
+  if (!item) fail(404, 'not_found', 'Exercise not in this workout');
+  const ctx = await contextFor(env, state, w.setting);
+  const from = catalog.view.get(item!.exerciseId)!;
+  const allowed = findSubstitutes({ from, role: item!.role, ctx: { ...ctx, exclude: new Set(w.items.map((i) => i.exerciseId)) }, catalog: catalog.view, limit: 20 });
+  if (!allowed.some((e) => e.id === exerciseId)) fail(400, 'invalid_input', 'That exercise isn’t a suitable swap here');
+  const row = activeRow(state, date);
+  if (row) {
+    const to = catalog.view.get(exerciseId)!;
+    const replaced: WorkoutItem = {
+      ...item!,
+      exerciseId: to.id,
+      exerciseVersion: to.version,
+      name: to.name,
+      loadType: to.load.type,
+      suggestedLoadKg: null,
+      suggestedBandLevel: null,
+      notes: ['Swapped in today. Choose a weight that leaves about 2 reps in reserve.'],
+      setup: to.instructions.setup,
+      cues: to.instructions.cues,
+      pose: to.media.pose ?? null,
+      alt: to.media.alt ?? null,
+      youtubeUrl: to.media.youtube?.reviewed ? to.media.youtube.url : null,
+      substitutedFrom: item!.exerciseId,
+      estimatedSeconds: itemSeconds(to, item!),
+    };
+    const snapshot = { ...w, items: w.items.map((i) => (i.key === itemKey ? replaced : i)) };
+    snapshot.estimatedMinutes = Math.max(5, Math.round(snapshot.items.reduce((s, i) => s + i.estimatedSeconds, 0) / 60) + 5);
+    await updateSnapshot(env, state.accountId, row.id, snapshot, expectedRevision);
+  } else {
+    const ov = await getOverride(env, state.accountId, date);
+    await saveOverride(env, state.accountId, date, { ...ov.data, swaps: { ...(ov.data.swaps ?? {}), [itemKey]: exerciseId } }, ov.revision);
+  }
+}
+
+workoutRoutes.post('/days/:date/swap', async (c) => {
+  const body = await parseBody(c, SwapBody);
+  const date = c.req.param('date');
+  const acc = c.get('account');
+  const state = await loadUserState(c.env, acc.id);
+  assertDate(date, state);
+  await applySwap(c.env, state, date, body.itemKey, body.exerciseId, body.expectedRevision);
+  return c.json(await today(c.env, acc.id, null));
+});
+
+const PainBody = z.object({
+  itemKey: z.string().max(40),
+  action: z.enum(['replace', 'remove']),
+  replacementId: z.string().max(80).optional(),
+  expectedRevision: z.number().int().min(0),
+});
+
+/**
+ * "This hurts": stop the exercise now, block it and its similarity group until
+ * the user resolves the restriction, then replace or remove. Not a dislike and
+ * not a missed set.
+ */
+workoutRoutes.post('/days/:date/pain', async (c) => {
+  const body = await parseBody(c, PainBody);
+  const date = c.req.param('date');
+  const acc = c.get('account');
+  let state = await loadUserState(c.env, acc.id);
+  assertDate(date, state);
+  const catalog = await getCatalog(c.env);
+  const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
+  const w = currentWorkout(state, view);
+  const item = w.items.find((i) => i.key === body.itemKey);
+  if (!item) fail(404, 'not_found', 'Exercise not in this workout');
+  const ex = catalog.view.get(item!.exerciseId);
+  const now = nowIso();
+  const r: Restriction = { id: newId('rst_'), code: 'pain_injury', status: 'active', duration: 'temporary', note: null, clinicianProvided: false, exerciseId: item!.exerciseId, similarityGroup: ex?.similarityGroup ?? null, startedOn: date, resolvedOn: null };
+  await c.env.DB.batch([
+    c.env.DB.prepare('INSERT INTO restrictions (id, account_id, data, status, updated_at) VALUES (?, ?, ?, ?, ?)').bind(r.id, acc.id, JSON.stringify(r), 'active', now),
+    c.env.DB.prepare("INSERT INTO hidden_exercises (account_id, exercise_id, reason, created_at) VALUES (?, ?, 'pain', ?) ON CONFLICT(account_id, exercise_id) DO UPDATE SET reason = 'pain'").bind(acc.id, item!.exerciseId, now),
+  ]);
+  state = await loadUserState(c.env, acc.id);
+  const row = activeRow(state, date);
+  if (body.action === 'replace' && body.replacementId) {
+    await applySwap(c.env, state, date, body.itemKey, body.replacementId, body.expectedRevision);
+  } else if (row) {
+    const cur = workoutFromRow(row, state);
+    const hasSets = cur.sets.some((s) => s.itemKey === body.itemKey);
+    const snapshot = { ...cur, items: hasSets ? cur.items.map((i) => (i.key === body.itemKey ? { ...i, sets: cur.sets.filter((s) => s.itemKey === i.key).length, notes: [...i.notes, 'Stopped: reported pain.'] } : i)) : cur.items.filter((i) => i.key !== body.itemKey), droppedItems: [...cur.droppedItems, { key: body.itemKey, name: item!.name, reason: 'Stopped: reported pain' }] };
+    await updateSnapshot(c.env, acc.id, row.id, snapshot, body.expectedRevision);
+  } else {
+    const ov = await getOverride(c.env, acc.id, date);
+    await saveOverride(c.env, acc.id, date, { ...ov.data, removed: [...(ov.data.removed ?? []), body.itemKey] }, ov.revision);
+  }
+  return c.json(await today(c.env, acc.id, null));
+});
+
+workoutRoutes.get('/days/:date/pain-options', async (c) => {
+  // Compatible replacements once the painful exercise's group is blocked (preview before confirming).
+  const date = c.req.param('date');
+  const itemKey = c.req.query('itemKey') ?? '';
+  const acc = c.get('account');
+  const state = await loadUserState(c.env, acc.id);
+  const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
+  const w = currentWorkout(state, view);
+  if (w.localDate !== date) fail(400, 'invalid_input', 'Only today');
+  const item = w.items.find((i) => i.key === itemKey);
+  if (!item) fail(404, 'not_found', 'Exercise not in this workout');
+  const catalog = await getCatalog(c.env);
+  const from = catalog.view.get(item!.exerciseId)!;
+  const ctx = await contextFor(c.env, state, w.setting);
+  const blocked: Restriction = { id: 'preview', code: 'pain_injury', status: 'active', duration: 'temporary', note: null, clinicianProvided: false, exerciseId: from.id, similarityGroup: from.similarityGroup, startedOn: date, resolvedOn: null };
+  const options = findSubstitutes({ from, role: item!.role, ctx: { ...ctx, restrictions: [...ctx.restrictions, blocked], exclude: new Set(w.items.map((i) => i.exerciseId)) }, catalog: catalog.view, limit: 3 });
+  return c.json({ itemKey, options: options.map(exercisePreview) });
+});
+
+/** Start = freeze today's planned workout as a stable snapshot (idempotent per day). */
+workoutRoutes.post('/days/:date/start', async (c) => {
+  const date = c.req.param('date');
+  const acc = c.get('account');
+  const state = await loadUserState(c.env, acc.id);
+  assertDate(date, state);
+  const existing = state.workouts.find((w) => w.local_date === date);
+  if (existing) return c.json({ workoutId: existing.id, status: existing.status, revision: existing.revision });
+  const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
+  if (view.state !== 'workout' || !view.workout) fail(409, 'invalid_input', 'Nothing to start today');
+  const w = view.workout!;
+  const id = newId('wkt_');
+  const now = nowIso();
+  const { sets: _sets, ...snap } = { ...w, id, status: 'active' as const, revision: 1, startedAt: now };
+  void _sets;
+  try {
+    await c.env.DB.prepare(
+      `INSERT INTO workouts (id, account_id, program_id, local_date, time_zone, slot_index, status, revision, snapshot, started_at, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'active', 1, ?, ?, ?, ?)`,
+    ).bind(id, acc.id, w.programId, date, w.timeZone, w.slotIndex, JSON.stringify(snap), now, now, now).run();
+  } catch (e) {
+    if (!String(e).includes('UNIQUE')) throw e;
+    const row = await c.env.DB.prepare('SELECT id, status, revision FROM workouts WHERE account_id = ? AND local_date = ?').bind(acc.id, date).first<{ id: string; status: string; revision: number }>();
+    return c.json({ workoutId: row!.id, status: row!.status, revision: row!.revision });
+  }
+  return c.json({ workoutId: id, status: 'active', revision: 1 });
+});
+
+const SetBody = z.object({
+  id: z.string().min(8).max(64),
+  itemKey: z.string().max(40),
+  exerciseId: z.string().max(80),
+  setIndex: z.number().int().min(0).max(20),
+  reps: z.number().int().min(0).max(200).nullable(),
+  loadKg: z.number().min(0).max(1000).nullable(),
+  bandLevel: z.string().max(24).nullable(),
+  durationSeconds: z.number().int().min(0).max(7200).nullable(),
+  rir: z.number().int().min(0).max(10).nullable(),
+  loggedAt: z.string().max(40),
+});
+
+async function ownedWorkout(env: Env, accountId: string, id: string) {
+  const row = await env.DB.prepare('SELECT id, status, revision, local_date, snapshot FROM workouts WHERE id = ? AND account_id = ?').bind(id, accountId).first<{ id: string; status: string; revision: number; local_date: string; snapshot: string }>();
+  if (!row) fail(404, 'not_found', 'Workout not found');
+  return row!;
+}
+
+/** Append-only and idempotent: the client-generated set id is the operation key. */
+workoutRoutes.post('/workouts/:id/sets', async (c) => {
+  const body = await parseBody(c, SetBody);
+  const acc = c.get('account');
+  const w = await ownedWorkout(c.env, acc.id, c.req.param('id'));
+  const snap = JSON.parse(w.snapshot) as Workout;
+  if (!snap.items.some((i) => i.key === body.itemKey) && !snap.droppedItems.some((d) => d.key === body.itemKey)) fail(400, 'invalid_input', 'Unknown exercise for this workout');
+  await c.env.DB.prepare(
+    `INSERT INTO set_logs (id, account_id, workout_id, item_key, exercise_id, set_index, reps, load_kg, band_level, duration_s, rir, logged_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`,
+  ).bind(body.id, acc.id, w.id, body.itemKey, body.exerciseId, body.setIndex, body.reps, body.loadKg, body.bandLevel, body.durationSeconds, body.rir, body.loggedAt).run();
+  return c.json({ ok: true, id: body.id });
+});
+
+workoutRoutes.delete('/workouts/:id/sets/:setId', async (c) => {
+  const acc = c.get('account');
+  await ownedWorkout(c.env, acc.id, c.req.param('id'));
+  await c.env.DB.prepare('UPDATE set_logs SET deleted_at = ? WHERE id = ? AND account_id = ? AND deleted_at IS NULL').bind(nowIso(), c.req.param('setId'), acc.id).run();
+  return c.json({ ok: true });
+});
+
+const FinishBody = z.object({ status: z.enum(['completed', 'partial']), effort: z.enum(['easy', 'about_right', 'too_hard']).nullable().default(null) });
+
+workoutRoutes.post('/workouts/:id/finish', async (c) => {
+  const body = await parseBody(c, FinishBody);
+  const acc = c.get('account');
+  const w = await ownedWorkout(c.env, acc.id, c.req.param('id'));
+  if (w.status !== 'active') return c.json({ ok: true, status: w.status }); // idempotent repeat
+  await c.env.DB.prepare("UPDATE workouts SET status = ?, effort_feedback = ?, finished_at = ?, revision = revision + 1, updated_at = ? WHERE id = ? AND account_id = ? AND status = 'active'").bind(body.status, body.effort, nowIso(), nowIso(), w.id, acc.id).run();
+  return c.json({ ok: true, status: body.status });
+});
+
+workoutRoutes.post('/workouts/:id/effort', async (c) => {
+  const { effort } = await parseBody(c, z.object({ effort: z.enum(['easy', 'about_right', 'too_hard']) }));
+  const acc = c.get('account');
+  await c.env.DB.prepare('UPDATE workouts SET effort_feedback = ?, updated_at = ? WHERE id = ? AND account_id = ?').bind(effort, nowIso(), c.req.param('id'), acc.id).run();
+  return c.json({ ok: true });
+});
+
+const RecordDayBody = z.object({ status: z.enum(['completed', 'partial', 'skipped']) });
+
+/**
+ * One-tap completion, explicit skip, or a late correction for an unlogged day
+ * within the correction window. One-tap counts for consistency only.
+ */
+workoutRoutes.post('/days/:date/record', async (c) => {
+  const { status } = await parseBody(c, RecordDayBody);
+  const date = c.req.param('date');
+  const acc = c.get('account');
+  const state = await loadUserState(c.env, acc.id);
+  assertDate(date, state, CORRECTION_WINDOW_DAYS);
+  if (!state.program || !state.profile) fail(409, 'invalid_input', 'Finish setup first');
+  const existing = state.workouts.find((w) => w.local_date === date);
+  const now = nowIso();
+  if (existing) {
+    if (existing.status === 'active') {
+      await c.env.DB.prepare('UPDATE workouts SET status = ?, finished_at = ?, revision = revision + 1, updated_at = ? WHERE id = ?').bind(status === 'skipped' ? 'partial' : status, now, now, existing.id).run();
+      return c.json(await today(c.env, acc.id, null));
+    }
+    // Correction of a recorded day keeps the record; only the status changes.
+    await c.env.DB.prepare('UPDATE workouts SET status = ?, one_tap = CASE WHEN ? = 1 THEN one_tap ELSE 0 END, revision = revision + 1, updated_at = ? WHERE id = ?').bind(status, status === 'skipped' ? 0 : 1, now, existing.id).run();
+    return c.json(await today(c.env, acc.id, null));
+  }
+  const program = state.program!;
+  const { tz } = todayFor(state);
+  const slotIndex = nextSlotIndex({ startDate: program.startDate, slotCount: program.body.slots.length, blockWeeks: program.body.blockWeeks }, historyRecords(state), date);
+  const week = Math.min(program.body.blockWeeks, Math.max(1, Math.floor(daysBetween(program.startDate, date) / 7) + 1));
+  const catalog = await getCatalog(c.env);
+  const ov = await getOverride(c.env, acc.id, date);
+  const b = buildForDay(c.env, state, catalog.view, slotIndex, week, ov.data);
+  if (!b) fail(400, 'invalid_input', 'No equipment saved');
+  const planned = plannedWorkout(state, date, tz, slotIndex, b!.built, b!.setting, ov.data.minutesCap ?? null);
+  const id = newId('wkt_');
+  const { sets: _s, ...snap } = { ...planned, id, status };
+  void _s;
+  await c.env.DB.prepare(
+    `INSERT INTO workouts (id, account_id, program_id, local_date, time_zone, slot_index, status, revision, snapshot, one_tap, started_at, finished_at, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, NULL, ?, ?, ?) ON CONFLICT(account_id, local_date) DO NOTHING`,
+  ).bind(id, acc.id, program.id, date, tz, slotIndex, status, JSON.stringify(snap), status === 'skipped' ? 0 : 1, status === 'skipped' ? null : now, now, now).run();
+  return c.json(await today(c.env, acc.id, null));
+});
+
+workoutRoutes.get('/history', async (c) => {
+  const acc = c.get('account');
+  const before = c.req.query('before');
+  const limit = Math.min(30, Number(c.req.query('limit') ?? '20') || 20);
+  const rows = await c.env.DB.prepare(
+    `SELECT w.id, w.local_date, w.status, w.one_tap, w.effort_feedback, w.snapshot,
+            (SELECT COUNT(*) FROM set_logs s WHERE s.workout_id = w.id AND s.deleted_at IS NULL) AS set_count
+       FROM workouts w WHERE w.account_id = ? AND (? IS NULL OR w.local_date < ?)
+      ORDER BY w.local_date DESC LIMIT ?`,
+  ).bind(acc.id, before ?? null, before ?? null, limit).all<{ id: string; local_date: string; status: string; one_tap: number; effort_feedback: string | null; snapshot: string; set_count: number }>();
+  const items = rows.results.map((r) => {
+    const s = JSON.parse(r.snapshot) as Workout;
+    return { id: r.id, localDate: r.local_date, status: r.status, oneTap: r.one_tap === 1, effort: r.effort_feedback, title: s.title, setting: s.setting, setCount: r.set_count, exercises: s.items.map((i) => i.name) };
+  });
+  return c.json({ items, nextBefore: items.length === limit ? items[items.length - 1]!.localDate : null });
+});
+
+/** Per-exercise progress from recorded sets only. */
+workoutRoutes.get('/progress/:exerciseId', async (c) => {
+  const acc = c.get('account');
+  const rows = await c.env.DB.prepare(
+    `SELECT w.local_date, s.set_index, s.reps, s.load_kg, s.band_level FROM set_logs s JOIN workouts w ON w.id = s.workout_id
+      WHERE s.account_id = ? AND s.exercise_id = ? AND s.deleted_at IS NULL ORDER BY w.local_date DESC, s.set_index LIMIT 300`,
+  ).bind(acc.id, c.req.param('exerciseId')).all();
+  return c.json({ sets: rows.results });
+});
+
+workoutRoutes.get('/consistency', async (c) => {
+  const acc = c.get('account');
+  const state = await loadUserState(c.env, acc.id);
+  if (!state.profile || !state.program) return c.json({ weeks: [] });
+  const { date } = todayFor(state);
+  const weeks: { weekStart: string; planned: number; done: number; partial: number; skipped: number }[] = [];
+  for (let k = 0; k < 6; k++) {
+    const end = addDays(date, -7 * k);
+    const start = addDays(end, -6);
+    let planned = 0;
+    for (let d = 0; d < 7; d++) {
+      const day = addDays(start, d);
+      if (day < state.program.startDate || day > date) continue;
+      const r = resolveDay({ startDate: state.program.startDate, slotCount: state.program.body.slots.length, blockWeeks: state.program.body.blockWeeks }, state.profile.weekdays, [], day);
+      if (r.kind === 'training') planned++;
+    }
+    const inRange = state.workouts.filter((w) => w.local_date >= start && w.local_date <= end);
+    weeks.push({ weekStart: start, planned, done: inRange.filter((w) => w.status === 'completed').length, partial: inRange.filter((w) => w.status === 'partial').length, skipped: inRange.filter((w) => w.status === 'skipped').length });
+  }
+  return c.json({ weeks });
+});

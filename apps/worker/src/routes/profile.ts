@@ -1,0 +1,152 @@
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { EquipmentSetting, ProfileData, RestrictionInput, type Restriction } from '@reprhythm/contracts';
+import { localDateInZone } from '@reprhythm/planning';
+import type { AppEnv } from '../env.js';
+import { loadUserState } from '../state.js';
+import { ensureTemplateProgram, personaliseProgram } from '../service.js';
+import { getCatalog } from '../catalog.js';
+import { fail, newId, nowIso, parseBody } from '../util.js';
+
+export const profileRoutes = new Hono<AppEnv>();
+
+
+profileRoutes.get('/profile', async (c) => {
+  const s = await loadUserState(c.env, c.get('account').id);
+  return c.json({ profile: s.profile, revision: s.profileRevision, equipment: s.equipment, restrictions: s.restrictions, hidden: s.hidden });
+});
+
+const OnboardingBody = z.object({
+  profile: ProfileData,
+  equipment: z.array(EquipmentSetting).min(1).max(2),
+  restrictions: z.array(RestrictionInput).max(10).default([]),
+  expectedRevision: z.number().int().min(0),
+});
+
+/** Saves the whole setup at once (onboarding or edit). Bumps the profile revision. */
+profileRoutes.put('/profile', async (c) => {
+  const body = await parseBody(c, OnboardingBody);
+  const acc = c.get('account');
+  const db = c.env.DB;
+  const now = nowIso();
+  const today = localDateInZone(new Date(), body.profile.timeZone);
+  const settings = new Set(body.equipment.map((e) => e.setting));
+  if (!settings.has(body.profile.defaultSetting)) fail(400, 'invalid_input', 'Usual setting needs equipment');
+  const stmts: D1PreparedStatement[] = [];
+  if (body.expectedRevision === 0) {
+    stmts.push(db.prepare('INSERT INTO profiles (account_id, revision, data, updated_at) VALUES (?, 1, ?, ?)').bind(acc.id, JSON.stringify(body.profile), now));
+  } else {
+    stmts.push(db.prepare('UPDATE profiles SET revision = revision + 1, data = ?, updated_at = ? WHERE account_id = ? AND revision = ?').bind(JSON.stringify(body.profile), now, acc.id, body.expectedRevision));
+  }
+  try {
+    const [first] = await db.batch(stmts);
+    if (!first?.meta.changes) fail(409, 'revision_conflict', 'Your profile changed on another device. Reload and try again.');
+  } catch (e) {
+    if (String(e).includes('UNIQUE')) fail(409, 'revision_conflict', 'Your profile changed on another device. Reload and try again.');
+    throw e;
+  }
+  const rest: D1PreparedStatement[] = [];
+  for (const eq of body.equipment) {
+    rest.push(db.prepare('INSERT INTO equipment_settings (account_id, setting, data, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(account_id, setting) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at').bind(acc.id, eq.setting, JSON.stringify(eq), now));
+  }
+  for (const s of ['gym', 'home'] as const) if (!settings.has(s)) rest.push(db.prepare('DELETE FROM equipment_settings WHERE account_id = ? AND setting = ?').bind(acc.id, s));
+  if (body.expectedRevision === 0) {
+    for (const r of body.restrictions) {
+      const restriction: Restriction = { id: newId('rst_'), ...r, note: r.note ?? null, clinicianProvided: r.clinicianProvided ?? false, status: 'active', exerciseId: null, similarityGroup: null, startedOn: today, resolvedOn: null };
+      rest.push(db.prepare('INSERT INTO restrictions (id, account_id, data, status, updated_at) VALUES (?, ?, ?, ?, ?)').bind(restriction.id, acc.id, JSON.stringify(restriction), 'active', now));
+    }
+    rest.push(db.prepare('UPDATE accounts SET onboarded_at = COALESCE(onboarded_at, ?), updated_at = ? WHERE id = ?').bind(now, now, acc.id));
+  }
+  await db.batch(rest);
+  const state = await loadUserState(c.env, acc.id);
+  const { program } = await ensureTemplateProgram(c.env, state, await getCatalog(c.env));
+  return c.json({ revision: state.profileRevision, programId: program.id, programSource: program.source });
+});
+
+profileRoutes.post('/restrictions', async (c) => {
+  const body = await parseBody(c, RestrictionInput);
+  const acc = c.get('account');
+  const state = await loadUserState(c.env, acc.id);
+  if (!state.profile) fail(409, 'invalid_input', 'Finish setup first');
+  const r: Restriction = { id: newId('rst_'), ...body, note: body.note ?? null, clinicianProvided: body.clinicianProvided ?? false, status: 'active', exerciseId: null, similarityGroup: null, startedOn: localDateInZone(new Date(), state.profile!.timeZone), resolvedOn: null };
+  await c.env.DB.prepare('INSERT INTO restrictions (id, account_id, data, status, updated_at) VALUES (?, ?, ?, ?, ?)').bind(r.id, acc.id, JSON.stringify(r), 'active', nowIso()).run();
+  return c.json({ restriction: r });
+});
+
+profileRoutes.post('/restrictions/:id/resolve', async (c) => {
+  const acc = c.get('account');
+  const row = await c.env.DB.prepare('SELECT data FROM restrictions WHERE id = ? AND account_id = ?').bind(c.req.param('id'), acc.id).first<{ data: string }>();
+  if (!row) fail(404, 'not_found', 'Not found');
+  const r = JSON.parse(row!.data) as Restriction;
+  const state = await loadUserState(c.env, acc.id);
+  const resolved: Restriction = { ...r, status: 'resolved', resolvedOn: localDateInZone(new Date(), state.profile?.timeZone ?? 'UTC') };
+  const stmts = [c.env.DB.prepare('UPDATE restrictions SET data = ?, status = ?, updated_at = ? WHERE id = ? AND account_id = ?').bind(JSON.stringify(resolved), 'resolved', nowIso(), r.id, acc.id)];
+  if (r.code === 'pain_injury' && r.exerciseId) {
+    stmts.push(c.env.DB.prepare("DELETE FROM hidden_exercises WHERE account_id = ? AND exercise_id = ? AND reason = 'pain'").bind(acc.id, r.exerciseId));
+  }
+  await c.env.DB.batch(stmts);
+  return c.json({ restriction: resolved });
+});
+
+profileRoutes.post('/hidden', async (c) => {
+  const { exerciseId } = await parseBody(c, z.object({ exerciseId: z.string().max(80) }));
+  await c.env.DB.prepare("INSERT INTO hidden_exercises (account_id, exercise_id, reason, created_at) VALUES (?, ?, 'dislike', ?) ON CONFLICT DO NOTHING").bind(c.get('account').id, exerciseId, nowIso()).run();
+  return c.json({ ok: true });
+});
+
+profileRoutes.delete('/hidden/:exerciseId', async (c) => {
+  await c.env.DB.prepare("DELETE FROM hidden_exercises WHERE account_id = ? AND exercise_id = ? AND reason = 'dislike'").bind(c.get('account').id, c.req.param('exerciseId')).run();
+  return c.json({ ok: true });
+});
+
+/**
+ * Personalise with Claude (or reuse). The app calls this after setup while
+ * already showing the template program; it holds the connection while Claude works.
+ */
+profileRoutes.post('/programs/prepare', async (c) => {
+  const { force } = await parseBody(c, z.object({ force: z.boolean().default(false) }));
+  const state = await loadUserState(c.env, c.get('account').id);
+  if (!state.profile) fail(409, 'invalid_input', 'Finish setup first');
+  const out = await personaliseProgram(c.env, state, { force });
+  return c.json({ status: out.status, programId: out.program.id, source: out.program.source, summary: out.program.body.summary, ...('reason' in out ? { reason: out.reason } : {}) });
+});
+
+profileRoutes.get('/program', async (c) => {
+  const state = await loadUserState(c.env, c.get('account').id);
+  return c.json({ program: state.program });
+});
+
+/** Self-service deletion: disables first, then purges everything owned. */
+profileRoutes.delete('/account', async (c) => {
+  const { confirm } = await parseBody(c, z.object({ confirm: z.literal('DELETE') }));
+  void confirm;
+  const id = c.get('account').id;
+  const db = c.env.DB;
+  await db.prepare("UPDATE accounts SET status = 'deleting', updated_at = ? WHERE id = ?").bind(nowIso(), id).run();
+  const tables = ['set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions'];
+  await db.batch([...tables.map((t) => db.prepare(`DELETE FROM ${t} WHERE account_id = ?`).bind(id)), db.prepare('DELETE FROM accounts WHERE id = ?').bind(id)]);
+  const left = await db.prepare('SELECT (SELECT COUNT(*) FROM workouts WHERE account_id = ?) + (SELECT COUNT(*) FROM accounts WHERE id = ?) AS n').bind(id, id).first<{ n: number }>();
+  if (left?.n) fail(503, 'temporarily_unavailable', 'Deletion is still in progress. Try again.');
+  return c.json({ deleted: true });
+});
+
+profileRoutes.get('/export', async (c) => {
+  const id = c.get('account').id;
+  const db = c.env.DB;
+  const pick = (sql: string) => db.prepare(sql).bind(id);
+  const [acc, prof, eq, rs, hid, progs, ws, sets] = await db.batch([
+    pick('SELECT preferred_name, created_at FROM accounts WHERE id = ?'),
+    pick('SELECT data FROM profiles WHERE account_id = ?'),
+    pick('SELECT data FROM equipment_settings WHERE account_id = ?'),
+    pick('SELECT data FROM restrictions WHERE account_id = ?'),
+    pick('SELECT exercise_id, reason, created_at FROM hidden_exercises WHERE account_id = ?'),
+    pick('SELECT id, source, start_date, body, created_at FROM programs WHERE account_id = ?'),
+    pick('SELECT id, local_date, status, snapshot, effort_feedback, started_at, finished_at FROM workouts WHERE account_id = ?'),
+    pick('SELECT workout_id, exercise_id, set_index, reps, load_kg, band_level, duration_s, rir, logged_at FROM set_logs WHERE account_id = ? AND deleted_at IS NULL'),
+  ]);
+  return c.json(
+    { exportedAt: nowIso(), account: acc!.results[0], profile: prof!.results, equipment: eq!.results, restrictions: rs!.results, hidden: hid!.results, programs: progs!.results, workouts: ws!.results, sets: sets!.results },
+    200,
+    { 'content-disposition': 'attachment; filename="reprhythm-export.json"' },
+  );
+});
