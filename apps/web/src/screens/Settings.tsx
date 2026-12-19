@@ -3,7 +3,8 @@ import type { EquipmentSetting, ProfileData, Restriction, RestrictionCode } from
 import { api, prefs } from '../api.js';
 import type { Me } from '../App.js';
 import { Chips, ErrorNote, Sheet, humanize } from '../ui.js';
-import { Onboarding, type ProfileDraft } from './Onboarding.js';
+import { Onboarding, areasFromTargets, type ProfileDraft } from './Onboarding.js';
+import { bandSel } from '../EquipmentPicker.js';
 import { currentSubscription, pushSupport, subscribeThisDevice, unsubscribeThisDevice } from '../push.js';
 
 interface ProfileResponse {
@@ -15,12 +16,18 @@ interface ProfileResponse {
 }
 
 function toDraft(p: ProfileResponse): ProfileDraft {
-  const bands = p.equipment.gym?.bandLevels ?? p.equipment.home?.bandLevels ?? { mini: [], long: [] };
+  const kit = (e: EquipmentSetting | null) => e && {
+    items: e.items,
+    mini: bandSel(e.bandLevels.mini, e.items.includes('mini_loop_band')),
+    long: bandSel(e.bandLevels.long, e.items.includes('long_loop_band') || e.items.includes('tube_band_handles')),
+  };
+  const f = p.profile;
   return {
-    ageYears: p.profile.ageYears, experience: p.profile.experience, yearsTrained: p.profile.yearsTrained, goals: p.profile.goals,
-    focusAreas: p.profile.focusAreas, weekdays: p.profile.weekdays, sessionMinutes: p.profile.sessionMinutes, defaultSetting: p.profile.defaultSetting,
-    gym: p.equipment.gym?.items ?? null, home: p.equipment.home?.items ?? null, miniBands: bands.mini.join(', '), longBands: bands.long.join(', '),
+    ageYears: f.ageYears, experience: f.experience, yearsTrained: f.yearsTrained, goals: f.goals, startingPoint: f.startingPoint,
+    priorities: areasFromTargets(f.focusAreas), weekdays: f.weekdays, sessionMinutes: f.sessionMinutes, defaultSetting: f.defaultSetting,
+    gym: kit(p.equipment.gym), home: kit(p.equipment.home),
     restrictions: p.restrictions.filter((r) => r.status === 'active' && r.code !== 'pain_injury').map((r) => r.code),
+    units: f.units, heightCm: f.heightCm, weightKg: f.weightKg, equationSex: f.equationSex, baselineActivity: f.baselineActivity,
   };
 }
 
@@ -45,6 +52,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
         revision={data.revision}
         existing={data.restrictions.filter((r) => r.status === 'active' && r.code !== 'pain_injury').map((r) => ({ id: r.id, code: r.code as RestrictionCode }))}
         onDone={() => { setEditing(false); void load(); }}
+        onCancel={() => setEditing(false)}
       />
     );
   }

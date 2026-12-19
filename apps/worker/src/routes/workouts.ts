@@ -4,12 +4,12 @@
  */
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { LocalDate, Setting, type Restriction, type Workout, type WorkoutItem } from '@reprhythm/contracts';
+import { EquipmentId, LocalDate, Setting, type Restriction, type Workout, type WorkoutItem } from '@reprhythm/contracts';
 import { CORRECTION_WINDOW_DAYS, addDays, daysBetween, findSubstitutes, nextSlotIndex, resolveDay, type PlanningContext } from '@reprhythm/planning';
 import type { AppEnv, Env } from '../env.js';
 import { allowUnreviewed, getCatalog } from '../catalog.js';
 import { historyRecords, loadUserState, planningContext, type DayOverride, type UserState, type WorkoutRow } from '../state.js';
-import { buildForDay, deriveToday, getOverride, plannedWorkout, todayFor, workoutFromRow } from '../service.js';
+import { buildForDay, deriveToday, ensureTemplateProgram, getOverride, plannedWorkout, todayFor, workoutFromRow } from '../service.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
 import { itemSeconds } from '@reprhythm/planning';
 
@@ -149,12 +149,27 @@ workoutRoutes.get('/days/:date/swap-options', async (c) => {
   const from = catalog.view.get(item!.exerciseId);
   if (!from) fail(404, 'not_found', 'Exercise not found');
   const ctx = await contextFor(c.env, state, w.setting);
+  const uses = usedEquipment(from!, ctx.inventory);
+  const missing = new Set((c.req.query('missing') ?? '').split(',').filter((x) => uses.includes(x as EquipmentId)));
+  const inventory = missing.size ? new Set([...ctx.inventory].filter((x) => !missing.has(x))) : ctx.inventory;
   const swappedAway = new Set([item!.exerciseId, ...w.items.map((i) => i.exerciseId)]);
-  const options = findSubstitutes({ from: from!, role: item!.role, ctx: { ...ctx, exclude: swappedAway }, catalog: catalog.view, limit: 4 });
-  return c.json({ itemKey, options: options.map(exercisePreview) });
+  const options = findSubstitutes({ from: from!, role: item!.role, ctx: { ...ctx, inventory, exclude: swappedAway }, catalog: catalog.view, limit: 4 });
+  return c.json({ itemKey, setting: w.setting, uses, options: options.map(exercisePreview) });
 });
 
-const SwapBody = z.object({ itemKey: z.string().max(40), exerciseId: z.string().max(80), expectedRevision: z.number().int().min(0) });
+/** Equipment from the user's kit this exercise relies on (bodyweight and the floor don't count). */
+function usedEquipment(e: import('@reprhythm/contracts').Exercise, inventory: ReadonlySet<string>): EquipmentId[] {
+  const free = new Set(['bodyweight', 'floor_mat', 'wall']);
+  return [...new Set(e.equipment.flatMap((g) => g.filter((x) => !free.has(x) && inventory.has(x))))];
+}
+
+const SwapBody = z.object({
+  itemKey: z.string().max(40),
+  exerciseId: z.string().max(80),
+  expectedRevision: z.number().int().min(0),
+  /** "I don't have this": remove these from today's place for good. */
+  removeEquipment: z.array(EquipmentId).max(10).optional(),
+});
 
 async function applySwap(env: Env, state: UserState, date: string, itemKey: string, exerciseId: string, expectedRevision: number) {
   const catalog = await getCatalog(env);
@@ -202,7 +217,22 @@ workoutRoutes.post('/days/:date/swap', async (c) => {
   const acc = c.get('account');
   const state = await loadUserState(c.env, acc.id);
   assertDate(date, state);
-  await applySwap(c.env, state, date, body.itemKey, body.exerciseId, body.expectedRevision);
+  let st = state;
+  if (body.removeEquipment?.length) {
+    const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
+    const w = currentWorkout(state, view);
+    const eq = state.equipment[w.setting];
+    if (eq) {
+      const items = eq.items.filter((x) => !body.removeEquipment!.includes(x));
+      if (items.length === 0) items.push('bodyweight');
+      await c.env.DB.prepare('UPDATE equipment_settings SET data = ?, updated_at = ? WHERE account_id = ? AND setting = ?')
+        .bind(JSON.stringify({ ...eq, items }), nowIso(), acc.id, w.setting).run();
+      st = await loadUserState(c.env, acc.id);
+      await ensureTemplateProgram(c.env, st, await getCatalog(c.env));
+      st = await loadUserState(c.env, acc.id);
+    }
+  }
+  await applySwap(c.env, st, date, body.itemKey, body.exerciseId, body.expectedRevision);
   return c.json(await today(c.env, acc.id, null));
 });
 

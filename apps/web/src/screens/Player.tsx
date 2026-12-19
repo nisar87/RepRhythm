@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
-import type { SetLog, TodayView, WorkoutItem } from '@reprhythm/contracts';
+import React, { useEffect, useMemo, useState } from 'react';
+import type { EquipmentId, PoseSet, SetLog, TodayView, WorkoutItem } from '@reprhythm/contracts';
 import { api, dropQueuedSet, finishWorkout, newSetId, pendingCount, pendingSets, prefs, queueSet } from '../api.js';
-import { Chips, ErrorNote, Sheet, Stepper, useNow } from '../ui.js';
+import { Chips, ErrorNote, Sheet, Stepper, humanize, useNow } from '../ui.js';
 import { ExerciseArt, TILE } from '../Art.js';
+import { ClockPicto, EquipPicto, LimitPicto } from '../Pictos.js';
 
-interface Option { id: string; name: string; cues: string[]; alt: { start: string; finish: string } | null; status: string }
+interface Option { id: string; name: string; cues: string[]; alt: { start: string; finish: string } | null; status: string; pose: PoseSet | null; equipment: EquipmentId[][] }
 
 const REST_KEY = 'rr.restEnd';
 
@@ -266,25 +267,37 @@ function RestView({ item, sets, end, onAdd, onDone }: { item: WorkoutItem; sets:
   );
 }
 
+type SwapReason = 'today' | 'missing' | 'dislike';
+
 function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; item: WorkoutItem; mode: 'swap' | 'pain'; onClose: () => void; onView: (v: TodayView) => void }) {
   const [options, setOptions] = useState<Option[] | null>(null);
+  const [uses, setUses] = useState<EquipmentId[]>([]);
+  const [setting, setSetting] = useState<'gym' | 'home'>('gym');
+  const [reason, setReason] = useState<SwapReason | null>(mode === 'pain' ? 'today' : null);
+  const [missing, setMissing] = useState<EquipmentId[]>([]);
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
-  const [hide, setHide] = useState(false);
   const w = view.workout!;
-  useMemo(() => {
+  const missingKey = missing.join(',');
+  useEffect(() => {
     const path = mode === 'swap' ? 'swap-options' : 'pain-options';
-    api<{ options: Option[] }>('GET', `/me/days/${view.localDate}/${path}?itemKey=${encodeURIComponent(item.key)}`)
-      .then((r) => setOptions(r.options))
+    const q = mode === 'swap' && reason === 'missing' && missingKey ? `&missing=${encodeURIComponent(missingKey)}` : '';
+    setOptions(null);
+    api<{ options: Option[]; uses?: EquipmentId[]; setting?: 'gym' | 'home' }>('GET', `/me/days/${view.localDate}/${path}?itemKey=${encodeURIComponent(item.key)}${q}`)
+      .then((r) => {
+        setOptions(r.options);
+        if (r.uses && !q) { setUses(r.uses); if (r.uses.length === 1) setMissing((m) => (m.length ? m : r.uses!)); }
+        if (r.setting) setSetting(r.setting);
+      })
       .catch((e) => { setError(e); setOptions([]); });
-  }, [mode, view.localDate, item.key]);
+  }, [mode, view.localDate, item.key, reason === 'missing' ? missingKey : '']); // eslint-disable-line react-hooks/exhaustive-deps
 
   const choose = async (exerciseId: string | null) => {
     setBusy(true);
     try {
-      if (mode === 'swap' && hide) await api('POST', '/me/hidden', { exerciseId: item.exerciseId });
+      if (mode === 'swap' && reason === 'dislike') await api('POST', '/me/hidden', { exerciseId: item.exerciseId });
       const v = mode === 'swap'
-        ? await api<TodayView>('POST', `/me/days/${view.localDate}/swap`, { itemKey: item.key, exerciseId, expectedRevision: w.revision })
+        ? await api<TodayView>('POST', `/me/days/${view.localDate}/swap`, { itemKey: item.key, exerciseId, expectedRevision: w.revision, ...(reason === 'missing' && missing.length ? { removeEquipment: missing } : {}) })
         : await api<TodayView>('POST', `/me/days/${view.localDate}/pain`, { itemKey: item.key, action: exerciseId ? 'replace' : 'remove', replacementId: exerciseId ?? undefined, expectedRevision: w.revision });
       onView(v);
     } catch (e) {
@@ -293,6 +306,13 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
       setBusy(false);
     }
   };
+
+  const reasonBtn = (r: SwapReason, icon: React.ReactNode, title: string, sub: string) => (
+    <button key={r} type="button" className={`pick wide ${reason === r ? 'on' : ''}`} aria-pressed={reason === r} onClick={() => setReason(r)}>
+      {icon}<span className="wide-text"><b>{title}</b><span className="small muted">{sub}</span></span>
+    </button>
+  );
+  const place = setting === 'home' ? 'home' : 'the gym';
 
   return (
     <Sheet onClose={onClose}>
@@ -305,22 +325,49 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
       ) : (
         <>
           <h2 style={{ marginTop: 0 }}>Swap {item.name}</h2>
-          <p className="muted small">Options that fit your equipment and restrictions.</p>
+          {!reason && <p className="muted small" style={{ marginTop: -4 }}>Why are you swapping?</p>}
+          {(!reason || reason === 'today') && reasonBtn('today', <ClockPicto minutes={30} size={40} />, 'Unavailable today', 'Busy or broken. Just for today.')}
+          {uses.length > 0 && (!reason || reason === 'missing') && reasonBtn('missing', <EquipPicto id={uses[0]!} size={40} />, 'I don’t have this equipment', `Remembered for ${place}.`)}
+          {(!reason || reason === 'dislike') && reasonBtn('dislike', <LimitPicto code="none" size={40} />, 'I’d rather not do it', 'We won’t suggest it again.')}
+          {reason && <button type="button" className="ghost" style={{ paddingLeft: 0 }} onClick={() => setReason(null)}>‹ Other reason</button>}
+          {reason === 'missing' && uses.length > 1 && (
+            <>
+              <p className="small" style={{ margin: '6px 0' }}><b>Which don’t you have?</b></p>
+              <div className="pick-grid four">
+                {uses.map((id) => {
+                  const on = missing.includes(id);
+                  return (
+                    <label key={id} className={`pick xs ${on ? 'on' : ''}`}>
+                      <input type="checkbox" checked={on} onChange={() => setMissing(on ? missing.filter((x) => x !== id) : [...missing, id])} />
+                      <EquipPicto id={id} size={36} /><span>{humanize(id)}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </>
+          )}
+          {reason === 'missing' && missing.length > 0 && <p className="note-soft small">{missing.map(humanize).join(', ')} will be removed from your {setting} equipment. Future workouts won’t use {missing.length > 1 ? 'them' : 'it'}.</p>}
         </>
       )}
-      {!options && <p className="muted">Finding options…</p>}
-      {options?.map((o) => (
-        <button key={o.id} className="full" style={{ textAlign: 'left', marginBottom: 8 }} disabled={busy} onClick={() => void choose(o.id)}>
-          <b>{mode === 'pain' ? 'Replace with ' : ''}{o.name}</b>{o.status !== 'approved' && <span className="pill warn" style={{ marginLeft: 6 }}>not reviewed</span>}
-          {o.cues[0] && <div className="muted small">{o.cues[0]}</div>}
-        </button>
-      ))}
-      {options?.length === 0 && mode === 'swap' && <p className="muted">No suitable swap available here.</p>}
-      {mode === 'swap' && options && options.length > 0 && (
-        <label className="check" style={{ marginTop: 4 }}>
-          <input type="checkbox" checked={hide} onChange={(e) => setHide(e.target.checked)} />
-          Don’t suggest {item.name} again
-        </label>
+      {(mode === 'pain' || (reason && (reason !== 'missing' || missing.length > 0))) && (
+        <>
+          {mode === 'swap' && <h3 style={{ margin: '14px 0 6px' }}>Do this instead</h3>}
+          {!options && <p className="muted">Finding options…</p>}
+          <div className="stack">
+            {options?.map((o) => (
+              <button key={o.id} type="button" className="swap-opt" disabled={busy} onClick={() => void choose(o.id)}>
+                <span className="swap-art">
+                  {o.pose ? <ExerciseArt pose={o.pose} title={o.name} bg={TILE.lilac} frame="finish" labels={false} /> : <EquipPicto id={(o.equipment.flat().find((x) => x !== 'bodyweight' && x !== 'floor_mat') ?? 'bodyweight') as EquipmentId} size={52} />}
+                </span>
+                <span className="swap-text">
+                  <b>{mode === 'pain' ? 'Replace with ' : ''}{o.name}</b>{o.status !== 'approved' && <span className="pill warn" style={{ marginLeft: 6 }}>not reviewed</span>}
+                  {o.cues[0] && <span className="muted small">{o.cues[0]}</span>}
+                </span>
+              </button>
+            ))}
+          </div>
+          {options?.length === 0 && mode === 'swap' && <p className="muted">No suitable swap available here.</p>}
+        </>
       )}
       {mode === 'pain' && <button className="danger full" disabled={busy} onClick={() => void choose(null)}>Stop and skip it today</button>}
       <ErrorNote error={error} />

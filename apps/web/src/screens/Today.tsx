@@ -2,10 +2,11 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { TodayView, Workout } from '@reprhythm/contracts';
 import { greeting } from '@reprhythm/planning';
 import { api, getToday } from '../api.js';
+import { WhySheet } from './WhySheet.js';
 import { ExerciseArt, TILE } from '../Art.js';
-import { EQUIPMENT, FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/contracts';
-import { Chips, ErrorNote, MultiChips, Sheet, humanize, shortDate, weekdayName } from '../ui.js';
-import { HOME_OPTIONS, splitBands } from './Onboarding.js';
+import { FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/contracts';
+import { Chips, ErrorNote, Sheet, shortDate, weekdayName } from '../ui.js';
+import { EquipmentPicker, HOME_BASE, kitPayload, type PlaceKit } from '../EquipmentPicker.js';
 import { Player } from './Player.js';
 
 export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: boolean) => void }) {
@@ -13,7 +14,7 @@ export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: 
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [sheet, setSheet] = useState<null | 'list' | 'time' | 'place'>(null);
+  const [sheet, setSheet] = useState<null | 'list' | 'time' | 'place' | 'why'>(null);
 
   const load = useCallback(async () => {
     try {
@@ -94,7 +95,10 @@ export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: 
               <div className="s">{w.minutesCap ? 'Shortened' : 'Shorten'}</div>
             </button>
           </div>
-          {view.program?.source === 'template' && <p className="muted small" style={{ marginTop: 10 }}>Starter plan. Your personalised plan replaces it when ready.</p>}
+          <div className="why-row">
+            <button className="ghost" onClick={() => setSheet('why')}>Why this plan?</button>
+            {view.program?.source === 'template' && <span className="muted small">Starter plan · personalising</span>}
+          </div>
         </>
       )}
 
@@ -127,6 +131,7 @@ export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: 
       {view.state === 'preparing_program' && <p>Preparing your plan…</p>}
       <ErrorNote error={error} />
 
+      {sheet === 'why' && w && <WhySheet setting={w.setting} today={[...w.explanation, ...w.droppedItems.filter((d) => !/Removed today/.test(d.reason)).map((d) => `${d.name}: ${d.reason}.`)]} onClose={() => setSheet(null)} />}
       {sheet === 'list' && w && (
         <Sheet onClose={() => setSheet(null)}>
           <h2 style={{ marginTop: 0 }}>{w.title}</h2>
@@ -251,21 +256,20 @@ interface EquipmentInfo { gym: { items: EquipmentId[] } | null; home: { items: E
 function PlaceSheet({ current, busy, onClose, onPick }: { current: Setting; busy: boolean; onClose: () => void; onPick: (s: Setting) => void }) {
   const [eq, setEq] = useState<EquipmentInfo | null>(null);
   const [setup, setSetup] = useState<Setting | null>(null);
-  const [items, setItems] = useState<EquipmentId[]>([]);
-  const [bands, setBands] = useState('light, medium, heavy');
+  const [kit, setKit] = useState<PlaceKit>({ items: [], mini: [], long: [] });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<unknown>(null);
   useEffect(() => void api<{ equipment: EquipmentInfo }>('GET', '/me/profile').then((r) => setEq(r.equipment)).catch(setError), []);
 
   const begin = (s: Setting) => {
-    setItems(s === 'gym' ? [...FULL_GYM_PRESET] : ['bodyweight', 'floor_mat', 'mini_loop_band']);
+    setKit(s === 'gym' ? { items: [...FULL_GYM_PRESET], mini: ['light', 'medium', 'heavy'], long: ['light', 'medium', 'heavy'] } : { items: [...HOME_BASE], mini: [], long: [] });
     setSetup(s);
   };
   const save = async () => {
     if (!setup) return;
     setSaving(true);
     try {
-      await api('PUT', `/me/equipment/${setup}`, { items, bandLevels: { mini: items.includes('mini_loop_band') ? splitBands(bands) : [], long: [] } });
+      await api('PUT', `/me/equipment/${setup}`, kitPayload(kit));
       onPick(setup);
     } catch (e) {
       setError(e);
@@ -294,15 +298,9 @@ function PlaceSheet({ current, busy, onClose, onPick }: { current: Setting; busy
       ) : (
         <>
           <h2 style={{ marginTop: 0 }}>What do you have at {setup === 'home' ? 'home' : 'the gym'}?</h2>
-          <p className="muted small" style={{ marginTop: -6 }}>Tap to select. You can change this later in Settings.</p>
-          <MultiChips options={(setup === 'home' ? HOME_OPTIONS : [...EQUIPMENT]).map((id) => ({ value: id, label: humanize(id) }))} value={items} onChange={setItems} />
-          {items.includes('mini_loop_band') && (
-            <>
-              <label htmlFor="bandnames">Your loop bands, lightest to heaviest</label>
-              <input id="bandnames" value={bands} onChange={(e) => setBands(e.target.value)} />
-            </>
-          )}
-          <button className="primary" style={{ marginTop: 14 }} disabled={saving || items.length === 0} onClick={() => void save()}>{saving ? 'Saving…' : `Save and train at ${setup}`}</button>
+          <p className="muted small" style={{ marginTop: -6 }}>Tap what you have. Change it any time in Settings.</p>
+          <EquipmentPicker setting={setup} value={kit} onChange={setKit} />
+          <button className="primary" style={{ marginTop: 14 }} disabled={saving || kit.items.length === 0} onClick={() => void save()}>{saving ? 'Saving…' : `Save and train at ${setup}`}</button>
           <button className="ghost full" onClick={() => setSetup(null)}>Back</button>
         </>
       )}
