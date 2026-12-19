@@ -45,21 +45,21 @@ const SLOTS: Record<string, TemplateSlot> = {
   FULL_A: {
     slotCode: 'FULL_A', title: 'Full body A', focus: 'full_body',
     items: [
-      T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'hack_squat', 'leg_press', 'goblet_squat'], ['mini_band_squat', 'bodyweight_squat']),
-      T('primary', 'horizontal_push', ['chest', 'triceps'], ['dumbbell_bench_press', 'machine_chest_press', 'barbell_bench_press'], ['push_up', 'mini_band_push_up']),
-      T('primary', 'vertical_pull', ['lats', 'biceps'], ['lat_pulldown', 'assisted_pull_up']),
+      T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'machine_hack_squat', 'leg_press', 'goblet_squat'], ['mini_band_squat', 'bodyweight_squat']),
+      T('primary', 'horizontal_push', ['chest', 'triceps'], ['flat_dumbbell_press', 'machine_chest_press', 'barbell_bench_press'], ['push_up', 'incline_push_up']),
+      T('primary', 'vertical_pull', ['lats', 'biceps'], ['wide_grip_lat_pulldown', 'machine_assisted_pull_up']),
       T('secondary', 'hip_extension', ['glutes', 'hamstrings'], ['machine_hip_thrust', 'barbell_hip_thrust'], ['mini_band_glute_bridge']),
       T('accessory', 'shoulder_raise', ['side_delts'], ['dumbbell_lateral_raise', 'cable_lateral_raise']),
-      T('accessory', 'core_anti_extension', ['abs'], ['dead_bug', 'plank'], ['dead_bug', 'plank']),
+      T('accessory', 'core_anti_extension', ['abs'], ['dead_bug', 'front_plank'], ['dead_bug', 'front_plank']),
     ],
   },
   FULL_B: {
     slotCode: 'FULL_B', title: 'Full body B', focus: 'full_body',
     items: [
-      T('anchor', 'hinge', ['hamstrings', 'glutes'], ['dumbbell_romanian_deadlift', 'barbell_romanian_deadlift'], ['mini_band_good_morning', 'single_leg_romanian_deadlift']),
+      T('anchor', 'hinge', ['hamstrings', 'glutes'], ['dumbbell_romanian_deadlift', 'barbell_romanian_deadlift'], ['long_band_romanian_deadlift', 'bodyweight_single_leg_rdl']),
       T('primary', 'vertical_push', ['front_delts', 'triceps'], ['seated_dumbbell_shoulder_press', 'machine_shoulder_press'], ['pike_push_up']),
-      T('primary', 'horizontal_pull', ['upper_back', 'lats'], ['seated_cable_row', 'chest_supported_row_machine', 'one_arm_dumbbell_row']),
-      T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_reverse_lunge', 'dumbbell_split_squat'], ['mini_band_reverse_lunge', 'split_squat']),
+      T('primary', 'horizontal_pull', ['upper_back', 'lats'], ['seated_cable_row', 'machine_chest_supported_row', 'one_arm_dumbbell_row'], ['long_band_bent_over_row', 'long_band_anchored_row']),
+      T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_reverse_lunge', 'dumbbell_bulgarian_split_squat'], ['bodyweight_reverse_lunge', 'bodyweight_split_squat']),
       T('accessory', 'elbow_flexion', ['biceps'], ['dumbbell_curl', 'cable_curl']),
       T('accessory', 'core_anti_rotation', ['obliques', 'abs'], ['pallof_press'], ['side_plank']),
     ],
@@ -68,86 +68,86 @@ const SLOTS: Record<string, TemplateSlot> = {
     slotCode: 'FULL_C', title: 'Full body C', focus: 'full_body',
     items: [
       T('anchor', 'hip_extension', ['glutes'], ['machine_hip_thrust', 'barbell_hip_thrust'], ['mini_band_hip_thrust', 'mini_band_glute_bridge']),
-      T('primary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'incline_chest_press_machine'], ['push_up']),
-      T('primary', 'vertical_pull', ['lats'], ['lat_pulldown', 'pull_up']),
+      T('primary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'machine_incline_chest_press'], ['push_up']),
+      T('primary', 'vertical_pull', ['lats'], ['wide_grip_lat_pulldown', 'pull_up']),
       T('secondary', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl']),
-      T('accessory', 'elbow_extension', ['triceps'], ['cable_triceps_pushdown']),
-      T('accessory', 'calf_raise', ['calves'], ['standing_calf_raise_machine', 'seated_calf_raise'], ['bodyweight_calf_raise']),
+      T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown']),
+      T('accessory', 'calf_raise', ['calves'], ['machine_standing_calf_raise', 'machine_seated_calf_raise'], ['bodyweight_calf_raise']),
     ],
   },
   UPPER_A: {
     slotCode: 'UPPER_A', title: 'Upper A', focus: 'upper',
     items: [
-      T('anchor', 'horizontal_push', ['chest', 'triceps'], ['dumbbell_bench_press', 'barbell_bench_press', 'machine_chest_press'], ['push_up', 'mini_band_push_up']),
-      T('primary', 'vertical_pull', ['lats', 'biceps'], ['lat_pulldown', 'pull_up', 'assisted_pull_up']),
+      T('anchor', 'horizontal_push', ['chest', 'triceps'], ['flat_dumbbell_press', 'barbell_bench_press', 'machine_chest_press'], ['push_up', 'incline_push_up']),
+      T('primary', 'vertical_pull', ['lats', 'biceps'], ['wide_grip_lat_pulldown', 'pull_up', 'machine_assisted_pull_up'], ['long_band_anchored_row', 'band_pull_apart']),
       T('secondary', 'vertical_push', ['front_delts'], ['seated_dumbbell_shoulder_press', 'machine_shoulder_press'], ['pike_push_up']),
-      T('secondary', 'horizontal_pull', ['upper_back'], ['seated_cable_row', 'one_arm_dumbbell_row']),
+      T('secondary', 'horizontal_pull', ['upper_back'], ['seated_cable_row', 'one_arm_dumbbell_row'], ['long_band_bent_over_row', 'long_band_anchored_row']),
       T('accessory', 'shoulder_raise', ['side_delts'], ['dumbbell_lateral_raise', 'cable_lateral_raise']),
-      T('accessory', 'elbow_extension', ['triceps'], ['cable_triceps_pushdown', 'overhead_cable_triceps_extension']),
+      T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown', 'overhead_cable_triceps_extension']),
     ],
   },
   UPPER_B: {
     slotCode: 'UPPER_B', title: 'Upper B', focus: 'upper',
     items: [
-      T('anchor', 'horizontal_pull', ['upper_back', 'lats'], ['chest_supported_row_machine', 'seated_cable_row', 'one_arm_dumbbell_row']),
-      T('primary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'incline_chest_press_machine'], ['push_up']),
-      T('secondary', 'vertical_pull', ['lats'], ['lat_pulldown', 'pull_up']),
-      T('accessory', 'rear_delt', ['rear_delts'], ['reverse_pec_deck', 'face_pull']),
-      T('accessory', 'elbow_flexion', ['biceps'], ['dumbbell_curl', 'cable_curl', 'hammer_curl']),
+      T('anchor', 'horizontal_pull', ['upper_back', 'lats'], ['machine_chest_supported_row', 'seated_cable_row', 'one_arm_dumbbell_row'], ['long_band_bent_over_row', 'long_band_anchored_row']),
+      T('primary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'machine_incline_chest_press'], ['push_up']),
+      T('secondary', 'vertical_pull', ['lats'], ['wide_grip_lat_pulldown', 'pull_up']),
+      T('accessory', 'rear_delt', ['rear_delts'], ['machine_rear_delt_fly', 'face_pull']),
+      T('accessory', 'elbow_flexion', ['biceps'], ['dumbbell_curl', 'cable_curl', 'dumbbell_hammer_curl']),
       T('accessory', 'core_anti_extension', ['abs'], ['cable_crunch', 'dead_bug'], ['dead_bug']),
     ],
   },
   LOWER_A: {
     slotCode: 'LOWER_A', title: 'Lower A', focus: 'lower',
     items: [
-      T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'hack_squat', 'leg_press'], ['mini_band_squat', 'bodyweight_squat']),
-      T('primary', 'hinge', ['hamstrings', 'glutes'], ['dumbbell_romanian_deadlift', 'barbell_romanian_deadlift'], ['single_leg_romanian_deadlift', 'mini_band_good_morning']),
-      T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_reverse_lunge', 'dumbbell_split_squat'], ['mini_band_reverse_lunge', 'split_squat']),
+      T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'machine_hack_squat', 'leg_press'], ['mini_band_squat', 'bodyweight_squat']),
+      T('primary', 'hinge', ['hamstrings', 'glutes'], ['dumbbell_romanian_deadlift', 'barbell_romanian_deadlift'], ['bodyweight_single_leg_rdl', 'long_band_romanian_deadlift']),
+      T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_reverse_lunge', 'dumbbell_bulgarian_split_squat'], ['bodyweight_reverse_lunge', 'bodyweight_split_squat']),
       T('accessory', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl']),
-      T('accessory', 'calf_raise', ['calves'], ['standing_calf_raise_machine'], ['bodyweight_calf_raise']),
-      T('accessory', 'core_anti_extension', ['abs'], ['dead_bug', 'plank'], ['dead_bug', 'plank']),
+      T('accessory', 'calf_raise', ['calves'], ['machine_standing_calf_raise'], ['bodyweight_calf_raise']),
+      T('accessory', 'core_anti_extension', ['abs'], ['dead_bug', 'front_plank'], ['dead_bug', 'front_plank']),
     ],
   },
   LOWER_B: {
     slotCode: 'LOWER_B', title: 'Lower B', focus: 'glutes_lower',
     items: [
       T('anchor', 'hip_extension', ['glutes'], ['machine_hip_thrust', 'barbell_hip_thrust'], ['mini_band_hip_thrust', 'mini_band_glute_bridge']),
-      T('primary', 'squat', ['quads', 'glutes'], ['leg_press', 'hack_squat', 'goblet_squat'], ['mini_band_sumo_squat', 'mini_band_squat']),
+      T('primary', 'squat', ['quads', 'glutes'], ['leg_press', 'machine_hack_squat', 'goblet_squat'], ['mini_band_sumo_squat', 'mini_band_squat']),
       T('secondary', 'knee_extension', ['quads'], ['leg_extension']),
       T('secondary', 'knee_flexion', ['hamstrings'], ['lying_leg_curl', 'seated_leg_curl']),
-      T('accessory', 'hip_abduction', ['glute_med'], ['hip_abduction_machine'], ['mini_band_lateral_walk', 'mini_band_clamshell']),
+      T('accessory', 'hip_abduction', ['glute_med'], ['machine_hip_abduction'], ['mini_band_lateral_walk', 'mini_band_clamshell']),
       T('accessory', 'core_anti_rotation', ['obliques'], ['pallof_press'], ['side_plank']),
     ],
   },
   PUSH: {
     slotCode: 'PUSH', title: 'Push', focus: 'push',
     items: [
-      T('anchor', 'horizontal_push', ['chest', 'triceps'], ['barbell_bench_press', 'dumbbell_bench_press', 'machine_chest_press']),
+      T('anchor', 'horizontal_push', ['chest', 'triceps'], ['barbell_bench_press', 'flat_dumbbell_press', 'machine_chest_press']),
       T('primary', 'vertical_push', ['front_delts'], ['seated_dumbbell_shoulder_press', 'machine_shoulder_press']),
-      T('secondary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'cable_fly', 'pec_deck_fly']),
+      T('secondary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'cable_fly', 'machine_pec_deck_fly']),
       T('accessory', 'shoulder_raise', ['side_delts'], ['cable_lateral_raise', 'dumbbell_lateral_raise']),
-      T('accessory', 'elbow_extension', ['triceps'], ['cable_triceps_pushdown', 'overhead_cable_triceps_extension']),
+      T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown', 'overhead_cable_triceps_extension']),
     ],
   },
   PULL: {
     slotCode: 'PULL', title: 'Pull', focus: 'pull',
     items: [
-      T('anchor', 'vertical_pull', ['lats'], ['pull_up', 'lat_pulldown', 'assisted_pull_up']),
-      T('primary', 'horizontal_pull', ['upper_back'], ['chest_supported_row_machine', 'seated_cable_row']),
+      T('anchor', 'vertical_pull', ['lats'], ['pull_up', 'wide_grip_lat_pulldown', 'machine_assisted_pull_up']),
+      T('primary', 'horizontal_pull', ['upper_back'], ['machine_chest_supported_row', 'seated_cable_row']),
       T('secondary', 'horizontal_pull', ['lats'], ['one_arm_dumbbell_row', 'seated_cable_row']),
-      T('accessory', 'rear_delt', ['rear_delts'], ['face_pull', 'reverse_pec_deck']),
-      T('accessory', 'elbow_flexion', ['biceps'], ['hammer_curl', 'cable_curl', 'dumbbell_curl']),
+      T('accessory', 'rear_delt', ['rear_delts'], ['face_pull', 'machine_rear_delt_fly']),
+      T('accessory', 'elbow_flexion', ['biceps'], ['dumbbell_hammer_curl', 'cable_curl', 'dumbbell_curl']),
     ],
   },
   LEGS: {
     slotCode: 'LEGS', title: 'Legs', focus: 'legs',
     items: [
-      T('anchor', 'squat', ['quads', 'glutes'], ['hack_squat', 'leg_press', 'barbell_back_squat']),
+      T('anchor', 'squat', ['quads', 'glutes'], ['machine_hack_squat', 'leg_press', 'barbell_back_squat']),
       T('primary', 'hinge', ['hamstrings', 'glutes'], ['barbell_romanian_deadlift', 'dumbbell_romanian_deadlift']),
       T('secondary', 'hip_extension', ['glutes'], ['machine_hip_thrust', 'barbell_hip_thrust']),
       T('accessory', 'knee_extension', ['quads'], ['leg_extension']),
       T('accessory', 'knee_flexion', ['hamstrings'], ['seated_leg_curl']),
-      T('accessory', 'calf_raise', ['calves'], ['standing_calf_raise_machine', 'seated_calf_raise']),
+      T('accessory', 'calf_raise', ['calves'], ['machine_standing_calf_raise', 'machine_seated_calf_raise']),
     ],
   },
 };
@@ -263,11 +263,11 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     if (wantsGlutes && (def.focus === 'lower' || def.focus === 'full_body' || def.focus === 'legs')) {
       // Glute focus: add an abduction accessory if the slot lacks one.
       if (!defs.some((d) => d.pattern === 'hip_abduction')) {
-        defs.push(T('accessory', 'hip_abduction', ['glute_med'], ['hip_abduction_machine', 'cable_hip_abduction'], ['mini_band_lateral_walk', 'mini_band_clamshell']));
+        defs.push(T('accessory', 'hip_abduction', ['glute_med'], ['machine_hip_abduction', 'cable_standing_hip_abduction'], ['mini_band_lateral_walk', 'mini_band_clamshell']));
       }
     }
     if (input.goals.includes('fat_loss')) {
-      defs.push(T('conditioning', 'conditioning', ['cardio'], ['incline_treadmill_walk', 'stationary_bike_steady', 'rowing_machine_intervals'], ['low_impact_cardio_circuit', 'marching_in_place']));
+      defs.push(T('conditioning', 'conditioning', ['cardio'], ['treadmill_incline_walk', 'stationary_bike_steady', 'rower_intervals'], ['low_impact_cardio_circuit', 'low_impact_cardio_circuit']));
     }
     const usedGym = new Set<string>();
     const usedHome = new Set<string>();
