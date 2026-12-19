@@ -1,0 +1,104 @@
+/** Workout (session) snapshots, set logs and the Today view (v0.2 §6, §9, §10). */
+import { z } from 'zod';
+import { EffortCode, LoadType, Role, Setting } from './taxonomy.js';
+import { LocalDate } from './profile.js';
+import { PoseSet } from './pose.js';
+
+export const WorkoutStatus = z.enum(['planned', 'active', 'completed', 'partial', 'skipped']);
+export type WorkoutStatus = z.infer<typeof WorkoutStatus>;
+
+export const WorkoutItem = z.object({
+  key: z.string(),
+  role: Role,
+  exerciseId: z.string(),
+  exerciseVersion: z.number().int(),
+  name: z.string(),
+  sets: z.number().int().min(1),
+  repsMin: z.number().int().nullable(),
+  repsMax: z.number().int().nullable(),
+  durationSeconds: z.number().int().nullable(),
+  restSeconds: z.number().int(),
+  effort: EffortCode,
+  rirTarget: z.number().int().nullable(),
+  loadType: LoadType,
+  /** Suggested next load from recorded evidence; null = user chooses. */
+  suggestedLoadKg: z.number().nullable(),
+  suggestedBandLevel: z.string().nullable(),
+  /** Why this item looks the way it does (one line each). */
+  notes: z.array(z.string()).default([]),
+  setup: z.array(z.string()),
+  cues: z.array(z.string()),
+  pose: PoseSet.nullable(),
+  alt: z.object({ start: z.string(), finish: z.string() }).nullable(),
+  youtubeUrl: z.string().nullable(),
+  /** Set when this item replaced the program's choice. */
+  substitutedFrom: z.string().nullable().default(null),
+  /** Estimated seconds for this item including rest/setup. */
+  estimatedSeconds: z.number().int(),
+});
+export type WorkoutItem = z.infer<typeof WorkoutItem>;
+
+export const SetLog = z.object({
+  id: z.string(),
+  itemKey: z.string(),
+  exerciseId: z.string(),
+  setIndex: z.number().int().min(0).max(20),
+  reps: z.number().int().min(0).max(200).nullable(),
+  loadKg: z.number().min(0).max(1000).nullable(),
+  bandLevel: z.string().max(24).nullable(),
+  durationSeconds: z.number().int().min(0).max(7200).nullable(),
+  rir: z.number().int().min(0).max(10).nullable(),
+  loggedAt: z.string(),
+});
+export type SetLog = z.infer<typeof SetLog>;
+
+export const Workout = z.object({
+  id: z.string(),
+  localDate: LocalDate,
+  timeZone: z.string(),
+  programId: z.string(),
+  slotIndex: z.number().int(),
+  slotCode: z.string(),
+  title: z.string(),
+  setting: Setting,
+  minutesCap: z.number().int().nullable(),
+  status: WorkoutStatus,
+  revision: z.number().int(),
+  estimatedMinutes: z.number().int(),
+  items: z.array(WorkoutItem),
+  /** Items dropped to fit the time cap (keys). */
+  droppedItems: z.array(z.object({ key: z.string(), name: z.string(), reason: z.string() })).default([]),
+  explanation: z.array(z.string()).default([]),
+  sets: z.array(SetLog).default([]),
+  startedAt: z.string().nullable(),
+  finishedAt: z.string().nullable(),
+  oneTap: z.boolean().default(false),
+  effortFeedback: z.enum(['easy', 'about_right', 'too_hard']).nullable(),
+});
+export type Workout = z.infer<typeof Workout>;
+
+export const TodayState = z.enum([
+  'needs_name',
+  'needs_onboarding',
+  'preparing_program',
+  'workout',
+  'active',
+  'done',
+  'rest',
+]);
+export type TodayState = z.infer<typeof TodayState>;
+
+export const TodayView = z.object({
+  preferredName: z.string().nullable(),
+  localDate: LocalDate,
+  timeZone: z.string(),
+  state: TodayState,
+  workout: Workout.nullable(),
+  /** Next training day when resting. */
+  nextTraining: z.object({ localDate: LocalDate, title: z.string() }).nullable(),
+  /** "Did you train on …?" prompt for the most recent unlogged planned day. */
+  reconciliation: z.object({ localDate: LocalDate, title: z.string() }).nullable(),
+  program: z.object({ id: z.string(), summary: z.string(), week: z.number().int(), blockWeeks: z.number().int(), source: z.string() }).nullable(),
+  isReviewer: z.boolean(),
+});
+export type TodayView = z.infer<typeof TodayView>;

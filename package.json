@@ -1,0 +1,16 @@
+{
+  "name": "reprhythm",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --filter @reprhythm/web build && pnpm --filter @reprhythm/worker dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:migrate:local": "pnpm --filter @reprhythm/worker db:migrate:local",
+    "catalog:validate": "pnpm --filter @reprhythm/catalog-tools validate",
+    "catalog:import": "pnpm --filter @reprhythm/catalog-tools import",
+    "catalog:coverage": "pnpm --filter @reprhythm/catalog-tools coverage"
+  }
+}
