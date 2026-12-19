@@ -30,3 +30,27 @@ strength. Main lifts use 6–10 reps with ~2–3 min rest; accessories 10–15 r
 meet the floors; 2–3 day plans and home-only plans trade some volume for the time and kit available.
 `scripts/volume-audit.ts` prints the weekly sets and frequency per muscle for every template.
 Claude-written programs must pass the same validator; exercises still come only from the reviewed catalog.
+
+## D-11 — Nutrition targets are deterministic and optional
+Daily calories and macros come from a fixed, documented method (`nutrition-v1`, see `docs/nutrition.md`). That
+means Mifflin-St Jeor plus an activity factor plus training METs, then a goal adjustment, with protein,
+fat and carbohydrate rules taken from published position stands. No Claude call is made. Without height,
+weight, the equation input and daily activity, targets are unavailable and training is unaffected. These
+inputs are outside the program signature, so changing them never replans. Each distinct result is
+snapshotted for later explanation.
+
+## D-12 — Reminders: opt-in Web Push, generic text, sent at most once a day
+Reminders are off by default. They use standard Web Push (VAPID; the key is a Worker secret) written on
+WebCrypto, so they need no third-party service and no paid tier. A 15-minute cron:
+- claims each account's day once;
+- drops reminders more than 90 minutes late;
+- re-checks today's real state before sending, so nothing goes out on rest days or after the workout is done;
+- sends the missed-sessions follow-up only once, when two planned workouts in a row are missed.
+
+Lock-screen text never mentions goals, health, body or calories. On iPhone, the app must first be added
+to the Home Screen (iOS 16.4+). Delivery to real phones is still to be confirmed on the pilot devices.
+
+## D-13 — Feedback is free text only
+The feedback form sends only what the person types, plus which tab it came from. Admins see the sender
+only when the person ticks "OK to contact me". The limit is 10 per day. Feedback is exported with the
+person's data and deleted with their account.
