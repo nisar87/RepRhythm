@@ -51,6 +51,15 @@ const stillThere = (await call('GET', '/me/today', undefined, a)).json;
 check(stillThere.workout?.sets?.some((s: any) => s.id === setId), "A's set is untouched after B's attempts");
 const rv = await call('GET', '/review/queue', undefined, b);
 check(rv.status === 403 || rv.status === 401, `normal user cannot open the review queue (${rv.status})`);
+// Feedback, reminders and nutrition stay per person.
+await call('POST', '/me/feedback', { kind: 'idea', message: 'feedback from Alpha only', contactOk: true }, a);
+const fbAdmin = await call('GET', '/admin/feedback', undefined, b);
+check(fbAdmin.status === 403 || fbAdmin.status === 401, `normal user cannot read the feedback inbox (${fbAdmin.status})`);
+await call('PUT', '/me/reminders', { daily: true, missedPrompt: true, time: '06:30' }, a);
+const remB = (await call('GET', '/me/reminders', undefined, b)).json;
+check(remB.daily === false && remB.time !== '06:30', "B's reminders are not A's");
+const nutB = JSON.stringify((await call('GET', '/me/nutrition', undefined, b)).json) + JSON.stringify((await call('GET', '/me/export', undefined, b)).json);
+check(!nutB.includes('feedback from Alpha only') && !nutB.includes('06:30'), "B's nutrition and export never include A's feedback or reminders");
 const adm = await call('GET', '/admin/accounts', undefined, b);
 check(adm.status === 403 || adm.status === 401, `normal user cannot list accounts (${adm.status})`);
 
