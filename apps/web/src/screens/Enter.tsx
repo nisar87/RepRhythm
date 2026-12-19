@@ -26,19 +26,16 @@ export function EnterNumber({ onEntered }: { onEntered: (token: string) => void 
   return (
     <form onSubmit={submit}>
       <h1>RepRhythm</h1>
-      <p className="muted">Enter your RepRhythm number. You only need to do this once on each phone.</p>
+      <p className="muted">Enter your 6-digit RepRhythm number. You only need to do this once on each phone.</p>
       <label htmlFor="num">Your number</label>
       <input
         id="num"
         className="code"
         inputMode="numeric"
-        autoComplete="off"
-        placeholder="0000 0000 0000 0000 0000"
+        autoComplete="one-time-code"
+        placeholder="000 000"
         value={value}
-        onChange={(e) => {
-          const d = e.target.value.replace(/\D/g, '').slice(0, 20);
-          setValue(d.replace(/(\d{4})(?=\d)/g, '$1 '));
-        }}
+        onChange={(e) => setValue(formatAccountNumber(e.target.value.replace(/\D/g, '').slice(0, 6)))}
         onPaste={(e) => {
           const n = normalizeAccountNumber(e.clipboardData.getData('text'));
           if (n) {
@@ -47,9 +44,8 @@ export function EnterNumber({ onEntered }: { onEntered: (token: string) => void 
           }
         }}
       />
-      <p className="muted small">{digits.length}/20 digits</p>
-      <ErrorNote error={error} />
-      <button className="primary" disabled={digits.length !== 20 || busy}>{busy ? 'Checking…' : 'Continue'}</button>
+            <ErrorNote error={error} />
+      <button className="primary" disabled={digits.length !== 6 || busy}>{busy ? 'Checking…' : 'Continue'}</button>
       <p className="muted small" style={{ marginTop: 24 }}>Keep your number private, like a password. If you lose it, ask the person who gave it to you for a new one — your history stays.</p>
     </form>
   );

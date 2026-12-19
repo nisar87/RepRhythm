@@ -1,7 +1,7 @@
 /**
  * Account-number sign-in (D-01).
  * - The number is never stored; only HMAC(pepper, digits).
- * - Wrong numbers count against a per-IP and a global hourly budget.
+ * - Wrong numbers count against a tight per-IP and global hourly budget (6-digit codes).
  * - A device keeps a random session token (stored hashed).
  */
 import { Hono, type MiddlewareHandler } from 'hono';
@@ -10,8 +10,9 @@ import { formatAccountNumber, generateAccountNumber, isValidAccountNumber, norma
 import type { AppEnv, AuthedAccount, Env } from './env.js';
 import { fail, hmacHex, newId, nowIso, parseBody, randomToken, sha256Hex } from './util.js';
 
-export const MAX_FAILURES_PER_IP_HOUR = 10;
-export const MAX_FAILURES_GLOBAL_HOUR = 300;
+// 6-digit codes: keep wrong guesses scarce. Phones already signed in are unaffected.
+export const MAX_FAILURES_PER_IP_HOUR = 5;
+export const MAX_FAILURES_GLOBAL_HOUR = 30;
 
 const hourNow = () => Math.floor(Date.now() / 3_600_000);
 
@@ -32,7 +33,7 @@ async function recordFailure(db: D1Database, buckets: string[]): Promise<void> {
 
 export async function numberHash(env: Env, digits: string): Promise<string> {
   if (!env.ACCOUNT_PEPPER || env.ACCOUNT_PEPPER.length < 32) fail(503, 'temporarily_unavailable', 'Sign-in is not configured');
-  return hmacHex(env.ACCOUNT_PEPPER, `rr-account-v1:${digits}`);
+  return hmacHex(env.ACCOUNT_PEPPER, `rr-account-v2:${digits}`);
 }
 
 async function issueSession(db: D1Database, accountId: string): Promise<string> {
@@ -50,7 +51,7 @@ export async function createAccount(env: Env, opts: { role: AuthedAccount['role'
     const now = nowIso();
     try {
       await env.DB.prepare('INSERT INTO accounts (id, number_hash, number_hint, role, label, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
-        .bind(id, await numberHash(env, number), number.slice(-4), opts.role, opts.label, now, now)
+        .bind(id, await numberHash(env, number), '', opts.role, opts.label, now, now)
         .run();
       return { id, number: formatAccountNumber(number) };
     } catch (e) {
@@ -65,7 +66,7 @@ export async function replaceNumber(env: Env, accountId: string): Promise<string
   const number = generateAccountNumber();
   const now = nowIso();
   const res = await env.DB.batch([
-    env.DB.prepare("UPDATE accounts SET number_hash = ?, number_hint = ?, updated_at = ? WHERE id = ? AND status = 'active'").bind(await numberHash(env, number), number.slice(-4), now, accountId),
+    env.DB.prepare("UPDATE accounts SET number_hash = ?, number_hint = ?, updated_at = ? WHERE id = ? AND status = 'active'").bind(await numberHash(env, number), '', now, accountId),
     env.DB.prepare('UPDATE device_sessions SET revoked_at = ? WHERE account_id = ? AND revoked_at IS NULL').bind(now, accountId),
   ]);
   if (!res[0]?.meta.changes) fail(404, 'not_found', 'Account not found');
@@ -102,8 +103,8 @@ authRoutes.post('/enter', async (c) => {
   const { number } = await parseBody(c, z.object({ number: z.string().max(40) }));
   const digits = normalizeAccountNumber(number);
   if (!digits || !isValidAccountNumber(digits)) {
-    // A typo the check digit catches is not a guess; don't count it.
-    return fail(400, 'invalid_input', 'That number doesn’t look right. Check the digits and try again.');
+    // Wrong length is a typing slip, not a guess; don't count it.
+    return fail(400, 'invalid_input', 'Enter your 6-digit RepRhythm number.');
   }
   const ipHash = await sha256Hex(`ip:${c.req.header('cf-connecting-ip') ?? 'unknown'}`);
   const ipBucket = `ip:${ipHash.slice(0, 32)}`;

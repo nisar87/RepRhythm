@@ -27,10 +27,10 @@ if (!number) {
   number = process.env.NUMBER ?? '';
   if (!number) throw new Error('bootstrap unavailable; pass NUMBER');
 }
-check(/^\d{4}( \d{4}){4}$/.test(number), 'number is 20 digits in groups of four');
+check(/^\d{3} \d{3}$/.test(number), 'number is 6 digits shown as two groups of three');
 
-const bad = await call('POST', '/v1/auth/enter', { number: number.slice(0, -1) + ((Number(number.at(-1)) + 1) % 10) });
-check(bad.status === 400, 'typo rejected by check digit (not counted as a guess)');
+const bad = await call('POST', '/v1/auth/enter', { number: number.slice(0, -1) });
+check(bad.status === 400, 'wrong length rejected (not counted as a guess)');
 
 const phone1 = await call('POST', '/v1/auth/enter', { number });
 const t1: string = phone1.json.token;

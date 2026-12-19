@@ -1,34 +1,15 @@
 /**
  * RepRhythm account numbers (the only credential).
  *
- * 20 digits shown as five groups of four: 19 random digits + 1 Damm check
- * digit. ~63 bits of randomness; the check digit catches every single-digit
- * typo and adjacent swap before a guess counts against the rate limit.
- * Never sequential, never derived from personal data.
+ * 6 random digits, shown as "482 913" (owner's choice: easy to type).
+ * Generated with a CSPRNG; easy patterns (repeats, runs, 123456-style) are
+ * skipped. With only 10^6 codes, safety comes from the server: numbers are
+ * stored as HMACs and wrong guesses are tightly rate-limited.
  */
 
-const DAMM: readonly (readonly number[])[] = [
-  [0, 3, 1, 7, 5, 9, 8, 6, 4, 2],
-  [7, 0, 9, 2, 1, 5, 4, 8, 6, 3],
-  [4, 2, 0, 6, 8, 7, 1, 3, 5, 9],
-  [1, 7, 5, 0, 9, 8, 3, 4, 2, 6],
-  [6, 1, 2, 3, 0, 4, 5, 9, 7, 8],
-  [3, 6, 7, 4, 2, 0, 9, 5, 8, 1],
-  [5, 8, 6, 9, 7, 2, 0, 1, 3, 4],
-  [8, 9, 4, 5, 3, 6, 2, 0, 1, 7],
-  [9, 4, 3, 8, 6, 1, 7, 2, 0, 5],
-  [2, 5, 8, 1, 4, 3, 6, 7, 9, 0],
-];
+export const ACCOUNT_NUMBER_DIGITS = 6;
 
-export const ACCOUNT_NUMBER_DIGITS = 20;
-
-export function dammCheckDigit(digits: string): number {
-  let interim = 0;
-  for (const ch of digits) interim = DAMM[interim]![Number(ch)]!;
-  return interim;
-}
-
-/** Strip spaces/dashes; returns null when the input is not 20 digits. */
+/** Strip spaces/dashes; returns null when the input is not 6 digits. */
 export function normalizeAccountNumber(input: string): string | null {
   const digits = input.replace(/[\s-]/g, '');
   if (!/^\d+$/.test(digits) || digits.length !== ACCOUNT_NUMBER_DIGITS) return null;
@@ -36,26 +17,41 @@ export function normalizeAccountNumber(input: string): string | null {
 }
 
 export function isValidAccountNumber(input: string): boolean {
-  const digits = normalizeAccountNumber(input);
-  return digits !== null && dammCheckDigit(digits) === 0 && digits[0] !== '0';
+  return normalizeAccountNumber(input) !== null;
 }
 
 export function formatAccountNumber(digits: string): string {
-  return digits.replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1 ');
+  const d = digits.replace(/\D/g, '');
+  return d.length === 6 ? `${d.slice(0, 3)} ${d.slice(3)}` : d;
 }
 
-/** Generate with a CSPRNG (crypto.getRandomValues). First digit is never 0. */
-export function generateAccountNumber(rand: (bytes: Uint8Array) => Uint8Array = (b) => crypto.getRandomValues(b)): string {
-  let body = '';
-  while (body.length < ACCOUNT_NUMBER_DIGITS - 1) {
-    const buf = rand(new Uint8Array(32));
-    for (const byte of buf) {
-      if (byte >= 250) continue; // rejection sampling for uniform digits
-      const d = byte % 10;
-      if (body.length === 0 && d === 0) continue;
-      body += String(d);
-      if (body.length === ACCOUNT_NUMBER_DIGITS - 1) break;
-    }
+/** Codes people tend to guess first: few distinct digits, runs, mirrors, repeats. */
+export function isGuessablePattern(d: string): boolean {
+  if (new Set(d).size <= 2) return true; // 111111, 121212, 112211
+  let up = true;
+  let down = true;
+  for (let i = 1; i < d.length; i++) {
+    const diff = Number(d[i]) - Number(d[i - 1]);
+    if (diff !== 1 && diff !== -9) up = false;
+    if (diff !== -1 && diff !== 9) down = false;
   }
-  return body + String(dammCheckDigit(body));
+  if (up || down) return true; // 123456, 890123, 654321
+  if (d.slice(0, 3) === d.slice(3)) return true; // 123123
+  if (d === [...d].reverse().join('')) return true; // 123321
+  if (/^(19|20)\d\d$/.test(d.slice(2)) || /^(19|20)\d\d/.test(d)) return true; // years
+  return false;
+}
+
+export function generateAccountNumber(rand: (bytes: Uint8Array) => Uint8Array = (b) => crypto.getRandomValues(b)): string {
+  for (;;) {
+    let n = '';
+    while (n.length < ACCOUNT_NUMBER_DIGITS) {
+      for (const byte of rand(new Uint8Array(16))) {
+        if (byte >= 250) continue; // rejection sampling for uniform digits
+        n += String(byte % 10);
+        if (n.length === ACCOUNT_NUMBER_DIGITS) break;
+      }
+    }
+    if (!isGuessablePattern(n)) return n;
+  }
 }

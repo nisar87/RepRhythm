@@ -13,3 +13,10 @@ This log records where the implementation deliberately differs or fills gaps.
 | D-06 | Restriction filtering, compatible swaps and "this hurts" (stop/replace) are in M1. Specific medical or exertion thresholds stay pending review; the straining restriction is applied as a hard filter on reviewed demand tags. | Owner instruction. |
 | D-07 | Staging data lives in Cloudflare's default location; the production data region is confirmed with the owner before creation. | Owner is in Pakistan; no EU assumption. |
 | D-08 | Dev-time Claude calls go through an admin-only, staging-only Worker route because Anthropic keys cannot be stored as cloud-session network secrets. | Keeps the key in Cloudflare Worker secrets only. |
+
+## D-09 — 6-digit account numbers (owner's choice)
+The owner chose 6-digit numbers over 20-digit or 6-character letter codes for easier typing. To compensate:
+guessable patterns are never issued; numbers are stored as HMAC (`rr-account-v2`); wrong guesses are capped
+at 5 per IP and 30 globally per hour; phones already signed in are unaffected by the cap. Known trade-off:
+someone guessing on purpose can block new-phone sign-ins for an hour, and with many users a slow guessing
+attack could eventually hit an account. Revisit if the pilot grows beyond a small invited group.
