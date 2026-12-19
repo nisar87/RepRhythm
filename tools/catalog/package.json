@@ -1,0 +1,26 @@
+{
+  "name": "@reprhythm/catalog-tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run --passWithNoTests",
+    "import": "tsx src/import-fedb.ts",
+    "validate": "tsx src/validate.ts",
+    "coverage": "tsx src/coverage.ts",
+    "dedupe": "tsx src/dedupe.ts",
+    "draft-gaps": "tsx src/draft-gaps.ts",
+    "autocheck": "tsx src/autocheck.ts"
+  },
+  "dependencies": {
+    "@reprhythm/contracts": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2",
+    "tsx": "^4.20.0",
+    "@types/node": "^22.0.0"
+  }
+}

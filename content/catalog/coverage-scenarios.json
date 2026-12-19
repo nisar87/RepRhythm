@@ -1,0 +1,1228 @@
+{
+  "version": 1,
+  "description": "Coverage matrix fixtures (v0.2 \u00a74.4). Each scenario is a realistic request the planner must be able to fill with at least `minAlternatives` distinct exercises. A scenario PASSES only when enough records are approved AND prescribable (pose + alt text + cues) AND, where a restriction requires it, have reviewed demand tags. Counts of imported/draft/checked records show where content exists but is not yet reviewed.",
+  "experienceLevels": {
+    "beginner": [
+      "beginner"
+    ],
+    "returning": [
+      "beginner",
+      "intermediate"
+    ],
+    "intermediate": [
+      "beginner",
+      "intermediate"
+    ],
+    "experienced": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ]
+  },
+  "restrictionPolicies": {
+    "avoid_heavy_straining": {
+      "blocksDemandTags": [
+        "heavy_bracing",
+        "breath_hold_risk"
+      ],
+      "requiresReviewedDemandTags": true,
+      "status": "pending_review",
+      "note": "Mapping pending appropriate review (D-06). Applied as a hard filter on REVIEWED demand tags."
+    },
+    "no_jumping": {
+      "blocksDemandTags": [
+        "jumping",
+        "high_impact"
+      ],
+      "requiresReviewedDemandTags": true,
+      "status": "pending_review"
+    },
+    "no_floor_work": {
+      "blocksDemandTags": [
+        "floor_transition",
+        "lying_supine",
+        "lying_prone",
+        "kneeling"
+      ],
+      "requiresReviewedDemandTags": true,
+      "status": "pending_review"
+    }
+  },
+  "inventoryPresets": {
+    "full_commercial_gym": {
+      "description": "Typical commercial gym: free weights, racks, cables, selectorized and plate-loaded machines, cardio. No personal loop bands.",
+      "equipment": [
+        "bodyweight",
+        "floor_mat",
+        "wall",
+        "chair",
+        "step_or_box",
+        "flat_bench",
+        "adjustable_bench",
+        "dumbbell",
+        "kettlebell",
+        "barbell",
+        "ez_bar",
+        "trap_bar",
+        "weight_plate",
+        "squat_rack",
+        "bench_press_station",
+        "landmine",
+        "preacher_bench",
+        "cable_station",
+        "dual_cable_crossover",
+        "smith_machine",
+        "leg_press",
+        "hack_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_leg_curl",
+        "hip_thrust_machine",
+        "hip_abduction_machine",
+        "hip_adduction_machine",
+        "glute_kickback_machine",
+        "standing_calf_raise_machine",
+        "seated_calf_raise_machine",
+        "chest_press_machine",
+        "incline_chest_press_machine",
+        "pec_deck",
+        "shoulder_press_machine",
+        "lateral_raise_machine",
+        "lat_pulldown",
+        "seated_row_machine",
+        "chest_supported_row_machine",
+        "assisted_pullup_machine",
+        "back_extension_bench",
+        "ab_crunch_machine",
+        "pullup_bar",
+        "dip_station",
+        "medicine_ball",
+        "stability_ball",
+        "ab_wheel",
+        "sled",
+        "treadmill",
+        "stationary_bike",
+        "rowing_machine",
+        "elliptical",
+        "stair_climber",
+        "jump_rope",
+        "rated_anchor_point"
+      ]
+    },
+    "full_gym_plus_mini_band": {
+      "description": "Commercial gym plus the user's own mini loop band.",
+      "equipment": [
+        "bodyweight",
+        "floor_mat",
+        "wall",
+        "chair",
+        "step_or_box",
+        "flat_bench",
+        "adjustable_bench",
+        "dumbbell",
+        "kettlebell",
+        "barbell",
+        "ez_bar",
+        "trap_bar",
+        "weight_plate",
+        "squat_rack",
+        "bench_press_station",
+        "landmine",
+        "preacher_bench",
+        "cable_station",
+        "dual_cable_crossover",
+        "smith_machine",
+        "leg_press",
+        "hack_squat",
+        "leg_extension",
+        "lying_leg_curl",
+        "seated_leg_curl",
+        "hip_thrust_machine",
+        "hip_abduction_machine",
+        "hip_adduction_machine",
+        "glute_kickback_machine",
+        "standing_calf_raise_machine",
+        "seated_calf_raise_machine",
+        "chest_press_machine",
+        "incline_chest_press_machine",
+        "pec_deck",
+        "shoulder_press_machine",
+        "lateral_raise_machine",
+        "lat_pulldown",
+        "seated_row_machine",
+        "chest_supported_row_machine",
+        "assisted_pullup_machine",
+        "back_extension_bench",
+        "ab_crunch_machine",
+        "pullup_bar",
+        "dip_station",
+        "medicine_ball",
+        "stability_ball",
+        "ab_wheel",
+        "sled",
+        "treadmill",
+        "stationary_bike",
+        "rowing_machine",
+        "elliptical",
+        "stair_climber",
+        "jump_rope",
+        "rated_anchor_point",
+        "mini_loop_band"
+      ]
+    },
+    "home_mini_band_only": {
+      "description": "Home with a mini loop band and nothing else.",
+      "equipment": [
+        "mini_loop_band"
+      ]
+    },
+    "home_long_band_no_anchor": {
+      "description": "Home with a long loop band but no door anchor or other rated anchor point.",
+      "equipment": [
+        "long_loop_band"
+      ]
+    },
+    "home_bodyweight": {
+      "description": "Home, no equipment at all.",
+      "equipment": []
+    },
+    "home_dumbbells_bench": {
+      "description": "Home with adjustable dumbbells and an adjustable bench.",
+      "equipment": [
+        "dumbbell",
+        "adjustable_bench",
+        "flat_bench",
+        "floor_mat"
+      ]
+    },
+    "home_pullup_bar": {
+      "description": "Home with a doorway pull-up bar only.",
+      "equipment": [
+        "pullup_bar"
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "p0_gym_experienced_strain_squat",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Squat pattern (machine/goblet/split options)",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "squat"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3,
+      "split": [
+        "lower",
+        "legs"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_hinge",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Hip hinge without heavy bracing",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "hinge"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3,
+      "split": [
+        "lower",
+        "pull",
+        "legs"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_lunge",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Single-leg knee-dominant",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "lunge",
+          "step_up"
+        ]
+      },
+      "role": "secondary",
+      "minAlternatives": 3,
+      "split": [
+        "lower",
+        "legs"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_glutes",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Glute hip extension",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "hip_extension"
+        ],
+        "targets": [
+          "glutes"
+        ]
+      },
+      "role": "secondary",
+      "minAlternatives": 3,
+      "split": [
+        "lower",
+        "legs"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_knee_flexion",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Hamstring curl",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "knee_flexion"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2,
+      "split": [
+        "lower",
+        "legs"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_knee_extension",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Quad isolation",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "knee_extension"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2,
+      "split": [
+        "lower",
+        "legs"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_calves",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Calf raise",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "calf_raise"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2,
+      "split": [
+        "lower",
+        "legs"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_horizontal_push",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Chest press",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "horizontal_push"
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3,
+      "split": [
+        "upper",
+        "push"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_vertical_push",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Overhead press",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "vertical_push"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3,
+      "split": [
+        "upper",
+        "push"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_horizontal_pull",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Row",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "horizontal_pull"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3,
+      "split": [
+        "upper",
+        "pull"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_vertical_pull",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Pulldown / pull-up",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "vertical_pull"
+        ],
+        "targets": [
+          "lats"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3,
+      "split": [
+        "upper",
+        "pull"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_chest_accessory",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Chest fly / accessory press",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "horizontal_push"
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2,
+      "split": [
+        "upper",
+        "push"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_side_delts",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Lateral raise",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "shoulder_raise"
+        ],
+        "targets": [
+          "side_delts"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2,
+      "split": [
+        "upper",
+        "push"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_rear_delts",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Rear delt",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "rear_delt"
+        ],
+        "targets": [
+          "rear_delts"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2,
+      "split": [
+        "upper",
+        "pull"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_biceps",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Biceps curl",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "elbow_flexion"
+        ],
+        "targets": [
+          "biceps"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2,
+      "split": [
+        "upper",
+        "pull"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_triceps",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Triceps extension",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "elbow_extension"
+        ],
+        "targets": [
+          "triceps"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2,
+      "split": [
+        "upper",
+        "push"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_core",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Core (any)",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [
+        "avoid_heavy_straining"
+      ],
+      "intent": {
+        "patterns": [
+          "core_anti_extension",
+          "core_flexion",
+          "core_rotation",
+          "core_anti_rotation",
+          "core_lateral"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 3,
+      "split": [
+        "upper",
+        "lower"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_anchor_squat",
+      "priority": "P0",
+      "title": "Gym, experienced, no restriction: Squat anchor",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "squat"
+        ]
+      },
+      "role": "anchor",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p0_gym_experienced_anchor_hinge",
+      "priority": "P0",
+      "title": "Gym, experienced, no restriction: Hinge anchor",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "hinge"
+        ]
+      },
+      "role": "anchor",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p0_gym_experienced_anchor_horizontal_push",
+      "priority": "P0",
+      "title": "Gym, experienced, no restriction: Bench/press anchor",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "horizontal_push"
+        ]
+      },
+      "role": "anchor",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p0_gym_experienced_anchor_vertical_push",
+      "priority": "P0",
+      "title": "Gym, experienced, no restriction: Overhead press anchor",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "vertical_push"
+        ]
+      },
+      "role": "anchor",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p0_gym_experienced_anchor_horizontal_pull",
+      "priority": "P0",
+      "title": "Gym, experienced, no restriction: Row anchor",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "experienced",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "horizontal_pull"
+        ]
+      },
+      "role": "anchor",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_miniband_glute_bridge",
+      "priority": "P1",
+      "title": "Home, mini band only, glute focus: hip extension",
+      "setting": "home",
+      "inventoryPreset": "home_mini_band_only",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "hip_extension"
+        ],
+        "targets": [
+          "glutes"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3,
+      "notes": "Glute focus split across gym and home; home has only a mini loop band."
+    },
+    {
+      "id": "p1_home_miniband_glute_med",
+      "priority": "P1",
+      "title": "Home, mini band only, glute focus: abduction",
+      "setting": "home",
+      "inventoryPreset": "home_mini_band_only",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "hip_abduction"
+        ],
+        "targets": [
+          "glute_med"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 3
+    },
+    {
+      "id": "p1_home_miniband_squat",
+      "priority": "P1",
+      "title": "Home, mini band only, glute focus: banded squat",
+      "setting": "home",
+      "inventoryPreset": "home_mini_band_only",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "squat"
+        ]
+      },
+      "role": "secondary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_miniband_single_leg",
+      "priority": "P1",
+      "title": "Home, mini band only, glute focus: lunge/step-up",
+      "setting": "home",
+      "inventoryPreset": "home_mini_band_only",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "lunge",
+          "step_up"
+        ]
+      },
+      "role": "secondary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_gym_glute_hip_extension",
+      "priority": "P1",
+      "title": "Gym + own mini band, glute focus: hip extension",
+      "setting": "gym",
+      "inventoryPreset": "full_gym_plus_mini_band",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "hip_extension"
+        ],
+        "targets": [
+          "glutes"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3
+    },
+    {
+      "id": "p1_gym_glute_med",
+      "priority": "P1",
+      "title": "Gym + own mini band, glute focus: abduction",
+      "setting": "gym",
+      "inventoryPreset": "full_gym_plus_mini_band",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "hip_abduction"
+        ],
+        "targets": [
+          "glute_med"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 3
+    },
+    {
+      "id": "p1_home_longband_noanchor_horizontal_push",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Press",
+      "setting": "home",
+      "inventoryPreset": "home_long_band_no_anchor",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "horizontal_push"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_longband_noanchor_vertical_push",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Overhead press",
+      "setting": "home",
+      "inventoryPreset": "home_long_band_no_anchor",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "vertical_push"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_longband_noanchor_horizontal_pull",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Row (no anchor)",
+      "setting": "home",
+      "inventoryPreset": "home_long_band_no_anchor",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "horizontal_pull"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_longband_noanchor_vertical_pull",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Vertical pull (no anchor)",
+      "setting": "home",
+      "inventoryPreset": "home_long_band_no_anchor",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "vertical_pull"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_longband_noanchor_hinge",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Hinge",
+      "setting": "home",
+      "inventoryPreset": "home_long_band_no_anchor",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "hinge"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_longband_noanchor_squat",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Squat",
+      "setting": "home",
+      "inventoryPreset": "home_long_band_no_anchor",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "squat"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_longband_noanchor_biceps",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Curl",
+      "setting": "home",
+      "inventoryPreset": "home_long_band_no_anchor",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "elbow_flexion"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_longband_noanchor_triceps",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Triceps",
+      "setting": "home",
+      "inventoryPreset": "home_long_band_no_anchor",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "elbow_extension"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_longband_noanchor_shoulders",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Lateral raise",
+      "setting": "home",
+      "inventoryPreset": "home_long_band_no_anchor",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "shoulder_raise"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_longband_noanchor_rear_delts",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Rear delt / pull-apart",
+      "setting": "home",
+      "inventoryPreset": "home_long_band_no_anchor",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "rear_delt"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_beginner_nojump_squat",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Squat",
+      "setting": "home",
+      "inventoryPreset": "home_bodyweight",
+      "experience": "beginner",
+      "restrictions": [
+        "no_jumping"
+      ],
+      "intent": {
+        "patterns": [
+          "squat"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_beginner_nojump_hip_extension",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Glute bridge",
+      "setting": "home",
+      "inventoryPreset": "home_bodyweight",
+      "experience": "beginner",
+      "restrictions": [
+        "no_jumping"
+      ],
+      "intent": {
+        "patterns": [
+          "hip_extension"
+        ]
+      },
+      "role": "secondary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_beginner_nojump_push",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Push-up progression",
+      "setting": "home",
+      "inventoryPreset": "home_bodyweight",
+      "experience": "beginner",
+      "restrictions": [
+        "no_jumping"
+      ],
+      "intent": {
+        "patterns": [
+          "horizontal_push"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_beginner_nojump_pull",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Pull (no equipment)",
+      "setting": "home",
+      "inventoryPreset": "home_bodyweight",
+      "experience": "beginner",
+      "restrictions": [
+        "no_jumping"
+      ],
+      "intent": {
+        "patterns": [
+          "horizontal_pull",
+          "vertical_pull"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_beginner_nojump_lunge",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Lunge/step",
+      "setting": "home",
+      "inventoryPreset": "home_bodyweight",
+      "experience": "beginner",
+      "restrictions": [
+        "no_jumping"
+      ],
+      "intent": {
+        "patterns": [
+          "lunge",
+          "step_up"
+        ]
+      },
+      "role": "secondary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_beginner_nojump_core",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Core",
+      "setting": "home",
+      "inventoryPreset": "home_bodyweight",
+      "experience": "beginner",
+      "restrictions": [
+        "no_jumping"
+      ],
+      "intent": {
+        "patterns": [
+          "core_anti_extension",
+          "core_flexion",
+          "core_lateral",
+          "core_rotation",
+          "core_anti_rotation"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_beginner_nojump_conditioning",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Low-impact conditioning",
+      "setting": "home",
+      "inventoryPreset": "home_bodyweight",
+      "experience": "beginner",
+      "restrictions": [
+        "no_jumping"
+      ],
+      "intent": {
+        "patterns": [
+          "conditioning"
+        ]
+      },
+      "role": "conditioning",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p1_home_beginner_nojump_warmup",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Warm-up",
+      "setting": "home",
+      "inventoryPreset": "home_bodyweight",
+      "experience": "beginner",
+      "restrictions": [
+        "no_jumping"
+      ],
+      "intent": {},
+      "role": "warmup",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p2_home_dumbbell_squat",
+      "priority": "P2",
+      "title": "Home dumbbells + bench: squat",
+      "setting": "home",
+      "inventoryPreset": "home_dumbbells_bench",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "squat"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3
+    },
+    {
+      "id": "p2_home_dumbbell_hinge",
+      "priority": "P2",
+      "title": "Home dumbbells + bench: hinge",
+      "setting": "home",
+      "inventoryPreset": "home_dumbbells_bench",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "hinge"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3
+    },
+    {
+      "id": "p2_home_dumbbell_press",
+      "priority": "P2",
+      "title": "Home dumbbells + bench: press",
+      "setting": "home",
+      "inventoryPreset": "home_dumbbells_bench",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "horizontal_push",
+          "vertical_push"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3
+    },
+    {
+      "id": "p2_home_dumbbell_row",
+      "priority": "P2",
+      "title": "Home dumbbells + bench: row",
+      "setting": "home",
+      "inventoryPreset": "home_dumbbells_bench",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "horizontal_pull"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 3
+    },
+    {
+      "id": "p2_home_pullup_bar_vertical_pull",
+      "priority": "P2",
+      "title": "Home pull-up bar: vertical pull",
+      "setting": "home",
+      "inventoryPreset": "home_pullup_bar",
+      "experience": "intermediate",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "vertical_pull"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 2
+    },
+    {
+      "id": "p2_gym_returning_no_floor_core",
+      "priority": "P2",
+      "title": "Gym, returning, no floor work: core",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "returning",
+      "restrictions": [
+        "no_floor_work"
+      ],
+      "intent": {
+        "patterns": [
+          "core_anti_extension",
+          "core_flexion",
+          "core_rotation",
+          "core_anti_rotation",
+          "core_lateral"
+        ]
+      },
+      "role": "accessory",
+      "minAlternatives": 3
+    },
+    {
+      "id": "p2_gym_beginner_conditioning_nojump",
+      "priority": "P2",
+      "title": "Gym, beginner, no jumping: conditioning",
+      "setting": "gym",
+      "inventoryPreset": "full_commercial_gym",
+      "experience": "beginner",
+      "restrictions": [
+        "no_jumping"
+      ],
+      "intent": {
+        "patterns": [
+          "conditioning"
+        ]
+      },
+      "role": "conditioning",
+      "minAlternatives": 3
+    }
+  ]
+}

@@ -1,0 +1,910 @@
+{
+  "source": {
+    "name": "Free Exercise DB",
+    "repo": "yuhonas/free-exercise-db",
+    "path": "dist/exercises.json",
+    "revision": "55d96380dc984af875228fb4ba576855584e67d9",
+    "sha256": "9e6e0362d6ada0ed6d9c130c56a17b938f3af96ecbbf54c67b734cb085bdde63",
+    "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/55d96380dc984af875228fb4ba576855584e67d9/dist/exercises.json",
+    "license": "Unlicense (text only)",
+    "imagesImported": false,
+    "note": "Only the public-domain JSON text is imported. Source images have unclear rights and are never imported or referenced."
+  },
+  "counts": {
+    "total": 887,
+    "withWarnings": 173,
+    "mobility": 123,
+    "outOfScope": 31,
+    "familyFromNameFallback": 192,
+    "bySourceCategory": {
+      "strength": 584,
+      "stretching": 123,
+      "plyometrics": 61,
+      "powerlifting": 38,
+      "olympic weightlifting": 35,
+      "cardio": 25,
+      "strongman": 21
+    },
+    "byPrimaryPattern": {
+      "mobility": 123,
+      "horizontal_push": 84,
+      "hinge": 82,
+      "conditioning": 78,
+      "elbow_flexion": 70,
+      "squat": 58,
+      "elbow_extension": 54,
+      "vertical_push": 50,
+      "core_flexion": 44,
+      "horizontal_pull": 33,
+      "vertical_pull": 31,
+      "shoulder_raise": 29,
+      "scapular": 19,
+      "hip_extension": 17,
+      "lunge": 17,
+      "rear_delt": 16,
+      "calf_raise": 15,
+      "core_rotation": 15,
+      "core_lateral": 10,
+      "knee_flexion": 10,
+      "core_anti_extension": 8,
+      "shoulder_rotation": 6,
+      "carry": 5,
+      "step_up": 4,
+      "hip_adduction": 3,
+      "core_anti_rotation": 2,
+      "hip_abduction": 2,
+      "knee_extension": 2
+    },
+    "byPattern": {
+      "mobility": 123,
+      "horizontal_push": 93,
+      "conditioning": 92,
+      "hinge": 82,
+      "elbow_flexion": 70,
+      "elbow_extension": 62,
+      "squat": 58,
+      "vertical_push": 56,
+      "core_flexion": 44,
+      "horizontal_pull": 33,
+      "vertical_pull": 31,
+      "shoulder_raise": 29,
+      "scapular": 19,
+      "hip_extension": 17,
+      "lunge": 17,
+      "rear_delt": 16,
+      "calf_raise": 15,
+      "core_rotation": 15,
+      "core_lateral": 10,
+      "knee_flexion": 10,
+      "core_anti_extension": 8,
+      "shoulder_rotation": 6,
+      "carry": 5,
+      "step_up": 4,
+      "hip_adduction": 3,
+      "core_anti_rotation": 2,
+      "hip_abduction": 2,
+      "knee_extension": 2
+    },
+    "byEquipmentFamily": {
+      "bodyweight": 295,
+      "barbell": 175,
+      "dumbbell": 124,
+      "cable": 83,
+      "kettlebell": 56,
+      "other_implement": 52,
+      "machine": 31,
+      "smith": 21,
+      "long_band": 20,
+      "cardio_machine": 10,
+      "ez_bar": 10,
+      "suspension": 7,
+      "trap_bar": 2,
+      "mini_band": 1
+    },
+    "bySetting": {
+      "gym+home": 479,
+      "gym_only": 408
+    },
+    "byRole": {
+      "secondary": 499,
+      "primary": 327,
+      "accessory": 326,
+      "warmup": 138,
+      "conditioning": 111,
+      "anchor": 77
+    },
+    "byLevel": {
+      "beginner": 530,
+      "intermediate": 299,
+      "advanced": 58
+    },
+    "byLoadType": {
+      "external_kg": 428,
+      "bodyweight": 169,
+      "none": 155,
+      "machine_kg": 114,
+      "band_level": 20,
+      "assisted_kg": 1
+    },
+    "byDemandTag": {
+      "breath_hold_risk": 169,
+      "heavy_bracing": 169,
+      "floor_transition": 164,
+      "lying_supine": 155,
+      "spinal_axial_loading": 120,
+      "grip_intensive": 112,
+      "overhead_loading": 87,
+      "wrist_extension_load": 83,
+      "deep_hip_flexion": 81,
+      "deep_knee_flexion": 75,
+      "noisy": 70,
+      "balance_demanding": 61,
+      "high_impact": 61,
+      "jumping": 53,
+      "needs_space": 45,
+      "lying_prone": 37,
+      "kneeling": 32,
+      "head_below_heart": 20
+    },
+    "similarityGroups": 462,
+    "families": 298
+  },
+  "warningCounts": {
+    "technical_olympic_lift": 35,
+    "pattern_from_muscle_fallback": 34,
+    "out_of_scope_activity_recommend_reject": 31,
+    "cues_padded_with_generic": 25,
+    "strongman_event": 21,
+    "foam_roller_not_in_vocabulary": 11,
+    "decline_bench_approximated_as_adjustable_bench": 10,
+    "neck_training_out_of_scope": 5,
+    "cones_hurdles_not_in_vocabulary": 4,
+    "band_resisted_barbell_lift": 2,
+    "biceps_curl_machine_not_in_vocabulary": 2,
+    "chains_not_in_vocabulary": 2,
+    "climbing_rope_not_in_vocabulary": 2,
+    "dip_belt_not_in_vocabulary": 2,
+    "no_instructions": 2,
+    "squat_machine_approximated_as_hack_squat": 2,
+    "axle_bar_approximated_as_barbell": 1,
+    "band_anchor_points_approximated": 1,
+    "battle_ropes_not_in_vocabulary": 1,
+    "bosu_not_in_vocabulary": 1,
+    "decline_chest_press_machine_approximated": 1,
+    "dip_machine_approximated_as_assisted_dip_pullup_machine": 1,
+    "fan_bike_approximated_as_stationary_bike": 1,
+    "ghd_not_in_vocabulary_approximated_as_back_extension_bench": 1,
+    "gymnastic_rings_approximated_as_suspension_trainer": 1,
+    "high_row_machine_approximated_as_seated_row_machine": 1,
+    "leverage_deadlift_approximated_as_trap_bar": 1,
+    "leverage_shrug_approximated": 1,
+    "reverse_hyper_machine_not_in_vocabulary": 1,
+    "standing_leg_curl_machine_not_in_vocabulary": 1,
+    "triceps_machine_not_in_vocabulary": 1,
+    "wrist_roller_not_in_vocabulary": 1
+  },
+  "unmappedValues": {
+    "equipment:foam roll": 11,
+    "muscle:neck": 9,
+    "equipment_keyword:cones_hurdles": 4,
+    "equipment_keyword:chains": 2,
+    "equipment_keyword:dip_belt": 2,
+    "equipment_keyword:axle_bar": 1,
+    "equipment_keyword:battle_ropes": 1,
+    "equipment_keyword:bosu": 1,
+    "equipment_keyword:gymnastic_rings": 1,
+    "equipment_keyword:wrist_roller": 1
+  },
+  "mobilityIds": [
+    "fedb_90_90_hamstring",
+    "fedb_adductor",
+    "fedb_adductor_groin",
+    "fedb_all_fours_quad_stretch",
+    "fedb_ankle_circles",
+    "fedb_ankle_on_the_knee",
+    "fedb_anterior_tibialis_smr",
+    "fedb_arm_circles",
+    "fedb_behind_head_chest_stretch",
+    "fedb_brachialis_smr",
+    "fedb_calf_stretch_elbows_against_wall",
+    "fedb_calf_stretch_hands_against_wall",
+    "fedb_calves_smr",
+    "fedb_cat_stretch",
+    "fedb_chair_leg_extended_stretch",
+    "fedb_chair_lower_back_stretch",
+    "fedb_chair_upper_body_stretch",
+    "fedb_chest_and_front_of_shoulder_stretch",
+    "fedb_chest_stretch_on_stability_ball",
+    "fedb_childs_pose",
+    "fedb_chin_to_chest_stretch",
+    "fedb_crossover_reverse_lunge",
+    "fedb_dancers_stretch",
+    "fedb_dynamic_back_stretch",
+    "fedb_dynamic_chest_stretch",
+    "fedb_elbow_circles",
+    "fedb_elbows_back",
+    "fedb_foot_smr",
+    "fedb_frog_hops",
+    "fedb_front_leg_raises",
+    "fedb_groin_and_back_stretch",
+    "fedb_groiners",
+    "fedb_hamstring_smr",
+    "fedb_hamstring_stretch",
+    "fedb_hip_circles_prone",
+    "fedb_hug_a_ball",
+    "fedb_hug_knees_to_chest",
+    "fedb_iliotibial_tract_smr",
+    "fedb_inchworm",
+    "fedb_intermediate_groin_stretch",
+    "fedb_intermediate_hip_flexor_and_quad_stretch",
+    "fedb_iron_crosses_stretch",
+    "fedb_it_band_and_glute_stretch",
+    "fedb_knee_across_the_body",
+    "fedb_knee_circles",
+    "fedb_kneeling_forearm_stretch",
+    "fedb_kneeling_hip_flexor",
+    "fedb_latissimus_dorsi_smr",
+    "fedb_leg_up_hamstring_stretch",
+    "fedb_looking_at_ceiling",
+    "fedb_lower_back_curl",
+    "fedb_lower_back_smr",
+    "fedb_lying_bent_leg_groin",
+    "fedb_lying_crossover",
+    "fedb_lying_glute",
+    "fedb_lying_hamstring",
+    "fedb_lying_prone_quadriceps",
+    "fedb_middle_back_stretch",
+    "fedb_neck_smr",
+    "fedb_on_your_back_quad_stretch",
+    "fedb_on_your_side_quad_stretch",
+    "fedb_one_arm_against_wall",
+    "fedb_one_half_locust",
+    "fedb_one_handed_hang",
+    "fedb_one_knee_to_chest",
+    "fedb_overhead_lat",
+    "fedb_overhead_stretch",
+    "fedb_overhead_triceps",
+    "fedb_pelvic_tilt_into_bridge",
+    "fedb_peroneals_smr",
+    "fedb_peroneals_stretch",
+    "fedb_piriformis_smr",
+    "fedb_posterior_tibialis_stretch",
+    "fedb_pyramid",
+    "fedb_quad_stretch",
+    "fedb_quadriceps_smr",
+    "fedb_rear_leg_raises",
+    "fedb_rhomboids_smr",
+    "fedb_round_the_world_shoulder_stretch",
+    "fedb_runners_stretch",
+    "fedb_scissor_kick",
+    "fedb_seated_biceps",
+    "fedb_seated_calf_stretch",
+    "fedb_seated_floor_hamstring_stretch",
+    "fedb_seated_front_deltoid",
+    "fedb_seated_glute",
+    "fedb_seated_hamstring",
+    "fedb_seated_hamstring_and_calf_stretch",
+    "fedb_seated_overhead_stretch",
+    "fedb_shoulder_circles",
+    "fedb_shoulder_raise",
+    "fedb_shoulder_stretch",
+    "fedb_side_leg_raises",
+    "fedb_side_lying_floor_stretch",
+    "fedb_side_lying_groin_stretch",
+    "fedb_side_neck_stretch",
+    "fedb_side_wrist_pull",
+    "fedb_sit_squats",
+    "fedb_spinal_stretch",
+    "fedb_split_squats",
+    "fedb_standing_biceps_stretch",
+    "fedb_standing_elevated_quad_stretch",
+    "fedb_standing_gastrocnemius_calf_stretch",
+    "fedb_standing_hamstring_and_calf_stretch",
+    "fedb_standing_hip_circles",
+    "fedb_standing_hip_flexors",
+    "fedb_standing_lateral_stretch",
+    "fedb_standing_pelvic_tilt",
+    "fedb_standing_soleus_and_achilles_stretch",
+    "fedb_standing_toe_touches",
+    "fedb_stomach_vacuum",
+    "fedb_superman",
+    "fedb_the_straddle",
+    "fedb_toe_touchers",
+    "fedb_torso_rotation",
+    "fedb_tricep_side_stretch",
+    "fedb_triceps_stretch",
+    "fedb_upper_back_leg_grab",
+    "fedb_upper_back_stretch",
+    "fedb_upward_stretch",
+    "fedb_windmills",
+    "fedb_worlds_greatest_stretch",
+    "fedb_wrist_circles"
+  ],
+  "outOfScopeIds": [
+    "fedb_aqua_jogging",
+    "fedb_atlas_stone_trainer",
+    "fedb_atlas_stones",
+    "fedb_backward_drag",
+    "fedb_balance_board",
+    "fedb_bear_crawl_sled_drags",
+    "fedb_bicycling",
+    "fedb_car_deadlift",
+    "fedb_circus_bell",
+    "fedb_conans_wheel",
+    "fedb_crucifix",
+    "fedb_forward_drag_with_press",
+    "fedb_heavy_bag_thrust",
+    "fedb_keg_load",
+    "fedb_kickboard_swimming",
+    "fedb_log_lift",
+    "fedb_lying_face_down_plate_neck_resistance",
+    "fedb_lying_face_up_plate_neck_resistance",
+    "fedb_power_stairs",
+    "fedb_rickshaw_carry",
+    "fedb_rickshaw_deadlift",
+    "fedb_rowing_on_water",
+    "fedb_sandbag_load",
+    "fedb_seated_head_harness_neck_resistance",
+    "fedb_skating",
+    "fedb_swimming_backstroke",
+    "fedb_swimming_breaststroke",
+    "fedb_swimming_butterfly",
+    "fedb_swimming_freestyle",
+    "fedb_tire_flip",
+    "fedb_yoke_walk"
+  ],
+  "warnings": {
+    "fedb_adductor": [
+      "foam_roller_not_in_vocabulary"
+    ],
+    "fedb_aqua_jogging": [
+      "out_of_scope_activity_recommend_reject"
+    ],
+    "fedb_around_the_worlds": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_atlas_stone_trainer": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_atlas_stones": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_axle_deadlift": [
+      "axle_bar_approximated_as_barbell",
+      "strongman_event"
+    ],
+    "fedb_backward_drag": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_balance_board": [
+      "out_of_scope_activity_recommend_reject",
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_band_assisted_pull_up": [
+      "band_resisted_barbell_lift"
+    ],
+    "fedb_band_good_morning": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_battling_ropes": [
+      "battle_ropes_not_in_vocabulary"
+    ],
+    "fedb_bear_crawl_sled_drags": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_bench_press_with_bands": [
+      "band_resisted_barbell_lift"
+    ],
+    "fedb_bent_knee_hip_raise": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_bicycling": [
+      "out_of_scope_activity_recommend_reject",
+      "cues_padded_with_generic"
+    ],
+    "fedb_body_up": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_bosu_ball_cable_crunch_with_side_bends": [
+      "bosu_not_in_vocabulary"
+    ],
+    "fedb_brachialis_smr": [
+      "foam_roller_not_in_vocabulary"
+    ],
+    "fedb_butt_ups": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_cable_incline_pushdown": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_calves_smr": [
+      "foam_roller_not_in_vocabulary"
+    ],
+    "fedb_car_deadlift": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_car_drivers": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_carioca_quick_step": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_chain_handle_extension": [
+      "chains_not_in_vocabulary"
+    ],
+    "fedb_chain_press": [
+      "chains_not_in_vocabulary"
+    ],
+    "fedb_chair_squat": [
+      "squat_machine_approximated_as_hack_squat"
+    ],
+    "fedb_circus_bell": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_clean": [
+      "technical_olympic_lift"
+    ],
+    "fedb_clean_and_jerk": [
+      "technical_olympic_lift"
+    ],
+    "fedb_clean_deadlift": [
+      "technical_olympic_lift"
+    ],
+    "fedb_clean_from_blocks": [
+      "technical_olympic_lift"
+    ],
+    "fedb_clean_pull": [
+      "technical_olympic_lift"
+    ],
+    "fedb_clean_shrug": [
+      "technical_olympic_lift",
+      "cues_padded_with_generic"
+    ],
+    "fedb_conans_wheel": [
+      "out_of_scope_activity_recommend_reject",
+      "pattern_from_muscle_fallback",
+      "strongman_event"
+    ],
+    "fedb_crucifix": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_decline_barbell_bench_press": [
+      "decline_bench_approximated_as_adjustable_bench"
+    ],
+    "fedb_decline_close_grip_bench_to_skull_crusher": [
+      "decline_bench_approximated_as_adjustable_bench"
+    ],
+    "fedb_decline_dumbbell_bench_press": [
+      "decline_bench_approximated_as_adjustable_bench"
+    ],
+    "fedb_decline_dumbbell_flyes": [
+      "decline_bench_approximated_as_adjustable_bench"
+    ],
+    "fedb_decline_dumbbell_triceps_extension": [
+      "decline_bench_approximated_as_adjustable_bench"
+    ],
+    "fedb_decline_ez_bar_triceps_extension": [
+      "decline_bench_approximated_as_adjustable_bench"
+    ],
+    "fedb_decline_smith_press": [
+      "decline_bench_approximated_as_adjustable_bench"
+    ],
+    "fedb_dip_machine": [
+      "dip_machine_approximated_as_assisted_dip_pullup_machine"
+    ],
+    "fedb_downward_facing_balance": [
+      "pattern_from_muscle_fallback",
+      "cues_padded_with_generic"
+    ],
+    "fedb_drag_curl": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_dumbbell_lying_pronation": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_dumbbell_lying_supination": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_dumbbell_raise": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_dumbbell_scaption": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_dynamic_back_stretch": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_face_pull": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_fan_bike": [
+      "fan_bike_approximated_as_stationary_bike"
+    ],
+    "fedb_farmers_walk": [
+      "strongman_event"
+    ],
+    "fedb_flutter_kicks": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_forward_drag_with_press": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_frankenstein_squat": [
+      "technical_olympic_lift"
+    ],
+    "fedb_front_cone_hops_or_hurdle_hops": [
+      "cones_hurdles_not_in_vocabulary"
+    ],
+    "fedb_glute_ham_raise": [
+      "ghd_not_in_vocabulary_approximated_as_back_extension_bench"
+    ],
+    "fedb_hamstring_smr": [
+      "foam_roller_not_in_vocabulary"
+    ],
+    "fedb_hang_clean": [
+      "technical_olympic_lift"
+    ],
+    "fedb_hang_clean_below_the_knees": [
+      "technical_olympic_lift"
+    ],
+    "fedb_hang_snatch": [
+      "technical_olympic_lift"
+    ],
+    "fedb_hang_snatch_below_knees": [
+      "technical_olympic_lift"
+    ],
+    "fedb_heaving_snatch_balance": [
+      "technical_olympic_lift"
+    ],
+    "fedb_heavy_bag_thrust": [
+      "out_of_scope_activity_recommend_reject"
+    ],
+    "fedb_hip_lift_with_band": [
+      "band_anchor_points_approximated"
+    ],
+    "fedb_hurdle_hops": [
+      "cones_hurdles_not_in_vocabulary"
+    ],
+    "fedb_iliotibial_tract_smr": [
+      "foam_roller_not_in_vocabulary"
+    ],
+    "fedb_incline_bench_pull": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_incline_dumbbell_bench_with_palms_facing_in": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_iron_cross": [
+      "no_instructions"
+    ],
+    "fedb_isometric_neck_exercise_front_and_back": [
+      "pattern_from_muscle_fallback",
+      "neck_training_out_of_scope"
+    ],
+    "fedb_isometric_neck_exercise_sides": [
+      "pattern_from_muscle_fallback",
+      "neck_training_out_of_scope"
+    ],
+    "fedb_isometric_wipers": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_jerk_balance": [
+      "technical_olympic_lift"
+    ],
+    "fedb_jerk_dip_squat": [
+      "technical_olympic_lift"
+    ],
+    "fedb_keg_load": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_kettlebell_halo": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_kettlebell_pirate_ships": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_kickboard_swimming": [
+      "out_of_scope_activity_recommend_reject"
+    ],
+    "fedb_knee_circles": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_kneeling_jump_squat": [
+      "technical_olympic_lift"
+    ],
+    "fedb_landmine_linear_jammer": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_lateral_cone_hops": [
+      "cones_hurdles_not_in_vocabulary"
+    ],
+    "fedb_latissimus_dorsi_smr": [
+      "foam_roller_not_in_vocabulary"
+    ],
+    "fedb_leg_lift": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_leverage_deadlift": [
+      "leverage_deadlift_approximated_as_trap_bar"
+    ],
+    "fedb_leverage_decline_chest_press": [
+      "decline_chest_press_machine_approximated"
+    ],
+    "fedb_leverage_high_row": [
+      "high_row_machine_approximated_as_seated_row_machine"
+    ],
+    "fedb_leverage_shrug": [
+      "leverage_shrug_approximated"
+    ],
+    "fedb_log_lift": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_london_bridges": [
+      "climbing_rope_not_in_vocabulary",
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_looking_at_ceiling": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_lower_back_curl": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_lower_back_smr": [
+      "foam_roller_not_in_vocabulary"
+    ],
+    "fedb_lying_face_down_plate_neck_resistance": [
+      "out_of_scope_activity_recommend_reject",
+      "pattern_from_muscle_fallback",
+      "neck_training_out_of_scope"
+    ],
+    "fedb_lying_face_up_plate_neck_resistance": [
+      "out_of_scope_activity_recommend_reject",
+      "pattern_from_muscle_fallback",
+      "neck_training_out_of_scope"
+    ],
+    "fedb_lying_machine_squat": [
+      "squat_machine_approximated_as_hack_squat"
+    ],
+    "fedb_machine_bicep_curl": [
+      "biceps_curl_machine_not_in_vocabulary"
+    ],
+    "fedb_machine_preacher_curls": [
+      "biceps_curl_machine_not_in_vocabulary"
+    ],
+    "fedb_machine_triceps_extension": [
+      "triceps_machine_not_in_vocabulary"
+    ],
+    "fedb_muscle_snatch": [
+      "technical_olympic_lift"
+    ],
+    "fedb_neck_smr": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_olympic_squat": [
+      "technical_olympic_lift"
+    ],
+    "fedb_one_arm_against_wall": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_one_arm_medicine_ball_slam": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_overhead_squat": [
+      "technical_olympic_lift"
+    ],
+    "fedb_pelvic_tilt_into_bridge": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_peroneals_smr": [
+      "foam_roller_not_in_vocabulary"
+    ],
+    "fedb_piriformis_smr": [
+      "foam_roller_not_in_vocabulary"
+    ],
+    "fedb_power_clean_from_blocks": [
+      "technical_olympic_lift"
+    ],
+    "fedb_power_jerk": [
+      "technical_olympic_lift"
+    ],
+    "fedb_power_partials": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_power_snatch": [
+      "technical_olympic_lift"
+    ],
+    "fedb_power_snatch_from_blocks": [
+      "technical_olympic_lift"
+    ],
+    "fedb_power_stairs": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_prone_manual_hamstring": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_push_press": [
+      "technical_olympic_lift"
+    ],
+    "fedb_push_press_behind_the_neck": [
+      "technical_olympic_lift"
+    ],
+    "fedb_quadriceps_smr": [
+      "foam_roller_not_in_vocabulary"
+    ],
+    "fedb_rack_delivery": [
+      "technical_olympic_lift"
+    ],
+    "fedb_reverse_hyperextension": [
+      "reverse_hyper_machine_not_in_vocabulary"
+    ],
+    "fedb_rhomboids_smr": [
+      "foam_roller_not_in_vocabulary"
+    ],
+    "fedb_rickshaw_carry": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_rickshaw_deadlift": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_ring_dips": [
+      "gymnastic_rings_approximated_as_suspension_trainer",
+      "cues_padded_with_generic"
+    ],
+    "fedb_romanian_deadlift_from_deficit": [
+      "technical_olympic_lift"
+    ],
+    "fedb_rope_climb": [
+      "climbing_rope_not_in_vocabulary"
+    ],
+    "fedb_rowing_on_water": [
+      "out_of_scope_activity_recommend_reject"
+    ],
+    "fedb_sandbag_load": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_seated_head_harness_neck_resistance": [
+      "out_of_scope_activity_recommend_reject",
+      "pattern_from_muscle_fallback",
+      "neck_training_out_of_scope"
+    ],
+    "fedb_shoulder_raise": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_shoulder_stretch": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_side_jackknife": [
+      "no_instructions"
+    ],
+    "fedb_side_neck_stretch": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_single_arm_linear_jammer": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_single_cone_sprint_drill": [
+      "cones_hurdles_not_in_vocabulary"
+    ],
+    "fedb_single_dumbbell_raise": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_skating": [
+      "out_of_scope_activity_recommend_reject"
+    ],
+    "fedb_sled_drag_harness": [
+      "strongman_event"
+    ],
+    "fedb_sled_push": [
+      "strongman_event"
+    ],
+    "fedb_smith_machine_decline_press": [
+      "decline_bench_approximated_as_adjustable_bench"
+    ],
+    "fedb_smith_machine_hip_raise": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_snatch": [
+      "technical_olympic_lift"
+    ],
+    "fedb_snatch_balance": [
+      "technical_olympic_lift"
+    ],
+    "fedb_snatch_deadlift": [
+      "technical_olympic_lift"
+    ],
+    "fedb_snatch_from_blocks": [
+      "technical_olympic_lift"
+    ],
+    "fedb_snatch_shrug": [
+      "technical_olympic_lift"
+    ],
+    "fedb_split_clean": [
+      "technical_olympic_lift"
+    ],
+    "fedb_split_jerk": [
+      "technical_olympic_lift"
+    ],
+    "fedb_split_snatch": [
+      "technical_olympic_lift"
+    ],
+    "fedb_standing_biceps_stretch": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_standing_elevated_quad_stretch": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_standing_leg_curl": [
+      "standing_leg_curl_machine_not_in_vocabulary"
+    ],
+    "fedb_standing_soleus_and_achilles_stretch": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_straight_raises_on_incline_bench": [
+      "pattern_from_muscle_fallback"
+    ],
+    "fedb_swimming_backstroke": [
+      "out_of_scope_activity_recommend_reject"
+    ],
+    "fedb_swimming_breaststroke": [
+      "out_of_scope_activity_recommend_reject"
+    ],
+    "fedb_swimming_butterfly": [
+      "out_of_scope_activity_recommend_reject"
+    ],
+    "fedb_swimming_freestyle": [
+      "out_of_scope_activity_recommend_reject"
+    ],
+    "fedb_tire_flip": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ],
+    "fedb_tricep_side_stretch": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_triceps_stretch": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_upper_back_stretch": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_upward_stretch": [
+      "cues_padded_with_generic"
+    ],
+    "fedb_weighted_pull_ups": [
+      "dip_belt_not_in_vocabulary"
+    ],
+    "fedb_weighted_squat": [
+      "dip_belt_not_in_vocabulary"
+    ],
+    "fedb_wide_grip_decline_barbell_bench_press": [
+      "decline_bench_approximated_as_adjustable_bench"
+    ],
+    "fedb_wide_grip_decline_barbell_pullover": [
+      "decline_bench_approximated_as_adjustable_bench"
+    ],
+    "fedb_wide_stance_stiff_legs": [
+      "technical_olympic_lift"
+    ],
+    "fedb_wrist_roller": [
+      "wrist_roller_not_in_vocabulary"
+    ],
+    "fedb_yoke_walk": [
+      "out_of_scope_activity_recommend_reject",
+      "strongman_event"
+    ]
+  }
+}

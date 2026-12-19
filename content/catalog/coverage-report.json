@@ -1,0 +1,2510 @@
+{
+  "records": {
+    "total": 1009,
+    "byStatus": {
+      "imported": 887,
+      "draft": 122
+    },
+    "prescribable": 0
+  },
+  "scenarioSummary": {
+    "P0": {
+      "total": 22,
+      "passing": 0,
+      "needsReview": 22,
+      "needsContent": 0
+    },
+    "P1": {
+      "total": 24,
+      "passing": 0,
+      "needsReview": 17,
+      "needsContent": 7
+    },
+    "P2": {
+      "total": 7,
+      "passing": 0,
+      "needsReview": 6,
+      "needsContent": 1
+    }
+  },
+  "scenarios": [
+    {
+      "id": "p0_gym_experienced_strain_squat",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Squat pattern (machine/goblet/split options)",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 15,
+        "draft": 3,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 18,
+      "distinctSimilarityGroups": 13,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bodyweight_squat",
+        "fedb_dumbbell_squat",
+        "fedb_dumbbell_squat_to_a_bench",
+        "fedb_freehand_jump_squat",
+        "fedb_front_squats_with_two_kettlebells",
+        "fedb_goblet_squat",
+        "fedb_kettlebell_pistol_squat",
+        "fedb_kettlebell_thruster"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_hinge",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Hip hinge without heavy bracing",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 21,
+        "draft": 2,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 23,
+      "distinctSimilarityGroups": 12,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_alternating_hang_clean",
+        "fedb_bottoms_up_clean_from_the_hang_position",
+        "fedb_cable_deadlifts",
+        "fedb_double_kettlebell_alternating_hang_clean",
+        "fedb_double_kettlebell_snatch",
+        "fedb_dumbbell_clean",
+        "fedb_kettlebell_dead_clean",
+        "fedb_kettlebell_hang_clean"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_lunge",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Single-leg knee-dominant",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 9,
+        "draft": 8,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 17,
+      "distinctSimilarityGroups": 9,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_barbell_step_ups",
+        "fedb_bodyweight_walking_lunge",
+        "fedb_dumbbell_lunges",
+        "fedb_dumbbell_rear_lunge",
+        "fedb_dumbbell_step_ups",
+        "fedb_kettlebell_turkish_get_up_lunge_style",
+        "fedb_lunge_pass_through",
+        "fedb_split_squat_with_dumbbells"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_glutes",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Glute hip extension",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 9,
+        "draft": 4,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 13,
+      "distinctSimilarityGroups": 11,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_butt_lift_bridge",
+        "fedb_downward_facing_balance",
+        "fedb_flutter_kicks",
+        "fedb_glute_kickback",
+        "fedb_leg_lift",
+        "fedb_one_legged_cable_kickback",
+        "fedb_physioball_hip_bridge",
+        "fedb_pull_through"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_knee_flexion",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Hamstring curl",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 8,
+        "draft": 2,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 10,
+      "distinctSimilarityGroups": 7,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_ball_leg_curl",
+        "fedb_floor_glute_ham_raise",
+        "fedb_lying_leg_curls",
+        "fedb_natural_glute_ham_raise",
+        "fedb_platform_hamstring_slides",
+        "fedb_prone_manual_hamstring",
+        "fedb_seated_leg_curl",
+        "fedb_standing_leg_curl"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_knee_extension",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Quad isolation",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 2,
+        "draft": 1,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 3,
+      "distinctSimilarityGroups": 2,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_leg_extensions",
+        "fedb_single_leg_leg_extension",
+        "leg_extension"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_calves",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Calf raise",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 13,
+        "draft": 3,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 16,
+      "distinctSimilarityGroups": 7,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_balance_board",
+        "fedb_barbell_seated_calf_raise",
+        "fedb_calf_press",
+        "fedb_calf_raise_on_a_dumbbell",
+        "fedb_donkey_calf_raises",
+        "fedb_dumbbell_seated_one_leg_calf_raise",
+        "fedb_rocking_standing_calf_raise",
+        "fedb_seated_calf_raise"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_horizontal_push",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Chest press",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 41,
+        "draft": 7,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 48,
+      "distinctSimilarityGroups": 24,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_alternating_floor_press",
+        "fedb_around_the_worlds",
+        "fedb_cable_chest_press",
+        "fedb_clock_push_up",
+        "fedb_decline_dumbbell_bench_press",
+        "fedb_decline_dumbbell_flyes",
+        "fedb_decline_push_up",
+        "fedb_decline_smith_press"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_vertical_push",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Overhead press",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 40,
+        "draft": 4,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 44,
+      "distinctSimilarityGroups": 19,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_alternating_cable_shoulder_press",
+        "fedb_alternating_kettlebell_press",
+        "fedb_anti_gravity_press",
+        "fedb_arnold_dumbbell_press",
+        "fedb_bent_press",
+        "fedb_bradford_rocky_presses",
+        "fedb_cable_shoulder_press",
+        "fedb_double_kettlebell_jerk"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_horizontal_pull",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Row",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 18,
+        "draft": 4,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 22,
+      "distinctSimilarityGroups": 13,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_alternating_renegade_row",
+        "fedb_bent_over_two_dumbbell_row",
+        "fedb_bent_over_two_dumbbell_row_with_palms_in",
+        "fedb_bodyweight_mid_row",
+        "fedb_cable_rope_rear_delt_rows",
+        "fedb_dumbbell_incline_row",
+        "fedb_elevated_cable_rows",
+        "fedb_leverage_high_row"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_vertical_pull",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Pulldown / pull-up",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 20,
+        "draft": 4,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 24,
+      "distinctSimilarityGroups": 8,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bent_arm_barbell_pullover",
+        "fedb_chin_up",
+        "fedb_close_grip_front_lat_pulldown",
+        "fedb_full_range_of_motion_lat_pulldown",
+        "fedb_gironda_sternum_chins",
+        "fedb_kipping_muscle_up",
+        "fedb_london_bridges",
+        "fedb_muscle_up"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_chest_accessory",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Chest fly / accessory press",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 10,
+        "draft": 4,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 14,
+      "distinctSimilarityGroups": 6,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bodyweight_flyes",
+        "fedb_butterfly",
+        "fedb_cable_crossover",
+        "fedb_cable_iron_cross",
+        "fedb_dumbbell_flyes",
+        "fedb_flat_bench_cable_flyes",
+        "fedb_incline_cable_flye",
+        "fedb_low_cable_crossover"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_side_delts",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Lateral raise",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 14,
+        "draft": 3,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 17,
+      "distinctSimilarityGroups": 10,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_alternating_deltoid_raise",
+        "fedb_cable_seated_lateral_raise",
+        "fedb_car_drivers",
+        "fedb_dumbbell_one_arm_upright_row",
+        "fedb_dumbbell_scaption",
+        "fedb_lying_one_arm_lateral_raise",
+        "fedb_one_arm_incline_lateral_raise",
+        "fedb_one_arm_side_laterals"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_rear_delts",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Rear delt",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 13,
+        "draft": 3,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 16,
+      "distinctSimilarityGroups": 8,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bent_over_dumbbell_rear_delt_raise_with_head_on_bench",
+        "fedb_bent_over_low_pulley_side_lateral",
+        "fedb_cable_rear_delt_fly",
+        "fedb_dumbbell_lying_one_arm_rear_lateral_raise",
+        "fedb_dumbbell_lying_rear_lateral_raise",
+        "fedb_dumbbell_raise",
+        "fedb_face_pull",
+        "fedb_lying_rear_delt_raise"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_biceps",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Biceps curl",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 50,
+        "draft": 6,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 56,
+      "distinctSimilarityGroups": 18,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_alternate_hammer_curl",
+        "fedb_alternate_incline_dumbbell_curl",
+        "fedb_barbell_curl",
+        "fedb_barbell_curls_lying_against_an_incline",
+        "fedb_cable_hammer_curls_rope_attachment",
+        "fedb_cable_preacher_curl",
+        "fedb_close_grip_ez_bar_curl",
+        "fedb_close_grip_ez_bar_curl_with_band"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_triceps",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Triceps extension",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 50,
+        "draft": 4,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 54,
+      "distinctSimilarityGroups": 24,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bench_dips",
+        "fedb_body_tricep_press",
+        "fedb_body_up",
+        "fedb_cable_incline_triceps_extension",
+        "fedb_cable_lying_triceps_extension",
+        "fedb_cable_one_arm_tricep_extension",
+        "fedb_cable_rope_overhead_triceps_extension",
+        "fedb_close_grip_push_up_off_of_a_dumbbell"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_strain_core",
+      "priority": "P0",
+      "title": "Gym, experienced, avoid heavy straining: Core (any)",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 74,
+        "draft": 11,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 85,
+      "distinctSimilarityGroups": 56,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_3_4_sit_up",
+        "fedb_ab_crunch_machine",
+        "fedb_ab_roller",
+        "fedb_advanced_kettlebell_windmill",
+        "fedb_air_bike",
+        "fedb_alternate_heel_touchers",
+        "fedb_barbell_ab_rollout",
+        "fedb_barbell_ab_rollout_on_knees"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_anchor_squat",
+      "priority": "P0",
+      "title": "Gym, experienced, no restriction: Squat anchor",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 22,
+        "draft": 4,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 26,
+      "distinctSimilarityGroups": 13,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_barbell_full_squat",
+        "fedb_barbell_hack_squat",
+        "fedb_barbell_squat",
+        "fedb_barbell_squat_to_a_bench",
+        "fedb_box_squat",
+        "fedb_chair_squat",
+        "fedb_front_barbell_squat",
+        "fedb_front_barbell_squat_to_a_bench"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_anchor_hinge",
+      "priority": "P0",
+      "title": "Gym, experienced, no restriction: Hinge anchor",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 19,
+        "draft": 2,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 21,
+      "distinctSimilarityGroups": 11,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_barbell_deadlift",
+        "fedb_clean_and_press",
+        "fedb_deficit_deadlift",
+        "fedb_front_squat_clean_grip",
+        "fedb_good_morning",
+        "fedb_good_morning_off_pins",
+        "fedb_hanging_bar_good_morning",
+        "fedb_leverage_deadlift"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_anchor_horizontal_push",
+      "priority": "P0",
+      "title": "Gym, experienced, no restriction: Bench/press anchor",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 16,
+        "draft": 3,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 19,
+      "distinctSimilarityGroups": 12,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_barbell_bench_press_medium_grip",
+        "fedb_barbell_guillotine_bench_press",
+        "fedb_barbell_incline_bench_press_medium_grip",
+        "fedb_bench_press_powerlifting",
+        "fedb_close_grip_barbell_bench_press",
+        "fedb_decline_barbell_bench_press",
+        "fedb_decline_close_grip_bench_to_skull_crusher",
+        "fedb_decline_smith_press"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_anchor_vertical_push",
+      "priority": "P0",
+      "title": "Gym, experienced, no restriction: Overhead press anchor",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 11,
+        "draft": 3,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 14,
+      "distinctSimilarityGroups": 7,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_anti_gravity_press",
+        "fedb_barbell_shoulder_press",
+        "fedb_bradford_rocky_presses",
+        "fedb_clean_and_press",
+        "fedb_landmine_linear_jammer",
+        "fedb_seated_barbell_military_press",
+        "fedb_smith_machine_overhead_shoulder_press",
+        "fedb_squat_jerk"
+      ]
+    },
+    {
+      "id": "p0_gym_experienced_anchor_horizontal_pull",
+      "priority": "P0",
+      "title": "Gym, experienced, no restriction: Row anchor",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 8,
+        "draft": 2,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 10,
+      "distinctSimilarityGroups": 7,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bent_over_barbell_row",
+        "fedb_bent_over_two_arm_long_bar_row",
+        "fedb_inverted_row",
+        "fedb_reverse_grip_bent_over_rows",
+        "fedb_smith_machine_bent_over_row",
+        "fedb_straight_bar_bench_mid_rows",
+        "fedb_t_bar_row_with_handle",
+        "fedb_upright_barbell_row"
+      ]
+    },
+    {
+      "id": "p1_home_miniband_glute_bridge",
+      "priority": "P1",
+      "title": "Home, mini band only, glute focus: hip extension",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 2,
+        "draft": 2,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 4,
+      "distinctSimilarityGroups": 3,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_flutter_kicks",
+        "fedb_glute_kickback",
+        "mini_band_glute_bridge",
+        "single_leg_glute_bridge"
+      ]
+    },
+    {
+      "id": "p1_home_miniband_glute_med",
+      "priority": "P1",
+      "title": "Home, mini band only, glute focus: abduction",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 1,
+        "draft": 10,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 11,
+      "distinctSimilarityGroups": 7,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_monster_walk",
+        "mini_band_glute_bridge",
+        "mini_band_bridge_abduction_pulse",
+        "mini_band_clamshell",
+        "mini_band_side_lying_hip_abduction",
+        "mini_band_lateral_walk",
+        "mini_band_monster_walk",
+        "mini_band_squat"
+      ]
+    },
+    {
+      "id": "p1_home_miniband_squat",
+      "priority": "P1",
+      "title": "Home, mini band only, glute focus: banded squat",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 3,
+        "draft": 2,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 5,
+      "distinctSimilarityGroups": 4,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bodyweight_squat",
+        "fedb_freehand_jump_squat",
+        "fedb_frog_sit_ups",
+        "mini_band_squat",
+        "mini_band_sumo_squat"
+      ]
+    },
+    {
+      "id": "p1_home_miniband_single_leg",
+      "priority": "P1",
+      "title": "Home, mini band only, glute focus: lunge/step-up",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 1,
+        "draft": 2,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 3,
+      "distinctSimilarityGroups": 2,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bodyweight_walking_lunge",
+        "bodyweight_reverse_lunge",
+        "bodyweight_split_squat"
+      ]
+    },
+    {
+      "id": "p1_gym_glute_hip_extension",
+      "priority": "P1",
+      "title": "Gym + own mini band, glute focus: hip extension",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 6,
+        "draft": 5,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 11,
+      "distinctSimilarityGroups": 8,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_barbell_glute_bridge",
+        "fedb_barbell_hip_thrust",
+        "fedb_flutter_kicks",
+        "fedb_glute_kickback",
+        "fedb_physioball_hip_bridge",
+        "fedb_pull_through",
+        "back_extension",
+        "barbell_hip_thrust"
+      ]
+    },
+    {
+      "id": "p1_gym_glute_med",
+      "priority": "P1",
+      "title": "Gym + own mini band, glute focus: abduction",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 2,
+        "draft": 4,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 6,
+      "distinctSimilarityGroups": 5,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_monster_walk",
+        "fedb_thigh_abductor",
+        "machine_hip_abduction",
+        "cable_standing_hip_abduction",
+        "mini_band_lateral_walk",
+        "mini_band_monster_walk"
+      ]
+    },
+    {
+      "id": "p1_home_longband_noanchor_horizontal_push",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Press",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 7,
+        "draft": 2,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 9,
+      "distinctSimilarityGroups": 3,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_clock_push_up",
+        "fedb_isometric_wipers",
+        "fedb_push_up_wide",
+        "fedb_push_ups_with_feet_elevated",
+        "fedb_pushups",
+        "fedb_pushups_close_and_wide_hand_positions",
+        "fedb_single_arm_push_up",
+        "push_up"
+      ]
+    },
+    {
+      "id": "p1_home_longband_noanchor_vertical_push",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Overhead press",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 1,
+        "draft": 0,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 1,
+      "distinctSimilarityGroups": 1,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_content",
+      "sampleIds": [
+        "fedb_shoulder_press_with_bands"
+      ]
+    },
+    {
+      "id": "p1_home_longband_noanchor_horizontal_pull",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Row (no anchor)",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 0,
+        "draft": 1,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 1,
+      "distinctSimilarityGroups": 1,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_content",
+      "sampleIds": [
+        "long_band_bent_over_row"
+      ]
+    },
+    {
+      "id": "p1_home_longband_noanchor_vertical_pull",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Vertical pull (no anchor)",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 0,
+        "draft": 0,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 0,
+      "distinctSimilarityGroups": 0,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_content",
+      "sampleIds": []
+    },
+    {
+      "id": "p1_home_longband_noanchor_hinge",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Hinge",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 1,
+        "draft": 1,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 2,
+      "distinctSimilarityGroups": 2,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_band_good_morning",
+        "long_band_romanian_deadlift"
+      ]
+    },
+    {
+      "id": "p1_home_longband_noanchor_squat",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Squat",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 3,
+        "draft": 0,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 3,
+      "distinctSimilarityGroups": 3,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bodyweight_squat",
+        "fedb_freehand_jump_squat",
+        "fedb_squats_with_bands"
+      ]
+    },
+    {
+      "id": "p1_home_longband_noanchor_biceps",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Curl",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 0,
+        "draft": 0,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 0,
+      "distinctSimilarityGroups": 0,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_content",
+      "sampleIds": []
+    },
+    {
+      "id": "p1_home_longband_noanchor_triceps",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Triceps",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 5,
+        "draft": 0,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 5,
+      "distinctSimilarityGroups": 4,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_body_tricep_press",
+        "fedb_body_up",
+        "fedb_close_grip_push_up_off_of_a_dumbbell",
+        "fedb_push_ups_close_triceps_position",
+        "fedb_standing_towel_triceps_extension"
+      ]
+    },
+    {
+      "id": "p1_home_longband_noanchor_shoulders",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Lateral raise",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 0,
+        "draft": 0,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 0,
+      "distinctSimilarityGroups": 0,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_content",
+      "sampleIds": []
+    },
+    {
+      "id": "p1_home_longband_noanchor_rear_delts",
+      "priority": "P1",
+      "title": "Home, long band without anchor: Rear delt / pull-apart",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 1,
+        "draft": 1,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 2,
+      "distinctSimilarityGroups": 2,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_band_pull_apart",
+        "band_pull_apart"
+      ]
+    },
+    {
+      "id": "p1_home_beginner_nojump_squat",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Squat",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 1,
+        "draft": 0,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 1,
+      "distinctSimilarityGroups": 1,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_content",
+      "sampleIds": [
+        "fedb_bodyweight_squat"
+      ]
+    },
+    {
+      "id": "p1_home_beginner_nojump_hip_extension",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Glute bridge",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 5,
+        "draft": 1,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 6,
+      "distinctSimilarityGroups": 5,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_butt_lift_bridge",
+        "fedb_flutter_kicks",
+        "fedb_glute_kickback",
+        "fedb_leg_lift",
+        "fedb_single_leg_glute_bridge",
+        "single_leg_glute_bridge"
+      ]
+    },
+    {
+      "id": "p1_home_beginner_nojump_push",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Push-up progression",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 5,
+        "draft": 1,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 6,
+      "distinctSimilarityGroups": 3,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_isometric_wipers",
+        "fedb_push_up_wide",
+        "fedb_push_ups_with_feet_elevated",
+        "fedb_pushups",
+        "fedb_pushups_close_and_wide_hand_positions",
+        "push_up"
+      ]
+    },
+    {
+      "id": "p1_home_beginner_nojump_pull",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Pull (no equipment)",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 0,
+        "draft": 0,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 0,
+      "distinctSimilarityGroups": 0,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_content",
+      "sampleIds": []
+    },
+    {
+      "id": "p1_home_beginner_nojump_lunge",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Lunge/step",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 1,
+        "draft": 2,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 3,
+      "distinctSimilarityGroups": 2,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bodyweight_walking_lunge",
+        "bodyweight_reverse_lunge",
+        "bodyweight_split_squat"
+      ]
+    },
+    {
+      "id": "p1_home_beginner_nojump_core",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Core",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 25,
+        "draft": 5,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 30,
+      "distinctSimilarityGroups": 21,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_3_4_sit_up",
+        "fedb_air_bike",
+        "fedb_alternate_heel_touchers",
+        "fedb_bent_knee_hip_raise",
+        "fedb_bottoms_up",
+        "fedb_butt_ups",
+        "fedb_cocoons",
+        "fedb_cross_body_crunch"
+      ]
+    },
+    {
+      "id": "p1_home_beginner_nojump_conditioning",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Low-impact conditioning",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 2,
+        "draft": 2,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 4,
+      "distinctSimilarityGroups": 3,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_shadow_boxing",
+        "fedb_single_leg_push_off",
+        "step_jack",
+        "low_impact_cardio_circuit"
+      ]
+    },
+    {
+      "id": "p1_home_beginner_nojump_warmup",
+      "priority": "P1",
+      "title": "Short beginner home session, no jumping: Warm-up",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 67,
+        "draft": 9,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 76,
+      "distinctSimilarityGroups": 54,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_90_90_hamstring",
+        "fedb_ankle_circles",
+        "fedb_ankle_on_the_knee",
+        "fedb_arm_circles",
+        "fedb_cat_stretch",
+        "fedb_chest_and_front_of_shoulder_stretch",
+        "fedb_childs_pose",
+        "fedb_dancers_stretch"
+      ]
+    },
+    {
+      "id": "p2_home_dumbbell_squat",
+      "priority": "P2",
+      "title": "Home dumbbells + bench: squat",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 6,
+        "draft": 1,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 7,
+      "distinctSimilarityGroups": 4,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bodyweight_squat",
+        "fedb_dumbbell_squat",
+        "fedb_dumbbell_squat_to_a_bench",
+        "fedb_freehand_jump_squat",
+        "fedb_plie_dumbbell_squat",
+        "fedb_weighted_squat",
+        "bodyweight_bulgarian_split_squat"
+      ]
+    },
+    {
+      "id": "p2_home_dumbbell_hinge",
+      "priority": "P2",
+      "title": "Home dumbbells + bench: hinge",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 2,
+        "draft": 0,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 2,
+      "distinctSimilarityGroups": 2,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_content",
+      "sampleIds": [
+        "fedb_dumbbell_clean",
+        "fedb_stiff_legged_dumbbell_deadlift"
+      ]
+    },
+    {
+      "id": "p2_home_dumbbell_press",
+      "priority": "P2",
+      "title": "Home dumbbells + bench: press",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 35,
+        "draft": 1,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 36,
+      "distinctSimilarityGroups": 13,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_arnold_dumbbell_press",
+        "fedb_around_the_worlds",
+        "fedb_clock_push_up",
+        "fedb_close_grip_dumbbell_press",
+        "fedb_decline_dumbbell_bench_press",
+        "fedb_decline_dumbbell_flyes",
+        "fedb_decline_push_up",
+        "fedb_dumbbell_bench_press"
+      ]
+    },
+    {
+      "id": "p2_home_dumbbell_row",
+      "priority": "P2",
+      "title": "Home dumbbells + bench: row",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 4,
+        "draft": 0,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 4,
+      "distinctSimilarityGroups": 3,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_bent_over_two_dumbbell_row",
+        "fedb_bent_over_two_dumbbell_row_with_palms_in",
+        "fedb_dumbbell_incline_row",
+        "fedb_one_arm_dumbbell_row"
+      ]
+    },
+    {
+      "id": "p2_home_pullup_bar_vertical_pull",
+      "priority": "P2",
+      "title": "Home pull-up bar: vertical pull",
+      "minAlternatives": 2,
+      "matchingByStatus": {
+        "imported": 11,
+        "draft": 0,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 11,
+      "distinctSimilarityGroups": 2,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_chin_up",
+        "fedb_gironda_sternum_chins",
+        "fedb_gorilla_chin_crunch",
+        "fedb_kipping_muscle_up",
+        "fedb_muscle_up",
+        "fedb_pullups",
+        "fedb_rocky_pull_ups_pulldowns",
+        "fedb_side_to_side_chins"
+      ]
+    },
+    {
+      "id": "p2_gym_returning_no_floor_core",
+      "priority": "P2",
+      "title": "Gym, returning, no floor work: core",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 33,
+        "draft": 4,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 37,
+      "distinctSimilarityGroups": 32,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_advanced_kettlebell_windmill",
+        "fedb_alternate_heel_touchers",
+        "fedb_barbell_side_bend",
+        "fedb_bosu_ball_cable_crunch_with_side_bends",
+        "fedb_butt_ups",
+        "fedb_cable_judo_flip",
+        "fedb_cable_russian_twists",
+        "fedb_cable_seated_crunch"
+      ]
+    },
+    {
+      "id": "p2_gym_beginner_conditioning_nojump",
+      "priority": "P2",
+      "title": "Gym, beginner, no jumping: conditioning",
+      "minAlternatives": 3,
+      "matchingByStatus": {
+        "imported": 28,
+        "draft": 5,
+        "checked": 0,
+        "approved": 0
+      },
+      "matchingAnyStatus": 33,
+      "distinctSimilarityGroups": 30,
+      "eligibleApprovedPrescribable": 0,
+      "passes": false,
+      "diagnosis": "needs_review",
+      "sampleIds": [
+        "fedb_backward_drag",
+        "fedb_backward_medicine_ball_throw",
+        "fedb_battling_ropes",
+        "fedb_bear_crawl_sled_drags",
+        "fedb_bicycling",
+        "fedb_bicycling_stationary",
+        "fedb_catch_and_overhead_throw",
+        "fedb_chest_push_from_3_point_stance"
+      ]
+    }
+  ],
+  "patternByEquipmentFamily": {
+    "calf_raise": {
+      "barbell": 3,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 2,
+      "dumbbell": 3,
+      "kettlebell": 0,
+      "machine": 6,
+      "cable": 0,
+      "mini_band": 0,
+      "long_band": 1,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 3
+    },
+    "carry": {
+      "barbell": 0,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 2,
+      "kettlebell": 0,
+      "machine": 0,
+      "cable": 0,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 1,
+      "bodyweight": 3
+    },
+    "conditioning": {
+      "barbell": 0,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 2,
+      "kettlebell": 0,
+      "machine": 0,
+      "cable": 0,
+      "mini_band": 1,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 16,
+      "other_implement": 21,
+      "bodyweight": 61
+    },
+    "core_anti_extension": {
+      "barbell": 3,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 0,
+      "kettlebell": 0,
+      "machine": 0,
+      "cable": 0,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 1,
+      "cardio_machine": 0,
+      "other_implement": 2,
+      "bodyweight": 6
+    },
+    "core_anti_rotation": {
+      "barbell": 0,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 0,
+      "kettlebell": 0,
+      "machine": 0,
+      "cable": 3,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 2
+    },
+    "core_flexion": {
+      "barbell": 1,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 1,
+      "dumbbell": 0,
+      "kettlebell": 0,
+      "machine": 2,
+      "cable": 6,
+      "mini_band": 0,
+      "long_band": 2,
+      "suspension": 1,
+      "cardio_machine": 0,
+      "other_implement": 6,
+      "bodyweight": 28
+    },
+    "core_lateral": {
+      "barbell": 1,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 1,
+      "kettlebell": 0,
+      "machine": 0,
+      "cable": 3,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 1,
+      "bodyweight": 5
+    },
+    "core_rotation": {
+      "barbell": 2,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 1,
+      "kettlebell": 5,
+      "machine": 0,
+      "cable": 4,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 2,
+      "bodyweight": 1
+    },
+    "elbow_extension": {
+      "barbell": 12,
+      "trap_bar": 0,
+      "ez_bar": 5,
+      "smith": 1,
+      "dumbbell": 16,
+      "kettlebell": 2,
+      "machine": 1,
+      "cable": 16,
+      "mini_band": 0,
+      "long_band": 2,
+      "suspension": 1,
+      "cardio_machine": 0,
+      "other_implement": 1,
+      "bodyweight": 10
+    },
+    "elbow_flexion": {
+      "barbell": 18,
+      "trap_bar": 0,
+      "ez_bar": 7,
+      "smith": 0,
+      "dumbbell": 34,
+      "kettlebell": 0,
+      "machine": 0,
+      "cable": 13,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 4,
+      "bodyweight": 0
+    },
+    "hinge": {
+      "barbell": 49,
+      "trap_bar": 3,
+      "ez_bar": 0,
+      "smith": 2,
+      "dumbbell": 5,
+      "kettlebell": 16,
+      "machine": 0,
+      "cable": 4,
+      "mini_band": 0,
+      "long_band": 3,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 10
+    },
+    "hip_abduction": {
+      "barbell": 0,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 0,
+      "kettlebell": 0,
+      "machine": 2,
+      "cable": 1,
+      "mini_band": 13,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 0
+    },
+    "hip_adduction": {
+      "barbell": 0,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 0,
+      "kettlebell": 0,
+      "machine": 2,
+      "cable": 1,
+      "mini_band": 0,
+      "long_band": 1,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 0
+    },
+    "hip_extension": {
+      "barbell": 3,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 1,
+      "dumbbell": 0,
+      "kettlebell": 0,
+      "machine": 2,
+      "cable": 4,
+      "mini_band": 6,
+      "long_band": 2,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 3,
+      "bodyweight": 13
+    },
+    "horizontal_pull": {
+      "barbell": 11,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 1,
+      "dumbbell": 6,
+      "kettlebell": 4,
+      "machine": 4,
+      "cable": 8,
+      "mini_band": 0,
+      "long_band": 2,
+      "suspension": 2,
+      "cardio_machine": 0,
+      "other_implement": 1,
+      "bodyweight": 2
+    },
+    "horizontal_push": {
+      "barbell": 21,
+      "trap_bar": 0,
+      "ez_bar": 3,
+      "smith": 5,
+      "dumbbell": 18,
+      "kettlebell": 5,
+      "machine": 10,
+      "cable": 10,
+      "mini_band": 0,
+      "long_band": 2,
+      "suspension": 2,
+      "cardio_machine": 0,
+      "other_implement": 2,
+      "bodyweight": 28
+    },
+    "knee_extension": {
+      "barbell": 0,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 0,
+      "kettlebell": 0,
+      "machine": 3,
+      "cable": 0,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 0
+    },
+    "knee_flexion": {
+      "barbell": 0,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 0,
+      "kettlebell": 0,
+      "machine": 5,
+      "cable": 0,
+      "mini_band": 0,
+      "long_band": 1,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 1,
+      "bodyweight": 5
+    },
+    "lunge": {
+      "barbell": 4,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 2,
+      "dumbbell": 6,
+      "kettlebell": 2,
+      "machine": 0,
+      "cable": 0,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 1,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 8
+    },
+    "mobility": {
+      "barbell": 0,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 0,
+      "kettlebell": 0,
+      "machine": 0,
+      "cable": 0,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 4,
+      "bodyweight": 120
+    },
+    "rear_delt": {
+      "barbell": 1,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 9,
+      "kettlebell": 0,
+      "machine": 2,
+      "cable": 4,
+      "mini_band": 0,
+      "long_band": 3,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 1,
+      "bodyweight": 0
+    },
+    "scapular": {
+      "barbell": 6,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 2,
+      "dumbbell": 3,
+      "kettlebell": 0,
+      "machine": 1,
+      "cable": 1,
+      "mini_band": 0,
+      "long_band": 1,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 3,
+      "bodyweight": 3
+    },
+    "shoulder_raise": {
+      "barbell": 3,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 2,
+      "dumbbell": 17,
+      "kettlebell": 0,
+      "machine": 1,
+      "cable": 5,
+      "mini_band": 0,
+      "long_band": 2,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 1,
+      "bodyweight": 1
+    },
+    "shoulder_rotation": {
+      "barbell": 0,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 2,
+      "kettlebell": 0,
+      "machine": 0,
+      "cable": 3,
+      "mini_band": 0,
+      "long_band": 2,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 0
+    },
+    "squat": {
+      "barbell": 29,
+      "trap_bar": 1,
+      "ez_bar": 0,
+      "smith": 4,
+      "dumbbell": 7,
+      "kettlebell": 6,
+      "machine": 8,
+      "cable": 0,
+      "mini_band": 2,
+      "long_band": 1,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 13
+    },
+    "step_up": {
+      "barbell": 1,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 2,
+      "kettlebell": 0,
+      "machine": 0,
+      "cable": 0,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 1,
+      "other_implement": 0,
+      "bodyweight": 3
+    },
+    "vertical_pull": {
+      "barbell": 4,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 2,
+      "kettlebell": 0,
+      "machine": 1,
+      "cable": 13,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 16
+    },
+    "vertical_push": {
+      "barbell": 19,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 1,
+      "dumbbell": 10,
+      "kettlebell": 18,
+      "machine": 4,
+      "cable": 3,
+      "mini_band": 0,
+      "long_band": 1,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 6
+    }
+  },
+  "loopBands": {
+    "miniLoopBand": {
+      "total": 15,
+      "byPattern": {
+        "hip_abduction": 13,
+        "hip_extension": 6,
+        "squat": 2,
+        "conditioning": 1
+      },
+      "ids": [
+        "fedb_monster_walk",
+        "mini_band_glute_bridge",
+        "mini_band_hip_thrust",
+        "mini_band_bridge_abduction_pulse",
+        "mini_band_clamshell",
+        "mini_band_side_lying_hip_abduction",
+        "mini_band_seated_hip_abduction",
+        "mini_band_lateral_walk",
+        "mini_band_monster_walk",
+        "mini_band_squat",
+        "mini_band_sumo_squat",
+        "mini_band_donkey_kick",
+        "mini_band_fire_hydrant",
+        "mini_band_standing_kickback",
+        "mini_band_glute_circuit"
+      ]
+    },
+    "longLoopBand": {
+      "total": 25,
+      "byPattern": {
+        "rear_delt": 3,
+        "hinge": 3,
+        "hip_adduction": 1,
+        "elbow_extension": 2,
+        "calf_raise": 1,
+        "horizontal_push": 2,
+        "shoulder_rotation": 2,
+        "hip_extension": 2,
+        "core_flexion": 2,
+        "shoulder_raise": 2,
+        "knee_flexion": 1,
+        "vertical_push": 1,
+        "squat": 1,
+        "scapular": 1,
+        "horizontal_pull": 2
+      },
+      "ids": [
+        "fedb_back_flyes_with_bands",
+        "fedb_band_good_morning",
+        "fedb_band_good_morning_pull_through",
+        "fedb_band_hip_adductions",
+        "fedb_band_pull_apart",
+        "fedb_band_skull_crusher",
+        "fedb_calf_raises_with_bands",
+        "fedb_cross_over_with_bands",
+        "fedb_external_rotation_with_band",
+        "fedb_hip_extension_with_bands",
+        "fedb_hip_flexion_with_band",
+        "fedb_hip_lift_with_band",
+        "fedb_internal_rotation_with_band",
+        "fedb_lateral_raise_with_bands",
+        "fedb_seated_band_hamstring_curl",
+        "fedb_shoulder_press_with_bands",
+        "fedb_speed_band_overhead_triceps",
+        "fedb_squats_with_bands",
+        "fedb_upright_row_with_bands",
+        "fedb_weighted_sit_ups_with_bands",
+        "long_band_romanian_deadlift",
+        "long_band_push_up",
+        "band_pull_apart",
+        "long_band_anchored_row",
+        "long_band_bent_over_row"
+      ]
+    },
+    "longBandWithoutAnchorOrOtherEquipment": {
+      "total": 9,
+      "byPattern": {
+        "hinge": 2,
+        "rear_delt": 2,
+        "calf_raise": 1,
+        "vertical_push": 1,
+        "squat": 1,
+        "horizontal_push": 1,
+        "scapular": 1,
+        "horizontal_pull": 1
+      },
+      "ids": [
+        "fedb_band_good_morning",
+        "fedb_band_pull_apart",
+        "fedb_calf_raises_with_bands",
+        "fedb_shoulder_press_with_bands",
+        "fedb_squats_with_bands",
+        "long_band_romanian_deadlift",
+        "long_band_push_up",
+        "band_pull_apart",
+        "long_band_bent_over_row"
+      ]
+    }
+  },
+  "gaps": {
+    "threshold": 2,
+    "note": "pattern × primary target × equipment family combos (plausible ones only) with fewer than 2 records of any status.",
+    "total": 87,
+    "loopBandGaps": [
+      {
+        "pattern": "squat",
+        "target": "quads",
+        "equipmentFamily": "mini_band",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "squat",
+        "target": "quads",
+        "equipmentFamily": "long_band",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "squat",
+        "target": "glutes",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hinge",
+        "target": "glutes",
+        "equipmentFamily": "long_band",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "lunge",
+        "target": "quads",
+        "equipmentFamily": "mini_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "lunge",
+        "target": "glutes",
+        "equipmentFamily": "mini_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "lunge",
+        "target": "quads",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "lunge",
+        "target": "glutes",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "step_up",
+        "target": "quads",
+        "equipmentFamily": "mini_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "step_up",
+        "target": "glutes",
+        "equipmentFamily": "mini_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "hamstrings",
+        "equipmentFamily": "mini_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "lower_back",
+        "equipmentFamily": "mini_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "hamstrings",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "lower_back",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_abduction",
+        "target": "glute_med",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_adduction",
+        "target": "adductors",
+        "equipmentFamily": "long_band",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "knee_flexion",
+        "target": "hamstrings",
+        "equipmentFamily": "mini_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "knee_flexion",
+        "target": "hamstrings",
+        "equipmentFamily": "long_band",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "knee_extension",
+        "target": "quads",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "calf_raise",
+        "target": "calves",
+        "equipmentFamily": "long_band",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "vertical_push",
+        "target": "front_delts",
+        "equipmentFamily": "long_band",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "vertical_pull",
+        "target": "lats",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "elbow_flexion",
+        "target": "biceps",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "shoulder_raise",
+        "target": "side_delts",
+        "equipmentFamily": "long_band",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "rear_delt",
+        "target": "rear_delts",
+        "equipmentFamily": "mini_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "shoulder_rotation",
+        "target": "rear_delts",
+        "equipmentFamily": "mini_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "scapular",
+        "target": "traps",
+        "equipmentFamily": "mini_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "core_anti_extension",
+        "target": "abs",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "core_rotation",
+        "target": "obliques",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "core_anti_rotation",
+        "target": "obliques",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "core_anti_rotation",
+        "target": "abs",
+        "equipmentFamily": "long_band",
+        "count": 0,
+        "approved": 0
+      }
+    ],
+    "otherGaps": [
+      {
+        "pattern": "squat",
+        "target": "glutes",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "squat",
+        "target": "quads",
+        "equipmentFamily": "cable",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "squat",
+        "target": "glutes",
+        "equipmentFamily": "cable",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hinge",
+        "target": "glutes",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hinge",
+        "target": "hamstrings",
+        "equipmentFamily": "cable",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "hinge",
+        "target": "glutes",
+        "equipmentFamily": "cable",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "lunge",
+        "target": "glutes",
+        "equipmentFamily": "barbell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "lunge",
+        "target": "quads",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "lunge",
+        "target": "glutes",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "lunge",
+        "target": "quads",
+        "equipmentFamily": "cable",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "lunge",
+        "target": "glutes",
+        "equipmentFamily": "cable",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "step_up",
+        "target": "quads",
+        "equipmentFamily": "barbell",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "step_up",
+        "target": "glutes",
+        "equipmentFamily": "barbell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "step_up",
+        "target": "glutes",
+        "equipmentFamily": "dumbbell",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "step_up",
+        "target": "quads",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "step_up",
+        "target": "glutes",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "step_up",
+        "target": "quads",
+        "equipmentFamily": "bodyweight",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "hamstrings",
+        "equipmentFamily": "barbell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "lower_back",
+        "equipmentFamily": "barbell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "glutes",
+        "equipmentFamily": "dumbbell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "hamstrings",
+        "equipmentFamily": "dumbbell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "lower_back",
+        "equipmentFamily": "dumbbell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "glutes",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "hamstrings",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "lower_back",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "hamstrings",
+        "equipmentFamily": "cable",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "lower_back",
+        "equipmentFamily": "cable",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "hamstrings",
+        "equipmentFamily": "machine",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_extension",
+        "target": "lower_back",
+        "equipmentFamily": "machine",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_abduction",
+        "target": "glute_med",
+        "equipmentFamily": "cable",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_abduction",
+        "target": "glute_med",
+        "equipmentFamily": "bodyweight",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_adduction",
+        "target": "adductors",
+        "equipmentFamily": "cable",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "hip_adduction",
+        "target": "adductors",
+        "equipmentFamily": "bodyweight",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "knee_flexion",
+        "target": "hamstrings",
+        "equipmentFamily": "cable",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "knee_flexion",
+        "target": "hamstrings",
+        "equipmentFamily": "dumbbell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "knee_extension",
+        "target": "quads",
+        "equipmentFamily": "cable",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "knee_extension",
+        "target": "quads",
+        "equipmentFamily": "bodyweight",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "horizontal_pull",
+        "target": "lats",
+        "equipmentFamily": "barbell",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "horizontal_pull",
+        "target": "lats",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "horizontal_pull",
+        "target": "lats",
+        "equipmentFamily": "bodyweight",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "vertical_pull",
+        "target": "lats",
+        "equipmentFamily": "machine",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "elbow_flexion",
+        "target": "biceps",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "shoulder_raise",
+        "target": "side_delts",
+        "equipmentFamily": "machine",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "scapular",
+        "target": "traps",
+        "equipmentFamily": "dumbbell",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "scapular",
+        "target": "traps",
+        "equipmentFamily": "cable",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "core_anti_extension",
+        "target": "abs",
+        "equipmentFamily": "cable",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "core_rotation",
+        "target": "obliques",
+        "equipmentFamily": "bodyweight",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "core_anti_rotation",
+        "target": "obliques",
+        "equipmentFamily": "cable",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "core_anti_rotation",
+        "target": "obliques",
+        "equipmentFamily": "bodyweight",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "core_anti_rotation",
+        "target": "abs",
+        "equipmentFamily": "bodyweight",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "core_lateral",
+        "target": "obliques",
+        "equipmentFamily": "dumbbell",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "carry",
+        "target": "traps",
+        "equipmentFamily": "dumbbell",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "carry",
+        "target": "full_body",
+        "equipmentFamily": "dumbbell",
+        "count": 1,
+        "approved": 0
+      },
+      {
+        "pattern": "carry",
+        "target": "forearms",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "carry",
+        "target": "traps",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      },
+      {
+        "pattern": "carry",
+        "target": "full_body",
+        "equipmentFamily": "kettlebell",
+        "count": 0,
+        "approved": 0
+      }
+    ]
+  }
+}

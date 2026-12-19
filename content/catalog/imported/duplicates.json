@@ -1,0 +1,951 @@
+{
+  "note": "Candidate clusters only. Nothing is merged automatically; aliases are not distinct variants.",
+  "recordsScanned": 1009,
+  "clusterCount": 36,
+  "recordsInClusters": 72,
+  "clusters": [
+    {
+      "clusterId": "band_pull_apart",
+      "ids": [
+        "band_pull_apart",
+        "fedb_band_pull_apart"
+      ],
+      "names": [
+        "Band Pull-Apart",
+        "Band Pull Apart"
+      ],
+      "equipment": [
+        "long_loop_band|tube_band_handles",
+        "long_loop_band"
+      ],
+      "patterns": [
+        "rear_delt"
+      ],
+      "links": [
+        {
+          "a": "band_pull_apart",
+          "b": "fedb_band_pull_apart",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "barbell_curl",
+      "ids": [
+        "barbell_curl",
+        "fedb_barbell_curl"
+      ],
+      "names": [
+        "Barbell Curl",
+        "Barbell Curl"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "patterns": [
+        "elbow_flexion"
+      ],
+      "links": [
+        {
+          "a": "barbell_curl",
+          "b": "fedb_barbell_curl",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "barbell_hip_thrust",
+      "ids": [
+        "barbell_hip_thrust",
+        "fedb_barbell_hip_thrust"
+      ],
+      "names": [
+        "Barbell Hip Thrust",
+        "Barbell Hip Thrust"
+      ],
+      "equipment": [
+        "barbell+flat_bench",
+        "adjustable_bench|flat_bench+barbell"
+      ],
+      "patterns": [
+        "hip_extension"
+      ],
+      "links": [
+        {
+          "a": "barbell_hip_thrust",
+          "b": "fedb_barbell_hip_thrust",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "barbell_overhead_press",
+      "ids": [
+        "barbell_overhead_press",
+        "fedb_standing_military_press"
+      ],
+      "names": [
+        "Barbell Overhead Press (Standing)",
+        "Standing Military Press"
+      ],
+      "equipment": [
+        "barbell+squat_rack"
+      ],
+      "patterns": [
+        "vertical_push"
+      ],
+      "links": [
+        {
+          "a": "barbell_overhead_press",
+          "b": "fedb_standing_military_press",
+          "score": 0.75,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "bodyweight_squat",
+      "ids": [
+        "bodyweight_squat",
+        "fedb_bodyweight_squat"
+      ],
+      "names": [
+        "Bodyweight Squat",
+        "Bodyweight Squat"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "patterns": [
+        "squat"
+      ],
+      "links": [
+        {
+          "a": "bodyweight_squat",
+          "b": "fedb_bodyweight_squat",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "elliptical_steady",
+      "ids": [
+        "elliptical_steady",
+        "fedb_elliptical_trainer"
+      ],
+      "names": [
+        "Elliptical Trainer",
+        "Elliptical Trainer"
+      ],
+      "equipment": [
+        "elliptical"
+      ],
+      "patterns": [
+        "conditioning"
+      ],
+      "links": [
+        {
+          "a": "elliptical_steady",
+          "b": "fedb_elliptical_trainer",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "ez_bar_curl",
+      "ids": [
+        "ez_bar_curl",
+        "fedb_ez_bar_curl"
+      ],
+      "names": [
+        "EZ-Bar Curl",
+        "EZ-Bar Curl"
+      ],
+      "equipment": [
+        "ez_bar"
+      ],
+      "patterns": [
+        "elbow_flexion"
+      ],
+      "links": [
+        {
+          "a": "ez_bar_curl",
+          "b": "fedb_ez_bar_curl",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_ab_crunch_machine",
+      "ids": [
+        "fedb_ab_crunch_machine",
+        "machine_ab_crunch"
+      ],
+      "names": [
+        "Ab Crunch Machine",
+        "Ab Crunch Machine"
+      ],
+      "equipment": [
+        "ab_crunch_machine"
+      ],
+      "patterns": [
+        "core_flexion"
+      ],
+      "links": [
+        {
+          "a": "fedb_ab_crunch_machine",
+          "b": "machine_ab_crunch",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_bent_over_two_dumbbell_row",
+      "ids": [
+        "fedb_bent_over_two_dumbbell_row",
+        "fedb_bent_over_two_dumbbell_row_with_palms_in"
+      ],
+      "names": [
+        "Bent Over Two-Dumbbell Row",
+        "Bent Over Two-Dumbbell Row With Palms In"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "patterns": [
+        "horizontal_pull"
+      ],
+      "links": [
+        {
+          "a": "fedb_bent_over_two_dumbbell_row",
+          "b": "fedb_bent_over_two_dumbbell_row_with_palms_in",
+          "score": 0.83,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_cable_rope_overhead_triceps_extension",
+      "ids": [
+        "fedb_cable_rope_overhead_triceps_extension",
+        "fedb_triceps_overhead_extension_with_rope"
+      ],
+      "names": [
+        "Cable Rope Overhead Triceps Extension",
+        "Triceps Overhead Extension with Rope"
+      ],
+      "equipment": [
+        "cable_station"
+      ],
+      "patterns": [
+        "elbow_extension"
+      ],
+      "links": [
+        {
+          "a": "fedb_cable_rope_overhead_triceps_extension",
+          "b": "fedb_triceps_overhead_extension_with_rope",
+          "score": 0.8,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_decline_smith_press",
+      "ids": [
+        "fedb_decline_smith_press",
+        "fedb_smith_machine_decline_press"
+      ],
+      "names": [
+        "Decline Smith Press",
+        "Smith Machine Decline Press"
+      ],
+      "equipment": [
+        "adjustable_bench+smith_machine"
+      ],
+      "patterns": [
+        "horizontal_push"
+      ],
+      "links": [
+        {
+          "a": "fedb_decline_smith_press",
+          "b": "fedb_smith_machine_decline_press",
+          "score": 0.75,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_dumbbell_bench_press",
+      "ids": [
+        "fedb_dumbbell_bench_press",
+        "flat_dumbbell_press"
+      ],
+      "names": [
+        "Dumbbell Bench Press",
+        "Flat Dumbbell Bench Press"
+      ],
+      "equipment": [
+        "adjustable_bench|flat_bench+dumbbell"
+      ],
+      "patterns": [
+        "horizontal_push"
+      ],
+      "links": [
+        {
+          "a": "fedb_dumbbell_bench_press",
+          "b": "flat_dumbbell_press",
+          "score": 0.75,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_flexor_incline_dumbbell_curls",
+      "ids": [
+        "fedb_flexor_incline_dumbbell_curls",
+        "fedb_incline_dumbbell_curl"
+      ],
+      "names": [
+        "Flexor Incline Dumbbell Curls",
+        "Incline Dumbbell Curl"
+      ],
+      "equipment": [
+        "adjustable_bench+dumbbell"
+      ],
+      "patterns": [
+        "elbow_flexion"
+      ],
+      "links": [
+        {
+          "a": "fedb_flexor_incline_dumbbell_curls",
+          "b": "fedb_incline_dumbbell_curl",
+          "score": 0.75,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_front_barbell_squat",
+      "ids": [
+        "fedb_front_barbell_squat",
+        "fedb_front_barbell_squat_to_a_bench"
+      ],
+      "names": [
+        "Front Barbell Squat",
+        "Front Barbell Squat To A Bench"
+      ],
+      "equipment": [
+        "barbell+squat_rack",
+        "adjustable_bench|flat_bench+barbell+squat_rack"
+      ],
+      "patterns": [
+        "squat"
+      ],
+      "links": [
+        {
+          "a": "fedb_front_barbell_squat",
+          "b": "fedb_front_barbell_squat_to_a_bench",
+          "score": 0.75,
+          "reason": "same_similarity_group_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_front_dumbbell_raise",
+      "ids": [
+        "fedb_front_dumbbell_raise",
+        "fedb_front_two_dumbbell_raise"
+      ],
+      "names": [
+        "Front Dumbbell Raise",
+        "Front Two-Dumbbell Raise"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "patterns": [
+        "shoulder_raise"
+      ],
+      "links": [
+        {
+          "a": "fedb_front_dumbbell_raise",
+          "b": "fedb_front_two_dumbbell_raise",
+          "score": 0.75,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_goblet_squat",
+      "ids": [
+        "fedb_goblet_squat",
+        "goblet_squat"
+      ],
+      "names": [
+        "Goblet Squat",
+        "Goblet Squat"
+      ],
+      "equipment": [
+        "kettlebell",
+        "dumbbell|kettlebell"
+      ],
+      "patterns": [
+        "squat"
+      ],
+      "links": [
+        {
+          "a": "fedb_goblet_squat",
+          "b": "goblet_squat",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_incline_dumbbell_press",
+      "ids": [
+        "fedb_incline_dumbbell_press",
+        "incline_dumbbell_press"
+      ],
+      "names": [
+        "Incline Dumbbell Press",
+        "Incline Dumbbell Press"
+      ],
+      "equipment": [
+        "adjustable_bench+dumbbell"
+      ],
+      "patterns": [
+        "horizontal_push"
+      ],
+      "links": [
+        {
+          "a": "fedb_incline_dumbbell_press",
+          "b": "incline_dumbbell_press",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_incline_push_up",
+      "ids": [
+        "fedb_incline_push_up",
+        "incline_push_up"
+      ],
+      "names": [
+        "Incline Push-Up",
+        "Incline Push-Up"
+      ],
+      "equipment": [
+        "chair|flat_bench|step_or_box",
+        "chair|flat_bench|step_or_box|wall"
+      ],
+      "patterns": [
+        "horizontal_push"
+      ],
+      "links": [
+        {
+          "a": "fedb_incline_push_up",
+          "b": "incline_push_up",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_leg_extensions",
+      "ids": [
+        "fedb_leg_extensions",
+        "leg_extension"
+      ],
+      "names": [
+        "Leg Extensions",
+        "Leg Extension"
+      ],
+      "equipment": [
+        "leg_extension"
+      ],
+      "patterns": [
+        "knee_extension"
+      ],
+      "links": [
+        {
+          "a": "fedb_leg_extensions",
+          "b": "leg_extension",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_leg_press",
+      "ids": [
+        "fedb_leg_press",
+        "leg_press"
+      ],
+      "names": [
+        "Leg Press",
+        "Leg Press"
+      ],
+      "equipment": [
+        "leg_press"
+      ],
+      "patterns": [
+        "squat"
+      ],
+      "links": [
+        {
+          "a": "fedb_leg_press",
+          "b": "leg_press",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_lying_leg_curls",
+      "ids": [
+        "fedb_lying_leg_curls",
+        "lying_leg_curl"
+      ],
+      "names": [
+        "Lying Leg Curls",
+        "Lying Leg Curl"
+      ],
+      "equipment": [
+        "lying_leg_curl"
+      ],
+      "patterns": [
+        "knee_flexion"
+      ],
+      "links": [
+        {
+          "a": "fedb_lying_leg_curls",
+          "b": "lying_leg_curl",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_one_arm_dumbbell_row",
+      "ids": [
+        "fedb_one_arm_dumbbell_row",
+        "one_arm_dumbbell_row"
+      ],
+      "names": [
+        "One-Arm Dumbbell Row",
+        "One-Arm Dumbbell Row"
+      ],
+      "equipment": [
+        "adjustable_bench|flat_bench+dumbbell"
+      ],
+      "patterns": [
+        "horizontal_pull"
+      ],
+      "links": [
+        {
+          "a": "fedb_one_arm_dumbbell_row",
+          "b": "one_arm_dumbbell_row",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_pullups",
+      "ids": [
+        "fedb_pullups",
+        "pull_up"
+      ],
+      "names": [
+        "Pullups",
+        "Pull-Up"
+      ],
+      "equipment": [
+        "pullup_bar"
+      ],
+      "patterns": [
+        "vertical_pull"
+      ],
+      "links": [
+        {
+          "a": "fedb_pullups",
+          "b": "pull_up",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_pushups",
+      "ids": [
+        "fedb_pushups",
+        "push_up"
+      ],
+      "names": [
+        "Pushups",
+        "Push-Up"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "patterns": [
+        "horizontal_push"
+      ],
+      "links": [
+        {
+          "a": "fedb_pushups",
+          "b": "push_up",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_rope_straight_arm_pulldown",
+      "ids": [
+        "fedb_rope_straight_arm_pulldown",
+        "fedb_straight_arm_pulldown"
+      ],
+      "names": [
+        "Rope Straight-Arm Pulldown",
+        "Straight-Arm Pulldown"
+      ],
+      "equipment": [
+        "cable_station"
+      ],
+      "patterns": [
+        "vertical_pull"
+      ],
+      "links": [
+        {
+          "a": "fedb_rope_straight_arm_pulldown",
+          "b": "fedb_straight_arm_pulldown",
+          "score": 0.75,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_seated_cable_rows",
+      "ids": [
+        "fedb_seated_cable_rows",
+        "seated_cable_row"
+      ],
+      "names": [
+        "Seated Cable Rows",
+        "Seated Cable Row"
+      ],
+      "equipment": [
+        "cable_station|seated_row_machine"
+      ],
+      "patterns": [
+        "horizontal_pull"
+      ],
+      "links": [
+        {
+          "a": "fedb_seated_cable_rows",
+          "b": "seated_cable_row",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_seated_calf_raise",
+      "ids": [
+        "fedb_seated_calf_raise",
+        "machine_seated_calf_raise"
+      ],
+      "names": [
+        "Seated Calf Raise",
+        "Seated Calf Raise Machine"
+      ],
+      "equipment": [
+        "seated_calf_raise_machine"
+      ],
+      "patterns": [
+        "calf_raise"
+      ],
+      "links": [
+        {
+          "a": "fedb_seated_calf_raise",
+          "b": "machine_seated_calf_raise",
+          "score": 0.75,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_seated_calf_stretch",
+      "ids": [
+        "fedb_seated_calf_stretch",
+        "fedb_seated_hamstring_and_calf_stretch"
+      ],
+      "names": [
+        "Seated Calf Stretch",
+        "Seated Hamstring and Calf Stretch"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "patterns": [
+        "mobility"
+      ],
+      "links": [
+        {
+          "a": "fedb_seated_calf_stretch",
+          "b": "fedb_seated_hamstring_and_calf_stretch",
+          "score": 0.75,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_seated_leg_curl",
+      "ids": [
+        "fedb_seated_leg_curl",
+        "seated_leg_curl"
+      ],
+      "names": [
+        "Seated Leg Curl",
+        "Seated Leg Curl"
+      ],
+      "equipment": [
+        "seated_leg_curl"
+      ],
+      "patterns": [
+        "knee_flexion"
+      ],
+      "links": [
+        {
+          "a": "fedb_seated_leg_curl",
+          "b": "seated_leg_curl",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_single_leg_glute_bridge",
+      "ids": [
+        "fedb_single_leg_glute_bridge",
+        "single_leg_glute_bridge"
+      ],
+      "names": [
+        "Single Leg Glute Bridge",
+        "Single-Leg Glute Bridge"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "patterns": [
+        "hip_extension"
+      ],
+      "links": [
+        {
+          "a": "fedb_single_leg_glute_bridge",
+          "b": "single_leg_glute_bridge",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_smith_machine_squat",
+      "ids": [
+        "fedb_smith_machine_squat",
+        "smith_machine_squat"
+      ],
+      "names": [
+        "Smith Machine Squat",
+        "Smith Machine Squat"
+      ],
+      "equipment": [
+        "smith_machine"
+      ],
+      "patterns": [
+        "squat"
+      ],
+      "links": [
+        {
+          "a": "fedb_smith_machine_squat",
+          "b": "smith_machine_squat",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_squat_with_bands",
+      "ids": [
+        "fedb_squat_with_bands",
+        "fedb_squats_with_bands"
+      ],
+      "names": [
+        "Squat with Bands",
+        "Squats - With Bands"
+      ],
+      "equipment": [
+        "barbell+squat_rack",
+        "long_loop_band|tube_band_handles"
+      ],
+      "patterns": [
+        "squat"
+      ],
+      "links": [
+        {
+          "a": "fedb_squat_with_bands",
+          "b": "fedb_squats_with_bands",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_standing_calf_raises",
+      "ids": [
+        "fedb_standing_calf_raises",
+        "machine_standing_calf_raise"
+      ],
+      "names": [
+        "Standing Calf Raises",
+        "Standing Calf Raise Machine"
+      ],
+      "equipment": [
+        "standing_calf_raise_machine"
+      ],
+      "patterns": [
+        "calf_raise"
+      ],
+      "links": [
+        {
+          "a": "fedb_standing_calf_raises",
+          "b": "machine_standing_calf_raise",
+          "score": 0.75,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_standing_dumbbell_press",
+      "ids": [
+        "fedb_standing_dumbbell_press",
+        "fedb_standing_palms_in_dumbbell_press"
+      ],
+      "names": [
+        "Standing Dumbbell Press",
+        "Standing Palms-In Dumbbell Press"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "patterns": [
+        "vertical_push"
+      ],
+      "links": [
+        {
+          "a": "fedb_standing_dumbbell_press",
+          "b": "fedb_standing_palms_in_dumbbell_press",
+          "score": 0.75,
+          "reason": "same_equipment_pattern_similar_name"
+        }
+      ],
+      "suggestion": "review: same movement under different names, or distinct variants?"
+    },
+    {
+      "clusterId": "fedb_trap_bar_deadlift",
+      "ids": [
+        "fedb_trap_bar_deadlift",
+        "trap_bar_deadlift"
+      ],
+      "names": [
+        "Trap Bar Deadlift",
+        "Trap Bar Deadlift"
+      ],
+      "equipment": [
+        "trap_bar"
+      ],
+      "patterns": [
+        "hinge"
+      ],
+      "links": [
+        {
+          "a": "fedb_trap_bar_deadlift",
+          "b": "trap_bar_deadlift",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    },
+    {
+      "clusterId": "fedb_wide_grip_lat_pulldown",
+      "ids": [
+        "fedb_wide_grip_lat_pulldown",
+        "wide_grip_lat_pulldown"
+      ],
+      "names": [
+        "Wide-Grip Lat Pulldown",
+        "Lat Pulldown (Wide Grip)"
+      ],
+      "equipment": [
+        "lat_pulldown",
+        "cable_station|lat_pulldown"
+      ],
+      "patterns": [
+        "vertical_pull"
+      ],
+      "links": [
+        {
+          "a": "fedb_wide_grip_lat_pulldown",
+          "b": "wide_grip_lat_pulldown",
+          "score": 1,
+          "reason": "same_tokens"
+        }
+      ],
+      "suggestion": "likely alias: keep one record, move the other name to aliases"
+    }
+  ]
+}
