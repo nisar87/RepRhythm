@@ -45,6 +45,7 @@ label { display: block; margin: 12px 0 6px; color: var(--muted); font-size: .9re
 .pill.warn { background: var(--warn-bg); color: var(--warn-ink); }
 ul.plain { list-style: none; padding: 0; margin: 0; }
 ul.plain li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+ul.plain li.tile { padding: 14px 18px; border-bottom: 0; }
 .tabs { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; background: rgba(251,247,240,.94); backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
 .tabs button { flex: 1; max-width: 130px; background: transparent; border: 0; color: var(--muted); border-radius: 0; font-size: .85rem; }
 .tabs button.on { color: var(--plum); font-weight: 800; }
@@ -154,4 +155,27 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 
 .ex-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 6px 0 10px; }
 .ex-head .swap-btn { position: static; flex: none; margin-top: 4px; background: var(--lilac); }
-.tile .s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile.clip .s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* History empty state */
+.empty-state { text-align: center; padding: 26px 20px; }
+.empty-state h2 { margin: 12px 0 6px; }
+.empty-state p { margin: 0 auto; max-width: 30ch; }
+.empty-art { width: 120px; height: auto; display: block; margin: 0 auto; }
+
+/* Doctor's limit beside guidance */
+.limit { margin-top: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.75); font-size: .85rem; font-weight: 600; line-height: 1.35; }
+
+/* Owner settings entry to Review */
+.review-entry { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left; margin: 14px 0 0; }
+.review-entry > span:first-child { display: flex; flex-direction: column; gap: 2px; }
+
+/* Review cards: visual, status and main issue first */
+.back-link { padding-left: 0; min-height: 40px; }
+.rv-visual { background: var(--lilac, #ECE4F4); border-radius: 16px; padding: 8px; }
+.rv-visual svg { width: 100%; height: auto; display: block; max-height: 180px; }
+.rv-missing { min-height: 96px; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(91,42,99,.25); background: transparent; color: var(--muted, #6b5f70); font-weight: 600; }
+.rv-status { font-weight: 700; color: var(--plum); }
+.rv-issue { margin-top: 6px; padding: 8px 10px; border-radius: 12px; background: #FBE6DA; font-size: .9rem; }
+.rv-more { margin-top: 6px; padding-left: 0; }
+.rv-details { border-top: 1px solid rgba(0,0,0,.06); margin-top: 4px; padding-top: 6px; }

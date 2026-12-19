@@ -5,7 +5,7 @@ import { Chips, ErrorNote, Sheet } from '../ui.js';
 type Activity = 'mostly_sitting' | 'on_feet_some' | 'on_feet_most' | 'physical_job';
 interface Targets { available: true; kcal: number; proteinG: number; carbsG: number; fatG: number; maintenanceKcal: number; goalAdjustment: 'deficit' | 'surplus' | 'none'; basis: string[] }
 interface Unavailable { available: false; missing: string[] }
-interface Recovery { sleep: { minHours: number; maxHours: number; line: string }; fluids: { litresLow: number; litresHigh: number; line: string; extra: string[] }; clinicianNote: string | null }
+interface Recovery { sleep: { minHours: number; maxHours: number; line: string }; fluids: { litresLow: number; litresHigh: number; line: string; extra: string[] }; clinicianNote: string | null; limits?: { energy: string | null; fluids: string | null } }
 interface BodyInputs { heightCm: number | null; weightKg: number | null; equationSex: 'male' | 'female' | null; baselineActivity: Activity | null; units: 'metric' | 'imperial' }
 interface View { targets: Targets | Unavailable; recovery: Recovery; body: BodyInputs; revision: number }
 
@@ -21,6 +21,7 @@ export function NutritionScreen() {
   const [error, setError] = useState<unknown>(null);
   const [editing, setEditing] = useState(false);
   const [how, setHow] = useState(false);
+  const [recDetails, setRecDetails] = useState(false);
   const load = () => api<View>('GET', '/me/nutrition').then(setView).catch(setError);
   useEffect(() => void load(), []);
 
@@ -31,7 +32,6 @@ export function NutritionScreen() {
   return (
     <div>
       <h1 style={{ marginTop: 4 }}>Nutrition</h1>
-      {r.clinicianNote && <div className="tile white" style={{ marginBottom: 10 }}><b>Your doctor’s advice comes first.</b><div className="s" style={{ fontSize: '.9rem' }}>{r.clinicianNote}</div></div>}
 
       {t.available ? (
         <>
@@ -39,6 +39,7 @@ export function NutritionScreen() {
             <div className="k">Daily target · starting estimate</div>
             <div className="nut-kcal"><span>{t.kcal.toLocaleString()}</span> kcal</div>
             <MacroBar t={t} />
+            {r.limits?.energy && <Limit text={r.limits.energy} />}
           </div>
           <div className="bento3">
             <Macro label="Protein" grams={t.proteinG} cls="m-protein" />
@@ -46,7 +47,7 @@ export function NutritionScreen() {
             <Macro label="Fat" grams={t.fatG} cls="m-fat" />
           </div>
           <div className="row" style={{ marginTop: 10, gap: 10 }}>
-            <button className="full" onClick={() => setHow(true)}>How this is worked out</button>
+            <button className="full" onClick={() => setHow(true)}>Details</button>
             <button className="full" onClick={() => setEditing(true)}>Update my details</button>
           </div>
         </>
@@ -71,18 +72,29 @@ export function NutritionScreen() {
           <DropIcon />
           <div className="k">Drinks</div>
           <div className="v">{r.fluids.litresLow === r.fluids.litresHigh ? r.fluids.litresLow : `${r.fluids.litresLow}–${r.fluids.litresHigh}`} L</div>
-          <div className="s">a day, more when training</div>
+          <div className="s">a day, more when training · general estimate</div>
+          {r.limits?.fluids && <Limit text={r.limits.fluids} />}
         </div>
       </div>
-      <div className="tile white" style={{ marginTop: 10 }}>
-        <p style={{ margin: 0 }}>{r.sleep.line}</p>
-        <p style={{ margin: '8px 0 0' }}>{r.fluids.line} {r.fluids.extra.join(' ')}</p>
-      </div>
-      <p className="note" style={{ marginTop: 14 }}>These are general estimates, not medical advice. Nothing here needs logging.</p>
+      <button className="ghost full" style={{ marginTop: 6 }} onClick={() => setRecDetails(true)}>Sleep and drinks details</button>
+      <p className="note" style={{ marginTop: 8 }}>General estimates, not medical advice. Nothing here needs logging.</p>
+
+      {recDetails && (
+        <Sheet onClose={() => setRecDetails(false)}>
+          <h2 style={{ marginTop: 0 }}>Sleep and drinks</h2>
+          {r.clinicianNote && <Limit text={r.clinicianNote} />}
+          <p>{r.sleep.line}</p>
+          <p>{r.fluids.line}</p>
+          <ul>{r.fluids.extra.map((x) => <li key={x} style={{ marginBottom: 6 }}>{x}</li>)}</ul>
+          <p className="note">Sleep ranges follow the US National Sleep Foundation and AASM. Drinks follow EFSA’s adequate water intake, less the share that comes from food. Both are general estimates.</p>
+          <button className="ghost full" onClick={() => setRecDetails(false)}>Close</button>
+        </Sheet>
+      )}
 
       {how && t.available && (
         <Sheet onClose={() => setHow(false)}>
           <h2 style={{ marginTop: 0 }}>How this is worked out</h2>
+          {r.limits?.energy && <Limit text={r.limits.energy} />}
           <ul>{t.basis.map((b) => <li key={b} style={{ marginBottom: 6 }}>{b}</li>)}</ul>
           <p className="note">Resting energy uses the Mifflin-St Jeor equation. Training energy uses published activity values for weight training. If your weight trend over 2–3 weeks doesn’t match your goal, adjust by about 100–200 kcal.</p>
           <button className="ghost full" onClick={() => setHow(false)}>Close</button>
@@ -91,6 +103,11 @@ export function NutritionScreen() {
       {editing && <InputsSheet view={view} onClose={() => setEditing(false)} onSaved={() => { setEditing(false); void load(); }} />}
     </div>
   );
+}
+
+/** A doctor's limit, shown beside the guidance it overrides. */
+function Limit({ text }: { text: string }) {
+  return <div className="limit" role="note"><span aria-hidden>⚕</span> {text}</div>;
 }
 
 function Macro({ label, grams, cls }: { label: string; grams: number; cls: string }) {

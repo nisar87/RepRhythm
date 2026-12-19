@@ -24,7 +24,7 @@ function toDraft(p: ProfileResponse): ProfileDraft {
   };
 }
 
-export function SettingsScreen({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
+export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSignOut: () => void; onOpenReview?: () => void }) {
   const [data, setData] = useState<ProfileResponse | null>(null);
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState<unknown>(null);
@@ -105,6 +105,12 @@ export function SettingsScreen({ me, onSignOut }: { me: Me; onSignOut: () => voi
         <div className="spread"><span><b>Feedback</b><br /><span className="muted small">Something wrong, missing or confusing?</span></span><button onClick={() => setFeedback(true)}>Send feedback</button></div>
       </div>
 
+      {onOpenReview && (
+        <button className="tile white review-entry" onClick={onOpenReview}>
+          <span><b>Exercise review</b><span className="muted small">Check and approve exercises before they appear in workouts</span></span>
+          <span aria-hidden>›</span>
+        </button>
+      )}
       {me.role === 'admin' && <People />}
       {me.role === 'admin' && <FeedbackInbox />}
 

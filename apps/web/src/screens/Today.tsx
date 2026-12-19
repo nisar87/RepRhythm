@@ -83,12 +83,12 @@ export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: 
           </section>
 
           <div className="bento2">
-            <button className="tile sage" disabled={busy || view.state === 'active'} aria-label={`Training at ${w.setting}. Change place.`} onClick={() => setSheet('place')}>
+            <button className="tile sage clip" disabled={busy || view.state === 'active'} aria-label={`Training at ${w.setting}. Change place.`} onClick={() => setSheet('place')}>
               <div className="k">Place</div>
               <div className="v">{w.setting === 'gym' ? 'Gym' : 'Home'}</div>
               <div className="s">{view.state === 'active' ? 'In progress' : busy ? 'Updating…' : 'Change'}</div>
             </button>
-            <button className="tile peach" disabled={view.state === 'active'} onClick={() => setSheet('time')} aria-label={`About ${w.estimatedMinutes} minutes. Change time.`}>
+            <button className="tile peach clip" disabled={view.state === 'active'} onClick={() => setSheet('time')} aria-label={`About ${w.estimatedMinutes} minutes. Change time.`}>
               <div className="k">Time</div>
               <div className="v">{w.estimatedMinutes}<span style={{ fontSize: '.9rem' }}> min</span></div>
               <div className="s">{w.minutesCap ? 'Shortened' : 'Shorten'}</div>

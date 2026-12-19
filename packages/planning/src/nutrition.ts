@@ -101,9 +101,21 @@ export interface RecoveryGuide {
   fluids: { litresLow: number; litresHigh: number; line: string; extra: string[] };
   /** Shown first when a clinician-relevant restriction is active. */
   clinicianNote: string | null;
+  /** Short limits shown beside the guidance they apply to, from active restriction codes. */
+  limits: { energy: string | null; fluids: string | null };
 }
 
 const CLINICIAN_CODES: RestrictionCode[] = ['high_blood_pressure', 'blood_sugar', 'other'];
+
+/** Which doctor's limits to show next to each piece of guidance. */
+function clinicianLimits(codes: RestrictionCode[]): RecoveryGuide['limits'] {
+  const bp = codes.includes('high_blood_pressure');
+  const sugar = codes.includes('blood_sugar');
+  const other = codes.includes('other');
+  const energy = sugar ? 'Blood sugar: your doctor’s carb and calorie advice comes first.' : other ? 'A doctor’s calorie or diet limits come first.' : null;
+  const fluids = bp ? 'Blood pressure: your doctor’s fluid and salt limits come first.' : other ? 'A doctor’s fluid limits come first.' : null;
+  return { energy, fluids };
+}
 
 /** NUT-02: age-based sleep range and a general fluid guide. Guidance only; nothing to log. */
 export function recoveryGuide(p: Pick<ProfileData, 'ageYears' | 'equationSex' | 'sessionMinutes'>, activeCodes: RestrictionCode[] = []): RecoveryGuide {
@@ -123,6 +135,7 @@ export function recoveryGuide(p: Pick<ProfileData, 'ageYears' | 'equationSex' | 
       ],
     },
     clinicianNote: hasClinician ? 'If a doctor has given you limits for fluids, salt, sugar or calories, follow those. They come before anything shown here.' : null,
+    limits: clinicianLimits(activeCodes),
   };
 }
 

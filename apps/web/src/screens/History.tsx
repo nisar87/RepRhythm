@@ -33,14 +33,30 @@ export function HistoryScreen() {
     api<{ exercises: StrengthEx[] }>('GET', '/me/strength').then((r) => setStrength(r.exercises)).catch(() => undefined);
   }, []);
 
+  // Only chart weeks from the first one with any record, and only once there are two or more such weeks.
+  const firstActive = weeks.findLastIndex((w) => w.done + w.partial + w.skipped > 0);
+  const shownWeeks = firstActive >= 0 ? weeks.slice(0, firstActive + 1) : [];
+  const credited = shownWeeks.reduce((n, w) => n + w.done + w.partial, 0);
+  const showChart = shownWeeks.length >= 2 && credited >= 2;
+  const empty = loaded && items.length === 0;
+
   return (
     <div>
       <h1 style={{ marginTop: 4 }}>History</h1>
-      {weeks.length > 0 && (
+      {empty && (
+        <div className="tile lilac empty-state">
+          <svg viewBox="0 0 120 64" aria-hidden="true" className="empty-art">
+            {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={6 + i * 23} y={58 - (i + 1) * 10} width="16" height={(i + 1) * 10} rx="5" fill={i === 4 ? 'var(--plum)' : 'rgba(91,42,99,.18)'} />)}
+          </svg>
+          <h2>Your history starts here</h2>
+          <p className="muted">Finish your first workout and it shows up here. After a couple of weeks you’ll see your consistency and strength trends.</p>
+        </div>
+      )}
+      {showChart && (
         <div className="tile lilac">
           <div className="k">Consistency</div>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, marginTop: 10 }}>
-            {[...weeks].reverse().map((w, n, all) => {
+            {[...shownWeeks].reverse().map((w, n, all) => {
               const pct = w.planned ? Math.min(1, (w.done + w.partial * 0.5) / w.planned) : 0;
               return (
                 <div key={w.weekStart} style={{ flex: 1, textAlign: 'center' }} aria-label={`${w.done} of ${w.planned} workouts`}>
@@ -64,7 +80,6 @@ export function HistoryScreen() {
         </>
       )}
       {items.length > 0 && <h2 style={{ margin: '18px 0 8px' }}>Workouts</h2>}
-      {loaded && items.length === 0 && <p className="muted">No workouts yet. Your first one will show up here.</p>}
       <ul className="plain">
         {items.map((i) => (
           <li key={i.id} className="tile white" style={{ marginBottom: 8 }}>

@@ -407,13 +407,17 @@ workoutRoutes.get('/history', async (c) => {
   const limit = Math.min(30, Number(c.req.query('limit') ?? '20') || 20);
   const rows = await c.env.DB.prepare(
     `SELECT w.id, w.local_date, w.status, w.one_tap, w.effort_feedback, w.snapshot,
-            (SELECT COUNT(*) FROM set_logs s WHERE s.workout_id = w.id AND s.deleted_at IS NULL) AS set_count
+            (SELECT COUNT(*) FROM set_logs s WHERE s.workout_id = w.id AND s.deleted_at IS NULL) AS set_count,
+            (SELECT group_concat(DISTINCT s.item_key) FROM set_logs s WHERE s.workout_id = w.id AND s.deleted_at IS NULL) AS logged_keys
        FROM workouts w WHERE w.account_id = ? AND (? IS NULL OR w.local_date < ?)
       ORDER BY w.local_date DESC LIMIT ?`,
-  ).bind(acc.id, before ?? null, before ?? null, limit).all<{ id: string; local_date: string; status: string; one_tap: number; effort_feedback: string | null; snapshot: string; set_count: number }>();
+  ).bind(acc.id, before ?? null, before ?? null, limit).all<{ id: string; local_date: string; status: string; one_tap: number; effort_feedback: string | null; snapshot: string; set_count: number; logged_keys: string | null }>();
   const items = rows.results.map((r) => {
     const s = JSON.parse(r.snapshot) as Workout;
-    return { id: r.id, localDate: r.local_date, status: r.status, oneTap: r.one_tap === 1, effort: r.effort_feedback, title: s.title, setting: s.setting, setCount: r.set_count, exercises: s.items.map((i) => i.name) };
+    // Only exercises with logged sets; the snapshot holds any swaps made during the workout.
+    const logged = new Set((r.logged_keys ?? '').split(',').filter(Boolean));
+    const exercises = s.items.filter((i) => logged.has(i.key)).map((i) => i.name);
+    return { id: r.id, localDate: r.local_date, status: r.status, oneTap: r.one_tap === 1, effort: r.effort_feedback, title: s.title, setting: s.setting, setCount: r.set_count, exercises };
   });
   return c.json({ items, nextBefore: items.length === limit ? items[items.length - 1]!.localDate : null });
 });

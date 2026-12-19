@@ -49,7 +49,7 @@ const isConflict = (e: unknown) => e instanceof ApiError && e.status === 409;
 
 // ---- Screen
 
-export function ReviewScreen() {
+export function ReviewScreen({ onBack }: { onBack?: () => void } = {}) {
   const [setting, setSetting] = useState<SettingFilter>('all');
   const [items, setItems] = useState<QueueItem[]>([]);
   const [nextOffset, setNextOffset] = useState<number | null>(null);
@@ -211,7 +211,8 @@ export function ReviewScreen() {
 
   return (
     <div>
-      <h1>Review</h1>
+      {onBack && <button type="button" className="ghost back-link" onClick={onBack}>‹ Settings</button>}
+      <h1 style={{ marginTop: 4 }}>Exercise review</h1>
       <SummaryLine summary={summary} />
 
       <Chips<SettingFilter>
@@ -410,30 +411,32 @@ function List({ items }: { items: string[] }) {
   );
 }
 
+/** The exercise drawing, or a clear "visual missing" panel. */
 function Visual({ exercise }: { exercise: Exercise }) {
   const svg = useMemo(() => {
     const pose = exercise.media.pose;
     if (!pose) return null;
     try {
-      return renderPair(pose, { layout: 'auto' });
+      return renderPair(pose, { layout: 'row' });
     } catch {
       return 'error';
     }
   }, [exercise.media.pose]);
-  const alt = exercise.media.alt;
+  if (svg && svg !== 'error') return <div className="rv-visual" dangerouslySetInnerHTML={{ __html: svg }} />;
   return (
-    <div style={{ margin: '8px 0' }}>
-      {svg && svg !== 'error' && <div className="figure" dangerouslySetInnerHTML={{ __html: svg }} />}
-      {svg === 'error' && <div className="error">The pose data couldn't be drawn.</div>}
-      {!svg && <span className="pill warn">No visual yet</span>}
-      {alt ? (
-        <div className="alt" style={{ marginTop: 8 }}>
-          <div><strong>Start:</strong> {alt.start}</div>
-          <div style={{ marginTop: 4 }}><strong>Finish:</strong> {alt.finish}</div>
-        </div>
-      ) : (
-        !svg && <div className="alt muted" style={{ marginTop: 8 }}>No start/finish description either.</div>
-      )}
+    <div className="rv-visual rv-missing" role="img" aria-label={svg === 'error' ? 'The pose data could not be drawn' : 'Visual missing'}>
+      <span>{svg === 'error' ? 'Pose data could not be drawn' : 'Visual missing'}</span>
+    </div>
+  );
+}
+
+function AltText({ exercise }: { exercise: Exercise }) {
+  const alt = exercise.media.alt;
+  if (!alt) return <span className="muted small">No start/finish description.</span>;
+  return (
+    <div className="alt">
+      <div><strong>Start:</strong> {alt.start}</div>
+      <div style={{ marginTop: 4 }}><strong>Finish:</strong> {alt.finish}</div>
     </div>
   );
 }
@@ -453,6 +456,9 @@ function ExerciseCard(props: {
   const [busy, setBusy] = useState(false);
   const autoIssues = e.review.autoCheck?.issues ?? [];
   const blockers = item.usableAfterApproval.filter((p) => !p.startsWith('status_'));
+  const [open, setOpen] = useState(false);
+  const statusLine = [humanize(item.status), e.media.pose ? null : 'Visual missing', e.media.pose && !e.media.alt ? 'Text missing' : null].filter(Boolean).join(' · ');
+  const mainIssue = autoIssues[0] ?? item.individualReasons[0] ?? (blockers[0] ? `Not usable until ${PROBLEM_TEXT[blockers[0]] ?? humanize(blockers[0])}` : null);
 
   return (
     <div className="card" style={selected ? { outline: '2px solid var(--accent)' } : undefined}>
@@ -469,50 +475,54 @@ function ExerciseCard(props: {
         )
       )}
 
-      <h3 style={{ margin: '0 0 6px', overflowWrap: 'anywhere' }}>{e.name}</h3>
-      <div className="row wrap" style={{ gap: 4 }}>
-        <span className="pill">{humanize(item.status)}</span>
-        {item.flagged && <span className="pill warn">Flagged</span>}
-        <span className="pill">{humanize(e.provenance.source)}</span>
-        <span className="pill">v{e.version}</span>
-        <span className="pill">{humanize(e.level)}</span>
-      </div>
-      {e.description && <p className="small" style={{ margin: '8px 0' }}>{e.description}</p>}
+      <Visual exercise={e} />
+      <h3 style={{ margin: '10px 0 2px', overflowWrap: 'anywhere' }}>{e.name}</h3>
+      <div className="rv-status">{statusLine}</div>
+      {mainIssue && <div className="rv-issue"><b>{item.flagged ? 'Flagged: ' : 'Check: '}</b>{mainIssue}</div>}
 
       {notice && <div className="error" role="alert">{notice}</div>}
 
-      <Field label="Patterns"><Pills values={e.patterns} /></Field>
-      <Field label="Equipment">{equipmentText(e.equipment)}</Field>
-      <Field label="Settings"><Pills values={e.settings} /></Field>
-      <Field label="Roles"><Pills values={e.roles} /></Field>
-      <Field label={`Demand tags${e.demandTagsReviewed ? ' (reviewed)' : ''}`}>
-        <Pills values={e.demandTags} warn={(t) => STRAINING.includes(t)} />
-      </Field>
-
-      <Field label="Setup"><List items={e.instructions.setup} /></Field>
-      <Field label="Cues"><List items={e.instructions.cues} /></Field>
-      <Field label="Common mistakes"><List items={e.instructions.mistakes} /></Field>
-
-      <Visual exercise={e} />
-
-      <Field label="Substitutions">
-        {e.substitutions.length === 0 ? (
-          <span className="muted small">None</span>
-        ) : (
-          <ul style={{ margin: 0, paddingLeft: 20 }}>
-            {e.substitutions.map((s) => (
-              <li key={s.to} style={{ margin: '2px 0' }}>
-                <strong>{humanize(s.to)}</strong> <span className="muted">— {s.why}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Field>
-
-      {e.review.autoCheck && (
-        <Field label={`Auto-check: ${e.review.autoCheck.verdict} · ${Math.round(e.review.autoCheck.confidence * 100)}% confident`}>
-          {autoIssues.length > 0 ? <List items={autoIssues} /> : <span className="muted small">No issues raised</span>}
-        </Field>
+      <button type="button" className="ghost rv-more" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        {open ? 'Hide details' : 'Full details'}
+      </button>
+      {open && (
+        <div className="rv-details">
+          <div className="row wrap" style={{ gap: 4 }}>
+            <span className="pill">{humanize(e.provenance.source)}</span>
+            <span className="pill">v{e.version}</span>
+            <span className="pill">{humanize(e.level)}</span>
+          </div>
+          {e.description && <p className="small" style={{ margin: '8px 0' }}>{e.description}</p>}
+          <Field label="Patterns"><Pills values={e.patterns} /></Field>
+          <Field label="Equipment">{equipmentText(e.equipment)}</Field>
+          <Field label="Settings"><Pills values={e.settings} /></Field>
+          <Field label="Roles"><Pills values={e.roles} /></Field>
+          <Field label={`Demand tags${e.demandTagsReviewed ? ' (reviewed)' : ''}`}>
+            <Pills values={e.demandTags} warn={(t) => STRAINING.includes(t)} />
+          </Field>
+          <Field label="Setup"><List items={e.instructions.setup} /></Field>
+          <Field label="Cues"><List items={e.instructions.cues} /></Field>
+          <Field label="Common mistakes"><List items={e.instructions.mistakes} /></Field>
+          <Field label="Start and finish text"><AltText exercise={e} /></Field>
+          <Field label="Substitutions">
+            {e.substitutions.length === 0 ? (
+              <span className="muted small">None</span>
+            ) : (
+              <ul style={{ margin: 0, paddingLeft: 20 }}>
+                {e.substitutions.map((x) => (
+                  <li key={x.to} style={{ margin: '2px 0' }}>
+                    <strong>{humanize(x.to)}</strong> <span className="muted">— {x.why}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Field>
+          {e.review.autoCheck && (
+            <Field label={`Auto-check: ${e.review.autoCheck.verdict} · ${Math.round(e.review.autoCheck.confidence * 100)}% confident`}>
+              {autoIssues.length > 0 ? <List items={autoIssues} /> : <span className="muted small">No issues raised</span>}
+            </Field>
+          )}
+        </div>
       )}
 
       {!selectMode && item.needsIndividualReview && (

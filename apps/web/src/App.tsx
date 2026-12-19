@@ -72,15 +72,14 @@ export function App() {
       {tab === 'today' && <TodayScreen onWorkoutChange={setInWorkout} />}
       {tab === 'history' && <HistoryScreen />}
       {tab === 'nutrition' && <NutritionScreen />}
-      {tab === 'review' && <ReviewScreen />}
-      {tab === 'settings' && <SettingsScreen me={me} onSignOut={signOut} />}
+      {tab === 'review' && <ReviewScreen onBack={() => setTab('settings')} />}
+      {tab === 'settings' && <SettingsScreen me={me} onSignOut={signOut} onOpenReview={me.role !== 'user' ? () => setTab('review') : undefined} />}
       {!inWorkout && (
         <nav className="tabs">
           <button className={tab === 'today' ? 'on' : ''} onClick={() => setTab('today')}>Today</button>
           <button className={tab === 'history' ? 'on' : ''} onClick={() => setTab('history')}>History</button>
           <button className={tab === 'nutrition' ? 'on' : ''} onClick={() => setTab('nutrition')}>Nutrition</button>
-          {me.role !== 'user' && <button className={tab === 'review' ? 'on' : ''} onClick={() => setTab('review')}>Review</button>}
-          <button className={tab === 'settings' ? 'on' : ''} onClick={() => setTab('settings')}>Settings</button>
+          <button className={tab === 'settings' || tab === 'review' ? 'on' : ''} onClick={() => setTab('settings')}>Settings</button>
         </nav>
       )}
     </>

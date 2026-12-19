@@ -49,8 +49,15 @@ describe('recovery guide (NUT-02)', () => {
     expect(g.fluids.extra.join(' ')).toMatch(/0\.5 L per hour/);
     expect(g.fluids.extra.join(' ')).toMatch(/hot weather/);
     expect(g.clinicianNote).toBeNull();
+    expect(g.limits).toEqual({ energy: null, fluids: null });
   });
   it('puts clinician limits first when relevant', () => {
-    expect(recoveryGuide({ ageYears: 50, equationSex: 'male', sessionMinutes: 60 }, ['high_blood_pressure']).clinicianNote).toMatch(/doctor/);
+    const bp = recoveryGuide({ ageYears: 50, equationSex: 'male', sessionMinutes: 60 }, ['high_blood_pressure']);
+    expect(bp.clinicianNote).toMatch(/doctor/);
+    expect(bp.limits.fluids).toMatch(/fluid and salt/);
+    expect(bp.limits.energy).toBeNull();
+    const sugar = recoveryGuide({ ageYears: 50, equationSex: 'female', sessionMinutes: 60 }, ['blood_sugar']);
+    expect(sugar.limits.energy).toMatch(/carb/);
+    expect(sugar.limits.fluids).toBeNull();
   });
 });

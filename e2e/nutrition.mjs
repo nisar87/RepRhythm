@@ -30,8 +30,13 @@ if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/nut-3-ta
 check(/\d,?\d{3}\s*kcal/.test(txt), 'shows a daily kcal target');
 check(/Protein\s*\d+ g/i.test(txt) && /Carbs\s*\d+ g/i.test(txt) && /Fat\s*\d+ g/i.test(txt), 'shows protein, carbs and fat');
 check(/7–9 h/.test(txt), 'shows age-based sleep guidance');
-await p.getByRole('button', { name: 'How this is worked out' }).click();
-check(await p.getByText(/Mifflin-St Jeor/).isVisible(), 'explains the method');
+check(/general estimate/i.test(txt), 'drinks are labelled as a general estimate');
+await p.getByRole('button', { name: 'Details', exact: true }).click();
+check(await p.getByText(/Mifflin-St Jeor/).isVisible(), 'explains the method behind Details');
+await p.getByRole('button', { name: 'Close' }).click();
+await p.getByRole('button', { name: 'Sleep and drinks details' }).click();
+check(await p.getByText(/0\.5 L per hour/).isVisible(), 'training and heat advice sits behind a details tap');
+if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/nut-4-recovery-details.png` });
 await p.getByRole('button', { name: 'Close' }).click();
 // Imperial round trip keeps the same numbers
 await p.getByRole('button', { name: 'Update my details' }).click();
