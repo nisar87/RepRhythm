@@ -20,7 +20,7 @@ describe('A15 zero Claude calls in routine flows', () => {
   it('only the prepare route and the runner reach personaliseProgram', () => {
     expect(all.filter((f) => f !== 'service.ts' && /personaliseProgram\(/.test(read(f))).sort()).toEqual(['routes/profile.ts', 'runner.ts']);
   });
-  it('workout routes never touch Claude', () => {
-    expect(read('routes/workouts.ts').replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/claude|personaliseProgram|anthropic/i);
+  it.each(['routes/workouts.ts', 'routes/nutrition.ts', 'routes/feedback.ts', 'routes/reminders.ts', 'reminders.ts', 'push.ts'])('%s never touches Claude', (f) => {
+    expect(read(f).replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/claude|personaliseProgram|anthropic/i);
   });
 });

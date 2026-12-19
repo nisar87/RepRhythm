@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, clearDevice, getToken, setSignedOutHandler, setToken } from './api.js';
+import { unsubscribeThisDevice } from './push.js';
 import { EnterNumber, NameStep } from './screens/Enter.js';
 import { Onboarding } from './screens/Onboarding.js';
 import { TodayScreen } from './screens/Today.js';
@@ -60,6 +61,7 @@ export function App() {
   if (me.needsOnboarding) return <Onboarding name={me.preferredName ?? ''} onDone={() => setMe({ ...me, needsOnboarding: false })} />;
 
   const signOut = async () => {
+    await unsubscribeThisDevice();
     await api('POST', '/me/sign-out').catch(() => undefined);
     clearDevice();
     setMe(null);

@@ -15,6 +15,9 @@ import { profileRoutes } from './routes/profile.js';
 import { workoutRoutes } from './routes/workouts.js';
 import { nutritionRoutes } from './routes/nutrition.js';
 import { adminFeedbackRoutes, feedbackRoutes } from './routes/feedback.js';
+import { reminderRoutes } from './routes/reminders.js';
+import { runReminders } from './reminders.js';
+import type { Env } from './env.js';
 import { devRoutes, reviewRoutes } from './routes/review.js';
 import { ApiFailure, errorResponse, newId } from './util.js';
 import { serveStatic } from './static.js';
@@ -39,6 +42,7 @@ app.route('/v1/me', profileRoutes);
 app.route('/v1/me', workoutRoutes);
 app.route('/v1/me', nutritionRoutes);
 app.route('/v1/me', feedbackRoutes);
+app.route('/v1/me', reminderRoutes);
 app.route('/v1/admin/feedback', adminFeedbackRoutes);
 
 app.route('/v1/review', reviewRoutes);
@@ -57,4 +61,10 @@ app.onError((err, c) => {
 app.get('*', (c) => serveStatic(c.req.raw));
 
 export { ProgramRunner } from './runner.js';
-export default app;
+export default {
+  fetch: app.fetch,
+  /** Every 15 minutes: send due reminders (REM-02). */
+  async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
+    ctx.waitUntil(runReminders(env).then((r) => console.log(JSON.stringify({ job: 'reminders', ...r }))));
+  },
+} satisfies ExportedHandler<Env>;

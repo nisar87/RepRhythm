@@ -16,6 +16,10 @@ export interface Env {
   GENERATION_CAP_PER_MONTH?: string;
   /** Background Claude program generation (Durable Object). */
   PROGRAM_RUNNER: DurableObjectNamespace;
+  /** VAPID signing key for Web Push, as a private JWK. Secret. Absent ⇒ reminders can't send. */
+  VAPID_PRIVATE_JWK?: string;
+  /** VAPID contact (an https URL; never a personal email). */
+  VAPID_SUBJECT?: string;
 }
 
 export interface AuthedAccount {

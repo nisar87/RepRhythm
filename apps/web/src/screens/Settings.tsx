@@ -4,6 +4,7 @@ import { api, prefs } from '../api.js';
 import type { Me } from '../App.js';
 import { Chips, ErrorNote, Sheet, humanize } from '../ui.js';
 import { Onboarding, type ProfileDraft } from './Onboarding.js';
+import { currentSubscription, pushSupport, subscribeThisDevice, unsubscribeThisDevice } from '../push.js';
 
 interface ProfileResponse {
   profile: ProfileData;
@@ -96,6 +97,8 @@ export function SettingsScreen({ me, onSignOut }: { me: Me; onSignOut: () => voi
         <div className="check"><input type="checkbox" id="rt" checked={rest} onChange={(e) => { prefs.restTimer = e.target.checked; setRest(e.target.checked); }} /><label htmlFor="rt" style={{ margin: 0, color: 'inherit' }}>Start a rest timer after each set</label></div>
         <div className="check"><input type="checkbox" id="vb" checked={vibrate} onChange={(e) => { prefs.vibrate = e.target.checked; setVibrate(e.target.checked); }} /><label htmlFor="vb" style={{ margin: 0, color: 'inherit' }}>Short vibration when rest ends (no sound)</label></div>
       </div>
+
+      <Reminders />
 
       <div className="card">
         <div className="spread"><span><b>Feedback</b><br /><span className="muted small">Something wrong, missing or confusing?</span></span><button onClick={() => setFeedback(true)}>Send feedback</button></div>
@@ -261,6 +264,92 @@ function FeedbackInbox() {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+interface ReminderSettings { daily: boolean; missedPrompt: boolean; time: string; devices: number; publicKey: string | null }
+const TIMES = Array.from({ length: 35 }, (_, i) => { const m = 5 * 60 + i * 30; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${m % 60 ? '30' : '00'}`; });
+const clock = (t: string) => { const [h, m] = t.split(':').map(Number) as [number, number]; return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+
+/** REM-01: off until turned on; generic text only; this phone can opt in or out. */
+function Reminders() {
+  const [r, setR] = useState<ReminderSettings | null>(null);
+  const [here, setHere] = useState<'on' | 'off' | 'denied' | 'needs_install' | 'unsupported'>('off');
+  const [msg, setMsg] = useState<string | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  const [busy, setBusy] = useState(false);
+  const support = pushSupport();
+
+  const load = async () => {
+    try {
+      setR(await api<ReminderSettings>('GET', '/me/reminders'));
+      if (support !== 'ok') setHere(support);
+      else setHere(Notification.permission === 'denied' ? 'denied' : (await currentSubscription()) ? 'on' : 'off');
+    } catch (e) {
+      setError(e);
+    }
+  };
+  useEffect(() => void load(), []);
+  if (!r) return null;
+
+  const save = async (next: Pick<ReminderSettings, 'daily' | 'missedPrompt' | 'time'>) => {
+    setBusy(true);
+    setMsg(null);
+    setError(null);
+    const before = r;
+    setR({ ...r, ...next });
+    try {
+      if ((next.daily || next.missedPrompt) && here === 'off' && r.publicKey) {
+        const res = await subscribeThisDevice(r.publicKey).catch(() => 'failed' as const);
+        if (res === 'denied') setMsg('Notifications are blocked for RepRhythm on this phone. You can allow them in the phone’s settings.');
+        if (res === 'failed') setMsg('Saved, but this phone couldn’t be set up for reminders right now. Try “Set up this phone” again later.');
+      }
+      await api('PUT', '/me/reminders', next);
+      await load();
+    } catch (e) {
+      setR(before);
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const test = async () => {
+    setMsg(null);
+    try {
+      const res = await api<{ sent: number; devices: number }>('POST', '/me/reminders/test', {});
+      setMsg(res.sent ? 'Sent. It should appear in a few seconds.' : 'No phone is set up for reminders yet.');
+    } catch (e) {
+      setError(e);
+    }
+  };
+  const anyOn = r.daily || r.missedPrompt;
+
+  return (
+    <div className="card">
+      <b>Reminders</b>
+      <p className="muted small" style={{ margin: '2px 0 8px' }}>Off unless you turn them on. Only on training days, at the time you choose. The message never mentions goals, health or body details.</p>
+      <div className="check"><input type="checkbox" id="rmd" disabled={busy} checked={r.daily} onChange={(e) => void save({ daily: e.target.checked, missedPrompt: r.missedPrompt, time: r.time })} /><label htmlFor="rmd" style={{ margin: 0, color: 'inherit' }}>Remind me on training days</label></div>
+      <div className="check"><input type="checkbox" id="rmm" disabled={busy} checked={r.missedPrompt} onChange={(e) => void save({ daily: r.daily, missedPrompt: e.target.checked, time: r.time })} /><label htmlFor="rmm" style={{ margin: 0, color: 'inherit' }}>If I miss 2 planned workouts in a row, let me know once</label></div>
+      {anyOn && (
+        <>
+          <label htmlFor="rmt">Reminder time</label>
+          <select id="rmt" disabled={busy} value={r.time} onChange={(e) => void save({ daily: r.daily, missedPrompt: r.missedPrompt, time: e.target.value })}>
+            {(TIMES.includes(r.time) ? TIMES : [r.time, ...TIMES]).map((t) => <option key={t} value={t}>{clock(t)}</option>)}
+          </select>
+          <p className="small" style={{ margin: '8px 0 0' }}>
+            {here === 'on' && 'This phone will get reminders.'}
+            {here === 'off' && <>This phone isn’t set up yet. <button className="link" onClick={() => void save({ daily: r.daily, missedPrompt: r.missedPrompt, time: r.time })}>Set up this phone</button></>}
+            {here === 'denied' && 'Notifications are blocked for RepRhythm on this phone. Allow them in the phone’s settings.'}
+            {here === 'needs_install' && 'On iPhone, add RepRhythm to your Home Screen first (Share → Add to Home Screen), then open it from there to turn on reminders.'}
+            {here === 'unsupported' && 'This browser can’t show reminders.'}
+          </p>
+          {here === 'on' && <button style={{ marginTop: 8 }} onClick={() => void test()}>Send a test</button>}
+          {here === 'on' && <button className="ghost" style={{ marginTop: 8 }} onClick={() => void unsubscribeThisDevice().then(load)}>Stop on this phone</button>}
+        </>
+      )}
+      {msg && <p className="note" style={{ marginTop: 8 }}>{msg}</p>}
+      <ErrorNote error={error} />
     </div>
   );
 }
