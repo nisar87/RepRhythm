@@ -97,3 +97,24 @@ Workouts, starter plans, personalised plans and swaps use only prescribable reco
 media), checked by record id, never by display name. The staging-only "allow unreviewed" preview flag is
 gone: until the owner approves exercises in Review, Today shows "No workout yet" with a link to Review.
 Review shows each record's id and version under its name.
+
+## D-19 — Up to three priority areas
+`MAX_PRIORITIES` is 3, shared by the wizard, the planner and "Why this plan?". The planner hands out
+priority extras one movement per area per round (at most two sessions each round), counts work that
+trains several chosen areas toward all of them, respects the per-session limits (10 exercises, 28 sets),
+moves extras to another day when an area's own days are full, and falls back to an extra set on an
+existing exercise. When a session runs over time it drops priority extras (largest surplus first) before
+taking any major muscle or chosen area below its balanced dose. `scripts/priority-audit.ts` checks every
+1-, 2- and 3-area combination across 2–6 days, 30–90 min, gym and mini-band home: no invalid plans, and
+no major muscle loses sessions. At 60+ min in the gym every chosen area is raised in all but 17 of 3,024
+three-area cases; at 45 min about a fifth cannot all fit, and Why says so. With mini loop bands only, back
+cannot be raised (no row or pulldown is possible with that kit).
+
+## D-20 — Starter batch 1 is reviewed record by record
+`content/catalog/reviews/starter-batch-1.mjs` lists the 67 records that cover a balanced gym week
+(2–6 days, every level), a beginner mini-band home week, every priority choice, and one approved swap for
+each prescribed exercise where the catalog has one (`packages/planning/scripts/starter-batch.ts`). Each was
+read in full; 24 were edited (mostly added demand tags, which only make restriction filtering stricter)
+and became version 2; "duplicate" flags name imported records, which are never prescribed, and were
+dismissed with a note. `apply-review.mjs` makes the same edits in the repo and through the Review API, then
+approves each record with its notes.

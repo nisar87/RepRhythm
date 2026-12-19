@@ -116,7 +116,9 @@ export const emptyDraft = (): ProfileDraft => ({
   defaultSetting: 'gym', gym: null, home: null, restrictions: [], limitInfo: {}, units: 'metric', heightCm: null, weightKg: null, equationSex: null, baselineActivity: null,
 });
 
-/** Same rule as the plan builder and “Why this plan?”: at most two areas, in stored order. */
+const listOf = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+
+/** Same rule as the plan builder and “Why this plan?”: at most three areas, in stored order. */
 export const areasFromTargets = (t: readonly Target[]): PriorityArea[] => priorityAreas(t);
 
 export function toPayload(d: ProfileDraft, revision: number) {
@@ -279,9 +281,9 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0, exis
           </div>
           {prioMode && d.priorities && (
             <>
-              <p className="muted small wz-sub">Tap the body. Up to two areas.</p>
+              <p className="muted small wz-sub">Tap the body. Up to three areas.</p>
               <BodyMap value={d.priorities} onChange={(priorities) => set({ priorities })} />
-              <p className="note-soft">✓ You’ll still train your whole body every week.{d.priorities.length > 0 && ` ${d.priorities.map((a) => PRIORITY_AREAS[a].label).join(' and ')} get${d.priorities.length === 1 ? 's' : ''} extra sets.`}</p>
+              <p className="note-soft">✓ You’ll still train your whole body every week.{d.priorities.length > 0 && ` ${listOf(d.priorities.map((a) => PRIORITY_AREAS[a].label))} get${d.priorities.length === 1 ? 's' : ''} extra sets.`}</p>
             </>
           )}
         </>

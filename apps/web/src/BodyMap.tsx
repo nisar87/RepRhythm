@@ -1,5 +1,5 @@
 /** Front and back body you can tap to pick priority areas. */
-import { PRIORITY_AREAS, type PriorityArea } from '@reprhythm/planning';
+import { MAX_PRIORITIES, PRIORITY_AREAS, type PriorityArea } from '@reprhythm/planning';
 
 const OFF = '#E9E1EE';
 const IDLE = '#DCCDE6';
@@ -63,7 +63,7 @@ function Figure({ shapes, side, value, onToggle }: { shapes: Shape[]; side: stri
 
 export const AREA_ORDER: PriorityArea[] = ['glutes', 'legs', 'hamstrings', 'calves', 'chest', 'back', 'shoulders', 'arms', 'core'];
 
-export function BodyMap({ value, onChange, max = 2 }: { value: PriorityArea[]; onChange: (v: PriorityArea[]) => void; max?: number }) {
+export function BodyMap({ value, onChange, max = MAX_PRIORITIES }: { value: PriorityArea[]; onChange: (v: PriorityArea[]) => void; max?: number }) {
   const toggle = (a: PriorityArea) => {
     if (value.includes(a)) onChange(value.filter((x) => x !== a));
     else onChange([...value, a].slice(-max));

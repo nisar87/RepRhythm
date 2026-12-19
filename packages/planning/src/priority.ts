@@ -38,7 +38,7 @@ export const PRIORITY_AREAS: Record<PriorityArea, AreaDef> = {
     ],
   },
   legs: {
-    label: 'Thighs', targets: ['quads'], slots: ['lower', 'glutes_lower', 'legs', 'full_body'],
+    label: 'Front thighs', targets: ['quads'], slots: ['lower', 'glutes_lower', 'legs', 'full_body'],
     addons: [
       A('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_bulgarian_split_squat', 'dumbbell_reverse_lunge'], ['bodyweight_bulgarian_split_squat', 'bodyweight_split_squat']),
       A('accessory', 'knee_extension', ['quads'], ['leg_extension'], ['wall_sit']),
@@ -93,7 +93,7 @@ export function areaForTarget(t: Target): PriorityArea | null {
   return null;
 }
 /** At most this many areas get extra sets; the rest of the body stays balanced. */
-export const MAX_PRIORITIES = 2;
+export const MAX_PRIORITIES = 3;
 
 /**
  * The priority areas a profile actually gets: its stored focus targets mapped

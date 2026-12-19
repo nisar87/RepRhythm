@@ -1,6 +1,6 @@
 /**
  * "Why this plan?" must describe the plan that was built: the same priority
- * areas (at most two, also for older profiles that stored more), and sentences
+ * areas (at most three, also for older profiles that stored more), and sentences
  * that match the chart rows (what went up, stayed, or went down).
  */
 import { readFileSync } from 'node:fs';
@@ -20,11 +20,15 @@ const cases: { name: string; focus: Target[]; days: number; mins: number; venue:
   { name: 'back first', focus: ['lats'], days: 4, mins: 45, venue: 'gym' },
   { name: 'glutes at home, 45 min', focus: ['glutes'], days: 4, mins: 45, venue: 'home' },
   { name: 'balanced', focus: [], days: 3, mins: 60, venue: 'gym' },
+  { name: 'glutes + front thighs + hamstrings, gym', focus: ['glutes', 'quads', 'hamstrings'], days: 4, mins: 60, venue: 'gym' },
+  { name: 'glutes + front thighs + hamstrings, home mini bands', focus: ['glutes', 'quads', 'hamstrings'], days: 3, mins: 45, venue: 'home' },
+  { name: 'chest + back + arms, 45 min', focus: ['chest', 'lats', 'biceps'], days: 4, mins: 45, venue: 'gym' },
 ];
 
 describe('Why this plan? agrees with the plan and with itself', () => {
-  it('priorityAreas keeps at most two, in the stored order', () => {
-    expect(priorityAreas(['chest', 'side_delts', 'biceps', 'lats'])).toEqual(['chest', 'shoulders']);
+  it('priorityAreas keeps at most three, in the stored order', () => {
+    expect(priorityAreas(['chest', 'side_delts', 'biceps', 'lats'])).toEqual(['chest', 'shoulders', 'arms']);
+    expect(priorityAreas(['glutes', 'quads', 'hamstrings'])).toEqual(['glutes', 'legs', 'hamstrings']);
     expect(priorityAreas(['lats', 'upper_back'])).toEqual(['back']);
   });
 

@@ -1,7 +1,7 @@
 [
   {
     "id": "ab_wheel_rollout",
-    "version": 1,
+    "version": 2,
     "familyId": "ab_wheel_rollout",
     "name": "Ab Wheel Rollout (Kneeling)",
     "aliases": [
@@ -43,7 +43,8 @@
     },
     "demandTags": [
       "kneeling",
-      "floor_transition"
+      "floor_transition",
+      "heavy_bracing"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "ab_rollout",
@@ -172,18 +173,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.75,
-        "issues": [
-          "settings: only 'gym' is listed, but an ab wheel is a cheap, common home item; 'home' should be included.",
-          "demandTags: possibly missing heavy_bracing; the full rollout demands a strong anti-extension brace."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:22:06.032Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -812,7 +802,7 @@
   },
   {
     "id": "barbell_bench_press",
-    "version": 1,
+    "version": 2,
     "familyId": "bench_press",
     "name": "Barbell Bench Press",
     "aliases": [
@@ -836,6 +826,11 @@
       [
         "bench_press_station",
         "squat_rack"
+      ],
+      [
+        "bench_press_station",
+        "flat_bench",
+        "adjustable_bench"
       ]
     ],
     "settings": [
@@ -859,7 +854,8 @@
     },
     "demandTags": [
       "breath_hold_risk",
-      "lying_supine"
+      "lying_supine",
+      "heavy_bracing"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "bench_press_barbell",
@@ -1003,19 +999,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.65,
-        "issues": [
-          "duplicates: same exercise as existing 'Barbell Bench Press - Medium Grip'.",
-          "equipment: the squat_rack option also needs a flat bench, which is not in the expression; suggest [[barbell],[bench_press_station] or [squat_rack AND flat_bench]].",
-          "demandTags: missing heavy_bracing (heavy anchor press with a braced setup and leg drive)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:22:06.032Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -1189,7 +1173,7 @@
   },
   {
     "id": "barbell_deadlift",
-    "version": 1,
+    "version": 2,
     "familyId": "conventional_deadlift",
     "name": "Barbell Deadlift (Conventional)",
     "aliases": [
@@ -1238,7 +1222,8 @@
       "heavy_bracing",
       "breath_hold_risk",
       "spinal_axial_loading",
-      "grip_intensive"
+      "grip_intensive",
+      "deep_hip_flexion"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "deadlift",
@@ -1387,23 +1372,12 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.75,
-        "issues": [
-          "demandTags: possibly missing deep_hip_flexion; the floor start position requires substantial hip flexion.",
-          "settings: gym only; acceptable, though a home barbell setup is also possible (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:22:06.032Z"
-      }
+      "status": "draft"
     }
   },
   {
     "id": "barbell_hip_thrust",
-    "version": 1,
+    "version": 2,
     "familyId": "hip_thrust",
     "name": "Barbell Hip Thrust",
     "aliases": [
@@ -1450,7 +1424,8 @@
     },
     "demandTags": [
       "breath_hold_risk",
-      "floor_transition"
+      "floor_transition",
+      "heavy_bracing"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "hip_thrust_bridge",
@@ -1598,18 +1573,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.45,
-        "issues": [
-          "duplicates: 'Barbell Hip Thrust' already exists in the family list under the identical name; this record duplicates it.",
-          "demandTags: missing heavy_bracing (description notes heavy sets and breath-holding risk, which implies a hard brace)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:22:21.309Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -1806,7 +1770,7 @@
   },
   {
     "id": "barbell_romanian_deadlift",
-    "version": 1,
+    "version": 2,
     "familyId": "romanian_deadlift",
     "name": "Barbell Romanian Deadlift",
     "aliases": [
@@ -1828,9 +1792,6 @@
     "equipment": [
       [
         "barbell"
-      ],
-      [
-        "squat_rack"
       ]
     ],
     "settings": [
@@ -1855,7 +1816,8 @@
     "demandTags": [
       "heavy_bracing",
       "breath_hold_risk",
-      "grip_intensive"
+      "grip_intensive",
+      "spinal_axial_loading"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "hinge_rdl",
@@ -1993,19 +1955,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.45,
-        "issues": [
-          "duplicates: existing 'Romanian Deadlift' is the same exercise; 'Barbell Romanian Deadlift' is an alias, not a distinct variant.",
-          "equipment: squat_rack is required, but setup allows lifting the bar from the floor; the rack should be optional.",
-          "demandTags: missing spinal_axial_loading (heavy barbell held while hinging loads the spine)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:22:21.309Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -3561,7 +3511,7 @@
   },
   {
     "id": "close_grip_lat_pulldown",
-    "version": 1,
+    "version": 2,
     "familyId": "lat_pulldown",
     "name": "Close-Grip Lat Pulldown",
     "aliases": [
@@ -3581,8 +3531,7 @@
     ],
     "equipment": [
       [
-        "lat_pulldown",
-        "cable_station"
+        "lat_pulldown"
       ]
     ],
     "settings": [
@@ -3775,18 +3724,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.55,
-        "issues": [
-          "duplicates: same exercise as existing 'V-Bar Pulldown' (listed as its alias); it also overlaps 'Close-Grip Front Lat Pulldown'.",
-          "equipment: the cable_station option lacks a thigh pad, but setup says to lock thighs under the pad; the V-handle attachment is also unlisted."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:22:36.072Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -4722,7 +4660,7 @@
   },
   {
     "id": "dumbbell_reverse_lunge",
-    "version": 1,
+    "version": 2,
     "familyId": "reverse_lunge",
     "name": "Dumbbell Reverse Lunge",
     "aliases": [
@@ -4766,7 +4704,9 @@
       "increment": 2
     },
     "demandTags": [
-      "balance_demanding"
+      "balance_demanding",
+      "deep_knee_flexion",
+      "grip_intensive"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "split_squat_lunge",
@@ -4797,7 +4737,7 @@
       ],
       "cues": [
         "Step back far enough that both knees reach about 90 degrees.",
-        "Keep most of your weight in the front heel.",
+        "Keep most of your weight over the whole front foot.",
         "Push through the front foot to return to standing."
       ],
       "mistakes": [
@@ -4891,25 +4831,12 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.45,
-        "issues": [
-          "duplicates: an existing exercise is already named 'Dumbbell Reverse Lunge'; this is a duplicate record.",
-          "demandTags: missing deep_knee_flexion (both knees reach ~90° with the back knee near the floor); this is inconsistent with the split squat record.",
-          "demandTags: possibly missing grip_intensive (dumbbells held at the sides), for consistency with the Bulgarian split squat record.",
-          "cues: 'weight in the front heel' is better phrased as 'whole front foot', to match standard coaching (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:22:53.796Z"
-      }
+      "status": "draft"
     }
   },
   {
     "id": "dumbbell_romanian_deadlift",
-    "version": 1,
+    "version": 2,
     "familyId": "romanian_deadlift",
     "name": "Dumbbell Romanian Deadlift",
     "aliases": [
@@ -4951,7 +4878,9 @@
       "type": "external_kg",
       "increment": 2
     },
-    "demandTags": [],
+    "demandTags": [
+      "grip_intensive"
+    ],
     "demandTagsReviewed": false,
     "similarityGroup": "hinge_rdl",
     "substitutions": [
@@ -5099,19 +5028,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.7,
-        "issues": [
-          "demandTags: missing grip_intensive (the description itself says grip limits the load).",
-          "duplicates: possible overlap with 'Stiff-Legged Dumbbell Deadlift'; confirm it is a distinct variant (soft-knee RDL vs stiff-leg) and not an alias.",
-          "settings: dumbbells are common home equipment; consider adding home (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:23:09.055Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -7661,7 +7578,7 @@
   },
   {
     "id": "incline_dumbbell_press",
-    "version": 1,
+    "version": 2,
     "familyId": "incline_dumbbell_press",
     "name": "Incline Dumbbell Press",
     "aliases": [
@@ -7704,7 +7621,9 @@
       "type": "external_kg",
       "increment": 2
     },
-    "demandTags": [],
+    "demandTags": [
+      "lying_supine"
+    ],
     "demandTagsReviewed": false,
     "similarityGroup": "chest_press_dumbbell",
     "substitutions": [
@@ -7849,19 +7768,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.7,
-        "issues": [
-          "demandTags: missing lying_supine (lies back on a reclined bench to press).",
-          "primaryTargets: triceps is usually a secondary target on incline press; consider moving it to secondaryTargets (minor).",
-          "settings: dumbbells plus an adjustable bench are also common at home; 'home' could be added (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:23:41.078Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -8497,7 +8404,7 @@
   },
   {
     "id": "leg_press",
-    "version": 1,
+    "version": 2,
     "familyId": "leg_press",
     "name": "Leg Press",
     "aliases": [
@@ -8543,7 +8450,8 @@
     "demandTags": [
       "breath_hold_risk",
       "deep_knee_flexion",
-      "deep_hip_flexion"
+      "deep_hip_flexion",
+      "heavy_bracing"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "leg_press_machine",
@@ -8733,19 +8641,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.45,
-        "issues": [
-          "duplicates: the existing catalog already has 'Leg Press'; this record is a duplicate.",
-          "demandTags: missing heavy_bracing (heavy sled loads with an anchor role demand a firm brace).",
-          "demandTags: consider lying_supine, since the lifter reclines on the back pad (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:23:41.078Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -10412,7 +10308,7 @@
   },
   {
     "id": "machine_hack_squat",
-    "version": 1,
+    "version": 2,
     "familyId": "hack_squat",
     "name": "Hack Squat (Machine)",
     "aliases": [
@@ -10458,7 +10354,8 @@
       "breath_hold_risk",
       "spinal_axial_loading",
       "deep_knee_flexion",
-      "deep_hip_flexion"
+      "deep_hip_flexion",
+      "heavy_bracing"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "leg_press_machine",
@@ -10620,19 +10517,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.5,
-        "issues": [
-          "duplicates: the existing 'Hack Squat' is very likely the same machine hack squat; the alias 'Hack squat' confirms the overlap.",
-          "demandTags: missing heavy_bracing (heavy loaded squat with shoulder pads; breath_hold_risk is already tagged).",
-          "similarityGroup: 'leg_press_machine' is questionable for a shoulder-loaded hack squat; a squat_machine-style group may fit better (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:24:06.092Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -12269,7 +12154,7 @@
   },
   {
     "id": "machine_shoulder_press",
-    "version": 1,
+    "version": 2,
     "familyId": "machine_shoulder_press",
     "name": "Machine Shoulder Press",
     "aliases": [
@@ -12311,7 +12196,8 @@
       "increment": 5
     },
     "demandTags": [
-      "overhead_loading"
+      "overhead_loading",
+      "spinal_axial_loading"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "overhead_press_machine",
@@ -12354,7 +12240,7 @@
         "Keep ribs down and breathe out as you press."
       ],
       "mistakes": [
-        "Seat too high, so the start is above shoulder height.",
+        "Seat set too low, so the handles start above your shoulders.",
         "Arching away from the pad."
       ]
     },
@@ -12471,17 +12357,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.65,
-        "issues": [
-          "instructions.mistakes: 'Seat too high, so the start is above shoulder height' is reversed; a seat set too low puts the handles above the shoulders, and a seat set too high puts them below."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:24:17.057Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -12892,7 +12768,7 @@
   },
   {
     "id": "overhead_cable_triceps_extension",
-    "version": 1,
+    "version": 2,
     "familyId": "overhead_triceps_extension",
     "name": "Overhead Cable Triceps Extension",
     "aliases": [
@@ -12931,7 +12807,9 @@
       "type": "machine_kg",
       "increment": 2.5
     },
-    "demandTags": [],
+    "demandTags": [
+      "overhead_loading"
+    ],
     "demandTagsReviewed": false,
     "similarityGroup": "overhead_triceps_extension",
     "substitutions": [
@@ -13059,19 +12937,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.55,
-        "issues": [
-          "duplicates: alias of existing 'Cable Rope Overhead Triceps Extension' / 'Triceps Overhead Extension with Rope'.",
-          "demandTags: missing overhead_loading (arms extend overhead against cable load).",
-          "equipment: setup requires a rope attachment that is not listed in the equipment expression."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:24:29.448Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -13449,11 +13315,10 @@
   },
   {
     "id": "pull_up",
-    "version": 1,
+    "version": 2,
     "familyId": "pull_up",
     "name": "Pull-Up",
     "aliases": [
-      "Chin-up (underhand variant)",
       "Pullup"
     ],
     "description": "Hang from a bar and pull your chin over it. Demanding bodyweight vertical pull.",
@@ -13624,19 +13489,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.55,
-        "issues": [
-          "duplicates: same exercise as existing 'Pullups'.",
-          "aliases: 'Chin-up (underhand variant)' is a distinct grip variant and contradicts the palms-away setup; remove it.",
-          "settings: pull-up bars are common at home; consider adding home (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:24:29.448Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -14258,7 +14111,7 @@
   },
   {
     "id": "seated_dumbbell_shoulder_press",
-    "version": 1,
+    "version": 2,
     "familyId": "dumbbell_shoulder_press",
     "name": "Seated Dumbbell Shoulder Press",
     "aliases": [
@@ -14306,7 +14159,8 @@
       "increment": 2
     },
     "demandTags": [
-      "overhead_loading"
+      "overhead_loading",
+      "spinal_axial_loading"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "overhead_press_free",
@@ -14454,18 +14308,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.75,
-        "issues": [
-          "demandTags: missing spinal_axial_loading (pressing load overhead compresses the spine even when seated).",
-          "settings: dumbbells and an adjustable bench are common at home; consider adding home (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:24:42.476Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -14876,7 +14719,7 @@
   },
   {
     "id": "smith_machine_hip_thrust",
-    "version": 1,
+    "version": 2,
     "familyId": "hip_thrust",
     "name": "Smith Machine Hip Thrust",
     "aliases": [
@@ -14922,7 +14765,8 @@
     },
     "demandTags": [
       "breath_hold_risk",
-      "floor_transition"
+      "floor_transition",
+      "heavy_bracing"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "hip_thrust_bridge",
@@ -15079,18 +14923,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.72,
-        "issues": [
-          "demandTags: missing heavy_bracing (an anchor/primary loaded hip thrust needs a firm trunk brace under heavy load).",
-          "equipment: setup calls for a bar pad, which is not in the equipment expression (minor, could be optional)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:24:56.188Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -16360,7 +16193,7 @@
   },
   {
     "id": "wide_grip_lat_pulldown",
-    "version": 1,
+    "version": 2,
     "familyId": "lat_pulldown",
     "name": "Lat Pulldown (Wide Grip)",
     "aliases": [
@@ -16381,8 +16214,7 @@
     ],
     "equipment": [
       [
-        "lat_pulldown",
-        "cable_station"
+        "lat_pulldown"
       ]
     ],
     "settings": [
@@ -16436,7 +16268,7 @@
     "instructions": {
       "setup": [
         "Set the thigh pad so your legs are locked in snugly.",
-        "Grip the bar a little wider than shoulder-width, palms facing away.",
+        "Grip the bar about one and a half times shoulder-width, palms facing away.",
         "Sit down with arms straight overhead and lean back slightly."
       ],
       "cues": [
@@ -16447,7 +16279,7 @@
       "mistakes": [
         "Leaning far back and rowing the bar.",
         "Pulling behind the neck.",
-        "Shrugging at the top of the pull."
+        "Shoulders hiking up toward the ears as you pull."
       ]
     },
     "media": {
@@ -16579,21 +16411,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.55,
-        "issues": [
-          "duplicate: same exercise as existing 'Wide-Grip Lat Pulldown' (an alias, not a distinct variant); merge rather than add a new record.",
-          "instructions.setup: 'a little wider than shoulder-width' describes a standard grip; a wide-grip pulldown is usually about 1.5x shoulder width, which conflicts with the name.",
-          "demandTags: consider grip_intensive (holding a heavy bar overhead for repeated sets); a minor, conservative addition.",
-          "equipment: a generic cable_station may lack a thigh pad and lat bar, yet the setup requires both; consider specifying a lat bar attachment or limiting to lat_pulldown.",
-          "instructions.mistakes: 'Shrugging at the top of the pull' is ambiguous; clarify it means shoulders hiking toward the ears as the bar comes down."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:25:03.446Z"
-      }
+      "status": "draft"
     }
   }
 ]

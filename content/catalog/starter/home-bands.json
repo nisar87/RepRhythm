@@ -748,7 +748,7 @@
   },
   {
     "id": "bodyweight_reverse_lunge",
-    "version": 1,
+    "version": 2,
     "familyId": "reverse_lunge",
     "name": "Bodyweight Reverse Lunge",
     "aliases": [
@@ -788,7 +788,8 @@
       "increment": 0
     },
     "demandTags": [
-      "balance_demanding"
+      "balance_demanding",
+      "deep_knee_flexion"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "split_squat_lunge",
@@ -818,7 +819,7 @@
       ],
       "cues": [
         "Step back so both knees reach about 90 degrees.",
-        "Most of your weight stays on the front heel.",
+        "Most of your weight stays over the whole front foot.",
         "Push through the front foot to return; one lunge each side is one rep."
       ],
       "mistakes": [
@@ -906,18 +907,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "checked",
-      "autoCheck": {
-        "verdict": "pass",
-        "confidence": 0.84,
-        "issues": [
-          "description: mentioning an optional mini band in a bodyweight record is confusing and is not reflected in setup (minor).",
-          "cues: 'weight on the front heel' could be 'whole front foot' to match the split squat records (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:25:52.728Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -1099,7 +1089,7 @@
   },
   {
     "id": "bodyweight_split_squat",
-    "version": 1,
+    "version": 2,
     "familyId": "split_squat",
     "name": "Bodyweight Split Squat",
     "aliases": [
@@ -1138,7 +1128,8 @@
       "increment": 0
     },
     "demandTags": [
-      "balance_demanding"
+      "balance_demanding",
+      "deep_knee_flexion"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "split_squat_lunge",
@@ -1254,17 +1245,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.65,
-        "issues": [
-          "duplicates: the existing 'Split Squats' is likely the same bodyweight split squat; this record and its alias 'Static lunge' may be a duplicate."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:25:52.728Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -1438,14 +1419,14 @@
   },
   {
     "id": "bodyweight_step_up",
-    "version": 1,
+    "version": 2,
     "familyId": "step_up",
     "name": "Bodyweight Step-Up",
     "aliases": [
       "Stair step-up",
       "Chair step-up"
     ],
-    "description": "Step up onto a stair, step or sturdy chair and stand tall on one leg. Glute and quad work with little knee stress.",
+    "description": "Step up onto a stair, step or sturdy chair and stand tall on one leg. Glute and quad work, one leg at a time.",
     "patterns": [
       "step_up"
     ],
@@ -1609,17 +1590,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.75,
-        "issues": [
-          "description: 'little knee stress' is an unsupported joint-health claim; step-ups load the knee substantially and the phrase should be removed."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:25:52.728Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -2187,7 +2158,7 @@
   },
   {
     "id": "front_plank",
-    "version": 1,
+    "version": 2,
     "familyId": "plank",
     "name": "Front Plank (Forearms)",
     "aliases": [
@@ -2227,7 +2198,8 @@
       "increment": 0
     },
     "demandTags": [
-      "floor_transition"
+      "floor_transition",
+      "lying_prone"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "plank",
@@ -2363,19 +2335,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.6,
-        "issues": [
-          "duplicates: the alias 'Plank' matches the existing exercise 'Plank'; this looks like the same exercise, not a distinct variant.",
-          "demandTags: missing lying_prone (setup starts lying face down on the floor).",
-          "demandTags: consider kneeling, since the setup offers a knees-down regression."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:26:17.283Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -2564,7 +2524,7 @@
   },
   {
     "id": "incline_plank",
-    "version": 1,
+    "version": 2,
     "familyId": "plank",
     "name": "Incline Plank (Hands Raised)",
     "aliases": [
@@ -2584,8 +2544,7 @@
       [
         "flat_bench",
         "chair",
-        "step_or_box",
-        "wall"
+        "step_or_box"
       ]
     ],
     "settings": [
@@ -2634,7 +2593,7 @@
       "cues": [
         "Squeeze glutes and pull ribs down.",
         "Breathe steadily.",
-        "Lower the surface over time to progress."
+        "Keep one straight line from head to heels."
       ],
       "mistakes": [
         "Hips sagging.",
@@ -2736,24 +2695,12 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.7,
-        "issues": [
-          "equipment: 'wall' is an alternative, but a wall plank is a near-vertical lean that does not fit 'walk feet back until a straight line' on a raised surface.",
-          "equipment: setup says a chair must be against a wall, but the chair option does not require a wall; this is a minor inconsistency.",
-          "cues: 'Lower the surface over time to progress' is progression advice rather than a form cue (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:26:17.283Z"
-      }
+      "status": "draft"
     }
   },
   {
     "id": "incline_push_up",
-    "version": 1,
+    "version": 2,
     "familyId": "push_up",
     "name": "Incline Push-Up",
     "aliases": [
@@ -2831,7 +2778,7 @@
         "Walk feet back until your body is a straight line."
       ],
       "cues": [
-        "Lower your chest to the edge, elbows about 45 degrees out.",
+        "Lower your chest toward the surface, elbows about 45 degrees out.",
         "Body moves as one piece.",
         "Lower the surface over time to progress."
       ],
@@ -2935,18 +2882,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.75,
-        "issues": [
-          "duplicates: the existing family already has 'Incline Push-Up' (and 'Incline Push-Up Medium'), which appear to be the same exercise as this record.",
-          "instructions.cues: 'Lower your chest to the edge' does not fit the wall option listed in the equipment; reword it to 'toward the surface'."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:26:05.967Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -6080,12 +6016,11 @@
   },
   {
     "id": "mini_band_lateral_walk",
-    "version": 1,
+    "version": 2,
     "familyId": "band_walk",
     "name": "Mini Band Lateral Walk",
     "aliases": [
-      "Banded side step",
-      "Crab walk"
+      "Banded side step"
     ],
     "description": "In a quarter squat with a mini band around the legs, step sideways while keeping tension. Side-glute work standing.",
     "patterns": [
@@ -6160,7 +6095,7 @@
       "cues": [
         "Step sideways, then bring the trailing foot back to hip-width; band never goes slack.",
         "Stay low and keep toes pointing forward.",
-        "Count one step each way as a rep; walk both directions equally."
+        "One rep is one step out and the trailing foot back; do the same number each way."
       ],
       "mistakes": [
         "Standing up tall between steps.",
@@ -6248,18 +6183,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.75,
-        "issues": [
-          "aliases: 'Crab walk' usually names a separate bodyweight floor exercise (reverse tabletop walk), which risks search and duplicate confusion.",
-          "cues: 'Count one step each way as a rep' is ambiguous; state clearly what one rep is (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:25:25.993Z"
-      }
+      "status": "draft"
     }
   },
   {

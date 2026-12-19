@@ -46,7 +46,7 @@ const SPLIT: Record<string, string> = {
 };
 const GOAL: Record<Goal, string> = { muscle_gain: 'Build muscle', strength: 'Get stronger', fat_loss: 'Lose fat', maintenance: 'Stay fit' };
 const EXPERIENCE: Record<Experience, string> = { beginner: 'new to training', returning: 'coming back', intermediate: '1–3 years in', experienced: '3+ years in' };
-const MUSCLE: Partial<Record<Target, string>> = { chest: 'Chest', lats: 'Lats', upper_back: 'Upper back', side_delts: 'Shoulders', quads: 'Thighs', hamstrings: 'Back of thighs', glutes: 'Glutes' };
+const MUSCLE: Partial<Record<Target, string>> = { chest: 'Chest', lats: 'Lats', upper_back: 'Upper back', side_delts: 'Shoulders', quads: 'Front thighs', hamstrings: 'Back of thighs', glutes: 'Glutes' };
 const RESTRICTION_TEXT: Record<string, string> = {
   avoid_heavy_straining: 'Avoid heavy straining',
   high_blood_pressure: 'High blood pressure',

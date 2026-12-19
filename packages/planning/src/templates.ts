@@ -21,7 +21,7 @@ import { isEligible, lighterStandIn, type CatalogView, type PlanningContext } fr
 import { GENERIC_WARMUP_SECONDS, itemSeconds } from './duration.js';
 import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
 
-export const TEMPLATE_VERSION = 'templates-v2';
+export const TEMPLATE_VERSION = 'templates-v3';
 
 interface TemplateItem {
   role: Role;
@@ -287,6 +287,8 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   const slotCodes = TEMPLATES[templateId]!;
   const areas = priorityAreas(input.focusAreas);
   const protectedKeys = new Set<string>();
+  /** Items that exist only because of a priority (not base items given an extra set). */
+  const extraKeys = new Set<string>();
   // Priority budget: about +50% of the area's balanced weekly direct sets (at
   // least 4, at most 9), handed out round-robin so it spreads over the week's
   // sessions. The cap keeps an area that is already well trained from piling
@@ -294,37 +296,114 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   const balanced = areas.length ? composeFromTemplate({ ...input, focusAreas: [] }) : null;
   const venue: 'gym' | 'home' = input.gymCtx ? 'gym' : 'home';
   const baseCov = balanced ? weeklyCoverage(balanced, input.catalog, venue) : null;
-  const plan = new Map<string, { add: AreaAddon[] }>();
-  for (const area of areas) {
+  const plan = new Map<string, { add: AreaAddon[]; extraSet: AreaAddon[] }>();
+  // Per-session room: the program schema allows 10 exercises, the validator 28
+  // sets; keep two sets spare for "one more set" boosts.
+  const fatLoss = input.goals.includes('fat_loss');
+  const venueCtx = venue === 'gym' ? input.gymCtx : input.homeCtx;
+  const kitHas = (pattern: MovementPattern) => !venueCtx || input.catalog.all().some((e) => e.patterns.includes(pattern) && isEligible(e, venueCtx));
+  // Count only what this kit can do: at home many template movements drop out.
+  const room = new Map(slotCodes.map((c) => {
+    const defs = SLOTS[c]!.items.filter((d) => kitHas(d.pattern) || (HOME_PATTERN_FALLBACK[d.pattern] !== undefined && kitHas(HOME_PATTERN_FALLBACK[d.pattern]!)));
+    return [c, { items: defs.length + (fatLoss ? 1 : 0), sets: defs.reduce((n, d) => n + schemeFor(d.role, input.experience, input.primaryGoal).sets, 0) + (fatLoss ? 1 : 0), added: 0 }];
+  }));
+  const kitCan = (add: AreaAddon) => kitHas(add.pattern);
+  const fits = (c: string, add: AreaAddon) => {
+    if (plan.get(c)?.add.includes(add)) return false;
+    const r = room.get(c)!;
+    const repeat = SLOTS[c]!.items.filter((d) => d.pattern === add.pattern).length >= 2;
+    return (repeat || r.items + 1 <= 10) && r.sets + (repeat ? 1 : schemeFor(add.role, input.experience, input.primaryGoal).sets) <= 26;
+  };
+  const place = (c: string, add: AreaAddon) => {
+    const entry = plan.get(c) ?? { add: [], extraSet: [] };
+    entry.add.push(add);
+    plan.set(c, entry);
+    const r = room.get(c)!;
+    const repeat = SLOTS[c]!.items.filter((d) => d.pattern === add.pattern).length >= 2;
+    const n = repeat ? 1 : schemeFor(add.role, input.experience, input.primaryGoal).sets;
+    if (!repeat) r.items += 1;
+    r.sets += n;
+    r.added += n;
+  };
+  // No room for another exercise: one more set on this session's exercise for
+  // the same movement or muscle (at most two per exercise).
+  const hostFor = (c: string, add: AreaAddon) => SLOTS[c]!.items.findIndex((d) => d.pattern === add.pattern) >= 0
+    ? SLOTS[c]!.items.findIndex((d) => d.pattern === add.pattern)
+    : SLOTS[c]!.items.findIndex((d) => d.role !== 'conditioning' && d.role !== 'warmup' && d.targets[0] === add.targets[0]);
+  const canExtraSet = (c: string, add: AreaAddon) => {
+    const i = hostFor(c, add);
+    if (i < 0 || room.get(c)!.sets + 1 > 26) return false;
+    const same = (plan.get(c)?.extraSet ?? []).filter((x) => hostFor(c, x) === i).length;
+    return same < 2 && !(plan.get(c)?.extraSet ?? []).includes(add);
+  };
+  const extraSet = (c: string, add: AreaAddon) => {
+    const entry = plan.get(c) ?? { add: [], extraSet: [] };
+    entry.extraSet.push(add);
+    plan.set(c, entry);
+    const r = room.get(c)!;
+    r.sets += 1;
+    r.added += 1;
+  };
+  // Areas take turns, one movement each per round and at most two sessions
+  // each, so a third priority is not left with whatever room the first two did not use.
+  const queue = areas.map((area) => {
     const a = PRIORITY_AREAS[area];
     const baseDirect = baseCov?.[areaKey(area)]?.direct ?? 0;
-    let budget = Math.min(9, Math.max(4, Math.ceil(baseDirect * 0.5)));
-    const relevant = slotCodes.filter((c) => a.slots.includes(SLOTS[c]!.focus));
-    for (let round = 0; budget > 0 && round < a.addons.length * 2; round++) {
-      const add = a.addons[round % a.addons.length]!;
+    return { a, budget: Math.min(9, Math.max(4, Math.ceil(baseDirect * 0.5))), round: 0, relevant: slotCodes.filter((c) => a.slots.includes(SLOTS[c]!.focus)) };
+  });
+  // Work for one area often trains another chosen area too (lunges: thighs and
+  // glutes); it counts toward both, so overlapping areas do not pile up sets.
+  const spend = (add: AreaAddon, cost: number) => {
+    for (const q of queue) if (add.targets.some((t) => q.a.targets.includes(t))) q.budget -= cost;
+  };
+  for (let moved = true; moved; ) {
+    moved = false;
+    for (const q of queue) {
+      if (q.budget <= 0 || q.round >= q.a.addons.length * 2) continue;
+      const add = q.a.addons[q.round % q.a.addons.length]!;
+      q.round += 1;
+      moved = true;
       // Skip movements the user's kit can't do (e.g. leg curls at home).
-      const venueCtx = venue === 'gym' ? input.gymCtx : input.homeCtx;
-      if (venueCtx && !input.catalog.all().some((e) => e.patterns.includes(add.pattern) && isEligible(e, venueCtx))) continue;
-      for (const c of relevant) {
-        if (budget <= 0) break;
-        const entry = plan.get(c) ?? { add: [] };
-        if (entry.add.includes(add)) continue;
-        entry.add.push(add);
-        plan.set(c, entry);
-        budget -= add.role === 'accessory' ? 2 : 3;
+      if (!kitCan(add)) continue;
+      // Its own days first, least-loaded first; when those are full (several
+      // priorities on the same days), the work moves to another day.
+      let targets = q.relevant.filter((c) => fits(c, add));
+      if (targets.length === 0) targets = slotCodes.filter((c) => !q.relevant.includes(c) && fits(c, add)).slice(0, 1);
+      targets.sort((x, y) => room.get(x)!.added - room.get(y)!.added);
+      let placed = 0;
+      for (const c of targets) {
+        if (q.budget <= 0 || placed >= 2) break;
+        place(c, add);
+        placed += 1;
+        spend(add, add.role === 'accessory' ? 2 : 3);
+      }
+      if (placed === 0) {
+        const hosts = q.relevant.filter((c) => canExtraSet(c, add)).sort((x, y) => room.get(x)!.added - room.get(y)!.added);
+        for (const c of hosts) {
+          if (q.budget <= 0 || placed >= 2) break;
+          extraSet(c, add);
+          placed += 1;
+          spend(add, 1);
+        }
       }
     }
   }
   const slots: ProgramSlot[] = slotCodes.map((code) => {
     const def = SLOTS[code]!;
     const defs = [...def.items];
-    const boost = new Set<number>();
+    const boost = new Map<number, number>();
+    const more = (i: number) => boost.set(i, (boost.get(i) ?? 0) + 1);
     const priorityDefs = new Set<number>();
+    for (const add of plan.get(code)?.extraSet ?? []) {
+      const i = hostFor(code, add);
+      more(i);
+      priorityDefs.add(i);
+    }
     for (const add of plan.get(code)?.add ?? []) {
       // Two of this movement already here: one extra set on the first; otherwise add a variation.
       const same = defs.map((d, i) => ({ d, i })).filter(({ d }) => d.pattern === add.pattern);
       if (same.length >= 2) {
-        boost.add(same[0]!.i);
+        more(same[0]!.i);
         priorityDefs.add(same[0]!.i);
       } else {
         defs.push({ role: add.role, pattern: add.pattern, targets: add.targets, prefer: { gym: add.gym, home: add.home } });
@@ -340,7 +419,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     defs.forEach((d, i) => {
       const gym = input.gymCtx ? pickExercise(d, 'gym', input.gymCtx, input.catalog, input.experience, usedGym) : null;
       const home = input.homeCtx ? pickExercise(d, 'home', input.homeCtx, input.catalog, input.experience, usedHome) : null;
-      if (!gym && !home && priorityDefs.has(i)) {
+      if (!gym && !home && priorityDefs.has(i) && i >= def.items.length) {
         // No new variation available here: one extra set on the same movement instead.
         const host = items.find((it) => it.pattern === d.pattern && it.durationSeconds === null && it.sets < 5);
         if (host) {
@@ -364,7 +443,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
           const timed = alt.execution.mode === 'timed';
           items.push({
             key: `${code}.${i + 1}`, role: 'accessory', pattern: alt.patterns[0]!, targets: alt.primaryTargets.slice(0, 3), gymExerciseId: null, homeExerciseId: alt.id,
-            sets: Math.min(3, schemeFor(d.role, input.experience, input.primaryGoal).sets), repsMin: timed ? null : 10, repsMax: timed ? null : 15, durationSeconds: timed ? 45 : null,
+            sets: Math.min(5, Math.min(3, schemeFor(d.role, input.experience, input.primaryGoal).sets) + (boost.get(i) ?? 0)), repsMin: timed ? null : 10, repsMax: timed ? null : 15, durationSeconds: timed ? 45 : null,
             effort: 'moderate', rirTarget: timed ? null : 2, restSeconds: 60, progressionRuleId: progressionRule(alt),
           });
         }
@@ -373,6 +452,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
       if (gym) usedGym.add(gym.id);
       if (home) usedHome.add(home.id);
       if (priorityDefs.has(i)) protectedKeys.add(`${code}.${i + 1}`);
+      if (priorityDefs.has(i) && i >= def.items.length) extraKeys.add(`${code}.${i + 1}`);
       const ref = gym ?? home;
       const timed = ref?.execution.mode === 'timed';
       const s = schemeFor(d.role, input.experience, input.primaryGoal);
@@ -383,7 +463,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
         targets: d.targets.slice(0, 3),
         gymExerciseId: gym?.id ?? null,
         homeExerciseId: home?.id ?? null,
-        sets: d.role === 'conditioning' ? 1 : Math.min(5, s.sets + (boost.has(i) ? 1 : 0)),
+        sets: d.role === 'conditioning' ? 1 : Math.min(5, s.sets + (boost.get(i) ?? 0)),
         repsMin: timed ? null : s.repsMin,
         repsMax: timed ? null : s.repsMax,
         durationSeconds: timed ? (d.role === 'conditioning' ? 600 : 45) : null,
@@ -395,7 +475,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     });
     return { slotCode: code, title: def.title, focus: def.focus, items };
   });
-  if (input.sessionMinutes) fitWeek(slots, input, protectedKeys, baseCov, venue);
+  if (input.sessionMinutes) fitWeek(slots, input, protectedKeys, extraKeys, baseCov, venue, areas);
 
   return {
     schemaVersion: 2,
@@ -425,19 +505,25 @@ export function slotSeconds(slot: ProgramSlot, catalog: CatalogView): number {
  * non-priority accessories whose movement is trained elsewhere in the week,
  * then trim non-priority sets (never below 2). Priority work is cut last.
  */
-function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: ReadonlySet<string>, baseCov: Record<string, MuscleDose> | null, venue: 'gym' | 'home') {
+function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: ReadonlySet<string>, extraKeys: ReadonlySet<string>, baseCov: Record<string, MuscleDose> | null, venue: 'gym' | 'home', areas: readonly PriorityArea[]) {
   const cap = input.sessionMinutes! * 60;
   const exercise = (id: string | null) => (id ? input.catalog.get(id) : undefined);
   const majorsOf = (it: ProgramItem) => (exercise(it.gymExerciseId) ?? exercise(it.homeExerciseId))?.primaryTargets.filter((t) => MAJOR_MUSCLES.includes(t)) ?? [];
-  const weeklyCount = (pattern: string) => slots.reduce((n, s) => n + s.items.filter((i) => i.pattern === pattern).length, 0);
-  const onlySource = (it: ProgramItem) => majorsOf(it).some((t) => slots.every((s) => s.items.every((o) => o === it || !majorsOf(o).includes(t))));
+  // Priority extras may be cut later, so they never make a base item look redundant.
+  const weeklyCount = (pattern: string) => slots.reduce((n, s) => n + s.items.filter((i) => i.pattern === pattern && !extraKeys.has(i.key)).length, 0);
+  const onlySource = (it: ProgramItem) => majorsOf(it).some((t) => slots.every((s) => s.items.every((o) => o === it || extraKeys.has(o.key) || !majorsOf(o).includes(t))));
   const rank: Record<string, number> = { conditioning: 0, accessory: 1, secondary: 2, primary: 3, warmup: 4, anchor: 5 };
+  const areasOf = (it: ProgramItem) => { const e = exercise(it.gymExerciseId) ?? exercise(it.homeExerciseId); return e ? areas.filter((a) => e.primaryTargets.some((t) => PRIORITY_AREAS[a].targets.includes(t))) : []; };
   for (const slot of slots) {
     let guard = 40;
-    while (slotSeconds(slot, input.catalog) > cap && guard-- > 0) {
-      // Never cut another major muscle below its balanced weekly dose.
+    const over = () => slotSeconds(slot, input.catalog) > cap || slot.items.reduce((n, i) => n + i.sets, 0) > 28;
+    while (over() && guard-- > 0) {
       const cov = weeklyCoverage({ slots } as ProgramBody, input.catalog, venue);
-      const keepsBase = (it: ProgramItem, by: number) => protectedKeys.has(it.key) || !baseCov || majorsOf(it).every((t) => (cov[t]?.direct ?? 0) - by >= (baseCov[t]?.direct ?? 0));
+      // Never cut another major muscle, or a chosen area, below its balanced weekly dose.
+      const keys = (it: ProgramItem) => [...majorsOf(it), ...areasOf(it).map(areaKey)];
+      const keepsBase = (it: ProgramItem, by: number) => protectedKeys.has(it.key) || !baseCov || keys(it).every((k) => (cov[k]?.direct ?? 0) - by >= (baseCov[k]?.direct ?? 0));
+      // How far the item's areas are above a balanced week; extras are cut from the largest surplus first.
+      const surplus = (it: ProgramItem) => Math.min(...areasOf(it).map((a) => (cov[areaKey(a)]?.direct ?? 0) - (baseCov?.[areaKey(a)]?.direct ?? 0)), 99);
       const removable = slot.items
         .map((it, idx) => ({ it, idx }))
         .filter(({ it }) => (it.role === 'accessory' || it.role === 'conditioning') && !protectedKeys.has(it.key) && (it.role === 'conditioning' || weeklyCount(it.pattern) > 1) && !onlySource(it) && keepsBase(it, it.sets))
@@ -448,8 +534,15 @@ function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: Read
       }
       const trimmable = slot.items
         .filter((it) => it.role !== 'anchor' && it.role !== 'conditioning' && it.sets > 2 && keepsBase(it, 1))
-        .sort((a, b) => Number(protectedKeys.has(a.key)) - Number(protectedKeys.has(b.key)) || rank[a.role]! - rank[b.role]!);
+        .sort((a, b) => Number(protectedKeys.has(a.key)) - Number(protectedKeys.has(b.key)) || (protectedKeys.has(a.key) ? surplus(b) - surplus(a) : 0) || rank[a.role]! - rank[b.role]!);
       if (!trimmable[0]) {
+        // Next, drop a whole priority extra: other muscles keep their usual dose
+        // before priorities get more (Why says the time left no room).
+        const extra = slot.items.map((it, idx) => ({ it, idx })).filter(({ it }) => extraKeys.has(it.key) && !onlySource(it)).sort((a, b) => surplus(b.it) - surplus(a.it) || rank[a.it.role]! - rank[b.it.role]! || b.idx - a.idx);
+        if (extra[0] && slot.items.length > 3) {
+          slot.items.splice(extra[0].idx, 1);
+          continue;
+        }
         // Last resort so the session fits: trim any non-anchor work, lowest priority first.
         const any = slot.items.filter((it) => it.role !== 'anchor' && it.sets > 2).sort((a, b) => rank[a.role]! - rank[b.role]!);
         if (!any[0]) break;
