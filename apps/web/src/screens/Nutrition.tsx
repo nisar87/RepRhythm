@@ -1,0 +1,189 @@
+import { useEffect, useState } from 'react';
+import { api } from '../api.js';
+import { Chips, ErrorNote, Sheet } from '../ui.js';
+
+type Activity = 'mostly_sitting' | 'on_feet_some' | 'on_feet_most' | 'physical_job';
+interface Targets { available: true; kcal: number; proteinG: number; carbsG: number; fatG: number; maintenanceKcal: number; goalAdjustment: 'deficit' | 'surplus' | 'none'; basis: string[] }
+interface Unavailable { available: false; missing: string[] }
+interface Recovery { sleep: { minHours: number; maxHours: number; line: string }; fluids: { litresLow: number; litresHigh: number; line: string; extra: string[] }; clinicianNote: string | null }
+interface BodyInputs { heightCm: number | null; weightKg: number | null; equationSex: 'male' | 'female' | null; baselineActivity: Activity | null; units: 'metric' | 'imperial' }
+interface View { targets: Targets | Unavailable; recovery: Recovery; body: BodyInputs; revision: number }
+
+const ACTIVITY: { value: Activity; label: string; hint: string }[] = [
+  { value: 'mostly_sitting', label: 'Mostly sitting', hint: 'Desk work, driving, studying' },
+  { value: 'on_feet_some', label: 'On my feet some', hint: 'Teaching, retail, light walking' },
+  { value: 'on_feet_most', label: 'On my feet most', hint: 'Nursing, waiting tables, lots of walking' },
+  { value: 'physical_job', label: 'Physical job', hint: 'Building, farm work, carrying loads' },
+];
+
+export function NutritionScreen() {
+  const [view, setView] = useState<View | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  const [editing, setEditing] = useState(false);
+  const [how, setHow] = useState(false);
+  const load = () => api<View>('GET', '/me/nutrition').then(setView).catch(setError);
+  useEffect(() => void load(), []);
+
+  if (!view) return <div><h1 style={{ marginTop: 4 }}>Nutrition</h1>{error ? <ErrorNote error={error} /> : <p className="muted">Loading…</p>}</div>;
+  const t = view.targets;
+  const r = view.recovery;
+
+  return (
+    <div>
+      <h1 style={{ marginTop: 4 }}>Nutrition</h1>
+      {r.clinicianNote && <div className="tile white" style={{ marginBottom: 10 }}><b>Your doctor’s advice comes first.</b><div className="s" style={{ fontSize: '.9rem' }}>{r.clinicianNote}</div></div>}
+
+      {t.available ? (
+        <>
+          <div className="tile peach">
+            <div className="k">Daily target · starting estimate</div>
+            <div className="nut-kcal"><span>{t.kcal.toLocaleString()}</span> kcal</div>
+            <MacroBar t={t} />
+          </div>
+          <div className="bento3">
+            <Macro label="Protein" grams={t.proteinG} cls="m-protein" />
+            <Macro label="Carbs" grams={t.carbsG} cls="m-carbs" />
+            <Macro label="Fat" grams={t.fatG} cls="m-fat" />
+          </div>
+          <div className="row" style={{ marginTop: 10, gap: 10 }}>
+            <button className="full" onClick={() => setHow(true)}>How this is worked out</button>
+            <button className="full" onClick={() => setEditing(true)}>Update my details</button>
+          </div>
+        </>
+      ) : (
+        <div className="tile peach">
+          <div className="k">Daily target</div>
+          <div className="v" style={{ fontSize: '1.2rem' }}>Add a few details to see your calories and protein</div>
+          <div className="s" style={{ fontSize: '.9rem' }}>Optional. Your workouts work the same without them.</div>
+          <button className="primary" style={{ marginTop: 12 }} onClick={() => setEditing(true)}>Add details</button>
+        </div>
+      )}
+
+      <h2 style={{ margin: '22px 0 0' }}>Recovery</h2>
+      <div className="bento2">
+        <div className="tile lilac">
+          <MoonIcon />
+          <div className="k">Sleep</div>
+          <div className="v">{r.sleep.minHours}–{r.sleep.maxHours} h</div>
+          <div className="s">a night</div>
+        </div>
+        <div className="tile sage">
+          <DropIcon />
+          <div className="k">Drinks</div>
+          <div className="v">{r.fluids.litresLow === r.fluids.litresHigh ? r.fluids.litresLow : `${r.fluids.litresLow}–${r.fluids.litresHigh}`} L</div>
+          <div className="s">a day, more when training</div>
+        </div>
+      </div>
+      <div className="tile white" style={{ marginTop: 10 }}>
+        <p style={{ margin: 0 }}>{r.sleep.line}</p>
+        <p style={{ margin: '8px 0 0' }}>{r.fluids.line} {r.fluids.extra.join(' ')}</p>
+      </div>
+      <p className="note" style={{ marginTop: 14 }}>These are general estimates, not medical advice. Nothing here needs logging.</p>
+
+      {how && t.available && (
+        <Sheet onClose={() => setHow(false)}>
+          <h2 style={{ marginTop: 0 }}>How this is worked out</h2>
+          <ul>{t.basis.map((b) => <li key={b} style={{ marginBottom: 6 }}>{b}</li>)}</ul>
+          <p className="note">Resting energy uses the Mifflin-St Jeor equation. Training energy uses published activity values for weight training. If your weight trend over 2–3 weeks doesn’t match your goal, adjust by about 100–200 kcal.</p>
+          <button className="ghost full" onClick={() => setHow(false)}>Close</button>
+        </Sheet>
+      )}
+      {editing && <InputsSheet view={view} onClose={() => setEditing(false)} onSaved={() => { setEditing(false); void load(); }} />}
+    </div>
+  );
+}
+
+function Macro({ label, grams, cls }: { label: string; grams: number; cls: string }) {
+  return (
+    <div className="tile white">
+      <div className={`dot ${cls}`} aria-hidden />
+      <div className="k">{label}</div>
+      <div className="v">{grams} g</div>
+    </div>
+  );
+}
+
+/** Share of calories from each macro, as one bar. */
+function MacroBar({ t }: { t: Targets }) {
+  const p = t.proteinG * 4, c = t.carbsG * 4, f = t.fatG * 9, sum = p + c + f || 1;
+  const pct = (n: number) => `${Math.round((n / sum) * 100)}%`;
+  return (
+    <div className="macro-bar" role="img" aria-label={`Calories from protein ${pct(p)}, carbs ${pct(c)}, fat ${pct(f)}`}>
+      <span className="m-protein" style={{ width: pct(p) }} />
+      <span className="m-carbs" style={{ width: pct(c) }} />
+      <span className="m-fat" style={{ width: pct(f) }} />
+    </div>
+  );
+}
+
+function InputsSheet({ view, onClose, onSaved }: { view: View; onClose: () => void; onSaved: () => void }) {
+  const b = view.body;
+  const [imperial, setImperial] = useState(b.units === 'imperial');
+  const [cm, setCm] = useState<string>(b.heightCm ? String(b.heightCm) : '');
+  const [kg, setKg] = useState<string>(b.weightKg ? String(b.weightKg) : '');
+  const [ft, setFt] = useState<string>(b.heightCm ? String(Math.floor(b.heightCm / 30.48)) : '');
+  const [inch, setInch] = useState<string>(b.heightCm ? String(Math.round((b.heightCm / 2.54) % 12)) : '');
+  const [lb, setLb] = useState<string>(b.weightKg ? String(Math.round(b.weightKg * 2.20462)) : '');
+  const [sex, setSex] = useState(b.equationSex);
+  const [activity, setActivity] = useState(b.baselineActivity);
+  const [error, setError] = useState<unknown>(null);
+  const [busy, setBusy] = useState(false);
+
+  const heightCm = imperial ? (Number(ft) * 12 + Number(inch || 0)) * 2.54 : Number(cm);
+  const weightKg = imperial ? Number(lb) / 2.20462 : Number(kg);
+  const okH = heightCm >= 120 && heightCm <= 230;
+  const okW = weightKg >= 35 && weightKg <= 300;
+  const ready = okH && okW && sex && activity;
+
+  const save = async () => {
+    setBusy(true);
+    try {
+      await api('PUT', '/me/nutrition/inputs', { heightCm: Math.round(heightCm * 10) / 10, weightKg: Math.round(weightKg * 10) / 10, equationSex: sex, baselineActivity: activity, units: imperial ? 'imperial' : 'metric', expectedRevision: view.revision });
+      onSaved();
+    } catch (e) {
+      setError(e);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Sheet onClose={onClose}>
+      <h2 style={{ marginTop: 0 }}>Your details</h2>
+      <p className="muted small" style={{ marginTop: 0 }}>Used only to estimate your daily calories and protein. They stay private.</p>
+      <Chips label="Units" options={[{ value: 'metric', label: 'cm / kg' }, { value: 'imperial', label: 'ft / lb' }]} value={imperial ? 'imperial' : 'metric'} onChange={(v) => setImperial(v === 'imperial')} />
+
+      <label htmlFor="nh">Height</label>
+      {imperial ? (
+        <div className="row"><input id="nh" inputMode="numeric" placeholder="ft" aria-label="Height feet" value={ft} onChange={(e) => setFt(e.target.value)} /><input inputMode="numeric" placeholder="in" aria-label="Height inches" value={inch} onChange={(e) => setInch(e.target.value)} /></div>
+      ) : <input id="nh" inputMode="decimal" placeholder="cm" value={cm} onChange={(e) => setCm(e.target.value)} />}
+      <label htmlFor="nw">Weight</label>
+      {imperial ? <input id="nw" inputMode="decimal" placeholder="lb" value={lb} onChange={(e) => setLb(e.target.value)} /> : <input id="nw" inputMode="decimal" placeholder="kg" value={kg} onChange={(e) => setKg(e.target.value)} />}
+      <p className="note" style={{ margin: '4px 0 0' }}>Height and weight set your resting energy and protein.</p>
+
+      <label>Body for the energy equation</label>
+      <Chips label="Body for the energy equation" options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]} value={sex} onChange={setSex} />
+      <p className="note" style={{ margin: '4px 0 0' }}>The equation differs by about 160 kcal between the two.</p>
+
+      <label>Outside training, my day is…</label>
+      <div className="stack">
+        {ACTIVITY.map((a) => (
+          <button key={a.value} type="button" role="radio" aria-checked={activity === a.value} className={`chip block ${activity === a.value ? 'on' : ''}`} onClick={() => setActivity(a.value)}>
+            <b>{a.label}</b> <span className="small">· {a.hint}</span>
+          </button>
+        ))}
+      </div>
+      <p className="note" style={{ margin: '4px 0 0' }}>Your training days are added separately.</p>
+
+      <ErrorNote error={error} />
+      <button className="primary" style={{ marginTop: 14 }} disabled={!ready || busy} onClick={() => void save()}>Show my targets</button>
+      <button className="ghost full" onClick={onClose}>Cancel</button>
+    </Sheet>
+  );
+}
+
+const MoonIcon = () => (
+  <svg className="tile-icon" viewBox="0 0 24 24" aria-hidden><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor" /></svg>
+);
+const DropIcon = () => (
+  <svg className="tile-icon" viewBox="0 0 24 24" aria-hidden><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z" fill="currentColor" /></svg>
+);

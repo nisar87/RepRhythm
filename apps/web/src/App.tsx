@@ -5,6 +5,7 @@ import { Onboarding } from './screens/Onboarding.js';
 import { TodayScreen } from './screens/Today.js';
 import { HistoryScreen } from './screens/History.js';
 import { SettingsScreen } from './screens/Settings.js';
+import { NutritionScreen } from './screens/Nutrition.js';
 import { ReviewScreen } from './screens/Review.js';
 
 export interface Me {
@@ -14,7 +15,7 @@ export interface Me {
   needsOnboarding: boolean;
 }
 
-type Tab = 'today' | 'history' | 'review' | 'settings';
+type Tab = 'today' | 'history' | 'nutrition' | 'review' | 'settings';
 
 export function App() {
   const [me, setMe] = useState<Me | null>(null);
@@ -68,12 +69,14 @@ export function App() {
     <>
       {tab === 'today' && <TodayScreen onWorkoutChange={setInWorkout} />}
       {tab === 'history' && <HistoryScreen />}
+      {tab === 'nutrition' && <NutritionScreen />}
       {tab === 'review' && <ReviewScreen />}
       {tab === 'settings' && <SettingsScreen me={me} onSignOut={signOut} />}
       {!inWorkout && (
         <nav className="tabs">
           <button className={tab === 'today' ? 'on' : ''} onClick={() => setTab('today')}>Today</button>
           <button className={tab === 'history' ? 'on' : ''} onClick={() => setTab('history')}>History</button>
+          <button className={tab === 'nutrition' ? 'on' : ''} onClick={() => setTab('nutrition')}>Nutrition</button>
           {me.role !== 'user' && <button className={tab === 'review' ? 'on' : ''} onClick={() => setTab('review')}>Review</button>}
           <button className={tab === 'settings' ? 'on' : ''} onClick={() => setTab('settings')}>Settings</button>
         </nav>

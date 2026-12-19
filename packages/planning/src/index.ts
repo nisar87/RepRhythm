@@ -7,3 +7,4 @@ export * from './scheduler.js';
 export * from './builder.js';
 export * from './templates.js';
 export * from './validate.js';
+export * from './nutrition.js';
