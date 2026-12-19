@@ -57,7 +57,7 @@ describe('Why this plan? agrees with the plan and with itself', () => {
         expect(cov.title).toBe('Balanced');
       } else {
         for (const r of others) {
-          const named = cov.detail.includes(`${r.label.toLowerCase()} ${r.sets} vs ${r.balanced}`);
+          const named = cov.detail.toLowerCase().includes(`${r.label.toLowerCase()} ${r.sets} vs ${r.balanced}`);
           expect(named, `${r.label} ${r.sets} vs ${r.balanced}: ${cov.detail}`).toBe(r.sets !== r.balanced);
         }
         const changed = others.some((r) => r.sets !== r.balanced);
