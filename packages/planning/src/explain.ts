@@ -72,6 +72,7 @@ const RESTRICTION_TEXT: Record<string, string> = {
 };
 
 const round = (n: number) => Math.round(n * 10) / 10;
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** A breakdown is shown only when each set belongs to one muscle, so the parts add up to the total. */
 const sum = (parts: { sets: number }[]) => round(parts.reduce((n, p) => n + p.sets, 0));
 
@@ -154,7 +155,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
     lines.push({
       kind: 'coverage',
       title: 'The rest of your body stays covered',
-      detail: parts.length ? parts.join(' ') : 'Every other major muscle keeps its usual weekly sets.',
+      detail: parts.length ? cap(parts.join(' ')) : 'Every other major muscle keeps its usual weekly sets.',
     });
   } else {
     lines.push({ kind: 'coverage', title: 'Balanced', detail: 'No area is prioritised; work is spread evenly across your body.' });
