@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import { ErrorNote, shortDate } from '../ui.js';
 
 interface Item { id: string; localDate: string; status: string; oneTap: boolean; effort: string | null; title: string; setting: string; setCount: number; exercises: string[] }
+interface StrengthEx { exerciseId: string; name: string; sessions: { localDate: string; loadKg: number; reps: number; e1rm: number }[] }
 interface Week { weekStart: string; planned: number; done: number; partial: number; skipped: number }
 
 const STATUS: Record<string, string> = { completed: 'Done', partial: 'Partly done', skipped: 'Skipped', active: 'In progress' };
@@ -13,6 +14,7 @@ export function HistoryScreen() {
   const [weeks, setWeeks] = useState<Week[]>([]);
   const [error, setError] = useState<unknown>(null);
   const [loaded, setLoaded] = useState(false);
+  const [strength, setStrength] = useState<StrengthEx[]>([]);
 
   const load = async (before: string | null) => {
     try {
@@ -28,34 +30,44 @@ export function HistoryScreen() {
   useEffect(() => {
     void load(null);
     api<{ weeks: Week[] }>('GET', '/me/consistency').then((r) => setWeeks(r.weeks)).catch(() => undefined);
+    api<{ exercises: StrengthEx[] }>('GET', '/me/strength').then((r) => setStrength(r.exercises)).catch(() => undefined);
   }, []);
 
   return (
     <div>
-      <h1>History</h1>
+      <h1 style={{ marginTop: 4 }}>History</h1>
       {weeks.length > 0 && (
-        <div className="card">
-          <b>Consistency</b>
-          <div className="row" style={{ marginTop: 8, alignItems: 'flex-end', gap: 6 }}>
-            {[...weeks].reverse().map((w) => {
+        <div className="tile lilac">
+          <div className="k">Consistency</div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, marginTop: 10 }}>
+            {[...weeks].reverse().map((w, n, all) => {
               const pct = w.planned ? Math.min(1, (w.done + w.partial * 0.5) / w.planned) : 0;
               return (
-                <div key={w.weekStart} style={{ flex: 1, textAlign: 'center' }} title={`${w.done} of ${w.planned}`}>
-                  <div style={{ height: 60, background: 'var(--panel2)', borderRadius: 6, display: 'flex', alignItems: 'flex-end' }}>
-                    <div style={{ height: `${pct * 100}%`, width: '100%', background: 'var(--accent)', borderRadius: 6 }} />
+                <div key={w.weekStart} style={{ flex: 1, textAlign: 'center' }} aria-label={`${w.done} of ${w.planned} workouts`}>
+                  <div style={{ height: 70, background: 'rgba(255,255,255,.7)', borderRadius: 10, display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
+                    <div style={{ height: `${Math.max(pct * 100, w.done ? 8 : 0)}%`, width: '100%', background: 'var(--plum)', borderRadius: 10 }} />
                   </div>
-                  <div className="muted small">{w.done}/{w.planned}</div>
+                  <div className="small" style={{ fontWeight: 700, marginTop: 4 }}>{w.done}/{w.planned}</div>
+                  <div className="muted small">{n === all.length - 1 ? 'This wk' : `${all.length - 1 - n}w ago`}</div>
                 </div>
               );
             })}
           </div>
-          <p className="muted small" style={{ marginBottom: 0 }}>Workouts done per week, last 6 weeks.</p>
         </div>
       )}
+      {strength.length > 0 && (
+        <>
+          <h2 style={{ margin: '18px 0 8px' }}>Strength</h2>
+          <div className="bento2" style={{ marginTop: 0 }}>
+            {strength.slice(0, 6).map((x) => <StrengthTile key={x.exerciseId} ex={x} />)}
+          </div>
+        </>
+      )}
+      {items.length > 0 && <h2 style={{ margin: '18px 0 8px' }}>Workouts</h2>}
       {loaded && items.length === 0 && <p className="muted">No workouts yet. Your first one will show up here.</p>}
       <ul className="plain">
         {items.map((i) => (
-          <li key={i.id}>
+          <li key={i.id} className="tile white" style={{ marginBottom: 8 }}>
             <div className="spread"><b>{i.title}</b><span className="pill">{STATUS[i.status] ?? i.status}</span></div>
             <div className="muted small">
               {shortDate(i.localDate)} · {i.setting === 'gym' ? 'Gym' : 'Home'} · {i.setCount ? `${i.setCount} sets` : i.oneTap ? 'marked done' : 'no sets logged'}
@@ -67,6 +79,29 @@ export function HistoryScreen() {
       </ul>
       {next && <button className="full" onClick={() => void load(next)}>Load more</button>}
       <ErrorNote error={error} />
+    </div>
+  );
+}
+
+/** Best set per session for one exercise, with a small trend line. */
+function StrengthTile({ ex }: { ex: StrengthEx }) {
+  const pts = ex.sessions.map((s) => s.e1rm);
+  const first = ex.sessions[0]!;
+  const last = ex.sessions.at(-1)!;
+  const lo = Math.min(...pts);
+  const hi = Math.max(...pts);
+  const W = 120;
+  const H = 34;
+  const xy = pts.map((p, i) => `${pts.length === 1 ? W / 2 : (i / (pts.length - 1)) * W},${hi === lo ? H / 2 : H - ((p - lo) / (hi - lo)) * H}`).join(' ');
+  const change = Math.round((last.e1rm - first.e1rm) * 10) / 10;
+  return (
+    <div className="tile sage" aria-label={`${ex.name}: best set ${last.loadKg} kg for ${last.reps}`}>
+      <div className="k" style={{ textTransform: 'none', letterSpacing: 0, fontSize: '.85rem' }}>{ex.name}</div>
+      <div className="v" style={{ fontSize: '1.4rem' }}>{last.loadKg}<span style={{ fontSize: '.85rem' }}> kg × {last.reps}</span></div>
+      <svg viewBox={`-4 -4 ${W + 8} ${H + 8}`} width="100%" height="38" aria-hidden="true" style={{ display: 'block', margin: '4px 0' }}>
+        {pts.length > 1 ? <polyline points={xy} fill="none" stroke="var(--plum)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /> : <circle cx={W / 2} cy={H / 2} r="4" fill="var(--plum)" />}
+      </svg>
+      <div className="s">{ex.sessions.length < 2 ? 'first session logged' : change > 0 ? `+${change} kg est. max since ${shortDate(first.localDate)}` : change < 0 ? `${change} kg est. max since ${shortDate(first.localDate)}` : 'holding steady'}</div>
     </div>
   );
 }

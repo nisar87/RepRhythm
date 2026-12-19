@@ -428,6 +428,34 @@ workoutRoutes.get('/progress/:exerciseId', async (c) => {
   return c.json({ sets: rows.results });
 });
 
+/**
+ * Strength by exercise variation: best set per session (by estimated 1RM,
+ * Epley), newest last. A swapped-in variation keeps its own line.
+ */
+workoutRoutes.get('/strength', async (c) => {
+  const acc = c.get('account');
+  const rows = await c.env.DB.prepare(
+    `SELECT s.exercise_id, w.local_date, s.reps, s.load_kg FROM set_logs s JOIN workouts w ON w.id = s.workout_id
+      WHERE s.account_id = ? AND s.deleted_at IS NULL AND s.load_kg IS NOT NULL AND s.load_kg > 0 AND s.reps IS NOT NULL AND s.reps > 0
+        AND w.local_date >= ? ORDER BY w.local_date`,
+  ).bind(acc.id, addDays(new Date().toISOString().slice(0, 10), -180)).all<{ exercise_id: string; local_date: string; reps: number; load_kg: number }>();
+  const catalog = await getCatalog(c.env);
+  const byEx = new Map<string, Map<string, { loadKg: number; reps: number; e1rm: number }>>();
+  for (const r of rows.results) {
+    const e1rm = r.load_kg * (1 + Math.min(r.reps, 12) / 30);
+    const days = byEx.get(r.exercise_id) ?? new Map();
+    const cur = days.get(r.local_date);
+    if (!cur || e1rm > cur.e1rm) days.set(r.local_date, { loadKg: r.load_kg, reps: r.reps, e1rm });
+    byEx.set(r.exercise_id, days);
+  }
+  const exercises = [...byEx.entries()].map(([id, days]) => {
+    const sessions = [...days.entries()].map(([localDate, v]) => ({ localDate, loadKg: v.loadKg, reps: v.reps, e1rm: Math.round(v.e1rm * 10) / 10 })).slice(-12);
+    return { exerciseId: id, name: catalog.view.get(id)?.name ?? id, sessions, last: sessions.at(-1)!.localDate };
+  });
+  exercises.sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : b.sessions.length - a.sessions.length));
+  return c.json({ exercises: exercises.slice(0, 20) });
+});
+
 workoutRoutes.get('/consistency', async (c) => {
   const acc = c.get('account');
   const state = await loadUserState(c.env, acc.id);

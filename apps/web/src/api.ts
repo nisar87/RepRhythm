@@ -44,7 +44,28 @@ export async function api<T = unknown>(method: string, path: string, body?: unkn
   return json as T;
 }
 
-export const getToday = () => api<TodayView>('GET', `/me/today?tz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone)}`);
+const TODAY_KEY = 'rr.today';
+/**
+ * Today's view, cached on this device so a started workout (its exercises,
+ * cues and illustrations) keeps working without signal. Cleared on sign-out.
+ */
+export async function getToday(): Promise<TodayView & { offline?: boolean }> {
+  try {
+    const v = await api<TodayView>('GET', `/me/today?tz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone)}`);
+    localStorage.setItem(TODAY_KEY, JSON.stringify(v));
+    return v;
+  } catch (e) {
+    const cached = localStorage.getItem(TODAY_KEY);
+    if (e instanceof ApiError && e.status === 0 && cached) {
+      const v = JSON.parse(cached) as TodayView;
+      const sets = v.workout ? pendingSets(v.workout.id) : [];
+      const ids = new Set(v.workout?.sets.map((x) => x.id));
+      return { ...v, offline: true, workout: v.workout ? { ...v.workout, sets: [...v.workout.sets, ...sets.filter((x) => !ids.has(x.id))] } : null };
+    }
+    throw e;
+  }
+}
+export const cacheToday = (v: TodayView) => localStorage.setItem(TODAY_KEY, JSON.stringify(v));
 
 // ---- Set outbox: a logged set is saved locally first, then synced. The set id
 // is the server's idempotency key, so retries never duplicate.
@@ -60,6 +81,34 @@ export function queueSet(workoutId: string, set: SetLog) {
   writeOutbox([...readOutbox(), { workoutId, set }]);
   void flushOutbox();
 }
+
+const FINISH_KEY = 'rr.finishbox';
+interface PendingFinish { workoutId: string; body: { status: 'completed' | 'partial'; effort: string | null } }
+const readFinish = (): PendingFinish[] => JSON.parse(localStorage.getItem(FINISH_KEY) ?? '[]') as PendingFinish[];
+/** Finish a workout; without signal it is queued and sent after its sets. */
+export async function finishWorkout(workoutId: string, body: PendingFinish['body']): Promise<'sent' | 'queued'> {
+  try {
+    await flushOutbox();
+    if (readOutbox().some((p) => p.workoutId === workoutId)) throw new ApiError(0, 'offline', 'offline');
+    await api('POST', `/me/workouts/${workoutId}/finish`, body);
+    return 'sent';
+  } catch (e) {
+    if (!(e instanceof ApiError) || e.status !== 0) throw e;
+    localStorage.setItem(FINISH_KEY, JSON.stringify([...readFinish().filter((f) => f.workoutId !== workoutId), { workoutId, body }]));
+    // Show the finished state on this phone until the server confirms it.
+    const cached = localStorage.getItem(TODAY_KEY);
+    if (cached) {
+      const v = JSON.parse(cached) as TodayView;
+      if (v.workout?.id === workoutId) {
+        const now = new Date().toISOString();
+        cacheToday({ ...v, state: 'done', workout: { ...v.workout, status: body.status, finishedAt: now, sets: [...v.workout.sets, ...pendingSets(workoutId).filter((x) => !v.workout!.sets.some((y) => y.id === x.id))] } });
+      }
+    }
+    return 'queued';
+  }
+}
+/** Number of logged sets and finishes still waiting to reach the server. */
+export const pendingCount = () => readOutbox().length + readFinish().length;
 
 export function dropQueuedSet(setId: string) {
   writeOutbox(readOutbox().filter((p) => p.set.id !== setId));
@@ -79,10 +128,21 @@ export async function flushOutbox(): Promise<number> {
         else break;
       }
     }
+    if (readOutbox().length === 0) {
+      for (const f of readFinish()) {
+        try {
+          await api('POST', `/me/workouts/${f.workoutId}/finish`, f.body);
+        } catch (e) {
+          if (!(e instanceof ApiError) || e.status === 0 || e.status >= 500 || e.status === 429) break;
+        }
+        localStorage.setItem(FINISH_KEY, JSON.stringify(readFinish().filter((x) => x.workoutId !== f.workoutId)));
+      }
+    }
+    window.dispatchEvent(new Event('rr-sync'));
   } finally {
     flushing = false;
   }
-  return readOutbox().length;
+  return readOutbox().length + readFinish().length;
 }
 
 window.addEventListener('online', () => void flushOutbox());

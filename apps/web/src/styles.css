@@ -108,3 +108,4 @@ button.tile { width: 100%; text-align: left; border: 0; min-height: 0; font-weig
 .ex-target { margin: 0; font-size: 1.15rem; font-weight: 750; }
 .cue.safety { background: var(--peach); }
 .rest { padding-top: 6px; }
+.sync-note { margin: 2px 0 8px; text-align: center; font-size: .8rem; font-weight: 650; color: var(--muted); }

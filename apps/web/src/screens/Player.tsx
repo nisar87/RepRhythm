@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { SetLog, TodayView, WorkoutItem } from '@reprhythm/contracts';
-import { api, dropQueuedSet, newSetId, pendingSets, prefs, queueSet } from '../api.js';
+import { api, dropQueuedSet, finishWorkout, newSetId, pendingCount, pendingSets, prefs, queueSet } from '../api.js';
 import { Chips, ErrorNote, Sheet, Stepper, useNow } from '../ui.js';
 import { ExerciseArt, TILE } from '../Art.js';
 
@@ -80,6 +80,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
         </div>
         <button className="ghost" onClick={() => setSheet('finish')}>Finish</button>
       </div>
+      <SyncNote />
 
       {resting ? (
         <RestView item={item} sets={itemSets} end={restEnd} onAdd={() => setRestEnd(restEnd + 30_000)} onDone={() => setRestEnd(null)} />
@@ -266,6 +267,7 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
   const [options, setOptions] = useState<Option[] | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
+  const [hide, setHide] = useState(false);
   const w = view.workout!;
   useMemo(() => {
     const path = mode === 'swap' ? 'swap-options' : 'pain-options';
@@ -277,6 +279,7 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
   const choose = async (exerciseId: string | null) => {
     setBusy(true);
     try {
+      if (mode === 'swap' && hide) await api('POST', '/me/hidden', { exerciseId: item.exerciseId });
       const v = mode === 'swap'
         ? await api<TodayView>('POST', `/me/days/${view.localDate}/swap`, { itemKey: item.key, exerciseId, expectedRevision: w.revision })
         : await api<TodayView>('POST', `/me/days/${view.localDate}/pain`, { itemKey: item.key, action: exerciseId ? 'replace' : 'remove', replacementId: exerciseId ?? undefined, expectedRevision: w.revision });
@@ -310,6 +313,12 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
         </button>
       ))}
       {options?.length === 0 && mode === 'swap' && <p className="muted">No suitable swap available here.</p>}
+      {mode === 'swap' && options && options.length > 0 && (
+        <label className="check" style={{ marginTop: 4 }}>
+          <input type="checkbox" checked={hide} onChange={(e) => setHide(e.target.checked)} />
+          Don’t suggest {item.name} again
+        </label>
+      )}
       {mode === 'pain' && <button className="danger full" disabled={busy} onClick={() => void choose(null)}>Stop and skip it today</button>}
       <ErrorNote error={error} />
       <button className="ghost full" onClick={onClose}>Cancel</button>
@@ -324,7 +333,7 @@ function FinishSheet({ workoutId, complete, onClose, onDone }: { workoutId: stri
   const finish = async () => {
     setBusy(true);
     try {
-      await api('POST', `/me/workouts/${workoutId}/finish`, { status: complete ? 'completed' : 'partial', effort });
+      await finishWorkout(workoutId, { status: complete ? 'completed' : 'partial', effort });
       onDone();
     } catch (e) {
       setError(e);
@@ -360,3 +369,18 @@ function describeSet(s: SetLog, item: WorkoutItem, short = false) {
 }
 const fmtClock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const fmtRest = (s: number) => (s >= 60 ? `${Math.round((s / 60) * 10) / 10} min` : `${s}s`);
+
+/** Quiet note while logged sets are only on this phone. */
+function SyncNote() {
+  const [n, setN] = useState(pendingCount());
+  useEffect(() => {
+    const upd = () => setN(pendingCount());
+    window.addEventListener('rr-sync', upd);
+    window.addEventListener('online', upd);
+    window.addEventListener('offline', upd);
+    const t = setInterval(upd, 3000);
+    return () => { window.removeEventListener('rr-sync', upd); window.removeEventListener('online', upd); window.removeEventListener('offline', upd); clearInterval(t); };
+  }, []);
+  if (!n) return null;
+  return <p className="sync-note" role="status">{n === 1 ? '1 set' : `${n} items`} saved on this phone · will sync when online</p>;
+}
