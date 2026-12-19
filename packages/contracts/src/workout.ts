@@ -1,6 +1,6 @@
 /** Workout (session) snapshots, set logs and the Today view (v0.2 §6, §9, §10). */
 import { z } from 'zod';
-import { EffortCode, LoadType, Role, Setting } from './taxonomy.js';
+import { EffortCode, LoadType, Role, Setting, Target } from './taxonomy.js';
 import { LocalDate } from './profile.js';
 import { PoseSet } from './pose.js';
 
@@ -35,6 +35,8 @@ export const WorkoutItem = z.object({
   substitutedFrom: z.string().nullable().default(null),
   /** Estimated seconds for this item including rest/setup. */
   estimatedSeconds: z.number().int(),
+  /** Main working muscles, for the illustration highlight. */
+  targets: z.array(Target).default([]),
 });
 export type WorkoutItem = z.infer<typeof WorkoutItem>;
 

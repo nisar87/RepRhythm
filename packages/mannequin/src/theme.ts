@@ -20,6 +20,8 @@ export interface Theme {
   floor: string;
   /** Labels and arrow. */
   text: string;
+  /** Working-muscle highlight. */
+  highlight?: string;
 }
 
 export const LIGHT: Theme = {
@@ -75,4 +77,22 @@ export function resolveTheme(t: ThemeOption | undefined): Theme {
   if (t === 'dark') return DARK;
   if (t === 'currentColor') return CURRENT_COLOR;
   return { ...LIGHT, ...t };
+}
+
+/** RepRhythm bright theme: plum-ink figure on a tinted tile. Pass the tile colour as background. */
+export function tileTheme(background: string): Theme {
+  return {
+    near: '#2B1E30',
+    far: '#A99BB0',
+    background,
+    load: '#5B2A63',
+    loadDetail: '#2B1E30',
+    equipment: '#8C7F92',
+    equipmentFill: '#FFFFFF',
+    band: '#2E8C83',
+    mat: '#FFFFFF',
+    floor: '#CFC4D3',
+    text: '#5B4E60',
+    highlight: '#EBA845',
+  };
 }

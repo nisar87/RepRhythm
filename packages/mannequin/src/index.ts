@@ -9,7 +9,8 @@ export { validatePoseSet, formatIssues, SIDE_RANGES, FRONT_RANGES } from './vali
 export type { PoseIssue, PoseValidation } from './validate.js';
 export { solvePose, solveFrame, jointPoint, lowestPoint, bodyCapsules, limbDir, torsoDir } from './kinematics.js';
 export type { Skeleton, SideJoints, Vec, Capsule } from './kinematics.js';
-export { LIGHT, DARK, CURRENT_COLOR, resolveTheme } from './theme.js';
+export { LIGHT, DARK, CURRENT_COLOR, resolveTheme, tileTheme } from './theme.js';
+export type { MuscleRegion } from './figure.js';
 export type { Theme, ThemeOption } from './theme.js';
 export {
   STANDING,

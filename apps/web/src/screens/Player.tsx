@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import type { SetLog, TodayView, WorkoutItem } from '@reprhythm/contracts';
-import { renderPair } from '@reprhythm/mannequin';
 import { api, dropQueuedSet, newSetId, pendingSets, prefs, queueSet } from '../api.js';
 import { Chips, ErrorNote, Sheet, Stepper, useNow } from '../ui.js';
+import { ExerciseArt, TILE } from '../Art.js';
 
 interface Option { id: string; name: string; cues: string[]; alt: { start: string; finish: string } | null; status: string }
 
@@ -19,6 +19,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
   const [restEnd, setRestEndState] = useState<number | null>(() => Number(localStorage.getItem(REST_KEY)) || null);
   const [sheet, setSheet] = useState<null | 'swap' | 'pain' | 'finish' | 'info'>(null);
   const [error, setError] = useState<unknown>(null);
+  const [extra, setExtra] = useState(false);
 
   const setRestEnd = (t: number | null) => {
     if (t) localStorage.setItem(REST_KEY, String(t));
@@ -63,62 +64,90 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
     setSheet(null);
   };
 
+  const doneAll = itemSets.length >= item.sets;
+  const last = idx === w.items.length - 1;
+  const next = () => { setRestEnd(null); if (last) setSheet('finish'); else setIdx(idx + 1); };
+  const resting = restEnd !== null;
+
   return (
-    <div>
-      <div className="spread">
-        <button className="ghost" onClick={onExit}>‹ Today</button>
-        <span className="muted small">{idx + 1} / {w.items.length}</span>
+    <div className="player">
+      <div className="topbar">
+        <button className="ghost" onClick={onExit} aria-label="Back to Today">✕</button>
+        <div className="dots" aria-label={`Exercise ${idx + 1} of ${w.items.length}`}>
+          {w.items.map((i, n) => (
+            <span key={i.key} className={n === idx ? 'cur' : allSets.some((s) => s.itemKey === i.key) ? 'done' : ''} />
+          ))}
+        </div>
         <button className="ghost" onClick={() => setSheet('finish')}>Finish</button>
       </div>
-      <div className="progress"><div style={{ width: `${(totalDone / w.items.length) * 100}%` }} /></div>
 
-      {restEnd && <RestTimer end={restEnd} onAdd={() => setRestEnd(restEnd + 30_000)} onStop={() => setRestEnd(null)} />}
-
-      <h1>{item.name}</h1>
-      <p className="muted" style={{ marginTop: 0 }}>
-        {item.sets} sets × {item.durationSeconds ? `${item.durationSeconds}s` : `${item.repsMin}–${item.repsMax} reps`}
-        {item.rirTarget !== null ? ` · stop ~${item.rirTarget} reps before failure` : ''} · rest {fmtRest(item.restSeconds)}
-      </p>
-
-      <Visual item={item} />
-
-      <ul style={{ paddingLeft: 20 }}>
-        {item.cues.map((c, n) => <li key={n}>{c}</li>)}
-      </ul>
-      {item.notes.map((n, k) => <p key={k} className="muted small">{n}</p>)}
-      <button className="ghost" onClick={() => setSheet('info')}>How to set up</button>
-
-      <div className="sets">
-        {itemSets.map((s) => (
-          <div key={s.id} className="set done">
-            <span>Set {s.setIndex + 1}: {describeSet(s, item)}</span>
-            <button className="ghost" aria-label="Remove set" onClick={() => void removeSet(s)}>✕</button>
+      {resting ? (
+        <RestView item={item} sets={itemSets} end={restEnd} onAdd={() => setRestEnd(restEnd + 30_000)} onDone={() => setRestEnd(null)} />
+      ) : (
+        <>
+          <div className="art-tile"  style={{ position: 'relative' }}>
+            <ExerciseArt pose={item.pose} targets={item.targets} bg={TILE.lilac} title={item.alt ? `${item.alt.start}. ${item.alt.finish}` : item.name} />
+            <button className="swap-btn" onClick={() => setSheet('swap')}>⇄ Swap</button>
           </div>
-        ))}
-      </div>
+          {item.setup[0] && <p className="setup-cue">{shortCue(item.setup[0])}</p>}
 
-      <SetEntry key={`${item.key}-${itemSets.length}`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} onLog={logSet} />
+          <h1 className="ex-name">{item.name}</h1>
+          <p className="ex-target">
+            {item.sets} sets × {item.durationSeconds ? `${item.durationSeconds}s` : `${item.repsMin}–${item.repsMax} reps`}
+            <span className="muted"> · rest {fmtRest(item.restSeconds)}</span>
+          </p>
+          {item.cues[0] && <div className="cue"><span aria-hidden="true">✓</span><span>{shortCue(item.cues[0])}</span></div>}
+          {item.notes.map((n, k) => <div key={k} className="cue safety"><span aria-hidden="true">!</span><span>{n}</span></div>)}
 
-      <div className="row" style={{ marginTop: 12 }}>
-        <button className="full" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>Previous</button>
-        {idx < w.items.length - 1 ? (
-          <button className="full" onClick={() => { setIdx(idx + 1); setRestEnd(null); }}>Next exercise</button>
-        ) : (
-          <button className="full" onClick={() => setSheet('finish')}>Finish workout</button>
-        )}
-      </div>
-      <div className="row" style={{ marginTop: 8, justifyContent: 'space-between' }}>
-        <button className="ghost" onClick={() => setSheet('swap')}>Swap exercise</button>
-        <button className="ghost" style={{ color: 'var(--danger)' }} onClick={() => setSheet('pain')}>This hurts</button>
-      </div>
+          <div className="row" style={{ marginTop: 10, justifyContent: 'space-between' }}>
+            <button className="ghost" onClick={() => setSheet('info')}>How to do it</button>
+            <button className="ghost" style={{ color: 'var(--danger)' }} onClick={() => setSheet('pain')}>This hurts</button>
+          </div>
+
+          <div className="setchips" aria-label="Sets">
+            {Array.from({ length: Math.max(item.sets, itemSets.length) }, (_, n) => {
+              const s = itemSets[n];
+              return s ? (
+                <button key={s.id} className="setchip done" aria-label={`Set ${n + 1}: ${describeSet(s, item)}. Tap to remove.`} onClick={() => { if (confirm(`Remove set ${n + 1}?`)) void removeSet(s); }}>
+                  {describeSet(s, item, true)}
+                </button>
+              ) : (
+                <span key={n} className="setchip">Set {n + 1}</span>
+              );
+            })}
+          </div>
+
+          {doneAll ? (
+            <div className="dock">
+              <button className="primary" onClick={next}>{last ? 'Finish workout' : `Next: ${w.items[idx + 1]!.name}`}</button>
+              <div className="row" style={{ justifyContent: 'space-between', marginTop: 4 }}>
+                <button className="ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>Previous</button>
+                <button className="ghost" onClick={() => setExtra(true)}>Add a set</button>
+              </div>
+              {extra && <SetEntry key={`${item.key}-${itemSets.length}-x`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} total={item.sets} onLog={(s) => { setExtra(false); logSet(s); }} />}
+            </div>
+          ) : (
+            <div className="dock">
+              <SetEntry key={`${item.key}-${itemSets.length}`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} total={item.sets} onLog={logSet} />
+              <div className="row" style={{ justifyContent: 'space-between', marginTop: 4 }}>
+                <button className="ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>Previous</button>
+                <button className="ghost" onClick={next}>{last ? 'Finish' : 'Skip to next'}</button>
+              </div>
+            </div>
+          )}
+        </>
+      )}
       <ErrorNote error={error} />
 
       {sheet === 'info' && (
         <Sheet onClose={() => setSheet(null)}>
-          <h2 style={{ marginTop: 0 }}>Setup</h2>
+          <h2 style={{ marginTop: 0 }}>How to do it</h2>
+          <h3>Setup</h3>
           <ol>{item.setup.map((s, n) => <li key={n}>{s}</li>)}</ol>
+          {item.cues.length > 0 && (<><h3>Form</h3><ul>{item.cues.map((c, n) => <li key={n}>{c}</li>)}</ul></>)}
+          {item.rirTarget !== null && <p className="muted small">Stop each set with about {item.rirTarget} good reps left in the tank.</p>}
           {item.alt && <p className="muted small">Start: {item.alt.start}<br />Finish: {item.alt.finish}</p>}
-          {item.youtubeUrl && <a href={item.youtubeUrl} target="_blank" rel="noreferrer">Watch a video</a>}
+          {item.youtubeUrl && <p><a href={item.youtubeUrl} target="_blank" rel="noreferrer">Watch a video</a></p>}
           <button className="full" onClick={() => setSheet(null)}>Close</button>
         </Sheet>
       )}
@@ -136,92 +165,99 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
   );
 }
 
-function Visual({ item }: { item: WorkoutItem }) {
-  const svg = useMemo(() => {
-    if (!item.pose) return null;
-    try {
-      return renderPair(item.pose, { layout: 'auto', theme: 'light' });
-    } catch {
-      return null;
-    }
-  }, [item.pose]);
-  if (svg) return <div className="figure" role="img" aria-label={item.alt ? `${item.alt.start}. ${item.alt.finish}` : item.name} dangerouslySetInnerHTML={{ __html: svg }} />;
-  if (item.alt) {
-    return (
-      <div className="alt">
-        <div><b>Start:</b> {item.alt.start}</div>
-        <div style={{ marginTop: 6 }}><b>Finish:</b> {item.alt.finish}</div>
-      </div>
-    );
-  }
-  return null;
+/** First sentence of a cue, kept short for the main screen. */
+function shortCue(text: string) {
+  const first = text.split(/(?<=[.!?])\s/)[0]!.trim();
+  return first.length > 90 ? `${first.slice(0, 87).trimEnd()}…` : first;
 }
 
-function SetEntry({ item, last, setNumber, onLog }: { item: WorkoutItem; last: SetLog | null; setNumber: number; onLog: (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => void }) {
+function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; last: SetLog | null; setNumber: number; total: number; onLog: (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => void }) {
   const timed = item.durationSeconds !== null;
   const [reps, setReps] = useState<number | null>(last?.reps ?? item.repsMax);
   const [load, setLoad] = useState<number | null>(last?.loadKg ?? item.suggestedLoadKg);
   const [band, setBand] = useState<string>(last?.bandLevel ?? item.suggestedBandLevel ?? '');
   const [secs, setSecs] = useState<number | null>(last?.durationSeconds ?? item.durationSeconds);
   const kg = item.loadType === 'external_kg' || item.loadType === 'machine_kg' || item.loadType === 'assisted_kg';
-  const over = setNumber > item.sets;
+  const over = setNumber > total;
   return (
-    <div className="card">
-      <div className="spread"><b>Set {setNumber}{over ? ' (extra)' : ''}</b>{item.suggestedLoadKg !== null && setNumber === 1 && <span className="muted small">suggested {item.suggestedLoadKg} kg</span>}</div>
-      {timed ? (
-        <>
-          <label>Seconds</label>
-          <Stepper value={secs} onChange={setSecs} step={5} label="seconds" />
-        </>
-      ) : (
-        <>
-          <label>Reps</label>
-          <Stepper value={reps} onChange={setReps} step={1} label="reps" />
-        </>
-      )}
-      {kg && (
-        <>
-          <label>{item.loadType === 'assisted_kg' ? 'Assistance (kg)' : 'Weight (kg)'}</label>
-          <Stepper value={load} onChange={setLoad} step={item.loadType === 'machine_kg' ? 5 : 2.5} label="kilograms" />
-        </>
-      )}
-      {item.loadType === 'band_level' && (
-        <>
-          <label>Band</label>
-          <input value={band} maxLength={24} onChange={(e) => setBand(e.target.value)} placeholder="e.g. medium" />
-        </>
-      )}
-      <div style={{ marginTop: 12 }}>
-        <button
-          className="primary"
-          disabled={timed ? !secs : reps === null}
-          onClick={() => onLog({ reps: timed ? null : reps, loadKg: kg ? load : null, bandLevel: item.loadType === 'band_level' ? band || null : null, durationSeconds: timed ? secs : null, rir: null })}
-        >
-          Log set
-        </button>
+    <>
+      <div className="inputs">
+        {kg && (
+          <div>
+            <div className="lbl">{item.loadType === 'assisted_kg' ? 'Assist kg' : 'Weight kg'}</div>
+            <Stepper value={load} onChange={setLoad} step={item.loadType === 'machine_kg' ? 5 : 2.5} label="kilograms" />
+          </div>
+        )}
+        {item.loadType === 'band_level' && (
+          <div>
+            <div className="lbl">Band</div>
+            <input value={band} maxLength={24} onChange={(e) => setBand(e.target.value)} placeholder="e.g. medium" />
+          </div>
+        )}
+        <div style={kg || item.loadType === 'band_level' ? undefined : { gridColumn: '1 / -1' }}>
+          <div className="lbl">{timed ? 'Seconds' : 'Reps'}</div>
+          {timed ? <Stepper value={secs} onChange={setSecs} step={5} label="seconds" /> : <Stepper value={reps} onChange={setReps} step={1} label="reps" />}
+        </div>
       </div>
-    </div>
+      <button
+        className="primary"
+        disabled={timed ? !secs : reps === null}
+        onClick={() => onLog({ reps: timed ? null : reps, loadKg: kg ? load : null, bandLevel: item.loadType === 'band_level' ? band || null : null, durationSeconds: timed ? secs : null, rir: null })}
+      >
+        {over ? `Log extra set` : `Log set ${setNumber} of ${total}`}
+      </button>
+    </>
   );
 }
 
-function RestTimer({ end, onAdd, onStop }: { end: number; onAdd: () => void; onStop: () => void }) {
+const R = 104;
+const CIRC = 2 * Math.PI * R;
+
+/** Rest between sets: the exercise stays in view, one big quiet ring, the user decides when to go. */
+function RestView({ item, sets, end, onAdd, onDone }: { item: WorkoutItem; sets: SetLog[]; end: number; onAdd: () => void; onDone: () => void }) {
   const now = useNow();
-  const left = Math.round((end - now) / 1000);
+  const [paused, setPaused] = useState<number | null>(null);
+  const [shift, setShift] = useState(0);
+  const effEnd = end + shift + (paused !== null ? now - paused : 0);
+  const left = Math.max(0, Math.ceil((effEnd - now) / 1000));
   const [buzzed, setBuzzed] = useState(false);
   if (left <= 0 && !buzzed) {
     setBuzzed(true);
     if (prefs.vibrate && 'vibrate' in navigator) navigator.vibrate(200);
   }
+  const frac = left / Math.max(left, item.restSeconds, 1);
+  const togglePause = () => {
+    if (paused === null) setPaused(now);
+    else { setShift(shift + (now - paused)); setPaused(null); }
+  };
   return (
-    <div className={`timer ${left <= 0 ? 'over' : ''}`} role="timer" aria-live="off">
-      <div>
-        <div className="small">{left > 0 ? 'Rest' : 'Rest done'}</div>
-        <div className="t">{left > 0 ? fmtClock(left) : `+${fmtClock(-left)}`}</div>
+    <div className="rest">
+      <div className="ctx">
+        <div className="thumb"><ExerciseArt pose={item.pose} targets={item.targets} bg={TILE.lilac} frame="finish" title={item.name} /></div>
+        <div>
+          <div className="eyebrow">Resting · next is set {sets.length + 1} of {item.sets}</div>
+          <div style={{ fontWeight: 800, fontSize: '1.2rem' }}>{item.name}</div>
+          <div className="muted small">{sets.map((s) => describeSet(s, item, true)).join('  ·  ')}</div>
+        </div>
       </div>
-      <div className="row">
+      <div className="ring-wrap">
+        <div style={{ position: 'relative', width: 240, height: 240 }} role="timer" aria-live="off" aria-label={left > 0 ? `${left} seconds of rest left` : 'Rest done'}>
+          <svg viewBox="0 0 240 240" width="240" height="240" aria-hidden="true">
+            <circle cx="120" cy="120" r={R} fill="none" stroke="var(--lilac)" strokeWidth="14" />
+            <circle cx="120" cy="120" r={R} fill="none" stroke="var(--plum)" strokeWidth="14" strokeLinecap="round"
+              strokeDasharray={CIRC} strokeDashoffset={CIRC * (1 - frac)} transform="rotate(-90 120 120)" style={{ transition: 'stroke-dashoffset 1s linear' }} />
+          </svg>
+          <div className="ring-label">
+            <div className="t">{fmtClock(left)}</div>
+            <div className="muted small">{left > 0 ? (paused !== null ? 'Paused' : 'Rest') : 'Ready when you are'}</div>
+          </div>
+        </div>
+      </div>
+      <div className="bento2" style={{ marginTop: 6 }}>
         <button onClick={onAdd}>+30s</button>
-        <button onClick={onStop}>{left > 0 ? 'Skip' : 'Close'}</button>
+        <button onClick={togglePause} disabled={left <= 0}>{paused !== null ? 'Resume' : 'Pause'}</button>
       </div>
+      <div style={{ marginTop: 10 }}><button className="primary" onClick={onDone}>Start set {sets.length + 1}</button></div>
     </div>
   );
 }
@@ -308,7 +344,13 @@ function FinishSheet({ workoutId, complete, onClose, onDone }: { workoutId: stri
   );
 }
 
-function describeSet(s: SetLog, item: WorkoutItem) {
+function describeSet(s: SetLog, item: WorkoutItem, short = false) {
+  if (short) {
+    const amount = s.durationSeconds !== null ? `${s.durationSeconds}s` : `${s.reps ?? 0}`;
+    if (s.loadKg !== null) return `${s.loadKg} kg × ${amount}`;
+    if (s.bandLevel) return `${s.bandLevel} × ${amount}`;
+    return s.durationSeconds !== null ? amount : `${amount} reps`;
+  }
   const parts: string[] = [];
   if (s.durationSeconds !== null) parts.push(`${s.durationSeconds}s`);
   if (s.reps !== null) parts.push(`${s.reps} reps`);

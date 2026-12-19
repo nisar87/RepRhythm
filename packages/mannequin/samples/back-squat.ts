@@ -37,4 +37,7 @@ export const backSquat: PoseSet = {
     { ...barbell },
   ],
   motionChecked: false,
+  labels: { start: 'Stand', finish: 'Squat' },
+  depth: 0,
+  motion: 'auto',
 };

@@ -284,6 +284,15 @@ export const PoseSet = z.object({
   props: z.array(Prop).max(8).default([]),
   /** True once a reviewer has checked the movement path between start and finish. */
   motionChecked: z.boolean().default(false),
+  /** Short action captions for the two stills, e.g. Lower / Press. */
+  labels: z.object({ start: z.string().min(1).max(14), finish: z.string().min(1).max(14) }).optional(),
+  /**
+   * Slight three-quarter hint: shift the far-side limbs (and anything they hold)
+   * this many units sideways so both arms/legs stay visible. 0 = pure side view.
+   */
+  depth: z.number().min(-14).max(14).default(0),
+  /** Which body part gets the small movement arrow. 'auto' picks the one that travels furthest. */
+  motion: z.enum(['auto', 'hands', 'hips', 'knees', 'feet', 'none']).default('auto'),
 });
 export type PoseSet = z.infer<typeof PoseSet>;
 export type PoseSetInput = z.input<typeof PoseSet>;

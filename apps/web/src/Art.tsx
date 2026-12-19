@@ -1,0 +1,42 @@
+import { useMemo } from 'react';
+import type { PoseSet, Target } from '@reprhythm/contracts';
+import { renderPair, renderPose, tileTheme, type MuscleRegion } from '@reprhythm/mannequin';
+
+export const TILE = { lilac: '#EDE6F6', sage: '#E3EDE0', peach: '#FBE6D8', white: '#FFFFFF' } as const;
+
+const REGION: Partial<Record<Target, MuscleRegion>> = {
+  chest: 'chest', front_delts: 'shoulders', side_delts: 'shoulders', rear_delts: 'shoulders', triceps: 'triceps', biceps: 'biceps',
+  lats: 'lats', upper_back: 'upper_back', traps: 'upper_back', glutes: 'glutes', glute_med: 'glutes', quads: 'quads',
+  hamstrings: 'hamstrings', calves: 'calves', abs: 'abs', obliques: 'abs',
+};
+export const regionsFor = (targets: readonly Target[] = []) => [...new Set(targets.map((t) => REGION[t]).filter((r): r is MuscleRegion => !!r))];
+
+/** Start → finish illustration on a tinted tile. */
+export function ExerciseArt({ pose, targets, bg = TILE.lilac, frame, labels = true, title }: { pose: PoseSet | null; targets?: readonly Target[]; bg?: string; frame?: 'start' | 'finish'; labels?: boolean; title: string }) {
+  const svg = useMemo(() => {
+    if (!pose) return null;
+    try {
+      // Muscle overlay waits for the polish pass (red, from reviewed target data).
+      void targets;
+      const opts = { theme: tileTheme(bg), title, padding: 6 };
+      return frame ? renderPose(pose, frame, opts) : renderPair(pose, { ...opts, layout: 'auto', labels });
+    } catch {
+      return null;
+    }
+  }, [pose, targets, bg, frame, labels, title]);
+  if (!svg) return <Placeholder title={title} />;
+  return <div className="art" dangerouslySetInnerHTML={{ __html: svg }} />;
+}
+
+/** Shown until an exercise has reviewed artwork. */
+function Placeholder({ title }: { title: string }) {
+  return (
+    <div className="art" role="img" aria-label={`${title} (illustration coming soon)`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 120 }}>
+      <svg viewBox="0 0 120 60" width="140" aria-hidden="true">
+        <rect x="8" y="26" width="104" height="8" rx="4" fill="#5B2A63" />
+        <rect x="14" y="14" width="12" height="32" rx="4" fill="#5B2A63" />
+        <rect x="94" y="14" width="12" height="32" rx="4" fill="#5B2A63" />
+      </svg>
+    </div>
+  );
+}

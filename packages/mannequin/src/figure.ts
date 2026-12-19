@@ -51,7 +51,10 @@ function limbSet(c: Canvas, layer: Layer, s: SideJoints, color: string, halo: st
 }
 
 /** Draw the body. Far limbs → torso/head → near limbs, using canvas layers. */
-export function drawFigure(c: Canvas, sk: Skeleton, theme: Theme, opts: { opacity?: number } = {}) {
+export type MuscleRegion = 'chest' | 'abs' | 'upper_back' | 'lats' | 'glutes' | 'quads' | 'hamstrings' | 'calves' | 'shoulders' | 'biceps' | 'triceps';
+
+export function drawFigure(c: Canvas, sk: Skeleton, theme: Theme, opts: { opacity?: number; highlight?: readonly MuscleRegion[] } = {}) {
+  const hl = theme.highlight && opts.highlight?.length ? new Set(opts.highlight) : null;
   const halo = theme.background === 'none' ? null : theme.background;
   const near = theme.near;
   const far = sk.view === 'front' ? theme.near : theme.far;
@@ -93,6 +96,21 @@ export function drawFigure(c: Canvas, sk: Skeleton, theme: Theme, opts: { opacit
   c.polyline(shape, { fill: near, stroke: near, width: torsoStroke }, true);
   c.line(neckBase, neckTop, { stroke: near, width: 9 });
   c.circle(sk.head, SEGMENT.headRadius, { fill: near });
+  if (hl && sk.view === 'side') {
+    const P = add(sk.pelvis, mul(d, 1));
+    const S = add(sk.shoulder, mul(d, -1));
+    const at = (t: number, k: number) => add(lerp(P, S, t), mul(fwd, k));
+    const paint = (pts: Vec[]) => c.polyline(pts, { fill: theme.highlight!, stroke: theme.highlight!, width: 3 }, true);
+    if (hl.has('chest')) paint([at(0.58, 7), at(0.82, 7.6), at(0.95, 4.5), at(0.95, 1.5), at(0.6, 2)]);
+    if (hl.has('abs')) paint([at(0.12, 4.5), at(0.5, 6), at(0.5, 2.5), at(0.12, 1.5)]);
+    if (hl.has('upper_back')) paint([at(0.65, -6.8), at(0.95, -4.5), at(0.95, -1.5), at(0.65, -2)]);
+    if (hl.has('lats')) paint([at(0.35, -6.2), at(0.75, -7.2), at(0.75, -2.5), at(0.35, -2)]);
+    if (hl.has('glutes')) {
+      const back = mul(fwd, -1);
+      const thighDir = sk.near.knee.x === sk.near.hip.x && sk.near.knee.y === sk.near.hip.y ? d : mul(add(sk.near.knee, mul(sk.near.hip, -1)), 1 / 44);
+      c.polyline([add(P, mul(back, 6.5)), add(add(P, mul(d, 6)), mul(back, 5)), add(P, mul(back, 1)), add(add(P, mul(thighDir, 12)), mul(back, 0))], { fill: theme.highlight!, stroke: theme.highlight!, width: 7 }, true);
+    }
+  }
   if (sk.view === 'side') {
     // Nose bump and eye show which way the figure faces.
     c.circle(add(add(sk.head, mul(hfwd, 11)), mul(hd, -1)), 3.2, { fill: near });
@@ -108,5 +126,14 @@ export function drawFigure(c: Canvas, sk: Skeleton, theme: Theme, opts: { opacit
   }
 
   limbSet(c, 'near', sk.near, near, halo, sk.view);
+  if (hl) {
+    c.to('near');
+    const n = sk.near;
+    const band = (a: Vec, b: Vec, w: number) => c.line(lerp(a, b, 0.18), lerp(a, b, 0.78), { stroke: theme.highlight!, width: w });
+    if (hl.has('quads') || hl.has('hamstrings')) band(n.hip, n.knee, HALF_THICKNESS.thigh * 1.1);
+    if (hl.has('calves')) band(n.knee, n.ankle, HALF_THICKNESS.shin * 1.1);
+    if (hl.has('biceps') || hl.has('triceps')) band(n.shoulder, n.elbow, HALF_THICKNESS.upperArm * 1.1);
+    if (hl.has('shoulders')) c.circle(n.shoulder, HALF_THICKNESS.upperArm * 0.95, { fill: theme.highlight! });
+  }
   void opts;
 }

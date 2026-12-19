@@ -49,31 +49,34 @@ check(await startBtn.isVisible(), 'Start workout is the main action');
 const todayText = await p.locator('#root').innerText();
 check(!/Barbell Back Squat|Barbell Deadlift/i.test(todayText), 'straining restriction keeps back squat/deadlift out');
 
-// Switch to home and back to show adaptation
-await p.getByRole('button', { name: /Change today/ }).click();
-await p.getByRole('radio', { name: 'Home' }).click();
-const homeOk = await p.getByText(/^Home · about/).waitFor({ timeout: 15000 }).then(() => true, () => false);
+// Switch to home and back to show adaptation (the Place tile)
+await p.getByRole('button', { name: /Training at gym/ }).click();
+const homeOk = await p.getByRole('button', { name: /Training at home/ }).waitFor({ timeout: 15000 }).then(() => true, () => false);
 await shot(p, '05-home-switch');
 check(homeOk, 'switched today to home');
-await p.getByRole('radio', { name: 'Gym' }).click();
-await p.getByText(/^Gym · about/).waitFor({ timeout: 15000 });
-await p.getByRole('button', { name: 'Done' }).click();
+await p.getByRole('button', { name: /Training at home/ }).click();
+await p.getByRole('button', { name: /Training at gym/ }).waitFor({ timeout: 15000 });
+await p.getByRole('button', { name: /exercises\. View workout/ }).click();
+check(await p.locator('.sheet li').count() > 2, 'View workout lists the exercises');
+await p.locator('.sheet').getByRole('button', { name: 'Close' }).click();
 
 await startBtn.click();
-await p.getByRole('button', { name: 'Log set' }).waitFor();
+const logBtn = p.getByRole('button', { name: /^Log (extra )?set/ });
+await logBtn.waitFor();
 await shot(p, '06-player');
+check(await p.getByRole('button', { name: /Swap/ }).isVisible(), 'Swap sits beside the exercise');
 await p.getByLabel('More reps').click();
-await p.getByRole('button', { name: 'Log set' }).click();
+await logBtn.click();
 check(await p.getByRole('timer').isVisible(), 'quiet rest timer starts after a set');
-await shot(p, '07-logged');
-await p.getByRole('button', { name: 'Skip' }).click();
-await p.getByRole('button', { name: 'Log set' }).click();
-await p.getByRole('button', { name: 'Skip' }).click();
+await shot(p, '07-rest');
+await p.getByRole('button', { name: /^Start set/ }).click();
+await logBtn.click();
+await p.getByRole('button', { name: /^Start set/ }).click();
 
 // Swap the second exercise
-await p.getByRole('button', { name: 'Next exercise' }).click();
+await p.getByRole('button', { name: 'Skip to next' }).click();
 const before = await p.locator('h1').innerText();
-await p.getByRole('button', { name: 'Swap exercise' }).click();
+await p.getByRole('button', { name: /Swap/ }).click();
 await p.locator('.sheet button.full, .sheet p.muted').first().waitFor();
 await p.waitForFunction(() => !document.body.innerText.includes('Finding options'), null, { timeout: 15000 });
 await shot(p, '08-swap');
@@ -83,14 +86,14 @@ if (await opt.isVisible()) {
   await p.waitForFunction((b) => document.querySelector('h1')?.textContent !== b, before, { timeout: 15000 }).catch(() => undefined);
   check((await p.locator('h1').innerText()) !== before, `swapped ${before} → ${await p.locator('h1').innerText()}`);
 } else check(false, 'swap options shown');
-await p.getByRole('button', { name: 'Log set' }).click();
+await logBtn.click();
 
-await p.getByRole('button', { name: 'Finish', exact: true }).click();
+await p.getByRole('button', { name: 'Finish', exact: true }).first().click();
 await p.getByRole('radio', { name: 'About right' }).click();
 await shot(p, '09-finish');
 await p.getByRole('button', { name: 'Save workout' }).click();
-await p.getByText('Done for today').waitFor();
-check(true, 'finished: Today shows done');
+await p.getByText('Workout complete').waitFor();
+check(true, 'finished: Today shows the workout complete recap');
 await shot(p, '10-done');
 
 // Phone 2, evening
@@ -102,7 +105,7 @@ await q.getByLabel('Your number').fill(NUMBER.replace(/ /g, ''));
 await q.getByRole('button', { name: 'Continue' }).click();
 await q.getByText('Good evening, Nisar').waitFor({ timeout: 15000 });
 check(true, 'second phone: no name/onboarding, greeting "Good evening, Nisar" at 19:30');
-check(await q.getByText('Done for today').isVisible(), 'second phone sees today done');
+check(await q.getByText('Workout complete').isVisible(), 'second phone sees today done');
 await q.getByRole('button', { name: 'History' }).click();
 await q.getByText('sets', { exact: false }).first().waitFor();
 const hist = await q.locator('#root').innerText();

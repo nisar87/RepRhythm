@@ -43,4 +43,7 @@ export const legExtension: PoseSet = {
     { type: 'machine_handle', attach: 'fixed', at: handle },
   ],
   motionChecked: false,
+  labels: { start: 'Knees bent', finish: 'Straighten' },
+  depth: 0,
+  motion: 'auto',
 };

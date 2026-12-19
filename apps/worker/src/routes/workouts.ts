@@ -185,6 +185,7 @@ async function applySwap(env: Env, state: UserState, date: string, itemKey: stri
       youtubeUrl: to.media.youtube?.reviewed ? to.media.youtube.url : null,
       substitutedFrom: item!.exerciseId,
       estimatedSeconds: itemSeconds(to, item!),
+      targets: to.primaryTargets,
     };
     const snapshot = { ...w, items: w.items.map((i) => (i.key === itemKey ? replaced : i)) };
     snapshot.estimatedMinutes = Math.max(5, Math.round(snapshot.items.reduce((s, i) => s + i.estimatedSeconds, 0) / 60) + 5);

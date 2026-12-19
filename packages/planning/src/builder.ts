@@ -156,6 +156,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       youtubeUrl: exercise.media.youtube?.reviewed ? exercise.media.youtube.url : null,
       substitutedFrom: substitutedFrom,
       estimatedSeconds: itemSeconds(exercise, p),
+      targets: exercise.primaryTargets,
     });
   }
 

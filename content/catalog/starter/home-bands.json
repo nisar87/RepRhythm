@@ -1,5 +1,2631 @@
 [
   {
+    "id": "band_pull_apart",
+    "version": 1,
+    "familyId": "band_pull_apart",
+    "name": "Band Pull-Apart",
+    "aliases": [
+      "Pull-apart"
+    ],
+    "description": "Hold a band at shoulder height with straight arms and pull it apart to the chest. Rear delts and upper back. Needs a long band or tube band; a mini loop band only allows a very short range.",
+    "patterns": [
+      "rear_delt",
+      "scapular"
+    ],
+    "primaryTargets": [
+      "rear_delts",
+      "upper_back"
+    ],
+    "secondaryTargets": [
+      "traps"
+    ],
+    "equipment": [
+      [
+        "long_loop_band",
+        "tube_band_handles"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "rear_delt_pull",
+    "substitutions": [
+      {
+        "to": "face_pull",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym cable rear-shoulder work."
+      },
+      {
+        "to": "machine_rear_delt_fly",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym rear delt machine."
+      },
+      {
+        "to": "dumbbell_rear_delt_fly",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym dumbbell rear delt fly."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Hold a long band with both hands about shoulder-width apart, arms straight out in front at shoulder height."
+      ],
+      "cues": [
+        "Pull the band apart until it touches your chest.",
+        "Arms stay nearly straight; squeeze shoulder blades together.",
+        "Shoulders down; return slowly."
+      ],
+      "mistakes": [
+        "Shrugging up toward the ears.",
+        "Bending the elbows to make it easier."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall, arms straight forward at shoulder height holding a band with hands shoulder-width apart.",
+        "finish": "Arms spread wide out to the sides at shoulder height, band stretched across the chest, shoulder blades squeezed."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.8,
+        "issues": [
+          "duplicates: the existing 'Band Pull Apart' is the same exercise; treat it as an alias rather than a new record."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:05.967Z"
+      }
+    }
+  },
+  {
+    "id": "bird_dog",
+    "version": 1,
+    "familyId": "bird_dog",
+    "name": "Bird Dog",
+    "aliases": [],
+    "description": "On hands and knees, reach one arm forward and the opposite leg back while keeping the back still. Core and back stability.",
+    "patterns": [
+      "core_anti_rotation",
+      "hip_extension"
+    ],
+    "primaryTargets": [
+      "abs",
+      "lower_back"
+    ],
+    "secondaryTargets": [
+      "glutes"
+    ],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "alternating",
+      "mode": "reps",
+      "secondsPerRep": 5,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "kneeling",
+      "floor_transition",
+      "wrist_extension_load"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "bird_dog",
+    "substitutions": [
+      {
+        "to": "dead_bug",
+        "why": "Same pattern lying on the back; no kneeling."
+      },
+      {
+        "to": "pallof_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Standing anti-rotation work at the gym."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "On hands and knees on a mat, hands under shoulders, knees under hips, back flat."
+      ],
+      "cues": [
+        "Reach one arm forward and the opposite leg back until both are level with the body.",
+        "Hips stay level; imagine a glass of water on your back.",
+        "Pause two seconds, return, switch; one rep is both sides."
+      ],
+      "mistakes": [
+        "Lifting the leg too high and arching the back.",
+        "Hips rotating open."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "On hands and knees, hands under shoulders, knees under hips, back flat, head in line with the spine.",
+        "finish": "One arm extended forward and the opposite leg extended back, both level with the torso, back flat, hips square."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.85,
+        "issues": [
+          "demandTags: could add balance_demanding for the three-point stance (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:17.283Z"
+      }
+    }
+  },
+  {
+    "id": "bodyweight_bulgarian_split_squat",
+    "version": 1,
+    "familyId": "bulgarian_split_squat",
+    "name": "Bulgarian Split Squat (Bodyweight, Back Foot on Chair)",
+    "aliases": [
+      "Rear-foot-elevated split squat"
+    ],
+    "description": "Split squat with the back foot on a chair or sofa. Hard single-leg work for glutes and quads without weights.",
+    "patterns": [
+      "lunge",
+      "squat"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "adductors"
+    ],
+    "equipment": [
+      [
+        "chair",
+        "flat_bench",
+        "step_or_box"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3.5,
+      "perSide": true,
+      "setupSeconds": 20
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "balance_demanding",
+      "deep_knee_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "split_squat_lunge",
+    "substitutions": [
+      {
+        "to": "bodyweight_split_squat",
+        "why": "Easier floor split squat."
+      },
+      {
+        "to": "bodyweight_step_up",
+        "settings": [
+          "home"
+        ],
+        "why": "Single-leg step work."
+      },
+      {
+        "to": "dumbbell_bulgarian_split_squat",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym loaded version."
+      },
+      {
+        "to": "leg_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym machine leg work."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Push a sturdy chair against a wall (or use a sofa) so it cannot slide.",
+        "Stand about two shoe-lengths in front of it, facing away, and rest the top of your back foot on the seat."
+      ],
+      "cues": [
+        "Drop straight down, back knee toward the floor.",
+        "Front foot flat; push through the whole foot.",
+        "Lean slightly forward for more glute."
+      ],
+      "mistakes": [
+        "Front foot too close to the chair.",
+        "Pushing off the back foot."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Split stance facing away from a chair, top of the back foot on the seat, front foot flat, hands on hips.",
+        "finish": "Front thigh about parallel, front knee over the foot, back knee a few centimetres above the floor, torso slightly forward."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.8,
+        "issues": [
+          "instructions.setup: 'two shoe-lengths' may be short for many users; about a stride length is more typical (minor).",
+          "equipment: setup mentions a sofa, which is not in the equipment list; it is covered loosely by chair (minor).",
+          "demandTags: deep_hip_flexion could apply with the forward-lean cue (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:52.728Z"
+      }
+    }
+  },
+  {
+    "id": "bodyweight_calf_raise",
+    "version": 1,
+    "familyId": "bodyweight_calf_raise",
+    "name": "Bodyweight Calf Raise",
+    "aliases": [
+      "Standing calf raise",
+      "Step calf raise"
+    ],
+    "description": "Rise onto the toes, ideally with heels hanging off a step. Go single-leg to make it harder.",
+    "patterns": [
+      "calf_raise"
+    ],
+    "primaryTargets": [
+      "calves"
+    ],
+    "secondaryTargets": [],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "calf_raise",
+    "substitutions": [
+      {
+        "to": "machine_standing_calf_raise",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym loaded calf raise."
+      },
+      {
+        "to": "machine_seated_calf_raise",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym seated calf raise."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand on the edge of a step with heels hanging off (or flat on the floor), holding a wall or rail for balance."
+      ],
+      "cues": [
+        "Lower heels slowly into a stretch.",
+        "Rise as high as you can and pause.",
+        "No bouncing."
+      ],
+      "mistakes": [
+        "Fast bouncing reps.",
+        "Rolling onto the little toes."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing on a step edge, balls of the feet on the step, heels dropped below it, one hand on a wall.",
+        "finish": "Up on the toes as high as possible, heels well above the step, body tall."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.85,
+        "issues": [
+          "aliases: 'Standing calf raise' could be confused with the existing 'Standing Calf Raise Machine'; consider a clearer alias such as 'Bodyweight standing calf raise'.",
+          "demandTags: consider balance_demanding for the single-leg-on-step option, though holding a rail reduces the demand (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:30.341Z"
+      }
+    }
+  },
+  {
+    "id": "bodyweight_reverse_lunge",
+    "version": 1,
+    "familyId": "reverse_lunge",
+    "name": "Bodyweight Reverse Lunge",
+    "aliases": [
+      "Step-back lunge"
+    ],
+    "description": "Step back into a lunge and return, no weight. A mini band above the knees is optional as a knee-tracking cue; it adds little resistance.",
+    "patterns": [
+      "lunge"
+    ],
+    "primaryTargets": [
+      "glutes",
+      "quads"
+    ],
+    "secondaryTargets": [
+      "adductors",
+      "hamstrings"
+    ],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "secondary",
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "alternating",
+      "mode": "reps",
+      "secondsPerRep": 4.5,
+      "perSide": false,
+      "setupSeconds": 5
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "split_squat_lunge",
+    "substitutions": [
+      {
+        "to": "bodyweight_split_squat",
+        "why": "Stationary version; easier balance."
+      },
+      {
+        "to": "bodyweight_step_up",
+        "settings": [
+          "home"
+        ],
+        "why": "Single-leg step work."
+      },
+      {
+        "to": "dumbbell_reverse_lunge",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym loaded version."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand tall, feet hip-width, hands on hips (hold a chair back if balance is shaky)."
+      ],
+      "cues": [
+        "Step back so both knees reach about 90 degrees.",
+        "Most of your weight stays on the front heel.",
+        "Push through the front foot to return; one lunge each side is one rep."
+      ],
+      "mistakes": [
+        "Stepping back on a tightrope line.",
+        "Front knee collapsing inward."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall, feet hip-width, hands on hips.",
+        "finish": "One foot stepped back, both knees bent about 90 degrees, back knee just above the floor, torso upright."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.84,
+        "issues": [
+          "description: mentioning an optional mini band in a bodyweight record is confusing and is not reflected in setup (minor).",
+          "cues: 'weight on the front heel' could be 'whole front foot' to match the split squat records (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:52.728Z"
+      }
+    }
+  },
+  {
+    "id": "bodyweight_single_leg_rdl",
+    "version": 1,
+    "familyId": "single_leg_rdl",
+    "name": "Bodyweight Single-Leg Romanian Deadlift",
+    "aliases": [
+      "Single-leg RDL",
+      "Single-leg hinge"
+    ],
+    "description": "Hinge on one leg while the other reaches back, no weight. Glute, hamstring and balance work.",
+    "patterns": [
+      "hinge"
+    ],
+    "primaryTargets": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondaryTargets": [
+      "glute_med"
+    ],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "secondary",
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3.5,
+      "perSide": true,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "hinge_rdl",
+    "substitutions": [
+      {
+        "to": "long_band_romanian_deadlift",
+        "settings": [
+          "home"
+        ],
+        "why": "Two-leg band hinge."
+      },
+      {
+        "to": "single_leg_dumbbell_rdl",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym version with a dumbbell."
+      },
+      {
+        "to": "dumbbell_romanian_deadlift",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym two-leg hinge."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand on one leg with a soft knee; lightly touch a wall or chair back for balance if needed."
+      ],
+      "cues": [
+        "Tip forward from the hip as the free leg reaches back.",
+        "Hips stay square to the floor.",
+        "Stand up by squeezing the glute of the standing leg."
+      ],
+      "mistakes": [
+        "Hips rotating open.",
+        "Rounding the back to reach the floor."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing on one slightly bent leg, other foot just off the floor, one hand lightly on a wall, torso upright.",
+        "finish": "Torso and free leg in a line nearly parallel to the floor, hips square, standing knee slightly bent."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.88,
+        "issues": [
+          "aliases: 'Single-leg RDL' is generic and could collide with Single-Leg Dumbbell Romanian Deadlift in search (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:37.773Z"
+      }
+    }
+  },
+  {
+    "id": "bodyweight_split_squat",
+    "version": 1,
+    "familyId": "split_squat",
+    "name": "Bodyweight Split Squat",
+    "aliases": [
+      "Static lunge"
+    ],
+    "description": "Stay in a split stance and lower the back knee toward the floor. Easier to balance than a lunge.",
+    "patterns": [
+      "lunge"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "adductors"
+    ],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "secondary",
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "split_squat_lunge",
+    "substitutions": [
+      {
+        "to": "bodyweight_reverse_lunge",
+        "why": "Dynamic lunge."
+      },
+      {
+        "to": "bodyweight_bulgarian_split_squat",
+        "why": "Harder version with the back foot raised."
+      },
+      {
+        "to": "dumbbell_bulgarian_split_squat",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym loaded version."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Take a long split stance, front foot flat, back heel up; hands on hips or on a chair for balance."
+      ],
+      "cues": [
+        "Drop straight down until the back knee nearly touches the floor.",
+        "Front foot stays flat; push through the whole foot.",
+        "Torso tall."
+      ],
+      "mistakes": [
+        "Stance too short, so the front heel lifts.",
+        "Bouncing at the bottom."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing in a long split stance, front foot flat, back heel raised, torso upright, hands on hips.",
+        "finish": "Lowered: front thigh near parallel, back knee just above the floor, torso upright."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.65,
+        "issues": [
+          "duplicates: the existing 'Split Squats' is likely the same bodyweight split squat; this record and its alias 'Static lunge' may be a duplicate."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:52.728Z"
+      }
+    }
+  },
+  {
+    "id": "bodyweight_squat",
+    "version": 1,
+    "familyId": "bodyweight_squat",
+    "name": "Bodyweight Squat",
+    "aliases": [
+      "Air squat"
+    ],
+    "description": "Squat with no weight. Warm-up, technique practice, or high-rep leg work.",
+    "patterns": [
+      "squat"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "adductors"
+    ],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "warmup",
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": false,
+      "setupSeconds": 5
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "deep_knee_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "squat_free_weight",
+    "substitutions": [
+      {
+        "to": "mini_band_squat",
+        "why": "Same squat with a mini band."
+      },
+      {
+        "to": "wall_sit",
+        "why": "Squat hold against a wall."
+      },
+      {
+        "to": "goblet_squat",
+        "settings": [
+          "gym"
+        ],
+        "why": "Loaded gym squat."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand with feet shoulder-width, toes slightly out, arms forward or hands together at the chest."
+      ],
+      "cues": [
+        "Sit down between your heels, knees following the toes.",
+        "Chest up, heels down.",
+        "Stand tall and squeeze glutes at the top."
+      ],
+      "mistakes": [
+        "Heels lifting.",
+        "Knees caving in."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall, feet shoulder-width, toes slightly out, hands together in front of the chest.",
+        "finish": "Squatting with thighs about parallel, torso slightly forward, knees over toes, heels flat, arms forward for balance."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.8,
+        "issues": [
+          "demandTags: missing deep_hip_flexion (a full-depth squat flexes the hips deeply)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:25.993Z"
+      }
+    }
+  },
+  {
+    "id": "bodyweight_step_up",
+    "version": 1,
+    "familyId": "step_up",
+    "name": "Bodyweight Step-Up",
+    "aliases": [
+      "Stair step-up",
+      "Chair step-up"
+    ],
+    "description": "Step up onto a stair, step or sturdy chair and stand tall on one leg. Glute and quad work with little knee stress.",
+    "patterns": [
+      "step_up"
+    ],
+    "primaryTargets": [
+      "glutes",
+      "quads"
+    ],
+    "secondaryTargets": [
+      "hamstrings"
+    ],
+    "equipment": [
+      [
+        "step_or_box",
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "secondary",
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3.5,
+      "perSide": true,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "step_up",
+    "substitutions": [
+      {
+        "to": "bodyweight_reverse_lunge",
+        "why": "Single-leg work with no step."
+      },
+      {
+        "to": "bodyweight_bulgarian_split_squat",
+        "why": "Harder single-leg work."
+      },
+      {
+        "to": "dumbbell_step_up",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym loaded version."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a bottom stair, a stable step, or a sturdy non-folding chair without wheels pushed against a wall.",
+        "Place one whole foot on top; keep a wall or rail within reach."
+      ],
+      "cues": [
+        "Drive up through the heel of the top foot; minimal push from the floor foot.",
+        "Stand fully tall on top.",
+        "Step down slowly with control."
+      ],
+      "mistakes": [
+        "Pushing off the floor foot.",
+        "Using a chair that can slide or tip."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing facing a step, one foot flat on top, the other on the floor, hands free or lightly on a rail.",
+        "finish": "Standing fully upright on the step on the working leg, other foot lifted beside it."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.75,
+        "issues": [
+          "description: 'little knee stress' is an unsupported joint-health claim; step-ups load the knee substantially and the phrase should be removed."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:52.728Z"
+      }
+    }
+  },
+  {
+    "id": "dead_bug",
+    "version": 1,
+    "familyId": "dead_bug",
+    "name": "Dead Bug",
+    "aliases": [],
+    "description": "Lying on your back, slowly extend opposite arm and leg while keeping the lower back flat. Core control that is gentle on the back.",
+    "patterns": [
+      "core_anti_extension"
+    ],
+    "primaryTargets": [
+      "abs"
+    ],
+    "secondaryTargets": [
+      "obliques",
+      "hip_flexors"
+    ],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "alternating",
+      "mode": "reps",
+      "secondsPerRep": 5,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "lying_supine",
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "dead_bug",
+    "substitutions": [
+      {
+        "to": "bird_dog",
+        "why": "Same opposite-limb pattern on hands and knees."
+      },
+      {
+        "to": "front_plank",
+        "why": "Anti-extension hold."
+      },
+      {
+        "to": "pallof_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Standing core work at the gym."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie on your back, arms pointing at the ceiling, hips and knees bent 90 degrees (tabletop legs)."
+      ],
+      "cues": [
+        "Press the lower back gently into the floor and keep it there.",
+        "Slowly lower one arm overhead and the opposite leg toward the floor.",
+        "Exhale as you extend; one rep is both sides."
+      ],
+      "mistakes": [
+        "Lower back arching off the floor.",
+        "Moving fast."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on the back, arms straight up toward the ceiling, hips and knees bent 90 degrees, lower back flat.",
+        "finish": "One arm reaching overhead near the floor and the opposite leg extended just above the floor, other limbs unchanged, back flat."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.6,
+        "issues": [
+          "duplicates: an existing exercise is already named 'Dead Bug'; this record is the same exercise."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:17.283Z"
+      }
+    }
+  },
+  {
+    "id": "frog_pump",
+    "version": 1,
+    "familyId": "frog_pump",
+    "name": "Frog Pump",
+    "aliases": [
+      "Frog bridge"
+    ],
+    "description": "Short-range glute bridge with the soles of the feet together and knees falling open. High-rep glute burn with no equipment.",
+    "patterns": [
+      "hip_extension"
+    ],
+    "primaryTargets": [
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "adductors"
+    ],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2,
+      "perSide": false,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "lying_supine",
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "hip_thrust_bridge",
+    "substitutions": [
+      {
+        "to": "mini_band_glute_bridge",
+        "why": "Regular banded bridge."
+      },
+      {
+        "to": "glute_bridge_march",
+        "why": "Bridge hold with marching."
+      },
+      {
+        "to": "cable_pull_through",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym glute hip-extension."
+      },
+      {
+        "to": "machine_hip_thrust",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym hip thrust."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie on your back, press the soles of your feet together and let your knees fall open.",
+        "Pull your heels in toward your bum."
+      ],
+      "cues": [
+        "Squeeze glutes hard to lift hips a short distance.",
+        "Quick up, controlled down; keep ribs down.",
+        "Go for high reps (20+) and the burn."
+      ],
+      "mistakes": [
+        "Lifting with the lower back.",
+        "Heels too far away from the body."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on the back, soles of the feet pressed together close to the bum, knees dropped out wide, arms by the sides.",
+        "finish": "Hips lifted a few inches off the floor, glutes squeezed, soles still together, knees still wide."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.87,
+        "issues": [
+          "cues: 'Go for high reps (20+)' is programming advice rather than a form cue (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:16.191Z"
+      }
+    }
+  },
+  {
+    "id": "front_plank",
+    "version": 1,
+    "familyId": "plank",
+    "name": "Front Plank (Forearms)",
+    "aliases": [
+      "Plank",
+      "Forearm plank"
+    ],
+    "description": "Hold a straight body line on the forearms and toes. Basic anti-extension core work.",
+    "patterns": [
+      "core_anti_extension"
+    ],
+    "primaryTargets": [
+      "abs"
+    ],
+    "secondaryTargets": [
+      "obliques",
+      "glutes"
+    ],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "timed",
+      "secondsPerRep": 1,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "plank",
+    "substitutions": [
+      {
+        "to": "incline_plank",
+        "why": "Easier plank with no floor transition."
+      },
+      {
+        "to": "dead_bug",
+        "why": "Core control lying on the back."
+      },
+      {
+        "to": "side_plank",
+        "why": "Lateral core hold."
+      },
+      {
+        "to": "pallof_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Standing core work at the gym."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie face down, then prop up on forearms with elbows under shoulders.",
+        "Lift onto your toes (or knees to make it easier)."
+      ],
+      "cues": [
+        "Squeeze glutes and pull ribs down so the lower back stays flat.",
+        "Keep breathing steadily; never hold your breath.",
+        "Stop when the hips start to sag."
+      ],
+      "mistakes": [
+        "Hips sagging toward the floor.",
+        "Hips piked high.",
+        "Holding the breath."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Lying face down on a mat, forearms on the floor with elbows under the shoulders.",
+        "finish": "Holding a straight line from head to heels on forearms and toes, hips level, elbows under shoulders."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.6,
+        "issues": [
+          "duplicates: the alias 'Plank' matches the existing exercise 'Plank'; this looks like the same exercise, not a distinct variant.",
+          "demandTags: missing lying_prone (setup starts lying face down on the floor).",
+          "demandTags: consider kneeling, since the setup offers a knees-down regression."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:17.283Z"
+      }
+    }
+  },
+  {
+    "id": "glute_bridge_march",
+    "version": 1,
+    "familyId": "bridge_march",
+    "name": "Glute Bridge March",
+    "aliases": [
+      "Marching bridge"
+    ],
+    "description": "Hold a glute bridge and slowly lift one foot at a time without the hips dropping. Glute and core control.",
+    "patterns": [
+      "hip_extension",
+      "core_anti_rotation"
+    ],
+    "primaryTargets": [
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "hamstrings",
+      "abs"
+    ],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "alternating",
+      "mode": "reps",
+      "secondsPerRep": 4,
+      "perSide": false,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "lying_supine",
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "hip_thrust_bridge",
+    "substitutions": [
+      {
+        "to": "single_leg_glute_bridge",
+        "why": "Harder single-leg bridge."
+      },
+      {
+        "to": "mini_band_glute_bridge",
+        "why": "Regular bridge."
+      },
+      {
+        "to": "machine_hip_thrust",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym hip thrust."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie on your back, knees bent, feet flat hip-width, then lift into a bridge."
+      ],
+      "cues": [
+        "Keep the hips high and level while one foot lifts a few centimetres.",
+        "Slow and controlled; one lift on each side is one rep.",
+        "Breathe steadily throughout."
+      ],
+      "mistakes": [
+        "Hips dropping or rotating when a foot lifts.",
+        "Rushing the steps."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "In a glute bridge: lying on the back, hips lifted level with knees and shoulders, both feet flat, arms by the sides.",
+        "finish": "Still in the bridge with hips level, one knee lifted toward the chest with that foot off the floor."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.88,
+        "issues": [],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:16.191Z"
+      }
+    }
+  },
+  {
+    "id": "incline_plank",
+    "version": 1,
+    "familyId": "plank",
+    "name": "Incline Plank (Hands Raised)",
+    "aliases": [
+      "Hands-elevated plank"
+    ],
+    "description": "Plank with hands on a bench, sturdy chair or counter. Easier than a floor plank and needs no getting down.",
+    "patterns": [
+      "core_anti_extension"
+    ],
+    "primaryTargets": [
+      "abs"
+    ],
+    "secondaryTargets": [
+      "obliques"
+    ],
+    "equipment": [
+      [
+        "flat_bench",
+        "chair",
+        "step_or_box",
+        "wall"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "timed",
+      "secondsPerRep": 1,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "wrist_extension_load"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "plank",
+    "substitutions": [
+      {
+        "to": "front_plank",
+        "why": "Harder floor plank."
+      },
+      {
+        "to": "pallof_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Standing core work at the gym."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Place hands (or forearms) on a stable raised surface; a chair must be against a wall.",
+        "Walk feet back until your body is a straight line."
+      ],
+      "cues": [
+        "Squeeze glutes and pull ribs down.",
+        "Breathe steadily.",
+        "Lower the surface over time to progress."
+      ],
+      "mistakes": [
+        "Hips sagging.",
+        "Using a surface that can slide."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing facing a bench with hands on its edge, feet together.",
+        "finish": "Leaning plank: hands on the bench, arms straight, body straight from head to heels."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.7,
+        "issues": [
+          "equipment: 'wall' is an alternative, but a wall plank is a near-vertical lean that does not fit 'walk feet back until a straight line' on a raised surface.",
+          "equipment: setup says a chair must be against a wall, but the chair option does not require a wall; this is a minor inconsistency.",
+          "cues: 'Lower the surface over time to progress' is progression advice rather than a form cue (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:17.283Z"
+      }
+    }
+  },
+  {
+    "id": "incline_push_up",
+    "version": 1,
+    "familyId": "push_up",
+    "name": "Incline Push-Up",
+    "aliases": [
+      "Hands-elevated push-up"
+    ],
+    "description": "Push-up with hands on a bench, sturdy chair, counter or wall. Higher hands make it easier; no floor transition needed.",
+    "patterns": [
+      "horizontal_push"
+    ],
+    "primaryTargets": [
+      "chest",
+      "triceps",
+      "front_delts"
+    ],
+    "secondaryTargets": [
+      "abs"
+    ],
+    "equipment": [
+      [
+        "flat_bench",
+        "chair",
+        "step_or_box",
+        "wall"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "secondary",
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "wrist_extension_load"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "push_up",
+    "substitutions": [
+      {
+        "to": "push_up",
+        "why": "Harder floor push-up."
+      },
+      {
+        "to": "machine_chest_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym chest press."
+      },
+      {
+        "to": "incline_dumbbell_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym incline press."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Place hands slightly wider than shoulders on a stable raised surface (a chair must be against a wall).",
+        "Walk feet back until your body is a straight line."
+      ],
+      "cues": [
+        "Lower your chest to the edge, elbows about 45 degrees out.",
+        "Body moves as one piece.",
+        "Lower the surface over time to progress."
+      ],
+      "mistakes": [
+        "Hips sagging or piking.",
+        "Using a surface that can slide."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Leaning plank with hands on a raised edge, arms straight, body straight from head to heels.",
+        "finish": "Chest lowered to the edge, elbows bent about 45 degrees from the torso, body still straight."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.75,
+        "issues": [
+          "duplicates: the existing family already has 'Incline Push-Up' (and 'Incline Push-Up Medium'), which appear to be the same exercise as this record.",
+          "instructions.cues: 'Lower your chest to the edge' does not fit the wall option listed in the equipment; reword it to 'toward the surface'."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:05.967Z"
+      }
+    }
+  },
+  {
+    "id": "long_band_anchored_row",
+    "version": 1,
+    "familyId": "band_row",
+    "name": "Long Band Row (Anchored)",
+    "aliases": [
+      "Banded seated row",
+      "Band row"
+    ],
+    "description": "Row a long band or tube band anchored at chest height. Needs a long or tube band and a secure anchor (door anchor or a rated post); a mini loop band will not work.",
+    "patterns": [
+      "horizontal_pull"
+    ],
+    "primaryTargets": [
+      "upper_back",
+      "lats"
+    ],
+    "secondaryTargets": [
+      "biceps",
+      "rear_delts"
+    ],
+    "equipment": [
+      [
+        "long_loop_band",
+        "tube_band_handles"
+      ],
+      [
+        "door_anchor",
+        "rated_anchor_point"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "row_supported",
+    "substitutions": [
+      {
+        "to": "long_band_bent_over_row",
+        "why": "Band row with no anchor needed."
+      },
+      {
+        "to": "seated_cable_row",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym cable row."
+      },
+      {
+        "to": "machine_chest_supported_row",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym supported row."
+      },
+      {
+        "to": "wide_grip_lat_pulldown",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym vertical pull."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Anchor the band at about chest height: a door anchor in a closed door on the hinge side, or around a sturdy post.",
+        "Check the anchor before every set; never anchor to anything that can move.",
+        "Hold the band and step back until it is taut, feet hip-width, knees soft."
+      ],
+      "cues": [
+        "Pull hands to your lower ribs, elbows close to your sides.",
+        "Squeeze shoulder blades together, then return slowly.",
+        "Torso stays tall and still."
+      ],
+      "mistakes": [
+        "Anchoring to a door that opens toward you.",
+        "Leaning back to pull."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing facing a chest-height band anchor, feet hip-width, arms straight forward holding a taut band.",
+        "finish": "Hands pulled to the lower ribs, elbows behind the torso, shoulder blades squeezed, torso upright."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.8,
+        "issues": [
+          "aliases: 'Banded seated row' contradicts the standing setup (feet hip-width, step back); remove it or add a seated variant.",
+          "settings: only 'home' is listed although the band and anchor work in a gym; consider adding 'gym' (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:05.967Z"
+      }
+    }
+  },
+  {
+    "id": "long_band_bent_over_row",
+    "version": 1,
+    "familyId": "band_row",
+    "name": "Long Band Bent-Over Row",
+    "aliases": [
+      "Banded bent-over row"
+    ],
+    "description": "Stand on a long band, hinge forward and row both ends toward the hips. No anchor needed, but it needs a long band; a mini loop band is too short.",
+    "patterns": [
+      "horizontal_pull"
+    ],
+    "primaryTargets": [
+      "upper_back",
+      "lats"
+    ],
+    "secondaryTargets": [
+      "biceps",
+      "rear_delts",
+      "lower_back"
+    ],
+    "equipment": [
+      [
+        "long_loop_band",
+        "tube_band_handles"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "row_bent_over",
+    "substitutions": [
+      {
+        "to": "long_band_anchored_row",
+        "why": "Upright band row (needs an anchor)."
+      },
+      {
+        "to": "one_arm_dumbbell_row",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym supported row."
+      },
+      {
+        "to": "seated_cable_row",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym cable row."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand on the middle of the band with feet hip-width.",
+        "Hold one side of the band in each hand, hinge forward to about 45 degrees with soft knees and a flat back."
+      ],
+      "cues": [
+        "Pull hands toward your hips, elbows close.",
+        "Hold the hinge; do not stand up as you row.",
+        "Lower slowly to straight arms."
+      ],
+      "mistakes": [
+        "Rounding the back.",
+        "Standing up taller with each rep."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing on a band, hips hinged to about 45 degrees, back flat, arms straight down holding the band.",
+        "finish": "Band pulled up with hands beside the hips, elbows behind the torso, shoulder blades squeezed, hinge unchanged."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.85,
+        "issues": [],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:17.283Z"
+      }
+    }
+  },
+  {
+    "id": "long_band_push_up",
+    "version": 1,
+    "familyId": "push_up",
+    "name": "Long Band Push-Up",
+    "aliases": [
+      "Banded push-up"
+    ],
+    "description": "Push-up with a long loop band across the upper back and pinned under the hands. A mini loop band is too short to go across the back; this needs a long band.",
+    "patterns": [
+      "horizontal_push"
+    ],
+    "primaryTargets": [
+      "chest",
+      "triceps",
+      "front_delts"
+    ],
+    "secondaryTargets": [
+      "abs"
+    ],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": false,
+      "setupSeconds": 20
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "floor_transition",
+      "wrist_extension_load"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "push_up",
+    "substitutions": [
+      {
+        "to": "push_up",
+        "why": "Unbanded push-up."
+      },
+      {
+        "to": "barbell_bench_press",
+        "settings": [
+          "gym"
+        ],
+        "roles": [
+          "primary"
+        ],
+        "why": "Gym heavy press."
+      },
+      {
+        "to": "machine_chest_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym machine press."
+      },
+      {
+        "to": "flat_dumbbell_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym dumbbell press."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Hold one end of a long band in each hand and wrap it across your upper back below the shoulder blades.",
+        "Get into a push-up position with each hand pinning its end of the band to the floor."
+      ],
+      "cues": [
+        "Lower your chest to just above the floor.",
+        "Press hard through the band to straight arms.",
+        "Keep the body in one straight line."
+      ],
+      "mistakes": [
+        "Band slipping up to the neck.",
+        "Hips sagging under the extra resistance."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "High plank with straight arms, hands slightly wider than shoulders pinning a long band that crosses the upper back.",
+        "finish": "Chest lowered just above the floor, elbows about 45 degrees from the torso, band slack, body straight."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.85,
+        "issues": [
+          "settings: only 'home' is listed, but a long band is portable and usable in a gym; consider adding 'gym' (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:05.967Z"
+      }
+    }
+  },
+  {
+    "id": "long_band_romanian_deadlift",
+    "version": 1,
+    "familyId": "romanian_deadlift",
+    "name": "Long Band Romanian Deadlift",
+    "aliases": [
+      "Banded RDL",
+      "Band good morning (hands version)"
+    ],
+    "description": "Stand on a long loop band, hold the other end and hinge. A mini loop band is too short for this; it needs a long band (about 1 m or more).",
+    "patterns": [
+      "hinge"
+    ],
+    "primaryTargets": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "lower_back"
+    ],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3.5,
+      "perSide": false,
+      "setupSeconds": 20
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "hinge_rdl",
+    "substitutions": [
+      {
+        "to": "bodyweight_single_leg_rdl",
+        "why": "Single-leg hinge with no equipment."
+      },
+      {
+        "to": "mini_band_glute_bridge",
+        "settings": [
+          "home"
+        ],
+        "why": "Glute and hamstring work with a mini band."
+      },
+      {
+        "to": "dumbbell_romanian_deadlift",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym dumbbell RDL."
+      },
+      {
+        "to": "back_extension",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym hinge-pattern glute work."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand on the middle of a long loop band with feet hip-width.",
+        "Hinge down and hold the top of the loop with both hands in front of your shins (or one end in each hand).",
+        "Stand up tall; the band should be taut at the top."
+      ],
+      "cues": [
+        "Push hips back with soft knees until hamstrings are tight.",
+        "Back stays flat; hands track close to the legs.",
+        "Drive hips forward and squeeze glutes to stand."
+      ],
+      "mistakes": [
+        "Squatting down instead of hinging.",
+        "Rounding the back to reach lower.",
+        "Band slipping from under the feet."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall on a long band, feet hip-width, holding the band in front of the thighs with straight arms, band taut.",
+        "finish": "Hinged: hips back, torso tilted to about 45 degrees or lower, back flat, knees slightly bent, hands near the shins."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.75,
+        "issues": [
+          "aliases: 'Band good morning (hands version)' is misleading; a good morning is a distinct exercise with the load on the upper back, so this alias should be removed."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:37.773Z"
+      }
+    }
+  },
+  {
+    "id": "low_impact_cardio_circuit",
+    "version": 1,
+    "familyId": "low_impact_circuit",
+    "name": "Low-Impact Cardio Circuit",
+    "aliases": [
+      "No-jump cardio"
+    ],
+    "description": "Rotate 30–45 seconds each of marching knee drives, step jacks, bodyweight squats and standing side reaches. Raises heart rate with no jumping.",
+    "patterns": [
+      "conditioning"
+    ],
+    "primaryTargets": [
+      "cardio",
+      "full_body"
+    ],
+    "secondaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "conditioning"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "timed",
+      "secondsPerRep": 1,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "none",
+      "increment": 0
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "low_impact_cardio",
+    "substitutions": [
+      {
+        "to": "step_jack",
+        "why": "Single low-impact move."
+      },
+      {
+        "to": "mini_band_glute_circuit",
+        "settings": [
+          "home"
+        ],
+        "why": "Glute-focused timed circuit."
+      },
+      {
+        "to": "treadmill_incline_walk",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym low-impact cardio."
+      },
+      {
+        "to": "stationary_bike_steady",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym seated cardio."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Clear a space about two metres square; have water nearby."
+      ],
+      "cues": [
+        "Move continuously; switch moves when the timer says.",
+        "Effort is breathing hard but still able to speak short sentences.",
+        "No jumping: one foot always stays on the floor."
+      ],
+      "mistakes": [
+        "Starting too fast and stopping early.",
+        "Letting the squats get shallow and sloppy."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall marching on the spot, one knee lifted to hip height, opposite arm swinging forward.",
+        "finish": "Bodyweight squat portion: thighs about parallel, arms forward, heels flat."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.7,
+        "issues": [
+          "demandTags: possibly missing deep_knee_flexion (the circuit includes bodyweight squats).",
+          "demandTags: consider needs_space, since the setup asks for a cleared two-metre area; this would also match the mini band circuit record."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:30.341Z"
+      }
+    }
+  },
+  {
+    "id": "mini_band_bridge_abduction_pulse",
+    "version": 1,
+    "familyId": "bridge_abduction",
+    "name": "Mini Band Bridge Hold with Knee Pulses",
+    "aliases": [
+      "Banded bridge abduction"
+    ],
+    "description": "Hold the top of a glute bridge with a mini band above the knees and push the knees apart and back in. Side and main glutes together.",
+    "patterns": [
+      "hip_abduction",
+      "hip_extension"
+    ],
+    "primaryTargets": [
+      "glute_med",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 1.5,
+      "perSide": false,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "lying_supine",
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "hip_thrust_bridge",
+    "substitutions": [
+      {
+        "to": "mini_band_glute_bridge",
+        "why": "Bridge reps with the band."
+      },
+      {
+        "to": "mini_band_clamshell",
+        "why": "Side-lying glute med work."
+      },
+      {
+        "to": "machine_hip_abduction",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym abduction machine."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Place a mini band just above your knees.",
+        "Lie on your back, knees bent, feet flat hip-width, and lift into a bridge."
+      ],
+      "cues": [
+        "Keep hips high the whole set.",
+        "Press knees out against the band, then return to hip-width with control.",
+        "Keep breathing; small fast pulses are fine."
+      ],
+      "mistakes": [
+        "Hips sagging as the set goes on.",
+        "Feet rolling onto their outside edges."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "In a glute bridge with hips lifted, feet flat hip-width, knees hip-width apart, mini band above the knees.",
+        "finish": "Same bridge, hips still high, knees pushed wide apart against the band, feet unchanged."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.85,
+        "issues": [
+          "settings: listed as home only, but a mini band works in the gym too (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:16.191Z"
+      }
+    }
+  },
+  {
+    "id": "mini_band_clamshell",
+    "version": 1,
+    "familyId": "clamshell",
+    "name": "Mini Band Clamshell",
+    "aliases": [
+      "Clamshell",
+      "Banded clam"
+    ],
+    "description": "Lying on your side with knees bent and a mini band above the knees, open the top knee like a clamshell. Glute medius isolation.",
+    "patterns": [
+      "hip_abduction"
+    ],
+    "primaryTargets": [
+      "glute_med"
+    ],
+    "secondaryTargets": [
+      "glutes"
+    ],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": true,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "hip_abduction_seated",
+    "substitutions": [
+      {
+        "to": "mini_band_side_lying_hip_abduction",
+        "why": "Side-lying abduction with straight leg."
+      },
+      {
+        "to": "mini_band_seated_hip_abduction",
+        "why": "Seated version with no floor work."
+      },
+      {
+        "to": "machine_hip_abduction",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym abduction machine."
+      },
+      {
+        "to": "cable_standing_hip_abduction",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym standing cable abduction."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie on your side with a mini band just above your knees.",
+        "Bend hips to about 45 degrees and knees to 90 degrees; stack hips and feet.",
+        "Rest your head on your lower arm."
+      ],
+      "cues": [
+        "Keep feet together and lift the top knee.",
+        "Do not let the top hip roll backward.",
+        "Pause at the top, lower slowly."
+      ],
+      "mistakes": [
+        "Rolling the pelvis back to open further.",
+        "Rushing short reps."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on one side, hips and knees bent, knees and feet stacked together, mini band above the knees, head on the lower arm.",
+        "finish": "Same side-lying position, feet still touching, top knee lifted open against the band, pelvis still stacked."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.85,
+        "issues": [
+          "similarityGroup: 'hip_abduction_seated' is a poor fit for a side-lying exercise (minor grouping note)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:25.993Z"
+      }
+    }
+  },
+  {
+    "id": "mini_band_donkey_kick",
+    "version": 1,
+    "familyId": "donkey_kick",
+    "name": "Mini Band Donkey Kick",
+    "aliases": [
+      "Quadruped kickback",
+      "Banded donkey kick"
+    ],
+    "description": "On hands and knees with a mini band above the knees, press one bent leg up toward the ceiling. Glute isolation.",
+    "patterns": [
+      "hip_extension"
+    ],
+    "primaryTargets": [
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "hamstrings"
+    ],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": true,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "kneeling",
+      "floor_transition",
+      "wrist_extension_load"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "quadruped_glute",
+    "substitutions": [
+      {
+        "to": "mini_band_standing_kickback",
+        "why": "Standing version; no kneeling."
+      },
+      {
+        "to": "mini_band_glute_bridge",
+        "why": "Floor glute work lying on the back."
+      },
+      {
+        "to": "cable_glute_kickback",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym cable kickback."
+      },
+      {
+        "to": "machine_glute_kickback",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym kickback machine."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Get on hands and knees on a mat, hands under shoulders, knees under hips.",
+        "Place a mini band just above both knees (or loop it around the working foot and the opposite knee)."
+      ],
+      "cues": [
+        "Keep the knee bent 90 degrees and press the sole of the foot up toward the ceiling.",
+        "Stop when the thigh is level with the body; no lower-back arch.",
+        "Lower slowly; keep the hips square."
+      ],
+      "mistakes": [
+        "Arching the lower back to lift higher.",
+        "Rotating the hip open."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "On hands and knees, hands under shoulders, knees under hips, mini band above the knees, back flat.",
+        "finish": "One leg lifted with knee bent 90 degrees, thigh level with the torso, sole facing the ceiling, back flat, hips square."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.88,
+        "issues": [],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:37.773Z"
+      }
+    }
+  },
+  {
+    "id": "mini_band_fire_hydrant",
+    "version": 1,
+    "familyId": "fire_hydrant",
+    "name": "Mini Band Fire Hydrant",
+    "aliases": [
+      "Banded fire hydrant"
+    ],
+    "description": "On hands and knees with a mini band above the knees, lift one bent knee out to the side. Side-glute work.",
+    "patterns": [
+      "hip_abduction"
+    ],
+    "primaryTargets": [
+      "glute_med"
+    ],
+    "secondaryTargets": [
+      "glutes"
+    ],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": true,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "kneeling",
+      "floor_transition",
+      "wrist_extension_load"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "quadruped_glute",
+    "substitutions": [
+      {
+        "to": "mini_band_clamshell",
+        "why": "Side-lying glute med work."
+      },
+      {
+        "to": "mini_band_seated_hip_abduction",
+        "why": "Seated version; no kneeling."
+      },
+      {
+        "to": "machine_hip_abduction",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym abduction machine."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Get on hands and knees on a mat, hands under shoulders, knees under hips.",
+        "Place a mini band just above both knees."
+      ],
+      "cues": [
+        "Lift one knee out to the side, keeping the knee bent.",
+        "Keep weight centred; do not lean away.",
+        "Lower slowly."
+      ],
+      "mistakes": [
+        "Shifting the whole body to the side to lift higher.",
+        "Arching the lower back."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "On hands and knees, hands under shoulders, knees under hips, mini band above the knees, back flat.",
+        "finish": "One bent knee lifted out to the side to about hip height, band stretched, torso level and still."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.88,
+        "issues": [
+          "settings: could also include gym since a mini band is portable (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:52.728Z"
+      }
+    }
+  },
+  {
     "id": "mini_band_glute_bridge",
     "version": 1,
     "familyId": "glute_bridge",
@@ -100,6 +2726,92 @@
       "alt": {
         "start": "Lying on the back, knees bent, feet flat hip-width, mini band just above the knees, arms by the sides, hips on the floor.",
         "finish": "Hips lifted so shoulders, hips and knees form a straight line, knees pressed out against the band, feet flat."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 85,
+            "lower": 87,
+            "end": 90
+          },
+          "farArm": {
+            "upper": 85,
+            "lower": 87,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": 143.9,
+            "lower": 22.8,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 143.9,
+            "lower": 22.8,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -114,
+          "head": -86,
+          "nearArm": {
+            "upper": 85,
+            "lower": 87,
+            "end": 90
+          },
+          "farArm": {
+            "upper": 85,
+            "lower": 87,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": 113.1,
+            "lower": 9.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 113.1,
+            "lower": 9.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 45,
+              "y": 0
+            },
+            "length": 190
+          },
+          {
+            "type": "mini_loop_band",
+            "attach": "knees"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hips down",
+          "finish": "Hips up"
+        },
+        "depth": 7,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -109,105 +2821,119 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.7,
+        "issues": [
+          "duplicates: the existing 'Hip Lift with Band' is likely the same banded glute bridge (an alias, not a distinct variant); confirm before adding.",
+          "settings: listed as home only, but a mini band is portable and gym use plausibly applies too (minor).",
+          "equipment: setup mentions a mat that is not in the equipment list; fine if mats are treated as optional (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:16.191Z"
+      }
     }
   },
   {
-    "id": "single_leg_glute_bridge",
+    "id": "mini_band_glute_circuit",
     "version": 1,
-    "familyId": "single_leg_bridge",
-    "name": "Single-Leg Glute Bridge",
+    "familyId": "band_glute_circuit",
+    "name": "Mini Band Glute Circuit",
     "aliases": [
-      "One-leg bridge"
+      "Banded glute burner"
     ],
-    "description": "Glute bridge on one leg with the other leg lifted. Roughly doubles the load per side without any equipment.",
+    "description": "Timed circuit with one mini band: lateral walks, banded squats, standing kickbacks (each side) and banded glute bridges, 30–40 seconds each.",
     "patterns": [
+      "conditioning",
+      "hip_abduction",
       "hip_extension"
     ],
     "primaryTargets": [
-      "glutes"
+      "glutes",
+      "glute_med",
+      "cardio"
     ],
     "secondaryTargets": [
-      "hamstrings",
-      "glute_med"
+      "quads"
     ],
-    "equipment": [],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
     "settings": [
-      "gym",
       "home"
     ],
     "roles": [
-      "primary",
-      "secondary",
+      "conditioning",
       "accessory"
     ],
     "level": "beginner",
     "execution": {
-      "laterality": "unilateral",
-      "mode": "reps",
-      "secondsPerRep": 3,
-      "perSide": true,
+      "laterality": "bilateral",
+      "mode": "timed",
+      "secondsPerRep": 1,
+      "perSide": false,
       "setupSeconds": 15
     },
     "load": {
-      "type": "bodyweight",
-      "increment": 0
+      "type": "band_level",
+      "increment": 1
     },
     "demandTags": [
+      "floor_transition",
       "lying_supine",
-      "floor_transition"
+      "needs_space"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "hip_thrust_bridge",
+    "similarityGroup": "band_glute_circuit",
     "substitutions": [
       {
-        "to": "mini_band_glute_bridge",
-        "why": "Easier two-leg bridge."
+        "to": "low_impact_cardio_circuit",
+        "why": "No-equipment cardio circuit."
       },
       {
-        "to": "mini_band_hip_thrust",
-        "settings": [
-          "home"
-        ],
-        "why": "Bridge from a sofa for bigger range."
-      },
-      {
-        "to": "machine_hip_thrust",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym hip thrust."
-      },
-      {
-        "to": "lying_leg_curl",
+        "to": "machine_hip_abduction",
         "settings": [
           "gym"
         ],
         "roles": [
           "accessory"
         ],
-        "why": "Gym hamstring work if feet are set far out."
+        "why": "Gym side-glute work."
+      },
+      {
+        "to": "stair_climber_steady",
+        "settings": [
+          "gym"
+        ],
+        "roles": [
+          "conditioning"
+        ],
+        "why": "Gym glute-heavy cardio."
       }
     ],
     "instructions": {
       "setup": [
-        "Lie on your back, knees bent, feet flat close to your bum.",
-        "Lift one foot and hold that knee toward your chest or extend the leg."
+        "Place a mini band just above your knees.",
+        "Clear space for a few side steps and lying on a mat."
       ],
       "cues": [
-        "Drive through the heel of the floor foot and lift the hips.",
-        "Keep the hips level; do not let one side drop.",
-        "Pause at the top, lower slowly."
+        "Keep tension on the band in every move.",
+        "Move straight from one exercise to the next.",
+        "Quality first: slow down rather than letting the knees cave."
       ],
       "mistakes": [
-        "Hips tilting toward the lifted-leg side.",
-        "Arching the lower back to finish."
+        "Rushing so the knees collapse inward.",
+        "Holding the breath during the bridge."
       ]
     },
     "media": {
       "alt": {
-        "start": "Lying on the back, one foot flat close to the bum, other knee pulled toward the chest, hips on the floor, arms by the sides.",
-        "finish": "Hips lifted on one leg so shoulder, hip and knee of the working side line up, other leg still lifted, pelvis level."
+        "start": "Quarter squat with a mini band above the knees, feet hip-width, ready to side-step.",
+        "finish": "Glute bridge portion: lying on the back, hips lifted in a straight line, knees pressed out against the band."
       }
     },
     "provenance": {
@@ -217,7 +2943,21 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.6,
+        "issues": [
+          "demandTags: missing balance_demanding (standing single-leg kickbacks are done with a band around the knees).",
+          "demandTags: possibly missing deep_knee_flexion (the circuit includes banded squats).",
+          "settings: only 'home' is listed, but a mini band circuit works equally well in a gym; add 'gym'.",
+          "instructions.setup: a band placed just above the knees gives little resistance to kickbacks; consider noting that the band can be moved to the ankles for that move.",
+          "execution: laterality is 'bilateral' and perSide is false, yet the kickbacks are done each side; check that the timing accounts for both sides."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:30.341Z"
+      }
     }
   },
   {
@@ -337,598 +3077,19 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "frog_pump",
-    "version": 1,
-    "familyId": "frog_pump",
-    "name": "Frog Pump",
-    "aliases": [
-      "Frog bridge"
-    ],
-    "description": "Short-range glute bridge with the soles of the feet together and knees falling open. High-rep glute burn with no equipment.",
-    "patterns": [
-      "hip_extension"
-    ],
-    "primaryTargets": [
-      "glutes"
-    ],
-    "secondaryTargets": [
-      "adductors"
-    ],
-    "equipment": [],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "accessory",
-      "warmup"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "reps",
-      "secondsPerRep": 2,
-      "perSide": false,
-      "setupSeconds": 15
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [
-      "lying_supine",
-      "floor_transition"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "hip_thrust_bridge",
-    "substitutions": [
-      {
-        "to": "mini_band_glute_bridge",
-        "why": "Regular banded bridge."
-      },
-      {
-        "to": "glute_bridge_march",
-        "why": "Bridge hold with marching."
-      },
-      {
-        "to": "cable_pull_through",
-        "settings": [
-          "gym"
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.6,
+        "issues": [
+          "equipment: the name and setup centre on a sofa, but no sofa/couch option is listed; equipment is chair OR flat_bench instead.",
+          "settings: flat_bench is a gym option, yet settings list home only; equipment and settings are inconsistent.",
+          "roles: 'anchor' is a strong role for a bodyweight-plus-mini-band movement; check this is intended (minor)."
         ],
-        "why": "Gym glute hip-extension."
-      },
-      {
-        "to": "machine_hip_thrust",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym hip thrust."
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:16.191Z"
       }
-    ],
-    "instructions": {
-      "setup": [
-        "Lie on your back, press the soles of your feet together and let your knees fall open.",
-        "Pull your heels in toward your bum."
-      ],
-      "cues": [
-        "Squeeze glutes hard to lift hips a short distance.",
-        "Quick up, controlled down; keep ribs down.",
-        "Go for high reps (20+) and the burn."
-      ],
-      "mistakes": [
-        "Lifting with the lower back.",
-        "Heels too far away from the body."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Lying on the back, soles of the feet pressed together close to the bum, knees dropped out wide, arms by the sides.",
-        "finish": "Hips lifted a few inches off the floor, glutes squeezed, soles still together, knees still wide."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "glute_bridge_march",
-    "version": 1,
-    "familyId": "bridge_march",
-    "name": "Glute Bridge March",
-    "aliases": [
-      "Marching bridge"
-    ],
-    "description": "Hold a glute bridge and slowly lift one foot at a time without the hips dropping. Glute and core control.",
-    "patterns": [
-      "hip_extension",
-      "core_anti_rotation"
-    ],
-    "primaryTargets": [
-      "glutes"
-    ],
-    "secondaryTargets": [
-      "hamstrings",
-      "abs"
-    ],
-    "equipment": [],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "accessory",
-      "warmup"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "alternating",
-      "mode": "reps",
-      "secondsPerRep": 4,
-      "perSide": false,
-      "setupSeconds": 15
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [
-      "lying_supine",
-      "floor_transition"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "hip_thrust_bridge",
-    "substitutions": [
-      {
-        "to": "single_leg_glute_bridge",
-        "why": "Harder single-leg bridge."
-      },
-      {
-        "to": "mini_band_glute_bridge",
-        "why": "Regular bridge."
-      },
-      {
-        "to": "machine_hip_thrust",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym hip thrust."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Lie on your back, knees bent, feet flat hip-width, then lift into a bridge."
-      ],
-      "cues": [
-        "Keep the hips high and level while one foot lifts a few centimetres.",
-        "Slow and controlled; one lift on each side is one rep.",
-        "Breathe steadily throughout."
-      ],
-      "mistakes": [
-        "Hips dropping or rotating when a foot lifts.",
-        "Rushing the steps."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "In a glute bridge: lying on the back, hips lifted level with knees and shoulders, both feet flat, arms by the sides.",
-        "finish": "Still in the bridge with hips level, one knee lifted toward the chest with that foot off the floor."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "mini_band_bridge_abduction_pulse",
-    "version": 1,
-    "familyId": "bridge_abduction",
-    "name": "Mini Band Bridge Hold with Knee Pulses",
-    "aliases": [
-      "Banded bridge abduction"
-    ],
-    "description": "Hold the top of a glute bridge with a mini band above the knees and push the knees apart and back in. Side and main glutes together.",
-    "patterns": [
-      "hip_abduction",
-      "hip_extension"
-    ],
-    "primaryTargets": [
-      "glute_med",
-      "glutes"
-    ],
-    "secondaryTargets": [],
-    "equipment": [
-      [
-        "mini_loop_band"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "accessory"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "reps",
-      "secondsPerRep": 1.5,
-      "perSide": false,
-      "setupSeconds": 15
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [
-      "lying_supine",
-      "floor_transition"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "hip_thrust_bridge",
-    "substitutions": [
-      {
-        "to": "mini_band_glute_bridge",
-        "why": "Bridge reps with the band."
-      },
-      {
-        "to": "mini_band_clamshell",
-        "why": "Side-lying glute med work."
-      },
-      {
-        "to": "machine_hip_abduction",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym abduction machine."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Place a mini band just above your knees.",
-        "Lie on your back, knees bent, feet flat hip-width, and lift into a bridge."
-      ],
-      "cues": [
-        "Keep hips high the whole set.",
-        "Press knees out against the band, then return to hip-width with control.",
-        "Keep breathing; small fast pulses are fine."
-      ],
-      "mistakes": [
-        "Hips sagging as the set goes on.",
-        "Feet rolling onto their outside edges."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "In a glute bridge with hips lifted, feet flat hip-width, knees hip-width apart, mini band above the knees.",
-        "finish": "Same bridge, hips still high, knees pushed wide apart against the band, feet unchanged."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "mini_band_clamshell",
-    "version": 1,
-    "familyId": "clamshell",
-    "name": "Mini Band Clamshell",
-    "aliases": [
-      "Clamshell",
-      "Banded clam"
-    ],
-    "description": "Lying on your side with knees bent and a mini band above the knees, open the top knee like a clamshell. Glute medius isolation.",
-    "patterns": [
-      "hip_abduction"
-    ],
-    "primaryTargets": [
-      "glute_med"
-    ],
-    "secondaryTargets": [
-      "glutes"
-    ],
-    "equipment": [
-      [
-        "mini_loop_band"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "accessory",
-      "warmup"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "unilateral",
-      "mode": "reps",
-      "secondsPerRep": 2.5,
-      "perSide": true,
-      "setupSeconds": 15
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [
-      "floor_transition"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "hip_abduction_seated",
-    "substitutions": [
-      {
-        "to": "mini_band_side_lying_hip_abduction",
-        "why": "Side-lying abduction with straight leg."
-      },
-      {
-        "to": "mini_band_seated_hip_abduction",
-        "why": "Seated version with no floor work."
-      },
-      {
-        "to": "machine_hip_abduction",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym abduction machine."
-      },
-      {
-        "to": "cable_standing_hip_abduction",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym standing cable abduction."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Lie on your side with a mini band just above your knees.",
-        "Bend hips to about 45 degrees and knees to 90 degrees; stack hips and feet.",
-        "Rest your head on your lower arm."
-      ],
-      "cues": [
-        "Keep feet together and lift the top knee.",
-        "Do not let the top hip roll backward.",
-        "Pause at the top, lower slowly."
-      ],
-      "mistakes": [
-        "Rolling the pelvis back to open further.",
-        "Rushing short reps."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Lying on one side, hips and knees bent, knees and feet stacked together, mini band above the knees, head on the lower arm.",
-        "finish": "Same side-lying position, feet still touching, top knee lifted open against the band, pelvis still stacked."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "mini_band_side_lying_hip_abduction",
-    "version": 1,
-    "familyId": "side_lying_abduction",
-    "name": "Mini Band Side-Lying Leg Raise",
-    "aliases": [
-      "Side-lying hip abduction",
-      "Side leg lift"
-    ],
-    "description": "Lie on your side and lift the straight top leg against a mini band around the ankles or above the knees. Glute medius work.",
-    "patterns": [
-      "hip_abduction"
-    ],
-    "primaryTargets": [
-      "glute_med"
-    ],
-    "secondaryTargets": [
-      "glutes"
-    ],
-    "equipment": [
-      [
-        "mini_loop_band"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "accessory"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "unilateral",
-      "mode": "reps",
-      "secondsPerRep": 2.5,
-      "perSide": true,
-      "setupSeconds": 15
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [
-      "floor_transition"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "hip_abduction_seated",
-    "substitutions": [
-      {
-        "to": "mini_band_clamshell",
-        "why": "Bent-knee version."
-      },
-      {
-        "to": "mini_band_standing_kickback",
-        "why": "Standing glute work."
-      },
-      {
-        "to": "cable_standing_hip_abduction",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym standing cable abduction."
-      },
-      {
-        "to": "machine_hip_abduction",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym abduction machine."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Lie on your side with legs straight and stacked; bend the bottom knee for balance if needed.",
-        "Place a mini band above the knees (easier) or around the ankles (harder)."
-      ],
-      "cues": [
-        "Lift the top leg up and slightly back, toes pointing forward.",
-        "Keep hips stacked; do not roll back.",
-        "Lower slowly without resting the leg down."
-      ],
-      "mistakes": [
-        "Toes turning up toward the ceiling (that shifts work to the hip flexors).",
-        "Swinging the leg high."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Lying on one side, body straight, legs stacked, mini band around the legs, head resting on the lower arm.",
-        "finish": "Top leg lifted about 30–40 degrees and slightly behind the body line, toes forward, hips stacked."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "mini_band_seated_hip_abduction",
-    "version": 1,
-    "familyId": "seated_band_abduction",
-    "name": "Mini Band Seated Hip Abduction",
-    "aliases": [
-      "Seated band abduction"
-    ],
-    "description": "Sit on a chair with a mini band above the knees and push the knees apart. Home version of the abduction machine; no floor work.",
-    "patterns": [
-      "hip_abduction"
-    ],
-    "primaryTargets": [
-      "glute_med",
-      "glutes"
-    ],
-    "secondaryTargets": [],
-    "equipment": [
-      [
-        "mini_loop_band"
-      ],
-      [
-        "chair",
-        "flat_bench"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "accessory",
-      "warmup"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "reps",
-      "secondsPerRep": 2,
-      "perSide": false,
-      "setupSeconds": 10
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [],
-    "demandTagsReviewed": false,
-    "similarityGroup": "hip_abduction_seated",
-    "substitutions": [
-      {
-        "to": "mini_band_clamshell",
-        "why": "Side-lying glute med work."
-      },
-      {
-        "to": "mini_band_lateral_walk",
-        "why": "Standing banded side-glute work."
-      },
-      {
-        "to": "machine_hip_abduction",
-        "settings": [
-          "gym"
-        ],
-        "why": "Same movement on the gym machine."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Sit on the front half of a chair with a mini band just above your knees.",
-        "Feet flat, a little wider than hip-width."
-      ],
-      "cues": [
-        "Push knees out as far as you can; pause one second.",
-        "Return slowly against the band.",
-        "Leaning forward slightly targets the upper glutes more."
-      ],
-      "mistakes": [
-        "Letting the band snap the knees back in.",
-        "Feet lifting to the outside edges."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Seated on the front of a chair, feet flat, knees hip-width apart, mini band just above the knees, hands on the thighs.",
-        "finish": "Same seated position with knees pushed wide apart against the band, feet still flat."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
     }
   },
   {
@@ -1034,7 +3195,18 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.75,
+        "issues": [
+          "aliases: 'Crab walk' usually names a separate bodyweight floor exercise (reverse tabletop walk), which risks search and duplicate confusion.",
+          "cues: 'Count one step each way as a rep' is ambiguous; state clearly what one rep is (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:25.993Z"
+      }
     }
   },
   {
@@ -1131,89 +3303,101 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.88,
+        "issues": [],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:25.993Z"
+      }
     }
   },
   {
-    "id": "bodyweight_squat",
+    "id": "mini_band_seated_hip_abduction",
     "version": 1,
-    "familyId": "bodyweight_squat",
-    "name": "Bodyweight Squat",
+    "familyId": "seated_band_abduction",
+    "name": "Mini Band Seated Hip Abduction",
     "aliases": [
-      "Air squat"
+      "Seated band abduction"
     ],
-    "description": "Squat with no weight. Warm-up, technique practice, or high-rep leg work.",
+    "description": "Sit on a chair with a mini band above the knees and push the knees apart. Home version of the abduction machine; no floor work.",
     "patterns": [
-      "squat"
+      "hip_abduction"
     ],
     "primaryTargets": [
-      "quads",
+      "glute_med",
       "glutes"
     ],
-    "secondaryTargets": [
-      "adductors"
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ],
+      [
+        "chair",
+        "flat_bench"
+      ]
     ],
-    "equipment": [],
     "settings": [
-      "gym",
       "home"
     ],
     "roles": [
-      "warmup",
-      "accessory"
+      "accessory",
+      "warmup"
     ],
     "level": "beginner",
     "execution": {
       "laterality": "bilateral",
       "mode": "reps",
-      "secondsPerRep": 2.5,
+      "secondsPerRep": 2,
       "perSide": false,
-      "setupSeconds": 5
+      "setupSeconds": 10
     },
     "load": {
-      "type": "bodyweight",
-      "increment": 0
+      "type": "band_level",
+      "increment": 1
     },
-    "demandTags": [
-      "deep_knee_flexion"
-    ],
+    "demandTags": [],
     "demandTagsReviewed": false,
-    "similarityGroup": "squat_free_weight",
+    "similarityGroup": "hip_abduction_seated",
     "substitutions": [
       {
-        "to": "mini_band_squat",
-        "why": "Same squat with a mini band."
+        "to": "mini_band_clamshell",
+        "why": "Side-lying glute med work."
       },
       {
-        "to": "wall_sit",
-        "why": "Squat hold against a wall."
+        "to": "mini_band_lateral_walk",
+        "why": "Standing banded side-glute work."
       },
       {
-        "to": "goblet_squat",
+        "to": "machine_hip_abduction",
         "settings": [
           "gym"
         ],
-        "why": "Loaded gym squat."
+        "why": "Same movement on the gym machine."
       }
     ],
     "instructions": {
       "setup": [
-        "Stand with feet shoulder-width, toes slightly out, arms forward or hands together at the chest."
+        "Sit on the front half of a chair with a mini band just above your knees.",
+        "Feet flat, a little wider than hip-width."
       ],
       "cues": [
-        "Sit down between your heels, knees following the toes.",
-        "Chest up, heels down.",
-        "Stand tall and squeeze glutes at the top."
+        "Push knees out as far as you can; pause one second.",
+        "Return slowly against the band.",
+        "Leaning forward slightly targets the upper glutes more."
       ],
       "mistakes": [
-        "Heels lifting.",
-        "Knees caving in."
+        "Letting the band snap the knees back in.",
+        "Feet lifting to the outside edges."
       ]
     },
     "media": {
       "alt": {
-        "start": "Standing tall, feet shoulder-width, toes slightly out, hands together in front of the chest.",
-        "finish": "Squatting with thighs about parallel, torso slightly forward, knees over toes, heels flat, arms forward for balance."
+        "start": "Seated on the front of a chair, feet flat, knees hip-width apart, mini band just above the knees, hands on the thighs.",
+        "finish": "Same seated position with knees pushed wide apart against the band, feet still flat."
       }
     },
     "provenance": {
@@ -1223,7 +3407,129 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.85,
+        "issues": [
+          "settings: equipment allows flat_bench, so 'gym' could also be listed (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:25.993Z"
+      }
+    }
+  },
+  {
+    "id": "mini_band_side_lying_hip_abduction",
+    "version": 1,
+    "familyId": "side_lying_abduction",
+    "name": "Mini Band Side-Lying Leg Raise",
+    "aliases": [
+      "Side-lying hip abduction",
+      "Side leg lift"
+    ],
+    "description": "Lie on your side and lift the straight top leg against a mini band around the ankles or above the knees. Glute medius work.",
+    "patterns": [
+      "hip_abduction"
+    ],
+    "primaryTargets": [
+      "glute_med"
+    ],
+    "secondaryTargets": [
+      "glutes"
+    ],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": true,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "hip_abduction_seated",
+    "substitutions": [
+      {
+        "to": "mini_band_clamshell",
+        "why": "Bent-knee version."
+      },
+      {
+        "to": "mini_band_standing_kickback",
+        "why": "Standing glute work."
+      },
+      {
+        "to": "cable_standing_hip_abduction",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym standing cable abduction."
+      },
+      {
+        "to": "machine_hip_abduction",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym abduction machine."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie on your side with legs straight and stacked; bend the bottom knee for balance if needed.",
+        "Place a mini band above the knees (easier) or around the ankles (harder)."
+      ],
+      "cues": [
+        "Lift the top leg up and slightly back, toes pointing forward.",
+        "Keep hips stacked; do not roll back.",
+        "Lower slowly without resting the leg down."
+      ],
+      "mistakes": [
+        "Toes turning up toward the ceiling (that shifts work to the hip flexors).",
+        "Swinging the leg high."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on one side, body straight, legs stacked, mini band around the legs, head resting on the lower arm.",
+        "finish": "Top leg lifted about 30–40 degrees and slightly behind the body line, toes forward, hips stacked."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.86,
+        "issues": [
+          "similarityGroup: 'hip_abduction_seated' is a poor fit for a side-lying exercise (minor grouping note)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:25.993Z"
+      }
     }
   },
   {
@@ -1326,7 +3632,130 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.75,
+        "issues": [
+          "demandTags: missing deep_hip_flexion (a full-depth squat flexes the hip deeply; the sumo sibling record carries this tag).",
+          "settings: only 'home' is listed even though a mini band works in a gym too (minor)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:37.773Z"
+      }
+    }
+  },
+  {
+    "id": "mini_band_standing_kickback",
+    "version": 1,
+    "familyId": "glute_kickback",
+    "name": "Mini Band Standing Kickback",
+    "aliases": [
+      "Standing banded kickback"
+    ],
+    "description": "Standing with a mini band around the ankles or forefeet, push one leg straight back. Glute work without kneeling.",
+    "patterns": [
+      "hip_extension"
+    ],
+    "primaryTargets": [
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "hamstrings"
+    ],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": true,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "glute_kickback_standing",
+    "substitutions": [
+      {
+        "to": "mini_band_donkey_kick",
+        "why": "Kneeling kickback."
+      },
+      {
+        "to": "mini_band_glute_bridge",
+        "why": "Floor glute work."
+      },
+      {
+        "to": "cable_glute_kickback",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym cable kickback."
+      },
+      {
+        "to": "machine_glute_kickback",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym kickback machine."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Place a mini band around both ankles (or around the forefeet for more tension).",
+        "Hold a chair back or wall; lean forward slightly with a soft standing knee."
+      ],
+      "cues": [
+        "Push the working heel straight back and squeeze the glute.",
+        "Small range: stop before the lower back arches.",
+        "Return slowly to the start."
+      ],
+      "mistakes": [
+        "Swinging the leg high and arching the back.",
+        "Turning the hips open."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing, hands on a chair back, slight forward lean, mini band around both ankles, feet together.",
+        "finish": "Working leg pushed straight back behind the body against the band, glute squeezed, torso still, lower back neutral."
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.86,
+        "issues": [
+          "settings: could also include gym since a mini band is portable (minor).",
+          "duplicates: check that the existing 'Glute Kickback' is not already a standing band version; the band and standing setup otherwise make this distinct."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:52.728Z"
+      }
     }
   },
   {
@@ -1430,626 +3859,38 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.75,
+        "issues": [
+          "demandTags: missing deep_knee_flexion (a wide-stance squat to depth still flexes the knee deeply; the regular mini band squat has this tag)."
+        ],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:37.773Z"
+      }
     }
   },
   {
-    "id": "wall_sit",
+    "id": "pike_push_up",
     "version": 1,
-    "familyId": "wall_sit",
-    "name": "Wall Sit",
+    "familyId": "pike_push_up",
+    "name": "Pike Push-Up",
     "aliases": [
-      "Wall squat hold"
+      "Pike press"
     ],
-    "description": "Hold a sitting position with your back against a wall. Quad endurance with no equipment.",
+    "description": "Hips high in an upside-down V, lower the head toward the floor between the hands and press back up. Bodyweight shoulder press.",
     "patterns": [
-      "squat"
+      "vertical_push"
     ],
     "primaryTargets": [
-      "quads"
+      "front_delts",
+      "triceps"
     ],
     "secondaryTargets": [
-      "glutes"
-    ],
-    "equipment": [
-      [
-        "wall"
-      ]
-    ],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "accessory"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "timed",
-      "secondsPerRep": 1,
-      "perSide": false,
-      "setupSeconds": 10
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [],
-    "demandTagsReviewed": false,
-    "similarityGroup": "squat_isometric",
-    "substitutions": [
-      {
-        "to": "mini_band_squat",
-        "why": "Dynamic squat at home."
-      },
-      {
-        "to": "leg_extension",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym quad isolation."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Stand with your back against a wall, feet about 40–60 cm in front of you.",
-        "Slide down until knees are bent about 90 degrees (or higher to make it easier)."
-      ],
-      "cues": [
-        "Knees over ankles, back flat against the wall.",
-        "Keep breathing steadily; do not hold your breath.",
-        "Hands off the thighs."
-      ],
-      "mistakes": [
-        "Pushing down on the thighs with the hands.",
-        "Holding the breath as it burns."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing with the back against a wall, feet hip-width and a step in front of the body.",
-        "finish": "Sitting against the wall with thighs parallel to the floor, knees at 90 degrees over the ankles, back flat on the wall."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "long_band_romanian_deadlift",
-    "version": 1,
-    "familyId": "romanian_deadlift",
-    "name": "Long Band Romanian Deadlift",
-    "aliases": [
-      "Banded RDL",
-      "Band good morning (hands version)"
-    ],
-    "description": "Stand on a long loop band, hold the other end and hinge. A mini loop band is too short for this; it needs a long band (about 1 m or more).",
-    "patterns": [
-      "hinge"
-    ],
-    "primaryTargets": [
-      "hamstrings",
-      "glutes"
-    ],
-    "secondaryTargets": [
-      "lower_back"
-    ],
-    "equipment": [
-      [
-        "long_loop_band"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "primary",
-      "secondary"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "reps",
-      "secondsPerRep": 3.5,
-      "perSide": false,
-      "setupSeconds": 20
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [],
-    "demandTagsReviewed": false,
-    "similarityGroup": "hinge_rdl",
-    "substitutions": [
-      {
-        "to": "bodyweight_single_leg_rdl",
-        "why": "Single-leg hinge with no equipment."
-      },
-      {
-        "to": "mini_band_glute_bridge",
-        "settings": [
-          "home"
-        ],
-        "why": "Glute and hamstring work with a mini band."
-      },
-      {
-        "to": "dumbbell_romanian_deadlift",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym dumbbell RDL."
-      },
-      {
-        "to": "back_extension",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym hinge-pattern glute work."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Stand on the middle of a long loop band with feet hip-width.",
-        "Hinge down and hold the top of the loop with both hands in front of your shins (or one end in each hand).",
-        "Stand up tall; the band should be taut at the top."
-      ],
-      "cues": [
-        "Push hips back with soft knees until hamstrings are tight.",
-        "Back stays flat; hands track close to the legs.",
-        "Drive hips forward and squeeze glutes to stand."
-      ],
-      "mistakes": [
-        "Squatting down instead of hinging.",
-        "Rounding the back to reach lower.",
-        "Band slipping from under the feet."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing tall on a long band, feet hip-width, holding the band in front of the thighs with straight arms, band taut.",
-        "finish": "Hinged: hips back, torso tilted to about 45 degrees or lower, back flat, knees slightly bent, hands near the shins."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "bodyweight_single_leg_rdl",
-    "version": 1,
-    "familyId": "single_leg_rdl",
-    "name": "Bodyweight Single-Leg Romanian Deadlift",
-    "aliases": [
-      "Single-leg RDL",
-      "Single-leg hinge"
-    ],
-    "description": "Hinge on one leg while the other reaches back, no weight. Glute, hamstring and balance work.",
-    "patterns": [
-      "hinge"
-    ],
-    "primaryTargets": [
-      "glutes",
-      "hamstrings"
-    ],
-    "secondaryTargets": [
-      "glute_med"
-    ],
-    "equipment": [],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "secondary",
-      "accessory",
-      "warmup"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "unilateral",
-      "mode": "reps",
-      "secondsPerRep": 3.5,
-      "perSide": true,
-      "setupSeconds": 10
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [
-      "balance_demanding"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "hinge_rdl",
-    "substitutions": [
-      {
-        "to": "long_band_romanian_deadlift",
-        "settings": [
-          "home"
-        ],
-        "why": "Two-leg band hinge."
-      },
-      {
-        "to": "single_leg_dumbbell_rdl",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym version with a dumbbell."
-      },
-      {
-        "to": "dumbbell_romanian_deadlift",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym two-leg hinge."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Stand on one leg with a soft knee; lightly touch a wall or chair back for balance if needed."
-      ],
-      "cues": [
-        "Tip forward from the hip as the free leg reaches back.",
-        "Hips stay square to the floor.",
-        "Stand up by squeezing the glute of the standing leg."
-      ],
-      "mistakes": [
-        "Hips rotating open.",
-        "Rounding the back to reach the floor."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing on one slightly bent leg, other foot just off the floor, one hand lightly on a wall, torso upright.",
-        "finish": "Torso and free leg in a line nearly parallel to the floor, hips square, standing knee slightly bent."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "mini_band_donkey_kick",
-    "version": 1,
-    "familyId": "donkey_kick",
-    "name": "Mini Band Donkey Kick",
-    "aliases": [
-      "Quadruped kickback",
-      "Banded donkey kick"
-    ],
-    "description": "On hands and knees with a mini band above the knees, press one bent leg up toward the ceiling. Glute isolation.",
-    "patterns": [
-      "hip_extension"
-    ],
-    "primaryTargets": [
-      "glutes"
-    ],
-    "secondaryTargets": [
-      "hamstrings"
-    ],
-    "equipment": [
-      [
-        "mini_loop_band"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "accessory"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "unilateral",
-      "mode": "reps",
-      "secondsPerRep": 2.5,
-      "perSide": true,
-      "setupSeconds": 15
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [
-      "kneeling",
-      "floor_transition",
-      "wrist_extension_load"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "quadruped_glute",
-    "substitutions": [
-      {
-        "to": "mini_band_standing_kickback",
-        "why": "Standing version; no kneeling."
-      },
-      {
-        "to": "mini_band_glute_bridge",
-        "why": "Floor glute work lying on the back."
-      },
-      {
-        "to": "cable_glute_kickback",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym cable kickback."
-      },
-      {
-        "to": "machine_glute_kickback",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym kickback machine."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Get on hands and knees on a mat, hands under shoulders, knees under hips.",
-        "Place a mini band just above both knees (or loop it around the working foot and the opposite knee)."
-      ],
-      "cues": [
-        "Keep the knee bent 90 degrees and press the sole of the foot up toward the ceiling.",
-        "Stop when the thigh is level with the body; no lower-back arch.",
-        "Lower slowly; keep the hips square."
-      ],
-      "mistakes": [
-        "Arching the lower back to lift higher.",
-        "Rotating the hip open."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "On hands and knees, hands under shoulders, knees under hips, mini band above the knees, back flat.",
-        "finish": "One leg lifted with knee bent 90 degrees, thigh level with the torso, sole facing the ceiling, back flat, hips square."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "mini_band_fire_hydrant",
-    "version": 1,
-    "familyId": "fire_hydrant",
-    "name": "Mini Band Fire Hydrant",
-    "aliases": [
-      "Banded fire hydrant"
-    ],
-    "description": "On hands and knees with a mini band above the knees, lift one bent knee out to the side. Side-glute work.",
-    "patterns": [
-      "hip_abduction"
-    ],
-    "primaryTargets": [
-      "glute_med"
-    ],
-    "secondaryTargets": [
-      "glutes"
-    ],
-    "equipment": [
-      [
-        "mini_loop_band"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "accessory",
-      "warmup"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "unilateral",
-      "mode": "reps",
-      "secondsPerRep": 2.5,
-      "perSide": true,
-      "setupSeconds": 15
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [
-      "kneeling",
-      "floor_transition",
-      "wrist_extension_load"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "quadruped_glute",
-    "substitutions": [
-      {
-        "to": "mini_band_clamshell",
-        "why": "Side-lying glute med work."
-      },
-      {
-        "to": "mini_band_seated_hip_abduction",
-        "why": "Seated version; no kneeling."
-      },
-      {
-        "to": "machine_hip_abduction",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym abduction machine."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Get on hands and knees on a mat, hands under shoulders, knees under hips.",
-        "Place a mini band just above both knees."
-      ],
-      "cues": [
-        "Lift one knee out to the side, keeping the knee bent.",
-        "Keep weight centred; do not lean away.",
-        "Lower slowly."
-      ],
-      "mistakes": [
-        "Shifting the whole body to the side to lift higher.",
-        "Arching the lower back."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "On hands and knees, hands under shoulders, knees under hips, mini band above the knees, back flat.",
-        "finish": "One bent knee lifted out to the side to about hip height, band stretched, torso level and still."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "mini_band_standing_kickback",
-    "version": 1,
-    "familyId": "glute_kickback",
-    "name": "Mini Band Standing Kickback",
-    "aliases": [
-      "Standing banded kickback"
-    ],
-    "description": "Standing with a mini band around the ankles or forefeet, push one leg straight back. Glute work without kneeling.",
-    "patterns": [
-      "hip_extension"
-    ],
-    "primaryTargets": [
-      "glutes"
-    ],
-    "secondaryTargets": [
-      "hamstrings"
-    ],
-    "equipment": [
-      [
-        "mini_loop_band"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "accessory"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "unilateral",
-      "mode": "reps",
-      "secondsPerRep": 2.5,
-      "perSide": true,
-      "setupSeconds": 15
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [
-      "balance_demanding"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "glute_kickback_standing",
-    "substitutions": [
-      {
-        "to": "mini_band_donkey_kick",
-        "why": "Kneeling kickback."
-      },
-      {
-        "to": "mini_band_glute_bridge",
-        "why": "Floor glute work."
-      },
-      {
-        "to": "cable_glute_kickback",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym cable kickback."
-      },
-      {
-        "to": "machine_glute_kickback",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym kickback machine."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Place a mini band around both ankles (or around the forefeet for more tension).",
-        "Hold a chair back or wall; lean forward slightly with a soft standing knee."
-      ],
-      "cues": [
-        "Push the working heel straight back and squeeze the glute.",
-        "Small range: stop before the lower back arches.",
-        "Return slowly to the start."
-      ],
-      "mistakes": [
-        "Swinging the leg high and arching the back.",
-        "Turning the hips open."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing, hands on a chair back, slight forward lean, mini band around both ankles, feet together.",
-        "finish": "Working leg pushed straight back behind the body against the band, glute squeezed, torso still, lower back neutral."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "bodyweight_reverse_lunge",
-    "version": 1,
-    "familyId": "reverse_lunge",
-    "name": "Bodyweight Reverse Lunge",
-    "aliases": [
-      "Step-back lunge"
-    ],
-    "description": "Step back into a lunge and return, no weight. A mini band above the knees is optional as a knee-tracking cue; it adds little resistance.",
-    "patterns": [
-      "lunge"
-    ],
-    "primaryTargets": [
-      "glutes",
-      "quads"
-    ],
-    "secondaryTargets": [
-      "adductors",
-      "hamstrings"
+      "side_delts",
+      "chest"
     ],
     "equipment": [],
     "settings": [
@@ -2059,265 +3900,66 @@
     "roles": [
       "secondary",
       "accessory"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "alternating",
-      "mode": "reps",
-      "secondsPerRep": 4.5,
-      "perSide": false,
-      "setupSeconds": 5
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [
-      "balance_demanding"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "split_squat_lunge",
-    "substitutions": [
-      {
-        "to": "bodyweight_split_squat",
-        "why": "Stationary version; easier balance."
-      },
-      {
-        "to": "bodyweight_step_up",
-        "settings": [
-          "home"
-        ],
-        "why": "Single-leg step work."
-      },
-      {
-        "to": "dumbbell_reverse_lunge",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym loaded version."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Stand tall, feet hip-width, hands on hips (hold a chair back if balance is shaky)."
-      ],
-      "cues": [
-        "Step back so both knees reach about 90 degrees.",
-        "Most of your weight stays on the front heel.",
-        "Push through the front foot to return; one lunge each side is one rep."
-      ],
-      "mistakes": [
-        "Stepping back on a tightrope line.",
-        "Front knee collapsing inward."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing tall, feet hip-width, hands on hips.",
-        "finish": "One foot stepped back, both knees bent about 90 degrees, back knee just above the floor, torso upright."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "bodyweight_split_squat",
-    "version": 1,
-    "familyId": "split_squat",
-    "name": "Bodyweight Split Squat",
-    "aliases": [
-      "Static lunge"
-    ],
-    "description": "Stay in a split stance and lower the back knee toward the floor. Easier to balance than a lunge.",
-    "patterns": [
-      "lunge"
-    ],
-    "primaryTargets": [
-      "quads",
-      "glutes"
-    ],
-    "secondaryTargets": [
-      "adductors"
-    ],
-    "equipment": [],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "secondary",
-      "accessory"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "unilateral",
-      "mode": "reps",
-      "secondsPerRep": 3,
-      "perSide": true,
-      "setupSeconds": 10
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [
-      "balance_demanding"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "split_squat_lunge",
-    "substitutions": [
-      {
-        "to": "bodyweight_reverse_lunge",
-        "why": "Dynamic lunge."
-      },
-      {
-        "to": "bodyweight_bulgarian_split_squat",
-        "why": "Harder version with the back foot raised."
-      },
-      {
-        "to": "dumbbell_bulgarian_split_squat",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym loaded version."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Take a long split stance, front foot flat, back heel up; hands on hips or on a chair for balance."
-      ],
-      "cues": [
-        "Drop straight down until the back knee nearly touches the floor.",
-        "Front foot stays flat; push through the whole foot.",
-        "Torso tall."
-      ],
-      "mistakes": [
-        "Stance too short, so the front heel lifts.",
-        "Bouncing at the bottom."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing in a long split stance, front foot flat, back heel raised, torso upright, hands on hips.",
-        "finish": "Lowered: front thigh near parallel, back knee just above the floor, torso upright."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "bodyweight_bulgarian_split_squat",
-    "version": 1,
-    "familyId": "bulgarian_split_squat",
-    "name": "Bulgarian Split Squat (Bodyweight, Back Foot on Chair)",
-    "aliases": [
-      "Rear-foot-elevated split squat"
-    ],
-    "description": "Split squat with the back foot on a chair or sofa. Hard single-leg work for glutes and quads without weights.",
-    "patterns": [
-      "lunge",
-      "squat"
-    ],
-    "primaryTargets": [
-      "quads",
-      "glutes"
-    ],
-    "secondaryTargets": [
-      "adductors"
-    ],
-    "equipment": [
-      [
-        "chair",
-        "flat_bench",
-        "step_or_box"
-      ]
-    ],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "primary",
-      "secondary"
     ],
     "level": "intermediate",
     "execution": {
-      "laterality": "unilateral",
+      "laterality": "bilateral",
       "mode": "reps",
-      "secondsPerRep": 3.5,
-      "perSide": true,
-      "setupSeconds": 20
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 10
     },
     "load": {
       "type": "bodyweight",
       "increment": 0
     },
     "demandTags": [
-      "balance_demanding",
-      "deep_knee_flexion"
+      "head_below_heart",
+      "overhead_loading",
+      "wrist_extension_load",
+      "floor_transition"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "split_squat_lunge",
+    "similarityGroup": "pike_push_up",
     "substitutions": [
       {
-        "to": "bodyweight_split_squat",
-        "why": "Easier floor split squat."
+        "to": "incline_push_up",
+        "why": "Easier upper-body press with head up."
       },
       {
-        "to": "bodyweight_step_up",
-        "settings": [
-          "home"
-        ],
-        "why": "Single-leg step work."
-      },
-      {
-        "to": "dumbbell_bulgarian_split_squat",
+        "to": "seated_dumbbell_shoulder_press",
         "settings": [
           "gym"
         ],
-        "why": "Gym loaded version."
+        "why": "Gym seated press."
       },
       {
-        "to": "leg_press",
+        "to": "machine_shoulder_press",
         "settings": [
           "gym"
         ],
-        "why": "Gym machine leg work."
+        "why": "Gym machine press."
       }
     ],
     "instructions": {
       "setup": [
-        "Push a sturdy chair against a wall (or use a sofa) so it cannot slide.",
-        "Stand about two shoe-lengths in front of it, facing away, and rest the top of your back foot on the seat."
+        "Start in a push-up position, then walk your feet in and lift the hips high into an upside-down V.",
+        "Hands shoulder-width, head between the arms."
       ],
       "cues": [
-        "Drop straight down, back knee toward the floor.",
-        "Front foot flat; push through the whole foot.",
-        "Lean slightly forward for more glute."
+        "Bend the elbows to lower the top of the head toward the floor just in front of the hands.",
+        "Keep hips high so the press stays vertical.",
+        "Press back up to straight arms."
       ],
       "mistakes": [
-        "Front foot too close to the chair.",
-        "Pushing off the back foot."
+        "Hips dropping so it turns into a regular push-up.",
+        "Elbows flaring straight out."
       ]
     },
     "media": {
       "alt": {
-        "start": "Split stance facing away from a chair, top of the back foot on the seat, front foot flat, hands on hips.",
-        "finish": "Front thigh about parallel, front knee over the foot, back knee a few centimetres above the floor, torso slightly forward."
+        "start": "Inverted V: hands on the floor shoulder-width, arms straight, hips high, legs nearly straight, head between the arms.",
+        "finish": "Elbows bent, top of the head lowered close to the floor in front of the hands, hips still high."
       }
     },
     "provenance": {
@@ -2327,106 +3969,15 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "bodyweight_step_up",
-    "version": 1,
-    "familyId": "step_up",
-    "name": "Bodyweight Step-Up",
-    "aliases": [
-      "Stair step-up",
-      "Chair step-up"
-    ],
-    "description": "Step up onto a stair, step or sturdy chair and stand tall on one leg. Glute and quad work with little knee stress.",
-    "patterns": [
-      "step_up"
-    ],
-    "primaryTargets": [
-      "glutes",
-      "quads"
-    ],
-    "secondaryTargets": [
-      "hamstrings"
-    ],
-    "equipment": [
-      [
-        "step_or_box",
-        "chair"
-      ]
-    ],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "secondary",
-      "accessory"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "unilateral",
-      "mode": "reps",
-      "secondsPerRep": 3.5,
-      "perSide": true,
-      "setupSeconds": 15
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [
-      "balance_demanding"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "step_up",
-    "substitutions": [
-      {
-        "to": "bodyweight_reverse_lunge",
-        "why": "Single-leg work with no step."
-      },
-      {
-        "to": "bodyweight_bulgarian_split_squat",
-        "why": "Harder single-leg work."
-      },
-      {
-        "to": "dumbbell_step_up",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym loaded version."
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.88,
+        "issues": [],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:05.967Z"
       }
-    ],
-    "instructions": {
-      "setup": [
-        "Use a bottom stair, a stable step, or a sturdy non-folding chair without wheels pushed against a wall.",
-        "Place one whole foot on top; keep a wall or rail within reach."
-      ],
-      "cues": [
-        "Drive up through the heel of the top foot; minimal push from the floor foot.",
-        "Stand fully tall on top.",
-        "Step down slowly with control."
-      ],
-      "mistakes": [
-        "Pushing off the floor foot.",
-        "Using a chair that can slide or tip."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing facing a step, one foot flat on top, the other on the floor, hands free or lightly on a rail.",
-        "finish": "Standing fully upright on the step on the working leg, other foot lifted beside it."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
     }
   },
   {
@@ -2532,831 +4083,17 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "incline_push_up",
-    "version": 1,
-    "familyId": "push_up",
-    "name": "Incline Push-Up",
-    "aliases": [
-      "Hands-elevated push-up"
-    ],
-    "description": "Push-up with hands on a bench, sturdy chair, counter or wall. Higher hands make it easier; no floor transition needed.",
-    "patterns": [
-      "horizontal_push"
-    ],
-    "primaryTargets": [
-      "chest",
-      "triceps",
-      "front_delts"
-    ],
-    "secondaryTargets": [
-      "abs"
-    ],
-    "equipment": [
-      [
-        "flat_bench",
-        "chair",
-        "step_or_box",
-        "wall"
-      ]
-    ],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "secondary",
-      "accessory",
-      "warmup"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "reps",
-      "secondsPerRep": 2.5,
-      "perSide": false,
-      "setupSeconds": 10
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [
-      "wrist_extension_load"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "push_up",
-    "substitutions": [
-      {
-        "to": "push_up",
-        "why": "Harder floor push-up."
-      },
-      {
-        "to": "machine_chest_press",
-        "settings": [
-          "gym"
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.8,
+        "issues": [
+          "duplicates: the existing 'Pushups' entry is the same standard push-up; merge it or list it as an alias rather than keeping a separate record."
         ],
-        "why": "Gym chest press."
-      },
-      {
-        "to": "incline_dumbbell_press",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym incline press."
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:05.967Z"
       }
-    ],
-    "instructions": {
-      "setup": [
-        "Place hands slightly wider than shoulders on a stable raised surface (a chair must be against a wall).",
-        "Walk feet back until your body is a straight line."
-      ],
-      "cues": [
-        "Lower your chest to the edge, elbows about 45 degrees out.",
-        "Body moves as one piece.",
-        "Lower the surface over time to progress."
-      ],
-      "mistakes": [
-        "Hips sagging or piking.",
-        "Using a surface that can slide."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Leaning plank with hands on a raised edge, arms straight, body straight from head to heels.",
-        "finish": "Chest lowered to the edge, elbows bent about 45 degrees from the torso, body still straight."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "long_band_push_up",
-    "version": 1,
-    "familyId": "push_up",
-    "name": "Long Band Push-Up",
-    "aliases": [
-      "Banded push-up"
-    ],
-    "description": "Push-up with a long loop band across the upper back and pinned under the hands. A mini loop band is too short to go across the back; this needs a long band.",
-    "patterns": [
-      "horizontal_push"
-    ],
-    "primaryTargets": [
-      "chest",
-      "triceps",
-      "front_delts"
-    ],
-    "secondaryTargets": [
-      "abs"
-    ],
-    "equipment": [
-      [
-        "long_loop_band"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "primary",
-      "secondary"
-    ],
-    "level": "intermediate",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "reps",
-      "secondsPerRep": 2.5,
-      "perSide": false,
-      "setupSeconds": 20
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [
-      "floor_transition",
-      "wrist_extension_load"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "push_up",
-    "substitutions": [
-      {
-        "to": "push_up",
-        "why": "Unbanded push-up."
-      },
-      {
-        "to": "barbell_bench_press",
-        "settings": [
-          "gym"
-        ],
-        "roles": [
-          "primary"
-        ],
-        "why": "Gym heavy press."
-      },
-      {
-        "to": "machine_chest_press",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym machine press."
-      },
-      {
-        "to": "flat_dumbbell_press",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym dumbbell press."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Hold one end of a long band in each hand and wrap it across your upper back below the shoulder blades.",
-        "Get into a push-up position with each hand pinning its end of the band to the floor."
-      ],
-      "cues": [
-        "Lower your chest to just above the floor.",
-        "Press hard through the band to straight arms.",
-        "Keep the body in one straight line."
-      ],
-      "mistakes": [
-        "Band slipping up to the neck.",
-        "Hips sagging under the extra resistance."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "High plank with straight arms, hands slightly wider than shoulders pinning a long band that crosses the upper back.",
-        "finish": "Chest lowered just above the floor, elbows about 45 degrees from the torso, band slack, body straight."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "pike_push_up",
-    "version": 1,
-    "familyId": "pike_push_up",
-    "name": "Pike Push-Up",
-    "aliases": [
-      "Pike press"
-    ],
-    "description": "Hips high in an upside-down V, lower the head toward the floor between the hands and press back up. Bodyweight shoulder press.",
-    "patterns": [
-      "vertical_push"
-    ],
-    "primaryTargets": [
-      "front_delts",
-      "triceps"
-    ],
-    "secondaryTargets": [
-      "side_delts",
-      "chest"
-    ],
-    "equipment": [],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "secondary",
-      "accessory"
-    ],
-    "level": "intermediate",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "reps",
-      "secondsPerRep": 3,
-      "perSide": false,
-      "setupSeconds": 10
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [
-      "head_below_heart",
-      "overhead_loading",
-      "wrist_extension_load",
-      "floor_transition"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "pike_push_up",
-    "substitutions": [
-      {
-        "to": "incline_push_up",
-        "why": "Easier upper-body press with head up."
-      },
-      {
-        "to": "seated_dumbbell_shoulder_press",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym seated press."
-      },
-      {
-        "to": "machine_shoulder_press",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym machine press."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Start in a push-up position, then walk your feet in and lift the hips high into an upside-down V.",
-        "Hands shoulder-width, head between the arms."
-      ],
-      "cues": [
-        "Bend the elbows to lower the top of the head toward the floor just in front of the hands.",
-        "Keep hips high so the press stays vertical.",
-        "Press back up to straight arms."
-      ],
-      "mistakes": [
-        "Hips dropping so it turns into a regular push-up.",
-        "Elbows flaring straight out."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Inverted V: hands on the floor shoulder-width, arms straight, hips high, legs nearly straight, head between the arms.",
-        "finish": "Elbows bent, top of the head lowered close to the floor in front of the hands, hips still high."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "band_pull_apart",
-    "version": 1,
-    "familyId": "band_pull_apart",
-    "name": "Band Pull-Apart",
-    "aliases": [
-      "Pull-apart"
-    ],
-    "description": "Hold a band at shoulder height with straight arms and pull it apart to the chest. Rear delts and upper back. Needs a long band or tube band; a mini loop band only allows a very short range.",
-    "patterns": [
-      "rear_delt",
-      "scapular"
-    ],
-    "primaryTargets": [
-      "rear_delts",
-      "upper_back"
-    ],
-    "secondaryTargets": [
-      "traps"
-    ],
-    "equipment": [
-      [
-        "long_loop_band",
-        "tube_band_handles"
-      ]
-    ],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "accessory",
-      "warmup"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "reps",
-      "secondsPerRep": 2.5,
-      "perSide": false,
-      "setupSeconds": 10
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [],
-    "demandTagsReviewed": false,
-    "similarityGroup": "rear_delt_pull",
-    "substitutions": [
-      {
-        "to": "face_pull",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym cable rear-shoulder work."
-      },
-      {
-        "to": "machine_rear_delt_fly",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym rear delt machine."
-      },
-      {
-        "to": "dumbbell_rear_delt_fly",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym dumbbell rear delt fly."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Hold a long band with both hands about shoulder-width apart, arms straight out in front at shoulder height."
-      ],
-      "cues": [
-        "Pull the band apart until it touches your chest.",
-        "Arms stay nearly straight; squeeze shoulder blades together.",
-        "Shoulders down; return slowly."
-      ],
-      "mistakes": [
-        "Shrugging up toward the ears.",
-        "Bending the elbows to make it easier."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing tall, arms straight forward at shoulder height holding a band with hands shoulder-width apart.",
-        "finish": "Arms spread wide out to the sides at shoulder height, band stretched across the chest, shoulder blades squeezed."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "long_band_anchored_row",
-    "version": 1,
-    "familyId": "band_row",
-    "name": "Long Band Row (Anchored)",
-    "aliases": [
-      "Banded seated row",
-      "Band row"
-    ],
-    "description": "Row a long band or tube band anchored at chest height. Needs a long or tube band and a secure anchor (door anchor or a rated post); a mini loop band will not work.",
-    "patterns": [
-      "horizontal_pull"
-    ],
-    "primaryTargets": [
-      "upper_back",
-      "lats"
-    ],
-    "secondaryTargets": [
-      "biceps",
-      "rear_delts"
-    ],
-    "equipment": [
-      [
-        "long_loop_band",
-        "tube_band_handles"
-      ],
-      [
-        "door_anchor",
-        "rated_anchor_point"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "primary",
-      "secondary"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "reps",
-      "secondsPerRep": 3,
-      "perSide": false,
-      "setupSeconds": 30
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [],
-    "demandTagsReviewed": false,
-    "similarityGroup": "row_supported",
-    "substitutions": [
-      {
-        "to": "long_band_bent_over_row",
-        "why": "Band row with no anchor needed."
-      },
-      {
-        "to": "seated_cable_row",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym cable row."
-      },
-      {
-        "to": "machine_chest_supported_row",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym supported row."
-      },
-      {
-        "to": "wide_grip_lat_pulldown",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym vertical pull."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Anchor the band at about chest height: a door anchor in a closed door on the hinge side, or around a sturdy post.",
-        "Check the anchor before every set; never anchor to anything that can move.",
-        "Hold the band and step back until it is taut, feet hip-width, knees soft."
-      ],
-      "cues": [
-        "Pull hands to your lower ribs, elbows close to your sides.",
-        "Squeeze shoulder blades together, then return slowly.",
-        "Torso stays tall and still."
-      ],
-      "mistakes": [
-        "Anchoring to a door that opens toward you.",
-        "Leaning back to pull."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing facing a chest-height band anchor, feet hip-width, arms straight forward holding a taut band.",
-        "finish": "Hands pulled to the lower ribs, elbows behind the torso, shoulder blades squeezed, torso upright."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "long_band_bent_over_row",
-    "version": 1,
-    "familyId": "band_row",
-    "name": "Long Band Bent-Over Row",
-    "aliases": [
-      "Banded bent-over row"
-    ],
-    "description": "Stand on a long band, hinge forward and row both ends toward the hips. No anchor needed, but it needs a long band; a mini loop band is too short.",
-    "patterns": [
-      "horizontal_pull"
-    ],
-    "primaryTargets": [
-      "upper_back",
-      "lats"
-    ],
-    "secondaryTargets": [
-      "biceps",
-      "rear_delts",
-      "lower_back"
-    ],
-    "equipment": [
-      [
-        "long_loop_band",
-        "tube_band_handles"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "primary",
-      "secondary"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "reps",
-      "secondsPerRep": 3,
-      "perSide": false,
-      "setupSeconds": 15
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [],
-    "demandTagsReviewed": false,
-    "similarityGroup": "row_bent_over",
-    "substitutions": [
-      {
-        "to": "long_band_anchored_row",
-        "why": "Upright band row (needs an anchor)."
-      },
-      {
-        "to": "one_arm_dumbbell_row",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym supported row."
-      },
-      {
-        "to": "seated_cable_row",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym cable row."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Stand on the middle of the band with feet hip-width.",
-        "Hold one side of the band in each hand, hinge forward to about 45 degrees with soft knees and a flat back."
-      ],
-      "cues": [
-        "Pull hands toward your hips, elbows close.",
-        "Hold the hinge; do not stand up as you row.",
-        "Lower slowly to straight arms."
-      ],
-      "mistakes": [
-        "Rounding the back.",
-        "Standing up taller with each rep."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing on a band, hips hinged to about 45 degrees, back flat, arms straight down holding the band.",
-        "finish": "Band pulled up with hands beside the hips, elbows behind the torso, shoulder blades squeezed, hinge unchanged."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "front_plank",
-    "version": 1,
-    "familyId": "plank",
-    "name": "Front Plank (Forearms)",
-    "aliases": [
-      "Plank",
-      "Forearm plank"
-    ],
-    "description": "Hold a straight body line on the forearms and toes. Basic anti-extension core work.",
-    "patterns": [
-      "core_anti_extension"
-    ],
-    "primaryTargets": [
-      "abs"
-    ],
-    "secondaryTargets": [
-      "obliques",
-      "glutes"
-    ],
-    "equipment": [],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "accessory",
-      "warmup"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "timed",
-      "secondsPerRep": 1,
-      "perSide": false,
-      "setupSeconds": 10
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [
-      "floor_transition"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "plank",
-    "substitutions": [
-      {
-        "to": "incline_plank",
-        "why": "Easier plank with no floor transition."
-      },
-      {
-        "to": "dead_bug",
-        "why": "Core control lying on the back."
-      },
-      {
-        "to": "side_plank",
-        "why": "Lateral core hold."
-      },
-      {
-        "to": "pallof_press",
-        "settings": [
-          "gym"
-        ],
-        "why": "Standing core work at the gym."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Lie face down, then prop up on forearms with elbows under shoulders.",
-        "Lift onto your toes (or knees to make it easier)."
-      ],
-      "cues": [
-        "Squeeze glutes and pull ribs down so the lower back stays flat.",
-        "Keep breathing steadily; never hold your breath.",
-        "Stop when the hips start to sag."
-      ],
-      "mistakes": [
-        "Hips sagging toward the floor.",
-        "Hips piked high.",
-        "Holding the breath."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Lying face down on a mat, forearms on the floor with elbows under the shoulders.",
-        "finish": "Holding a straight line from head to heels on forearms and toes, hips level, elbows under shoulders."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "incline_plank",
-    "version": 1,
-    "familyId": "plank",
-    "name": "Incline Plank (Hands Raised)",
-    "aliases": [
-      "Hands-elevated plank"
-    ],
-    "description": "Plank with hands on a bench, sturdy chair or counter. Easier than a floor plank and needs no getting down.",
-    "patterns": [
-      "core_anti_extension"
-    ],
-    "primaryTargets": [
-      "abs"
-    ],
-    "secondaryTargets": [
-      "obliques"
-    ],
-    "equipment": [
-      [
-        "flat_bench",
-        "chair",
-        "step_or_box",
-        "wall"
-      ]
-    ],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "accessory",
-      "warmup"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "timed",
-      "secondsPerRep": 1,
-      "perSide": false,
-      "setupSeconds": 10
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [
-      "wrist_extension_load"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "plank",
-    "substitutions": [
-      {
-        "to": "front_plank",
-        "why": "Harder floor plank."
-      },
-      {
-        "to": "pallof_press",
-        "settings": [
-          "gym"
-        ],
-        "why": "Standing core work at the gym."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Place hands (or forearms) on a stable raised surface; a chair must be against a wall.",
-        "Walk feet back until your body is a straight line."
-      ],
-      "cues": [
-        "Squeeze glutes and pull ribs down.",
-        "Breathe steadily.",
-        "Lower the surface over time to progress."
-      ],
-      "mistakes": [
-        "Hips sagging.",
-        "Using a surface that can slide."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing facing a bench with hands on its edge, feet together.",
-        "finish": "Leaning plank: hands on the bench, arms straight, body straight from head to heels."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
     }
   },
   {
@@ -3443,25 +4180,35 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.85,
+        "issues": [],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:17.283Z"
+      }
     }
   },
   {
-    "id": "dead_bug",
+    "id": "single_leg_glute_bridge",
     "version": 1,
-    "familyId": "dead_bug",
-    "name": "Dead Bug",
-    "aliases": [],
-    "description": "Lying on your back, slowly extend opposite arm and leg while keeping the lower back flat. Core control that is gentle on the back.",
+    "familyId": "single_leg_bridge",
+    "name": "Single-Leg Glute Bridge",
+    "aliases": [
+      "One-leg bridge"
+    ],
+    "description": "Glute bridge on one leg with the other leg lifted. Roughly doubles the load per side without any equipment.",
     "patterns": [
-      "core_anti_extension"
+      "hip_extension"
     ],
     "primaryTargets": [
-      "abs"
+      "glutes"
     ],
     "secondaryTargets": [
-      "obliques",
-      "hip_flexors"
+      "hamstrings",
+      "glute_med"
     ],
     "equipment": [],
     "settings": [
@@ -3469,16 +4216,17 @@
       "home"
     ],
     "roles": [
-      "accessory",
-      "warmup"
+      "primary",
+      "secondary",
+      "accessory"
     ],
     "level": "beginner",
     "execution": {
-      "laterality": "alternating",
+      "laterality": "unilateral",
       "mode": "reps",
-      "secondsPerRep": 5,
-      "perSide": false,
-      "setupSeconds": 10
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 15
     },
     "load": {
       "type": "bodyweight",
@@ -3489,42 +4237,56 @@
       "floor_transition"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "dead_bug",
+    "similarityGroup": "hip_thrust_bridge",
     "substitutions": [
       {
-        "to": "bird_dog",
-        "why": "Same opposite-limb pattern on hands and knees."
+        "to": "mini_band_glute_bridge",
+        "why": "Easier two-leg bridge."
       },
       {
-        "to": "front_plank",
-        "why": "Anti-extension hold."
+        "to": "mini_band_hip_thrust",
+        "settings": [
+          "home"
+        ],
+        "why": "Bridge from a sofa for bigger range."
       },
       {
-        "to": "pallof_press",
+        "to": "machine_hip_thrust",
         "settings": [
           "gym"
         ],
-        "why": "Standing core work at the gym."
+        "why": "Gym hip thrust."
+      },
+      {
+        "to": "lying_leg_curl",
+        "settings": [
+          "gym"
+        ],
+        "roles": [
+          "accessory"
+        ],
+        "why": "Gym hamstring work if feet are set far out."
       }
     ],
     "instructions": {
       "setup": [
-        "Lie on your back, arms pointing at the ceiling, hips and knees bent 90 degrees (tabletop legs)."
+        "Lie on your back, knees bent, feet flat close to your bum.",
+        "Lift one foot and hold that knee toward your chest or extend the leg."
       ],
       "cues": [
-        "Press the lower back gently into the floor and keep it there.",
-        "Slowly lower one arm overhead and the opposite leg toward the floor.",
-        "Exhale as you extend; one rep is both sides."
+        "Drive through the heel of the floor foot and lift the hips.",
+        "Keep the hips level; do not let one side drop.",
+        "Pause at the top, lower slowly."
       ],
       "mistakes": [
-        "Lower back arching off the floor.",
-        "Moving fast."
+        "Hips tilting toward the lifted-leg side.",
+        "Arching the lower back to finish."
       ]
     },
     "media": {
       "alt": {
-        "start": "Lying on the back, arms straight up toward the ceiling, hips and knees bent 90 degrees, lower back flat.",
-        "finish": "One arm reaching overhead near the floor and the opposite leg extended just above the floor, other limbs unchanged, back flat."
+        "start": "Lying on the back, one foot flat close to the bum, other knee pulled toward the chest, hips on the floor, arms by the sides.",
+        "finish": "Hips lifted on one leg so shoulder, hip and knee of the working side line up, other leg still lifted, pelvis level."
       }
     },
     "provenance": {
@@ -3534,182 +4296,15 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "bird_dog",
-    "version": 1,
-    "familyId": "bird_dog",
-    "name": "Bird Dog",
-    "aliases": [],
-    "description": "On hands and knees, reach one arm forward and the opposite leg back while keeping the back still. Core and back stability.",
-    "patterns": [
-      "core_anti_rotation",
-      "hip_extension"
-    ],
-    "primaryTargets": [
-      "abs",
-      "lower_back"
-    ],
-    "secondaryTargets": [
-      "glutes"
-    ],
-    "equipment": [],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "accessory",
-      "warmup"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "alternating",
-      "mode": "reps",
-      "secondsPerRep": 5,
-      "perSide": false,
-      "setupSeconds": 10
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [
-      "kneeling",
-      "floor_transition",
-      "wrist_extension_load"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "bird_dog",
-    "substitutions": [
-      {
-        "to": "dead_bug",
-        "why": "Same pattern lying on the back; no kneeling."
-      },
-      {
-        "to": "pallof_press",
-        "settings": [
-          "gym"
-        ],
-        "why": "Standing anti-rotation work at the gym."
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.88,
+        "issues": [],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:16.191Z"
       }
-    ],
-    "instructions": {
-      "setup": [
-        "On hands and knees on a mat, hands under shoulders, knees under hips, back flat."
-      ],
-      "cues": [
-        "Reach one arm forward and the opposite leg back until both are level with the body.",
-        "Hips stay level; imagine a glass of water on your back.",
-        "Pause two seconds, return, switch; one rep is both sides."
-      ],
-      "mistakes": [
-        "Lifting the leg too high and arching the back.",
-        "Hips rotating open."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "On hands and knees, hands under shoulders, knees under hips, back flat, head in line with the spine.",
-        "finish": "One arm extended forward and the opposite leg extended back, both level with the torso, back flat, hips square."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "bodyweight_calf_raise",
-    "version": 1,
-    "familyId": "bodyweight_calf_raise",
-    "name": "Bodyweight Calf Raise",
-    "aliases": [
-      "Standing calf raise",
-      "Step calf raise"
-    ],
-    "description": "Rise onto the toes, ideally with heels hanging off a step. Go single-leg to make it harder.",
-    "patterns": [
-      "calf_raise"
-    ],
-    "primaryTargets": [
-      "calves"
-    ],
-    "secondaryTargets": [],
-    "equipment": [],
-    "settings": [
-      "gym",
-      "home"
-    ],
-    "roles": [
-      "accessory"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "reps",
-      "secondsPerRep": 2.5,
-      "perSide": false,
-      "setupSeconds": 10
-    },
-    "load": {
-      "type": "bodyweight",
-      "increment": 0
-    },
-    "demandTags": [],
-    "demandTagsReviewed": false,
-    "similarityGroup": "calf_raise",
-    "substitutions": [
-      {
-        "to": "machine_standing_calf_raise",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym loaded calf raise."
-      },
-      {
-        "to": "machine_seated_calf_raise",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym seated calf raise."
-      }
-    ],
-    "instructions": {
-      "setup": [
-        "Stand on the edge of a step with heels hanging off (or flat on the floor), holding a wall or rail for balance."
-      ],
-      "cues": [
-        "Lower heels slowly into a stretch.",
-        "Rise as high as you can and pause.",
-        "No bouncing."
-      ],
-      "mistakes": [
-        "Fast bouncing reps.",
-        "Rolling onto the little toes."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Standing on a step edge, balls of the feet on the step, heels dropped below it, one hand on a wall.",
-        "finish": "Up on the toes as high as possible, heels well above the step, body tall."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
     }
   },
   {
@@ -3795,36 +4390,46 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
+      "status": "checked",
+      "autoCheck": {
+        "verdict": "pass",
+        "confidence": 0.9,
+        "issues": [],
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:26:30.341Z"
+      }
     }
   },
   {
-    "id": "low_impact_cardio_circuit",
+    "id": "wall_sit",
     "version": 1,
-    "familyId": "low_impact_circuit",
-    "name": "Low-Impact Cardio Circuit",
+    "familyId": "wall_sit",
+    "name": "Wall Sit",
     "aliases": [
-      "No-jump cardio"
+      "Wall squat hold"
     ],
-    "description": "Rotate 30–45 seconds each of marching knee drives, step jacks, bodyweight squats and standing side reaches. Raises heart rate with no jumping.",
+    "description": "Hold a sitting position with your back against a wall. Quad endurance with no equipment.",
     "patterns": [
-      "conditioning"
+      "squat"
     ],
     "primaryTargets": [
-      "cardio",
-      "full_body"
+      "quads"
     ],
     "secondaryTargets": [
-      "quads",
       "glutes"
     ],
-    "equipment": [],
+    "equipment": [
+      [
+        "wall"
+      ]
+    ],
     "settings": [
       "gym",
       "home"
     ],
     "roles": [
-      "conditioning"
+      "accessory"
     ],
     "level": "beginner",
     "execution": {
@@ -3835,57 +4440,44 @@
       "setupSeconds": 10
     },
     "load": {
-      "type": "none",
+      "type": "bodyweight",
       "increment": 0
     },
     "demandTags": [],
     "demandTagsReviewed": false,
-    "similarityGroup": "low_impact_cardio",
+    "similarityGroup": "squat_isometric",
     "substitutions": [
       {
-        "to": "step_jack",
-        "why": "Single low-impact move."
+        "to": "mini_band_squat",
+        "why": "Dynamic squat at home."
       },
       {
-        "to": "mini_band_glute_circuit",
-        "settings": [
-          "home"
-        ],
-        "why": "Glute-focused timed circuit."
-      },
-      {
-        "to": "treadmill_incline_walk",
+        "to": "leg_extension",
         "settings": [
           "gym"
         ],
-        "why": "Gym low-impact cardio."
-      },
-      {
-        "to": "stationary_bike_steady",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym seated cardio."
+        "why": "Gym quad isolation."
       }
     ],
     "instructions": {
       "setup": [
-        "Clear a space about two metres square; have water nearby."
+        "Stand with your back against a wall, feet about 40–60 cm in front of you.",
+        "Slide down until knees are bent about 90 degrees (or higher to make it easier)."
       ],
       "cues": [
-        "Move continuously; switch moves when the timer says.",
-        "Effort is breathing hard but still able to speak short sentences.",
-        "No jumping: one foot always stays on the floor."
+        "Knees over ankles, back flat against the wall.",
+        "Keep breathing steadily; do not hold your breath.",
+        "Hands off the thighs."
       ],
       "mistakes": [
-        "Starting too fast and stopping early.",
-        "Letting the squats get shallow and sloppy."
+        "Pushing down on the thighs with the hands.",
+        "Holding the breath as it burns."
       ]
     },
     "media": {
       "alt": {
-        "start": "Standing tall marching on the spot, one knee lifted to hip height, opposite arm swinging forward.",
-        "finish": "Bodyweight squat portion: thighs about parallel, arms forward, heels flat."
+        "start": "Standing with the back against a wall, feet hip-width and a step in front of the body.",
+        "finish": "Sitting against the wall with thighs parallel to the floor, knees at 90 degrees over the ankles, back flat on the wall."
       }
     },
     "provenance": {
@@ -3895,117 +4487,17 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft"
-    }
-  },
-  {
-    "id": "mini_band_glute_circuit",
-    "version": 1,
-    "familyId": "band_glute_circuit",
-    "name": "Mini Band Glute Circuit",
-    "aliases": [
-      "Banded glute burner"
-    ],
-    "description": "Timed circuit with one mini band: lateral walks, banded squats, standing kickbacks (each side) and banded glute bridges, 30–40 seconds each.",
-    "patterns": [
-      "conditioning",
-      "hip_abduction",
-      "hip_extension"
-    ],
-    "primaryTargets": [
-      "glutes",
-      "glute_med",
-      "cardio"
-    ],
-    "secondaryTargets": [
-      "quads"
-    ],
-    "equipment": [
-      [
-        "mini_loop_band"
-      ]
-    ],
-    "settings": [
-      "home"
-    ],
-    "roles": [
-      "conditioning",
-      "accessory"
-    ],
-    "level": "beginner",
-    "execution": {
-      "laterality": "bilateral",
-      "mode": "timed",
-      "secondsPerRep": 1,
-      "perSide": false,
-      "setupSeconds": 15
-    },
-    "load": {
-      "type": "band_level",
-      "increment": 1
-    },
-    "demandTags": [
-      "floor_transition",
-      "lying_supine",
-      "needs_space"
-    ],
-    "demandTagsReviewed": false,
-    "similarityGroup": "band_glute_circuit",
-    "substitutions": [
-      {
-        "to": "low_impact_cardio_circuit",
-        "why": "No-equipment cardio circuit."
-      },
-      {
-        "to": "machine_hip_abduction",
-        "settings": [
-          "gym"
+      "status": "draft",
+      "autoCheck": {
+        "verdict": "flag",
+        "confidence": 0.8,
+        "issues": [
+          "demandTags: missing breath_hold_risk (sustained isometric under fatigue; the record's own mistakes list names breath holding)."
         ],
-        "roles": [
-          "accessory"
-        ],
-        "why": "Gym side-glute work."
-      },
-      {
-        "to": "stair_climber_steady",
-        "settings": [
-          "gym"
-        ],
-        "roles": [
-          "conditioning"
-        ],
-        "why": "Gym glute-heavy cardio."
+        "model": "claude-opus-5-5",
+        "promptVersion": "autocheck-v1",
+        "checkedAt": "2026-12-19T04:25:37.773Z"
       }
-    ],
-    "instructions": {
-      "setup": [
-        "Place a mini band just above your knees.",
-        "Clear space for a few side steps and lying on a mat."
-      ],
-      "cues": [
-        "Keep tension on the band in every move.",
-        "Move straight from one exercise to the next.",
-        "Quality first: slow down rather than letting the knees cave."
-      ],
-      "mistakes": [
-        "Rushing so the knees collapse inward.",
-        "Holding the breath during the bridge."
-      ]
-    },
-    "media": {
-      "alt": {
-        "start": "Quarter squat with a mini band above the knees, feet hip-width, ready to side-step.",
-        "finish": "Glute bridge portion: lying on the back, hips lifted in a straight line, knees pressed out against the band."
-      }
-    },
-    "provenance": {
-      "source": "manual",
-      "license": "Original (RepRhythm)",
-      "draftedBy": "claude-agent",
-      "promptVersion": "starter-v1"
-    },
-    "review": {
-      "status": "draft"
     }
   }
 ]

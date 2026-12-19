@@ -232,6 +232,14 @@ export function solvePose(pose: Pose, opts: SolveOptions = {}): Skeleton {
   return sk;
 }
 
-export function solveFrame(set: Pick<PoseSet, 'view' | 'ground'>, pose: Pose): Skeleton {
-  return solvePose(pose, { view: set.view, ground: set.ground });
+export function solveFrame(set: Pick<PoseSet, 'view' | 'ground'> & { depth?: number }, pose: Pose): Skeleton {
+  const sk = solvePose(pose, { view: set.view, ground: set.ground });
+  const dx = set.view === 'side' ? (set.depth ?? 0) : 0;
+  if (!dx) return sk;
+  const f = sk.far;
+  const sh = (v: Vec): Vec => ({ x: v.x + dx, y: v.y });
+  return {
+    ...sk,
+    far: { ...f, hip: sh(f.hip), shoulder: sh(f.shoulder), elbow: sh(f.elbow), wrist: sh(f.wrist), grip: sh(f.grip), knee: sh(f.knee), ankle: sh(f.ankle), heel: sh(f.heel), toe: sh(f.toe) },
+  };
 }

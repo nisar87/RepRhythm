@@ -26,4 +26,7 @@ export const gluteBridge: PoseSet = {
     { type: 'mini_loop_band', attach: 'knees' },
   ],
   motionChecked: false,
+  labels: { start: 'Hips down', finish: 'Hips up' },
+  depth: 7,
+  motion: 'hips',
 };
