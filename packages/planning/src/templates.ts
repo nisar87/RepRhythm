@@ -300,7 +300,13 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     defs.forEach((d, i) => {
       const gym = input.gymCtx ? pickExercise(d, 'gym', input.gymCtx, input.catalog, input.experience, usedGym) : null;
       const home = input.homeCtx ? pickExercise(d, 'home', input.homeCtx, input.catalog, input.experience, usedHome) : null;
-      if (!gym && !home) return;
+      if (!gym && !home) {
+        // Home-only plan with no option for this movement: keep the dose by
+        // adding the sets to an earlier item of the same movement (max 5).
+        const host = d.role === 'conditioning' ? undefined : items.find((it) => it.homeExerciseId && !it.gymExerciseId && it.durationSeconds === null && patternAccepts('home', d.pattern, input.catalog.get(it.homeExerciseId)!));
+        if (host) host.sets = Math.min(5, host.sets + schemeFor(d.role, input.experience, input.primaryGoal).sets);
+        return;
+      }
       if (gym) usedGym.add(gym.id);
       if (home) usedHome.add(home.id);
       const ref = gym ?? home;

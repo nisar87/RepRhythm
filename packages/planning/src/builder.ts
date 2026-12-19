@@ -14,6 +14,7 @@ import { findSubstitutes, ineligibility, isEligible, type CatalogView, type Plan
 import { GENERIC_WARMUP_SECONDS, itemSeconds, type Prescription } from './duration.js';
 import { suggestNext, type ExerciseHistoryEntry } from './progression.js';
 import { RESTRICTION_RULES } from './policy.js';
+import { patternAccepts } from './templates.js';
 
 export interface BuildInput {
   program: ProgramBody;
@@ -61,6 +62,23 @@ function bandLevelsFor(e: Exercise, levels: BuildInput['bandLevels']): readonly 
   if (flat.includes('mini_loop_band')) return levels.mini;
   if (flat.includes('long_loop_band') || flat.includes('tube_band_handles')) return levels.long;
   return [];
+}
+
+const MAX_SETS_PER_EXERCISE = 5;
+
+/** The built item that best stands in for a planned item with no option: same pattern, else shared primary muscles. */
+function closestHost(items: WorkoutItem[], planned: ProgramItem, catalog: CatalogView, setting: 'gym' | 'home'): WorkoutItem | null {
+  const open = items.filter((i) => i.role !== 'warmup' && i.role !== 'conditioning' && i.durationSeconds === null && i.sets < MAX_SETS_PER_EXERCISE);
+  const samePattern = open.find((i) => patternAccepts(setting, planned.pattern, catalog.get(i.exerciseId)!));
+  if (samePattern) return samePattern;
+  const overlap = (i: WorkoutItem) => i.targets.filter((t) => planned.targets.includes(t)).length;
+  const best = open.map((i) => ({ i, n: overlap(i) })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
+  return best?.i ?? null;
+}
+
+/** Highest reps-in-reserve floor among active restrictions (0 when none). */
+export function rirFloor(restrictions: readonly Restriction[]): number {
+  return restrictions.reduce((m, r) => (r.status === 'active' ? Math.max(m, RESTRICTION_RULES[r.code].minRir ?? 0) : m), 0);
 }
 
 function restrictionCues(e: Exercise, restrictions: readonly Restriction[]): string[] {
@@ -114,14 +132,18 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
   const dropped: BuiltWorkout['dropped'] = [];
   const items: WorkoutItem[] = [];
 
+  const unfilled: { item: ProgramItem; name: string }[] = [];
   for (const item of slot.items) {
     if (input.removed?.has(item.key)) {
       dropped.push({ key: item.key, name: item.key, reason: 'Removed today' });
       continue;
     }
-    const { exercise, substitutedFrom, reason } = resolveItemExercise(item, input);
+    // Never repeat an exercise already in today's workout when substituting.
+    const inUse = new Set([...(input.ctx.exclude ?? []), ...items.map((i) => i.exerciseId)]);
+    const { exercise, substitutedFrom, reason } = resolveItemExercise(item, { ...input, ctx: { ...input.ctx, exclude: inUse } });
     if (!exercise) {
       const name = substitutedFrom ? input.catalog.get(substitutedFrom)?.name ?? substitutedFrom : item.key;
+      unfilled.push({ item, name });
       dropped.push({ key: item.key, name, reason: `No compatible option (${REASON_TEXT[reason ?? ''] ?? 'unavailable'})` });
       continue;
     }
@@ -144,7 +166,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       durationSeconds: p.durationSeconds,
       restSeconds: p.restSeconds,
       effort: readiness === 'lighter' ? 'light' : item.effort,
-      rirTarget: item.rirTarget === null ? null : readiness === 'lighter' ? Math.min(5, item.rirTarget + 1) : item.rirTarget,
+      rirTarget: item.rirTarget === null ? null : Math.max(rirFloor(input.ctx.restrictions), readiness === 'lighter' ? Math.min(5, item.rirTarget + 1) : item.rirTarget),
       loadType: exercise.load.type,
       suggestedLoadKg: suggestion.loadKg,
       suggestedBandLevel: suggestion.bandLevel,
@@ -158,6 +180,22 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       estimatedSeconds: itemSeconds(exercise, p),
       targets: exercise.primaryTargets,
     });
+  }
+
+  // Keep the planned dose when an exercise has no option here: its sets move to
+  // the closest exercise left (same movement, then same muscles), up to 5 sets.
+  for (const { item, name } of unfilled) {
+    if (item.role === 'warmup' || item.role === 'conditioning') continue;
+    const host = closestHost(items, item, input.catalog, input.ctx.setting);
+    if (!host) continue;
+    const exercise = input.catalog.get(host.exerciseId)!;
+    const add = Math.min(prescriptionFor(item, input.week, input.program.lighterWeek, readiness).sets, MAX_SETS_PER_EXERCISE - host.sets);
+    if (add <= 0) continue;
+    host.sets += add;
+    host.estimatedSeconds = itemSeconds(exercise, { sets: host.sets, repsMin: host.repsMin, repsMax: host.repsMax, durationSeconds: host.durationSeconds, restSeconds: host.restSeconds });
+    host.notes.push(`${add === 1 ? 'One extra set' : `${add} extra sets`} here in place of ${name}.`);
+    const d = dropped.find((x) => x.key === item.key);
+    if (d) d.reason = `Sets moved to ${host.name}`;
   }
 
   const hasWarmup = items.some((i) => i.role === 'warmup');

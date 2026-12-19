@@ -15,6 +15,8 @@ export interface RestrictionRule {
   requiresReviewedTags: boolean;
   /** One-line, non-medical note shown in the workout. */
   cue?: string;
+  /** Fewest reps to keep in reserve; breath-holding strain climbs near failure. */
+  minRir?: number;
 }
 
 export const RESTRICTION_RULES: Record<RestrictionCode, RestrictionRule> = {
@@ -22,11 +24,13 @@ export const RESTRICTION_RULES: Record<RestrictionCode, RestrictionRule> = {
     blocks: ['heavy_bracing', 'breath_hold_risk'],
     requiresReviewedTags: false, // pilot: draft tags are applied; flip to true once tags are reviewed
     cue: 'Keep breathing through each rep — no breath-holding.',
+    minRir: 2,
   },
   high_blood_pressure: {
     blocks: ['heavy_bracing', 'breath_hold_risk', 'head_below_heart'],
     requiresReviewedTags: false,
     cue: 'Keep breathing through each rep — no breath-holding.',
+    minRir: 2,
   },
   no_jumping: { blocks: ['jumping', 'high_impact'], requiresReviewedTags: false },
   no_floor_work: { blocks: ['floor_transition', 'lying_supine', 'lying_prone', 'kneeling'], requiresReviewedTags: false },
