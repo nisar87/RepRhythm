@@ -1,0 +1,207 @@
+/**
+ * Session builder (v0.2 §6 daily rules 3–6). Deterministic: same inputs give
+ * the same workout. No Claude calls.
+ */
+import {
+  ROLE_PRIORITY,
+  type Exercise,
+  type ProgramBody,
+  type ProgramItem,
+  type Restriction,
+  type WorkoutItem,
+} from '@reprhythm/contracts';
+import { findSubstitutes, ineligibility, isEligible, type CatalogView, type PlanningContext } from './eligibility.js';
+import { GENERIC_WARMUP_SECONDS, itemSeconds, type Prescription } from './duration.js';
+import { suggestNext, type ExerciseHistoryEntry } from './progression.js';
+import { RESTRICTION_RULES } from './policy.js';
+
+export interface BuildInput {
+  program: ProgramBody;
+  slotIndex: number;
+  week: number;
+  ctx: PlanningContext;
+  catalog: CatalogView;
+  /** Newest-first history per exercise id. */
+  historyFor: (exerciseId: string) => readonly ExerciseHistoryEntry[];
+  bandLevels: { mini: readonly string[]; long: readonly string[] };
+  minutesCap: number | null;
+  readiness?: 'normal' | 'lighter';
+  /** User swaps already applied today: item key → chosen exercise id. */
+  swaps?: Readonly<Record<string, string>>;
+  /** Item keys the user removed today (e.g. after reporting pain). */
+  removed?: ReadonlySet<string>;
+}
+
+export interface BuiltWorkout {
+  slotCode: string;
+  title: string;
+  items: WorkoutItem[];
+  dropped: { key: string; name: string; reason: string }[];
+  explanation: string[];
+  estimatedMinutes: number;
+  fitsCap: boolean;
+}
+
+export function prescriptionFor(item: ProgramItem, week: number, lighterWeek: number | null, readiness: 'normal' | 'lighter'): Prescription & { note: string | null } {
+  let sets = item.sets;
+  let note: string | null = null;
+  if (lighterWeek !== null && week === lighterWeek) {
+    sets = Math.max(1, sets - 1);
+    note = 'Lighter week: one set fewer.';
+  }
+  if (readiness === 'lighter') {
+    sets = Math.max(1, sets - 1);
+    note = 'Lighter session: one set fewer, stop further from failure.';
+  }
+  return { sets, repsMin: item.repsMin, repsMax: item.repsMax, durationSeconds: item.durationSeconds, restSeconds: item.restSeconds, note };
+}
+
+function bandLevelsFor(e: Exercise, levels: BuildInput['bandLevels']): readonly string[] {
+  const flat = e.equipment.flat();
+  if (flat.includes('mini_loop_band')) return levels.mini;
+  if (flat.includes('long_loop_band') || flat.includes('tube_band_handles')) return levels.long;
+  return [];
+}
+
+function restrictionCues(e: Exercise, restrictions: readonly Restriction[]): string[] {
+  const cues = new Set<string>();
+  for (const r of restrictions) {
+    if (r.status !== 'active') continue;
+    const cue = RESTRICTION_RULES[r.code].cue;
+    if (cue && (e.demandTags.length > 0 || e.load.type !== 'none')) cues.add(cue);
+  }
+  return [...cues];
+}
+
+export function resolveItemExercise(
+  item: ProgramItem,
+  input: Pick<BuildInput, 'ctx' | 'catalog' | 'swaps'>,
+): { exercise: Exercise | null; substitutedFrom: string | null; reason: string | null } {
+  const { ctx, catalog } = input;
+  const swapped = input.swaps?.[item.key];
+  if (swapped) {
+    const e = catalog.get(swapped);
+    if (e && isEligible(e, ctx)) return { exercise: e, substitutedFrom: item.gymExerciseId ?? item.homeExerciseId, reason: null };
+  }
+  const preferred = ctx.setting === 'gym' ? [item.gymExerciseId, item.homeExerciseId] : [item.homeExerciseId, item.gymExerciseId];
+  const original = preferred.map((id) => (id ? catalog.get(id) : undefined)).find((e): e is Exercise => !!e);
+  for (const id of preferred) {
+    if (!id) continue;
+    const e = catalog.get(id);
+    if (e && isEligible(e, ctx)) return { exercise: e, substitutedFrom: null, reason: null };
+  }
+  if (!original) return { exercise: null, substitutedFrom: null, reason: 'Exercise not in the current catalog' };
+  const why = ineligibility(original, ctx);
+  const subs = findSubstitutes({ from: original, role: item.role, ctx, catalog, limit: 1 });
+  if (subs[0]) return { exercise: subs[0], substitutedFrom: original.id, reason: why };
+  return { exercise: null, substitutedFrom: original.id, reason: why ?? 'no_compatible_option' };
+}
+
+const REASON_TEXT: Record<string, string> = {
+  wrong_setting: 'not suited to this setting',
+  missing_equipment: 'needs equipment you don’t have here',
+  hidden: 'you hid it',
+  pain_blocked: 'you reported pain with a similar movement',
+  restriction_blocked: 'it conflicts with one of your restrictions',
+  unreviewed_for_restriction: 'not yet reviewed for your restriction',
+  not_prescribable: 'not yet reviewed',
+};
+
+export function buildWorkout(input: BuildInput): BuiltWorkout {
+  const slot = input.program.slots[input.slotIndex % input.program.slots.length]!;
+  const readiness = input.readiness ?? 'normal';
+  const explanation: string[] = [];
+  const dropped: BuiltWorkout['dropped'] = [];
+  const items: WorkoutItem[] = [];
+
+  for (const item of slot.items) {
+    if (input.removed?.has(item.key)) {
+      dropped.push({ key: item.key, name: item.key, reason: 'Removed today' });
+      continue;
+    }
+    const { exercise, substitutedFrom, reason } = resolveItemExercise(item, input);
+    if (!exercise) {
+      const name = substitutedFrom ? input.catalog.get(substitutedFrom)?.name ?? substitutedFrom : item.key;
+      dropped.push({ key: item.key, name, reason: `No compatible option (${REASON_TEXT[reason ?? ''] ?? 'unavailable'})` });
+      continue;
+    }
+    if (substitutedFrom && !input.swaps?.[item.key]) {
+      const from = input.catalog.get(substitutedFrom);
+      explanation.push(`${exercise.name} replaces ${from?.name ?? substitutedFrom} — ${REASON_TEXT[reason ?? ''] ?? 'compatible option'}.`);
+    }
+    const p = prescriptionFor(item, input.week, input.program.lighterWeek, readiness);
+    const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels));
+    const notes = [...suggestion.notes, ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];
+    items.push({
+      key: item.key,
+      role: item.role,
+      exerciseId: exercise.id,
+      exerciseVersion: exercise.version,
+      name: exercise.name,
+      sets: p.sets,
+      repsMin: p.repsMin,
+      repsMax: p.repsMax,
+      durationSeconds: p.durationSeconds,
+      restSeconds: p.restSeconds,
+      effort: readiness === 'lighter' ? 'light' : item.effort,
+      rirTarget: item.rirTarget === null ? null : readiness === 'lighter' ? Math.min(5, item.rirTarget + 1) : item.rirTarget,
+      loadType: exercise.load.type,
+      suggestedLoadKg: suggestion.loadKg,
+      suggestedBandLevel: suggestion.bandLevel,
+      notes,
+      setup: exercise.instructions.setup,
+      cues: exercise.instructions.cues,
+      pose: exercise.media.pose ?? null,
+      alt: exercise.media.alt ?? null,
+      youtubeUrl: exercise.media.youtube?.reviewed ? exercise.media.youtube.url : null,
+      substitutedFrom: substitutedFrom,
+      estimatedSeconds: itemSeconds(exercise, p),
+    });
+  }
+
+  const hasWarmup = items.some((i) => i.role === 'warmup');
+  const total = () => items.reduce((s, i) => s + i.estimatedSeconds, 0) + (hasWarmup ? 0 : GENERIC_WARMUP_SECONDS);
+  let fitsCap = true;
+  if (input.minutesCap !== null) {
+    const cap = input.minutesCap * 60;
+    // 1) drop whole items, lowest priority first (later items first within a priority); never anchors.
+    while (total() > cap) {
+      const candidates = items
+        .map((it, idx) => ({ it, idx }))
+        .filter(({ it }) => it.role !== 'anchor')
+        .sort((a, b) => ROLE_PRIORITY[b.it.role] - ROLE_PRIORITY[a.it.role] || b.idx - a.idx);
+      const victim = candidates[0];
+      if (!victim || items.length <= 2) break;
+      items.splice(victim.idx, 1);
+      dropped.push({ key: victim.it.key, name: victim.it.name, reason: 'Dropped to fit your time' });
+    }
+    // 2) trim sets (never below 2 for anchors, 1 otherwise), lowest priority first.
+    let guard = 50;
+    while (total() > cap && guard-- > 0) {
+      const trimmable = items
+        .filter((it) => it.sets > (it.role === 'anchor' ? 2 : 1))
+        .sort((a, b) => ROLE_PRIORITY[b.role] - ROLE_PRIORITY[a.role]);
+      const t = trimmable[0];
+      if (!t) break;
+      const perSet = Math.round((t.estimatedSeconds - 45) / t.sets);
+      t.sets -= 1;
+      t.estimatedSeconds -= perSet;
+      if (!t.notes.includes('Shortened: one set fewer.')) t.notes.push('Shortened: one set fewer.');
+    }
+    fitsCap = total() <= cap;
+    if (dropped.some((d) => d.reason === 'Dropped to fit your time')) {
+      explanation.push(`Shortened to about ${input.minutesCap} min: main lifts kept, lower-priority work dropped.`);
+    }
+    if (!fitsCap) explanation.push(`The shortest sound version is about ${Math.ceil(total() / 60)} min.`);
+  }
+
+  return {
+    slotCode: slot.slotCode,
+    title: slot.title,
+    items,
+    dropped,
+    explanation,
+    estimatedMinutes: Math.max(5, Math.round(total() / 60)),
+    fitsCap,
+  };
+}
