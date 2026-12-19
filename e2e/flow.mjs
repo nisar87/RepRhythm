@@ -44,6 +44,12 @@ await p.getByRole('button', { name: 'Build my plan' }).click();
 await p.getByText('Good morning, Nisar').waitFor({ timeout: 15000 });
 check(true, 'greeting "Good morning, Nisar" at 09:10 local');
 await shot(p, '04-today');
+// The server dates the plan by real time in the phone's zone; on a rest day use the real "Train anyway" path.
+if (await p.getByText('Rest day').isVisible()) {
+  await p.getByRole('button', { name: /Feeling good\? Train anyway/ }).click();
+  await p.getByRole('button', { name: 'Start workout' }).waitFor({ timeout: 15000 });
+  check(true, 'rest day: "Train anyway" brings up a workout');
+}
 const startBtn = p.getByRole('button', { name: 'Start workout' });
 check(await startBtn.isVisible(), 'Start workout is the main action');
 const todayText = await p.locator('#root').innerText();

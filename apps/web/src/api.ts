@@ -53,17 +53,21 @@ export async function getToday(): Promise<TodayView & { offline?: boolean }> {
   try {
     const v = await api<TodayView>('GET', `/me/today?tz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone)}`);
     localStorage.setItem(TODAY_KEY, JSON.stringify(v));
-    return v;
+    return withLocal(v);
   } catch (e) {
     const cached = localStorage.getItem(TODAY_KEY);
-    if (e instanceof ApiError && e.status === 0 && cached) {
-      const v = JSON.parse(cached) as TodayView;
-      const sets = v.workout ? pendingSets(v.workout.id) : [];
-      const ids = new Set(v.workout?.sets.map((x) => x.id));
-      return { ...v, offline: true, workout: v.workout ? { ...v.workout, sets: [...v.workout.sets, ...sets.filter((x) => !ids.has(x.id))] } : null };
-    }
+    if (e instanceof ApiError && e.status === 0 && cached) return { ...withLocal(JSON.parse(cached) as TodayView), offline: true };
     throw e;
   }
+}
+/** Overlay what this phone has saved but the server hasn't confirmed yet: logged sets and a finish. */
+function withLocal(v: TodayView): TodayView {
+  if (!v.workout) return v;
+  const ids = new Set(v.workout.sets.map((x) => x.id));
+  const workout = { ...v.workout, sets: [...v.workout.sets, ...pendingSets(v.workout.id).filter((x) => !ids.has(x.id))] };
+  const fin = readFinish().find((f) => f.workoutId === workout.id);
+  if (fin && v.state !== 'done') return { ...v, state: 'done', workout: { ...workout, status: fin.body.status, finishedAt: workout.finishedAt ?? new Date().toISOString() } };
+  return { ...v, workout };
 }
 export const cacheToday = (v: TodayView) => localStorage.setItem(TODAY_KEY, JSON.stringify(v));
 
@@ -114,11 +118,14 @@ export function dropQueuedSet(setId: string) {
   writeOutbox(readOutbox().filter((p) => p.set.id !== setId));
 }
 
-let flushing = false;
-export async function flushOutbox(): Promise<number> {
-  if (flushing) return readOutbox().length;
-  flushing = true;
-  try {
+let flushing: Promise<number> | null = null;
+/** Send queued sets, then queued finishes. Callers during a send wait for that same send. */
+export function flushOutbox(): Promise<number> {
+  flushing ??= doFlush().finally(() => { flushing = null; });
+  return flushing;
+}
+async function doFlush(): Promise<number> {
+  {
     for (const p of readOutbox()) {
       try {
         await api('POST', `/me/workouts/${p.workoutId}/sets`, p.set);
@@ -139,8 +146,6 @@ export async function flushOutbox(): Promise<number> {
       }
     }
     window.dispatchEvent(new Event('rr-sync'));
-  } finally {
-    flushing = false;
   }
   return readOutbox().length + readFinish().length;
 }
