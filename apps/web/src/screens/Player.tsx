@@ -325,10 +325,10 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
       ) : (
         <>
           <h2 style={{ marginTop: 0 }}>Swap {item.name}</h2>
-          {!reason && <p className="muted small" style={{ marginTop: -4 }}>Why are you swapping?</p>}
-          {(!reason || reason === 'today') && reasonBtn('today', <ClockPicto minutes={30} size={40} />, 'Unavailable today', 'Busy or broken. Just for today.')}
-          {uses.length > 0 && (!reason || reason === 'missing') && reasonBtn('missing', <EquipPicto id={uses[0]!} size={40} />, 'I don’t have this equipment', `Remembered for ${place}.`)}
-          {(!reason || reason === 'dislike') && reasonBtn('dislike', <LimitPicto code="none" size={40} />, 'I’d rather not do it', 'We won’t suggest it again.')}
+          {!reason && <p className="muted small" style={{ marginTop: -4 }}>{options === null && !error ? 'One moment…' : 'Why are you swapping?'}</p>}
+          {(options !== null || reason) && (!reason || reason === 'today') && reasonBtn('today', <ClockPicto minutes={30} size={40} />, 'Unavailable today', 'Busy or broken. Just for today.')}
+          {(options !== null || reason) && uses.length > 0 && (!reason || reason === 'missing') && reasonBtn('missing', <EquipPicto id={uses[0]!} size={40} />, 'I don’t have this equipment', `Remembered for ${place}.`)}
+          {(options !== null || reason) && (!reason || reason === 'dislike') && reasonBtn('dislike', <LimitPicto code="none" size={40} />, 'I’d rather not do it', 'We won’t suggest it again.')}
           {reason && <button type="button" className="ghost" style={{ paddingLeft: 0 }} onClick={() => setReason(null)}>‹ Other reason</button>}
           {reason === 'missing' && uses.length > 1 && (
             <>
