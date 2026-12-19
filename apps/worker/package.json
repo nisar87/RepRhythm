@@ -4,11 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --local",
-    "typecheck": "tsc -p .",
+    "dev": "tsx scripts/embed-assets.ts && wrangler dev --local",
+    "typecheck": "tsx scripts/embed-assets.ts && tsc -p .",
     "test": "vitest run",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "deploy:staging": "wrangler deploy --env staging"
+    "deploy:staging": "wrangler deploy --env staging",
+    "embed": "tsx scripts/embed-assets.ts",
+    "predeploy:staging": "pnpm --filter @reprhythm/web build && tsx scripts/embed-assets.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

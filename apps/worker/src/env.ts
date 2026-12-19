@@ -1,6 +1,5 @@
 export interface Env {
   DB: D1Database;
-  ASSETS: Fetcher;
   ENVIRONMENT: 'staging' | 'pilot' | 'test';
   /** HMAC key for account numbers. Secret. */
   ACCOUNT_PEPPER: string;

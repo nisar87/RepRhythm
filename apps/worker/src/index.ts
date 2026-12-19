@@ -15,6 +15,7 @@ import { profileRoutes } from './routes/profile.js';
 import { workoutRoutes } from './routes/workouts.js';
 import { devRoutes, reviewRoutes } from './routes/review.js';
 import { ApiFailure, errorResponse, newId } from './util.js';
+import { serveStatic } from './static.js';
 
 const app = new Hono<AppEnv>();
 
@@ -47,7 +48,7 @@ app.onError((err, c) => {
   return c.json({ error: { code: 'internal', message: 'Something went wrong. Please try again.', requestId: c.get('requestId') } }, 500);
 });
 
-// Everything else is the PWA (SPA fallback is configured in wrangler).
-app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw));
+// Everything else is the PWA, embedded in the Worker.
+app.get('*', (c) => serveStatic(c.req.raw));
 
 export default app;
