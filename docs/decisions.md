@@ -54,3 +54,31 @@ to the Home Screen (iOS 16.4+). Delivery to real phones is still to be confirmed
 The feedback form sends only what the person types, plus which tab it came from. Admins see the sender
 only when the person ticks "OK to contact me". The limit is 10 per day. Feedback is exported with the
 person's data and deleted with their account.
+
+## D-14 — Body measurements are a private log, not an input
+Weight and waist (PRG-01) are kept per local day in `body_logs`, shown as small trends in History, and
+included in export and deletion. Logging a weight does not change nutrition targets or the plan; the
+Nutrition tab's own inputs do that, so a single weigh-in never silently re-plans anything (D-11).
+
+## D-15 — Runtime coverage gaps hold no personal data
+When a planned movement can't be filled, the builder emits a gap event; the worker stores only a coarse
+key: setting, kit category (e.g. "mini_band"), role, movement, main muscle, 15-minute time band and an
+experience bucket, plus the generic cause ("restriction", never the code). Hidden exercises are not gaps.
+Gaps are recorded when a workout starts or the place changes, so opening the app doesn't inflate counts.
+Lifecycle: open → queued → draft_created → reviewed → resolved, or rejected/snoozed; a resolved gap
+reopens only after a catalog change, a snoozed one after 30 days. Queued gaps feed
+`draft-gaps --runtime`, which first lists existing records that already cover the gap (review those
+instead) and otherwise asks Claude for drafts; drafts are never prescribable until reviewed.
+
+## D-16 — Workout energy is a rounded range
+PRG-02 shows `≈ low–high kcal` in History for sessions with recorded sets, from body weight × time ×
+3.5–5 METs (Compendium 2024, resistance training including rest), using start-to-finish time when known
+or the planned time otherwise. It is labelled an estimate and never added to the daily calorie target.
+
+## D-17 — Exercise illustrations are authored as data
+Each starter exercise has a start/finish pose file in `packages/mannequin/catalog-poses/<id>.ts`,
+validated (joint ranges, floor contact, props) and rendered for a visual check with
+`tsx catalog-poses/tool.ts render <id>`. `tool.ts apply` writes only `media.pose` into the catalog JSON,
+leaving reviewed fields untouched. Known limits of a 2-D side/front figure: no foreshortening (flyes and
+sideways arm moves are approximations), no dedicated props for some machines (Smith, trap bar, cardio
+machines are drawn from generic parts). Poses ship with `motionChecked: false` and are part of review.

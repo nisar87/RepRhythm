@@ -16,6 +16,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Web build (the Worker embeds it)
+        run: pnpm --filter @reprhythm/web build
       - name: Typecheck
         run: pnpm typecheck
       - name: Unit tests (planning, contracts, catalog tools, mannequin, worker)
@@ -26,5 +28,3 @@ jobs:
         run: pnpm --filter @reprhythm/mannequin exec tsx catalog-poses/tool.ts check
       - name: Coverage report (advisory until review starts)
         run: pnpm catalog:coverage
-      - name: Web build
-        run: pnpm --filter @reprhythm/web build
