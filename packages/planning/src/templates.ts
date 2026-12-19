@@ -213,6 +213,24 @@ const LEVEL_RANK = { beginner: 0, intermediate: 1, advanced: 2 } as const;
 const EXP_LEVEL: Record<Experience, number> = { beginner: 0, returning: 1, intermediate: 1, experienced: 2 };
 
 /** Pick the best eligible exercise for a template item in one venue. */
+/**
+ * Home kit rarely loads a movement heavily enough to count as an anchor, and
+ * without a pull-up bar a band row stands in for a vertical pull. These
+ * equivalences apply only at home; the validator uses the same rules.
+ */
+const HOME_ROLE_FALLBACK: Partial<Record<Role, Role>> = { anchor: 'primary', primary: 'secondary' };
+const HOME_PATTERN_FALLBACK: Partial<Record<MovementPattern, MovementPattern>> = { vertical_pull: 'horizontal_pull' };
+export function roleAccepts(venue: 'gym' | 'home', slotRole: Role, e: Pick<Exercise, 'roles'>): boolean {
+  if (e.roles.includes(slotRole)) return true;
+  const alt = venue === 'home' ? HOME_ROLE_FALLBACK[slotRole] : undefined;
+  return alt !== undefined && e.roles.includes(alt);
+}
+export function patternAccepts(venue: 'gym' | 'home', slotPattern: MovementPattern, e: Pick<Exercise, 'patterns'>): boolean {
+  if (e.patterns.includes(slotPattern)) return true;
+  const alt = venue === 'home' ? HOME_PATTERN_FALLBACK[slotPattern] : undefined;
+  return alt !== undefined && e.patterns.includes(alt);
+}
+
 export function pickExercise(
   t: TemplateItem,
   venue: 'gym' | 'home',
@@ -221,13 +239,10 @@ export function pickExercise(
   experience: Experience,
   used: ReadonlySet<string>,
 ): Exercise | null {
-  // Home kit rarely loads a movement heavily enough to count as an anchor; let the
-  // strongest home option for the pattern fill the slot instead of dropping it.
-  const fallback: Partial<Record<Role, Role>> = venue === 'home' ? { anchor: 'primary', primary: 'secondary' } : {};
-  const roleOk = (e: Exercise) => e.roles.includes(t.role) || (fallback[t.role] !== undefined && e.roles.includes(fallback[t.role]!));
+  const roleOk = (e: Exercise) => roleAccepts(venue, t.role, e);
   for (const id of t.prefer?.[venue] ?? []) {
     const e = catalog.get(id);
-    if (e && !used.has(e.id) && roleOk(e) && isEligible(e, ctx)) return e;
+    if (e && !used.has(e.id) && roleOk(e) && patternAccepts(venue, t.pattern, e) && isEligible(e, ctx)) return e;
   }
   const maxLevel = EXP_LEVEL[experience];
   const scored = catalog

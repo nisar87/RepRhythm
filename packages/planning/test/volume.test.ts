@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, FULL_GYM_PRESET, HOME_BANDS_PRESET } from '@reprhythm/contracts';
-import { catalogView, composeFromTemplate, GENERIC_WARMUP_SECONDS, itemSeconds, type PlanningContext } from '../src/index.js';
+import { catalogView, composeFromTemplate, GENERIC_WARMUP_SECONDS, itemSeconds, validateProgram, type PlanningContext } from '../src/index.js';
 
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
 const catalog = catalogView([...load('gym'), ...load('home-bands')]);
@@ -15,6 +15,7 @@ const catalog = catalogView([...load('gym'), ...load('home-bands')]);
 function weekly(setting: 'gym' | 'home', days: number) {
   const ctx: PlanningContext = { setting, inventory: new Set(setting === 'gym' ? FULL_GYM_PRESET : [...HOME_BANDS_PRESET, 'long_loop_band']), restrictions: [], hidden: [], allowUnreviewed: true };
   const body = composeFromTemplate({ daysPerWeek: days, experience: 'experienced', primaryGoal: 'muscle_gain', goals: ['muscle_gain'], focusAreas: [], gymCtx: setting === 'gym' ? ctx : null, homeCtx: setting === 'home' ? ctx : null, catalog });
+  const check = validateProgram(body, { catalog, gymCtx: setting === 'gym' ? ctx : null, homeCtx: setting === 'home' ? ctx : null, sessionMinutes: 60 });
   const sets: Record<string, number> = {};
   const freq: Record<string, number> = {};
   const minutes: number[] = [];
@@ -30,12 +31,13 @@ function weekly(setting: 'gym' | 'home', days: number) {
     for (const t of hit) freq[t] = (freq[t] ?? 0) + 1;
     minutes.push(secs / 60);
   }
-  return { sets, freq, minutes, slots: body.slots.length };
+  return { sets, freq, minutes, slots: body.slots.length, issues: check.ok ? [] : check.issues.map((i) => `${i.code} ${i.message}`) };
 }
 
 describe('weekly dose of the templates', () => {
   it.each([4, 5, 6])('gym %i days: major muscles ≥2×/week and ≥9 sets', (days) => {
     const w = weekly('gym', days);
+    expect(w.issues).toEqual([]);
     for (const m of ['chest', 'lats', 'upper_back', 'quads', 'hamstrings', 'glutes', 'side_delts', 'triceps', 'biceps']) {
       expect(w.freq[m] ?? 0, `${m} frequency`).toBeGreaterThanOrEqual(2);
       expect(w.sets[m] ?? 0, `${m} sets`).toBeGreaterThanOrEqual(9);
@@ -43,6 +45,7 @@ describe('weekly dose of the templates', () => {
   });
   it.each([3, 4, 5, 6])('home %i days keeps every session and trains the big groups', (days) => {
     const w = weekly('home', days);
+    expect(w.issues).toEqual([]);
     expect(w.slots).toBe(days >= 5 ? days : Math.min(days, 4));
     for (const m of ['chest', 'upper_back', 'quads', 'glutes']) expect(w.sets[m] ?? 0, `${m} sets`).toBeGreaterThanOrEqual(7);
   });

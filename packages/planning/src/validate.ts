@@ -1,3 +1,4 @@
+import { patternAccepts, roleAccepts } from './templates.js';
 /**
  * Semantic validation of a program body (v0.2 §7, B05/B07). Runs on every
  * Claude result and every template result before activation.
@@ -69,8 +70,8 @@ export function validateProgram(raw: unknown, v: ValidationContext): { ok: true;
         if (!ctx.allowUnreviewed && !isPrescribable(e)) add('unpublished', `${path}.${venue}ExerciseId`, `${id} is not approved with media`);
         const why = ineligibility(e, ctx);
         if (why) add(why, `${path}.${venue}ExerciseId`, `${id} is ineligible: ${why}`);
-        if (!e.roles.includes(item.role)) add('role_mismatch', `${path}.${venue}ExerciseId`, `${id} is not suited to role ${item.role}`);
-        if (!e.patterns.includes(item.pattern)) add('pattern_mismatch', `${path}.${venue}ExerciseId`, `${id} does not train ${item.pattern}`);
+        if (!roleAccepts(venue, item.role, e)) add('role_mismatch', `${path}.${venue}ExerciseId`, `${id} is not suited to role ${item.role}`);
+        if (!patternAccepts(venue, item.pattern, e)) add('pattern_mismatch', `${path}.${venue}ExerciseId`, `${id} does not train ${item.pattern}`);
         const timed = e.execution.mode === 'timed';
         if (timed !== (item.durationSeconds !== null)) add('mode_mismatch', path, `${id} is ${timed ? 'timed' : 'rep-based'}`);
         if (ids[venue].has(id)) add('duplicate_exercise', path, `${id} appears twice in ${slot.slotCode}`);
