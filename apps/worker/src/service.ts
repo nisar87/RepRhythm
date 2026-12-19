@@ -266,9 +266,12 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   const slotTitle = (i: number) => program.body.slots[i % program.body.slots.length]?.title ?? 'Workout';
   const programInfo = { id: program.id, summary: program.body.summary, week: day.week, blockWeeks: program.body.blockWeeks, source: program.source };
   const reconciliation = day.reconciliationDate ? { localDate: day.reconciliationDate, title: slotTitle(day.slotIndex) } : null;
-  const nextTraining = day.nextTrainingDate ? { localDate: day.nextTrainingDate, title: slotTitle(day.slotIndex) } : null;
-
   const row = state.workouts.find((w) => w.local_date === date);
+  // Once today's session is recorded, the next training day gets the following slot.
+  const todayCounted = row && (row.status === 'completed' || row.status === 'partial');
+  const nextSlot = todayCounted ? row.slot_index + 1 : day.slotIndex;
+  const nextTraining = day.nextTrainingDate ? { localDate: day.nextTrainingDate, title: slotTitle(nextSlot) } : null;
+
   // A workout started before midnight keeps its date and stays resumable.
   const carried = state.workouts.find((w) => w.status === 'active' && w.local_date < date);
   if (carried) return { ...base, state: 'active', workout: workoutFromRow(carried, state), program: programInfo, reconciliation: null, nextTraining };
