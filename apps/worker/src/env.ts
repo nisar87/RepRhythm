@@ -14,6 +14,8 @@ export interface Env {
   DEV_TOOLS_KEY?: string;
   /** Monthly per-account cap on paid program generations. */
   GENERATION_CAP_PER_MONTH?: string;
+  /** Background Claude program generation (Durable Object). */
+  PROGRAM_RUNNER: DurableObjectNamespace;
 }
 
 export interface AuthedAccount {

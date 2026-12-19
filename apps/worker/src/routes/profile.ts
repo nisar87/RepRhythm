@@ -100,13 +100,20 @@ profileRoutes.delete('/hidden/:exerciseId', async (c) => {
 });
 
 /**
- * Personalise with Claude (or reuse). The app calls this after setup while
- * already showing the template program; it holds the connection while Claude works.
+ * Personalise with Claude (or reuse). By default the work runs in the
+ * background so a dropped connection cannot lose it; `wait: true` holds the
+ * connection and returns the outcome (used by tooling).
  */
 profileRoutes.post('/programs/prepare', async (c) => {
-  const { force } = await parseBody(c, z.object({ force: z.boolean().default(false) }));
-  const state = await loadUserState(c.env, c.get('account').id);
+  const { force, wait } = await parseBody(c, z.object({ force: z.boolean().default(false), wait: z.boolean().default(false) }));
+  const accountId = c.get('account').id;
+  const state = await loadUserState(c.env, accountId);
   if (!state.profile) fail(409, 'invalid_input', 'Finish setup first');
+  if (!wait) {
+    const stub = c.env.PROGRAM_RUNNER.get(c.env.PROGRAM_RUNNER.idFromName(accountId));
+    await stub.fetch('https://runner/start', { method: 'POST', body: JSON.stringify({ accountId, force }) });
+    return c.json({ status: 'started' }, 202);
+  }
   const out = await personaliseProgram(c.env, state, { force });
   return c.json({ status: out.status, programId: out.program.id, source: out.program.source, summary: out.program.body.summary, ...('reason' in out ? { reason: out.reason } : {}) });
 });

@@ -137,3 +137,24 @@ describe('progression', () => {
     expect(suggestNext(squat, item, []).loadKg).toBeNull();
   });
 });
+
+describe('program repair', () => {
+  it('clears a repeated exercise in one venue and keeps the item for the other', async () => {
+    const { repairProgram } = await import('../src/index.js');
+    const body = structuredClone(program(4));
+    const si = body.slots.findIndex((s) => s.items.filter((i) => i.homeExerciseId).length >= 1 && s.items.length >= 2);
+    const slot = body.slots[si]!;
+    const k = slot.items.findIndex((i, n) => n > 0 && i.homeExerciseId);
+    const target = k > 0 ? k : 1;
+    slot.items[target]!.gymExerciseId = slot.items[0]!.gymExerciseId;
+    const keepsHome = slot.items[target]!.homeExerciseId;
+    const { body: fixed, fixes } = repairProgram(body);
+    if (keepsHome) {
+      expect(fixes).toBe(1);
+      expect(fixed.slots[si]!.items[target]!.gymExerciseId).toBeNull();
+      expect(fixed.slots[si]!.items[target]!.homeExerciseId).toBe(keepsHome);
+    } else {
+      expect(fixed.slots[si]!.items.length).toBe(slot.items.length - 1);
+    }
+  });
+});

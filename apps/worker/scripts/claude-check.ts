@@ -24,14 +24,22 @@ const put = await call('PUT', '/me/profile', {
 });
 console.log('onboarding:', put.status, put.json?.programSource);
 const prep = await call('POST', '/me/programs/prepare', { force: false });
-console.log('prepare (Claude):', prep.status, `${Math.round(prep.ms / 1000)}s`, JSON.stringify(prep.json).slice(0, 400));
-const prog = await call('GET', '/me/program');
-const p = prog.json?.program ?? prog.json;
+console.log('prepare (background):', prep.status, `${prep.ms}ms`, JSON.stringify(prep.json));
+// Poll until the background job stores a Claude program (or gives up on the template).
+let p: any = null;
+const t0 = Date.now();
+while (Date.now() - t0 < 300_000) {
+  await new Promise((r) => setTimeout(r, 10_000));
+  const prog = await call('GET', '/me/program').catch(() => null);
+  p = prog?.json?.program ?? prog?.json;
+  if (p?.source && p.source !== 'template') break;
+}
+console.log(`waited ${Math.round((Date.now() - t0) / 1000)}s`);
 console.log('program source:', p?.source, '| model:', p?.model, '| weeks:', p?.body?.blockWeeks, '| slots:', p?.body?.slots?.map((s: any) => `${s.title}(${s.items.length})`).join(', '));
 console.log('summary:', p?.body?.summary);
 const ids = (p?.body?.slots ?? []).flatMap((s: any) => s.items.map((i: any) => i.gymExerciseId)).filter(Boolean);
 console.log('straining lifts present:', ids.filter((x: string) => /barbell_back_squat|barbell_deadlift|trap_bar|barbell_bench|overhead_press|leg_press|hack_squat/.test(x)).join(',') || 'none');
-const again = await call('POST', '/me/programs/prepare', { force: false });
+const again = await call('POST', '/me/programs/prepare', { force: false, wait: true });
 console.log('prepare again (should reuse, no call):', again.status, `${again.ms}ms`, JSON.stringify(again.json).slice(0, 160));
 // Routine flows
 const t = (await call('GET', '/me/today')).json;
@@ -42,4 +50,4 @@ if (t.workout) {
   const h = (await call('GET', '/me/today')).json;
   console.log('home+30min:', h.workout?.setting, h.workout?.estimatedMinutes + 'min', h.workout?.items?.map((i: any) => i.name).join(' | '));
 }
-await call('DELETE', '/me/account', { confirm: 'DELETE' }).then((r) => console.log('cleanup:', JSON.stringify(r.json)));
+if (!process.env.KEEP) await call('DELETE', '/me/account', { confirm: 'DELETE' }).then((r) => console.log('cleanup:', JSON.stringify(r.json)));

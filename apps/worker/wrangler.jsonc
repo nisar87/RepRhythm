@@ -6,6 +6,8 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true, "head_sampling_rate": 1 },
   "vars": { "ENVIRONMENT": "test", "ALLOW_UNREVIEWED": "true" },
+  "durable_objects": { "bindings": [{ "name": "PROGRAM_RUNNER", "class_name": "ProgramRunner" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProgramRunner"] }],
   "d1_databases": [
     { "binding": "DB", "database_name": "reprhythm-local", "database_id": "local", "migrations_dir": "../../db/migrations" }
   ],
@@ -14,6 +16,7 @@
       "name": "reprhythm-staging",
       "workers_dev": true,
       "vars": { "ENVIRONMENT": "staging", "ALLOW_UNREVIEWED": "true" },
+      "durable_objects": { "bindings": [{ "name": "PROGRAM_RUNNER", "class_name": "ProgramRunner" }] },
       "d1_databases": [
         { "binding": "DB", "database_name": "reprhythm-staging", "database_id": "c0f3b723-3813-497a-abea-5301165411a6", "migrations_dir": "../../db/migrations" }
       ]

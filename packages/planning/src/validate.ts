@@ -89,3 +89,32 @@ export function validateProgram(raw: unknown, v: ValidationContext): { ok: true;
   });
   return issues.length ? { ok: false, issues } : { ok: true, body };
 }
+
+/**
+ * Fixes that never change training intent: when one slot repeats an exercise
+ * in the same venue, the later copy loses that venue's id (the builder then
+ * uses a compatible substitute or leaves it out there). Items left with no
+ * exercise anywhere are dropped. Returns how many fixes were made.
+ */
+export function repairProgram(body: ProgramBody): { body: ProgramBody; fixes: number } {
+  const out = structuredClone(body);
+  let fixes = 0;
+  for (const slot of out.slots) {
+    const seen = { gym: new Set<string>(), home: new Set<string>() };
+    for (const item of slot.items) {
+      for (const venue of ['gym', 'home'] as const) {
+        const key = venue === 'gym' ? 'gymExerciseId' : 'homeExerciseId';
+        const id = item[key];
+        if (!id) continue;
+        if (seen[venue].has(id)) {
+          item[key] = null;
+          fixes++;
+        } else seen[venue].add(id);
+      }
+    }
+    const before = slot.items.length;
+    slot.items = slot.items.filter((i) => i.gymExerciseId || i.homeExerciseId);
+    fixes += before - slot.items.length;
+  }
+  return { body: out, fixes };
+}

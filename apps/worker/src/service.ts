@@ -1,6 +1,7 @@
 /** Planning service: program lifecycle, Today derivation and workout building. */
-import type { Program, ProgramBody, Setting, TodayView, Workout } from '@reprhythm/contracts';
-import {
+import { ProgramBody } from '@reprhythm/contracts';
+import type { Program, Setting, TodayView, Workout } from '@reprhythm/contracts';
+import { repairProgram,
   POLICY_VERSION,
   TEMPLATE_VERSION,
   buildWorkout,
@@ -103,6 +104,14 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
     .first<{ n: number }>();
   if ((used?.n ?? 0) >= cap) return { status: 'template', program, reason: 'budget_exhausted' };
 
+  // Same inputs already failed recently: keep the template plan instead of paying for the same answer again.
+  if (!opts.force) {
+    const recent = await env.DB.prepare("SELECT 1 AS x FROM generation_requests WHERE account_id = ? AND input_signature = ? AND status IN ('rejected','failed') AND created_at >= ? LIMIT 1")
+      .bind(state.accountId, signature, new Date(Date.now() - 24 * 3600_000).toISOString())
+      .first();
+    if (recent) return { status: 'template', program, reason: 'recently_failed' };
+  }
+
   const reqId = newId('gen_');
   const now = nowIso();
   // Unique index on (account_id) WHERE status='running' dedupes devices/taps.
@@ -140,9 +149,11 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
       homeCtx,
       catalog: catalog.view,
     });
-    const checked = validateProgram(result.raw, { catalog: catalog.view, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist: result.allowlist });
+    const parsed = ProgramBody.safeParse(result.raw);
+    const repaired = parsed.success ? repairProgram(parsed.data).body : result.raw;
+    const checked = validateProgram(repaired, { catalog: catalog.view, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist: result.allowlist });
     if (!checked.ok) {
-      await finish('rejected', checked.issues.slice(0, 5).map((i) => i.code).join(','), { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
+      await finish('rejected', checked.issues.slice(0, 6).map((i) => `${i.code}@${i.path}`).join(',').slice(0, 480), { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
       return { status: 'template', program, reason: 'validation_failed' };
     }
     // Commit only if inputs did not change while generating (stale output is discarded).

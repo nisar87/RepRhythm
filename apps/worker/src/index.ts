@@ -51,4 +51,5 @@ app.onError((err, c) => {
 // Everything else is the PWA, embedded in the Worker.
 app.get('*', (c) => serveStatic(c.req.raw));
 
+export { ProgramRunner } from './runner.js';
 export default app;
