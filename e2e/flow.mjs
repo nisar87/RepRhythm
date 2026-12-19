@@ -52,11 +52,11 @@ check(!/Barbell Back Squat|Barbell Deadlift/i.test(todayText), 'straining restri
 // Switch to home and back to show adaptation
 await p.getByRole('button', { name: /Change today/ }).click();
 await p.getByRole('radio', { name: 'Home' }).click();
-await p.waitForTimeout(800);
+const homeOk = await p.getByText(/^Home · about/).waitFor({ timeout: 15000 }).then(() => true, () => false);
 await shot(p, '05-home-switch');
-check((await p.locator('#root').innerText()).includes('Home ·'), 'switched today to home');
+check(homeOk, 'switched today to home');
 await p.getByRole('radio', { name: 'Gym' }).click();
-await p.waitForTimeout(800);
+await p.getByText(/^Gym · about/).waitFor({ timeout: 15000 });
 await p.getByRole('button', { name: 'Done' }).click();
 
 await startBtn.click();
@@ -74,12 +74,13 @@ await p.getByRole('button', { name: 'Skip' }).click();
 await p.getByRole('button', { name: 'Next exercise' }).click();
 const before = await p.locator('h1').innerText();
 await p.getByRole('button', { name: 'Swap exercise' }).click();
-await p.waitForTimeout(800);
+await p.locator('.sheet button.full, .sheet p.muted').first().waitFor();
+await p.waitForFunction(() => !document.body.innerText.includes('Finding options'), null, { timeout: 15000 });
 await shot(p, '08-swap');
 const opt = p.locator('.sheet button.full').first();
 if (await opt.isVisible()) {
   await opt.click();
-  await p.waitForTimeout(800);
+  await p.waitForFunction((b) => document.querySelector('h1')?.textContent !== b, before, { timeout: 15000 }).catch(() => undefined);
   check((await p.locator('h1').innerText()) !== before, `swapped ${before} → ${await p.locator('h1').innerText()}`);
 } else check(false, 'swap options shown');
 await p.getByRole('button', { name: 'Log set' }).click();

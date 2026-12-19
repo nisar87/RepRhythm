@@ -10,11 +10,11 @@ export function Sheet({ children, onClose }: { children: ReactNode; onClose: () 
   );
 }
 
-export function Chips<T extends string | number>({ options, value, onChange, label }: { options: { value: T; label: string }[]; value: T | null; onChange: (v: T) => void; label?: string }) {
+export function Chips<T extends string | number>({ options, value, onChange, label, disabled }: { options: { value: T; label: string }[]; value: T | null; onChange: (v: T) => void; label?: string; disabled?: boolean }) {
   return (
     <div className="row wrap" role="radiogroup" aria-label={label}>
       {options.map((o) => (
-        <button key={String(o.value)} type="button" role="radio" aria-checked={o.value === value} className={`chip ${o.value === value ? 'on' : ''}`} onClick={() => onChange(o.value)}>
+        <button key={String(o.value)} type="button" disabled={disabled} role="radio" aria-checked={o.value === value} className={`chip ${o.value === value ? 'on' : ''}`} onClick={() => onChange(o.value)}>
           {o.label}
         </button>
       ))}

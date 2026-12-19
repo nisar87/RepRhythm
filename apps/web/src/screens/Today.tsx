@@ -147,13 +147,13 @@ function Adapt({ view, busy, onClose, act }: { view: TodayView; busy: boolean; o
   const adapt = (body: Record<string, unknown>) => act(() => api('POST', `/me/days/${view.localDate}/adapt`, { ...body, expectedRevision: w.revision }));
   return (
     <div className="card">
-      <div className="spread"><h3 style={{ margin: 0 }}>Change today</h3><button className="ghost" onClick={onClose}>Done</button></div>
+      <div className="spread"><h3 style={{ margin: 0 }}>Change today{busy ? <span className="muted small"> · updating…</span> : null}</h3><button className="ghost" onClick={onClose}>Done</button></div>
       <label>Where</label>
-      <Chips value={w.setting} onChange={(setting) => !busy && adapt({ setting })} options={[{ value: 'gym', label: 'Gym' }, { value: 'home', label: 'Home' }]} />
+      <Chips disabled={busy} value={w.setting} onChange={(setting) => adapt({ setting })} options={[{ value: 'gym', label: 'Gym' }, { value: 'home', label: 'Home' }]} />
       <label>Time available</label>
-      <Chips value={w.minutesCap ?? 0} onChange={(m) => !busy && adapt({ minutesCap: m === 0 ? null : m })} options={[{ value: 20, label: '20 min' }, { value: 30, label: '30 min' }, { value: 45, label: '45 min' }, { value: 0, label: 'Full' }]} />
+      <Chips disabled={busy} value={w.minutesCap ?? 0} onChange={(m) => adapt({ minutesCap: m === 0 ? null : m })} options={[{ value: 20, label: '20 min' }, { value: 30, label: '30 min' }, { value: 45, label: '45 min' }, { value: 0, label: 'Full' }]} />
       <label>Energy</label>
-      <Chips value={w.explanation.some((e) => /lighter/i.test(e)) ? 'lighter' : 'normal'} onChange={(readiness) => !busy && adapt({ readiness })} options={[{ value: 'normal', label: 'Normal' }, { value: 'lighter', label: 'Go lighter' }]} />
+      <Chips value={w.explanation.some((e) => /lighter/i.test(e)) ? 'lighter' : 'normal'} disabled={busy} onChange={(readiness) => adapt({ readiness })} options={[{ value: 'normal', label: 'Normal' }, { value: 'lighter', label: 'Go lighter' }]} />
       <div className="row" style={{ marginTop: 12 }}>
         <button className="ghost" disabled={busy} onClick={() => act(() => api('POST', `/me/days/${view.localDate}/reset`, {}))}>Undo changes</button>
         <button className="ghost" disabled={busy} onClick={() => act(() => api('POST', `/me/days/${view.localDate}/record`, { status: 'skipped' }))}>Skip today</button>
