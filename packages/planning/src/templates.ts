@@ -17,9 +17,9 @@ import type {
   Role,
   Target,
 } from '@reprhythm/contracts';
-import { isEligible, type CatalogView, type PlanningContext } from './eligibility.js';
+import { isEligible, lighterStandIn, type CatalogView, type PlanningContext } from './eligibility.js';
 import { GENERIC_WARMUP_SECONDS, itemSeconds } from './duration.js';
-import { MAJOR_MUSCLES, PRIORITY_AREAS, areaForTarget, weeklyCoverage, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
+import { MAJOR_MUSCLES, PRIORITY_AREAS, areaForTarget, areaKey, weeklyCoverage, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
 
 export const TEMPLATE_VERSION = 'templates-v2';
 
@@ -288,15 +288,17 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   const areas = [...new Set(input.focusAreas.map(areaForTarget).filter((a): a is PriorityArea => a !== null))].slice(0, 2);
   const protectedKeys = new Set<string>();
   // Priority budget: about +50% of the area's balanced weekly direct sets (at
-  // least 4), handed out round-robin so it spreads over the week's sessions.
+  // least 4, at most 9), handed out round-robin so it spreads over the week's
+  // sessions. The cap keeps an area that is already well trained from piling
+  // up sets whose extra benefit is small and whose fatigue is not.
   const balanced = areas.length ? composeFromTemplate({ ...input, focusAreas: [] }) : null;
   const venue: 'gym' | 'home' = input.gymCtx ? 'gym' : 'home';
   const baseCov = balanced ? weeklyCoverage(balanced, input.catalog, venue) : null;
   const plan = new Map<string, { add: AreaAddon[] }>();
   for (const area of areas) {
     const a = PRIORITY_AREAS[area];
-    const baseDirect = a.targets.reduce((n, t) => n + (baseCov?.[t]?.direct ?? 0), 0);
-    let budget = Math.max(4, Math.ceil(baseDirect * 0.5));
+    const baseDirect = baseCov?.[areaKey(area)]?.direct ?? 0;
+    let budget = Math.min(9, Math.max(4, Math.ceil(baseDirect * 0.5)));
     const relevant = slotCodes.filter((c) => a.slots.includes(SLOTS[c]!.focus));
     for (let round = 0; budget > 0 && round < a.addons.length * 2; round++) {
       const add = a.addons[round % a.addons.length]!;
@@ -349,9 +351,23 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
       }
       if (!gym && !home) {
         // Home-only plan with no option for this movement: keep the dose by
-        // adding the sets to an earlier item of the same movement (max 5).
-        const host = d.role === 'conditioning' ? undefined : items.find((it) => it.homeExerciseId && !it.gymExerciseId && it.durationSeconds === null && patternAccepts('home', d.pattern, input.catalog.get(it.homeExerciseId)!));
-        if (host) host.sets = Math.min(5, host.sets + schemeFor(d.role, input.experience, input.primaryGoal).sets);
+        // adding the sets to an earlier item of the same movement (max 5);
+        // failing that, a lighter accessory trains the same muscles.
+        const host = d.role === 'conditioning' ? undefined : items.find((it) => it.homeExerciseId && !it.gymExerciseId && it.durationSeconds === null && it.sets < 5 && patternAccepts('home', d.pattern, input.catalog.get(it.homeExerciseId)!));
+        if (host) {
+          host.sets = Math.min(5, host.sets + schemeFor(d.role, input.experience, input.primaryGoal).sets);
+          return;
+        }
+        const alt = input.homeCtx && !input.gymCtx && d.role !== 'conditioning' ? lighterStandIn({ role: d.role, targets: d.targets }, undefined, { ...input.homeCtx, exclude: usedHome }, input.catalog) : null;
+        if (alt) {
+          usedHome.add(alt.id);
+          const timed = alt.execution.mode === 'timed';
+          items.push({
+            key: `${code}.${i + 1}`, role: 'accessory', pattern: alt.patterns[0]!, targets: alt.primaryTargets.slice(0, 3), gymExerciseId: null, homeExerciseId: alt.id,
+            sets: Math.min(3, schemeFor(d.role, input.experience, input.primaryGoal).sets), repsMin: timed ? null : 10, repsMax: timed ? null : 15, durationSeconds: timed ? 45 : null,
+            effort: 'moderate', rirTarget: timed ? null : 2, restSeconds: 60, progressionRuleId: progressionRule(alt),
+          });
+        }
         return;
       }
       if (gym) usedGym.add(gym.id);

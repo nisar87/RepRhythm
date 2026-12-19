@@ -117,26 +117,26 @@ export function weeklyCoverage(program: ProgramBody, catalog: CatalogView, venue
       if (!e || it.role === 'conditioning' || it.role === 'warmup') continue;
       for (const t of e.primaryTargets) { get(t).direct += it.sets; hit.add(t); }
       for (const t of e.secondaryTargets) get(t).indirect += it.sets / 2;
+      // Areas count each set once, even when it trains two of the area's muscles.
+      for (const [a, def] of Object.entries(PRIORITY_AREAS)) {
+        if (e.primaryTargets.some((t) => def.targets.includes(t))) { get(areaKey(a as PriorityArea)).direct += it.sets; hit.add(areaKey(a as PriorityArea)); }
+        else if (e.secondaryTargets.some((t) => def.targets.includes(t))) get(areaKey(a as PriorityArea)).indirect += it.sets / 2;
+      }
     }
     for (const t of hit) get(t).sessions += 1;
   }
   return out;
 }
 
+/** Coverage key for a whole area (see weeklyCoverage). */
+export const areaKey = (a: PriorityArea) => `area:${a}`;
+
 export const MAJOR_MUSCLES: Target[] = ['chest', 'lats', 'upper_back', 'side_delts', 'quads', 'hamstrings', 'glutes'];
 
 /** Combined weekly sets for an area (direct + half indirect), summed over its muscles' best entry. */
 export function areaDose(cov: Record<string, MuscleDose>, area: PriorityArea): { sets: number; sessions: number } {
-  const ts = PRIORITY_AREAS[area].targets;
-  let sets = 0;
-  let sessions = 0;
-  for (const t of ts) {
-    const d = cov[t];
-    if (!d) continue;
-    sets += d.direct + d.indirect;
-    sessions = Math.max(sessions, d.sessions);
-  }
-  return { sets: Math.round(sets * 10) / 10, sessions };
+  const d = cov[areaKey(area)];
+  return { sets: d ? Math.round((d.direct + d.indirect) * 10) / 10 : 0, sessions: d?.sessions ?? 0 };
 }
 
 /**
@@ -149,7 +149,7 @@ export function planQualityIssues(program: ProgramBody, balanced: ProgramBody, c
   const pc = weeklyCoverage(program, catalog, venue);
   const bc = weeklyCoverage(balanced, catalog, venue);
   const areas = [...new Set(focus.map(areaForTarget).filter((a): a is PriorityArea => a !== null))];
-  const direct = (c: Record<string, MuscleDose>, a: PriorityArea) => PRIORITY_AREAS[a].targets.reduce((n, t) => n + (c[t]?.direct ?? 0), 0);
+  const direct = (c: Record<string, MuscleDose>, a: PriorityArea) => c[areaKey(a)]?.direct ?? 0;
   for (const a of areas) {
     if (direct(bc, a) > 0 && direct(pc, a) < direct(bc, a) * 1.3) issues.push(`priority_${a}`);
   }

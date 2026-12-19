@@ -5,7 +5,7 @@
 import type { Experience, Goal, ProgramBody, Restriction, Target } from '@reprhythm/contracts';
 import type { CatalogView, PlanningContext } from './eligibility.js';
 import { RESTRICTION_RULES } from './policy.js';
-import { MAJOR_MUSCLES, PRIORITY_AREAS, areaForTarget, weeklyCoverage, type PriorityArea } from './priority.js';
+import { MAJOR_MUSCLES, PRIORITY_AREAS, areaForTarget, areaKey, weeklyCoverage, type PriorityArea } from './priority.js';
 import { chooseTemplate, composeFromTemplate, slotSeconds } from './templates.js';
 
 export interface WhyLine {
@@ -88,7 +88,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
   // Priority area(s)
   const areas = [...new Set(x.focusAreas.map(areaForTarget).filter((a): a is PriorityArea => a !== null))];
   for (const area of areas) {
-    const direct = (c: typeof cov) => ({ sets: PRIORITY_AREAS[area].targets.reduce((n, t) => n + (c[t]?.direct ?? 0), 0), sessions: Math.max(...PRIORITY_AREAS[area].targets.map((t) => c[t]?.sessions ?? 0)) });
+    const direct = (c: typeof cov) => ({ sets: c[areaKey(area)]?.direct ?? 0, sessions: c[areaKey(area)]?.sessions ?? 0 });
     const now = direct(cov);
     const then = direct(balCov);
     const pct = then.sets > 0 ? Math.round((now.sets / then.sets - 1) * 100) : 0;
@@ -146,7 +146,17 @@ export function explainPlan(x: WhyInput): WhyPlan {
     const kit = x.venue === 'gym'
       ? (inv.has('barbell') && inv.has('cable_station') && inv.has('leg_press') ? 'Standard gym' : 'Limited gym equipment')
       : [inv.has('mini_loop_band') && 'mini bands', (inv.has('long_loop_band') || inv.has('tube_band_handles')) && 'long bands', inv.has('dumbbell') && 'dumbbells'].filter(Boolean).join(', ') || 'bodyweight only';
-    lines.push({ kind: 'equipment', title: x.venue === 'gym' ? `Gym: ${kit}` : `Home: ${kit}`, detail: 'Every exercise matches what you said you have there.' });
+    const missing = MAJOR_MUSCLES.filter((m) => (cov[m]?.direct ?? 0) === 0);
+    const tip = x.venue === 'home' && missing.some((m) => m === 'lats' || m === 'side_delts' || m === 'upper_back')
+      ? ' Long bands with a door anchor, or dumbbells, would cover them.'
+      : '';
+    lines.push({
+      kind: 'equipment',
+      title: x.venue === 'gym' ? `Gym: ${kit}` : `Home: ${kit}`,
+      detail: missing.length
+        ? `Every exercise matches what you have. This kit can’t load ${missing.map((m) => MUSCLE[m]!.toLowerCase()).join(' or ')}, so they get no direct work here.${tip}`
+        : 'Every exercise matches what you said you have there.',
+    });
   }
 
   // Time
@@ -167,9 +177,9 @@ export function explainPlan(x: WhyInput): WhyPlan {
     key: k.key,
     label: k.label,
     priority: k.priority,
-    sets: round(k.targets.reduce((n, t) => n + (cov[t]?.direct ?? 0), 0)),
-    balanced: round(k.targets.reduce((n, t) => n + (balCov[t]?.direct ?? 0), 0)),
-    sessions: Math.max(...k.targets.map((t) => cov[t]?.sessions ?? 0)),
+    sets: round(cov[k.priority ? areaKey(k.key as PriorityArea) : k.key]?.direct ?? 0),
+    balanced: round(balCov[k.priority ? areaKey(k.key as PriorityArea) : k.key]?.direct ?? 0),
+    sessions: cov[k.priority ? areaKey(k.key as PriorityArea) : k.key]?.sessions ?? 0,
   }));
   return { lines, coverage, minutes: { min, max, cap: x.sessionMinutes } };
 }

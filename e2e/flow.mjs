@@ -23,22 +23,26 @@ await shot(p, '01-enter');
 await p.getByRole('button', { name: 'Continue' }).click();
 await p.getByPlaceholder('Your name').fill('Nisar');
 await p.getByRole('button', { name: 'Continue' }).click();
-// Onboarding
-await p.getByRole('heading', { name: 'About you' }).waitFor();
-await p.getByLabel('Age').fill('34');
-await p.getByRole('radio', { name: '3+ years' }).click();
-await p.getByRole('button', { name: 'Next' }).click();
-await p.getByRole('button', { name: 'Build muscle' }).click();
-await p.getByRole('button', { name: 'Next' }).click();
+// Onboarding: one decision per screen, taps only (typing for age).
+const next = () => p.getByRole('button', { name: 'Next', exact: true }).click();
+await p.getByRole('heading', { name: 'What’s your main goal?' }).waitFor();
+await p.getByRole('button', { name: /Build muscle/ }).click(); await next();
+await p.getByRole('button', { name: /3\+ years/ }).click(); await next();
+await p.getByRole('button', { name: /Balanced/ }).click(); await next();
 for (const d of ['Tue', 'Thu', 'Sat']) await p.getByRole('button', { name: d, exact: true }).click(); // add to default Mon/Wed/Fri
-await p.getByRole('radio', { name: '60 min' }).click();
-await p.getByRole('button', { name: 'Next' }).click();
-await p.getByLabel('I train at home').check();
+await next();
+await p.getByRole('button', { name: /60 min/ }).click(); await next();
+await p.getByRole('button', { name: /^Both$/ }).click();
 await shot(p, '02-where');
-await p.getByRole('button', { name: 'Next' }).click();
-await p.getByRole('button', { name: 'Next' }).click();
-await p.getByLabel(/Avoid heavy straining/).check();
+await next();
+await p.getByRole('button', { name: /Standard gym/ }).click(); await next();
+await p.getByRole('button', { name: /Mini loop bands/ }).click(); await next();
+await p.getByRole('button', { name: /Avoid heavy straining/ }).click();
 await shot(p, '03-health');
+await next();
+await p.getByLabel('Age').fill('34'); await next();
+await p.getByRole('heading', { name: 'Your setup' }).waitFor();
+check(/Avoid heavy straining/.test(await p.locator('.sum-grid').innerText()), 'summary shows the choices before the plan is built');
 await p.getByRole('button', { name: 'Build my plan' }).click();
 
 await p.getByText('Good morning, Nisar').waitFor({ timeout: 15000 });
@@ -89,10 +93,12 @@ await logBtn.click();
 await p.getByRole('button', { name: 'Skip to next' }).click();
 const before = await p.locator('h1').innerText();
 await p.getByRole('button', { name: /Swap/ }).click();
-await p.locator('.sheet button.full, .sheet p.muted').first().waitFor();
+await p.getByRole('button', { name: /Unavailable today/ }).click();
+check(await p.getByRole('button', { name: /I’d rather not/ }).count() === 0, 'choosing a reason hides the others');
+await p.locator('.sheet .swap-opt, .sheet p.muted').first().waitFor();
 await p.waitForFunction(() => !document.body.innerText.includes('Finding options'), null, { timeout: 15000 });
 await shot(p, '08-swap');
-const opt = p.locator('.sheet button.full').first();
+const opt = p.locator('.sheet .swap-opt').first();
 if (await opt.isVisible()) {
   await opt.click();
   await p.waitForFunction((b) => document.querySelector('h1')?.textContent !== b, before, { timeout: 15000 }).catch(() => undefined);

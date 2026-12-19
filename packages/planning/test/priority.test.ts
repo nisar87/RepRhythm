@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, FULL_GYM_PRESET, HOME_BANDS_PRESET, type Restriction } from '@reprhythm/contracts';
 import {
-  AREA_TARGET, MAJOR_MUSCLES, PRIORITY_AREAS, catalogView, composeFromTemplate, explainPlan, slotSeconds, validateProgram, weeklyCoverage,
+  AREA_TARGET, MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, buildWorkout, catalogView, composeFromTemplate, explainPlan, slotSeconds, validateProgram, weeklyCoverage,
   type PlanningContext, type PriorityArea,
 } from '../src/index.js';
 
@@ -12,7 +12,7 @@ const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/c
 const catalog = catalogView([...load('gym'), ...load('home-bands')]);
 const gym: PlanningContext = { setting: 'gym', inventory: new Set(FULL_GYM_PRESET), restrictions: [], hidden: [], allowUnreviewed: true };
 const home: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', ...HOME_BANDS_PRESET, 'long_loop_band']), restrictions: [], hidden: [], allowUnreviewed: true };
-const direct = (c: ReturnType<typeof weeklyCoverage>, area: PriorityArea) => PRIORITY_AREAS[area].targets.reduce((n, t) => n + (c[t]?.direct ?? 0), 0);
+const direct = (c: ReturnType<typeof weeklyCoverage>, area: PriorityArea) => c[areaKey(area)]?.direct ?? 0;
 
 const CASES = [
   { venue: 'gym', ctx: gym, days: 4, mins: 60 },
@@ -68,5 +68,46 @@ describe('why this plan', () => {
     expect(glutes.priority).toBe(true);
     expect(glutes.sets).toBeGreaterThan(glutes.balanced);
     expect(why.minutes.max).toBeLessThanOrEqual(60);
+  });
+});
+
+describe('mini bands only at home', () => {
+  const mini: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', ...HOME_BANDS_PRESET]), restrictions: [], hidden: [], allowUnreviewed: true };
+  const program = composeFromTemplate({ daysPerWeek: 4, experience: 'intermediate', primaryGoal: 'muscle_gain', goals: ['muscle_gain'], focusAreas: [], gymCtx: null, homeCtx: mini, catalog, sessionMinutes: 45 });
+  it('keeps the upper back trained with lighter floor raises instead of dropping rows', () => {
+    const cov = weeklyCoverage(program, catalog, 'home');
+    expect(cov.upper_back?.direct ?? 0).toBeGreaterThanOrEqual(6);
+    expect(cov.upper_back?.sessions ?? 0).toBeGreaterThanOrEqual(2);
+    const check = validateProgram(program, { catalog, gymCtx: null, homeCtx: mini, sessionMinutes: 45 });
+    expect(check.ok, JSON.stringify(check.ok ? '' : check.issues)).toBe(true);
+  });
+  it('a gym plan done at home: rows get a lighter stand-in, never curls for a pulldown', () => {
+    const gp = composeFromTemplate({ daysPerWeek: 4, experience: 'intermediate', primaryGoal: 'muscle_gain', goals: ['muscle_gain'], focusAreas: [], gymCtx: gym, homeCtx: mini, catalog, sessionMinutes: 60 });
+    const w = buildWorkout({ program: gp, slotIndex: 0, week: 1, ctx: mini, catalog, historyFor: () => [], bandLevels: { mini: [], long: [] }, minutesCap: null });
+    const stand = w.items.filter((i) => w.explanation.some((e) => e.startsWith(`${i.name} stands in`)));
+    expect(stand.length).toBeGreaterThan(0);
+    for (const i of stand) {
+      expect(i.role).toBe('accessory');
+      expect(i.repsMin).toBe(10);
+      expect(catalog.get(i.exerciseId)!.primaryTargets).not.toContain('biceps');
+    }
+    expect(new Set(w.items.map((i) => i.exerciseId)).size).toBe(w.items.length);
+  });
+  it('the explanation names muscles this kit cannot load', () => {
+    const why = explainPlan({ program, catalog, goals: ['muscle_gain'], primaryGoal: 'muscle_gain', experience: 'intermediate', focusAreas: [], daysPerWeek: 4, sessionMinutes: 45, venue: 'home', gymCtx: null, homeCtx: mini });
+    const eq = why.lines.find((l) => l.kind === 'equipment')!;
+    expect(eq.detail).toMatch(/lats/);
+    expect(eq.detail).toMatch(/door anchor/);
+  });
+  it('a glute priority adds a meaningful but bounded dose, each set counted once', () => {
+    const p = composeFromTemplate({ daysPerWeek: 4, experience: 'intermediate', primaryGoal: 'muscle_gain', goals: ['muscle_gain'], focusAreas: ['glutes'], gymCtx: null, homeCtx: mini, catalog, sessionMinutes: 45 });
+    const b = direct(weeklyCoverage(program, catalog, 'home'), 'glutes');
+    const a = direct(weeklyCoverage(p, catalog, 'home'), 'glutes');
+    expect(a).toBeGreaterThanOrEqual(b * 1.3);
+    expect(a - b).toBeLessThanOrEqual(12);
+    // Hip thrusts train glutes and glute_med but count once for the area.
+    const area = weeklyCoverage(p, catalog, 'home')[areaKey('glutes')]!.direct;
+    const sum = (weeklyCoverage(p, catalog, 'home').glutes?.direct ?? 0) + (weeklyCoverage(p, catalog, 'home').glute_med?.direct ?? 0);
+    expect(area).toBeLessThan(sum);
   });
 });

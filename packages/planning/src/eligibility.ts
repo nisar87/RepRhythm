@@ -6,6 +6,7 @@ import {
   type Restriction,
   type Role,
   type Setting,
+  type Target,
 } from '@reprhythm/contracts';
 import { RESTRICTION_RULES } from './policy.js';
 
@@ -112,3 +113,19 @@ export function findSubstitutes(q: SubstituteQuery): Exercise[] {
   for (const s of scored) push(s.e);
   return out.slice(0, limit);
 }
+
+/** Accessory sharing a target with a main lift that can't be done here, e.g. prone raises for rows at home without bands. */
+export function lighterStandIn(item: { role: Role; targets: readonly Target[] }, original: Exercise | undefined, ctx: PlanningContext, catalog: CatalogView): Exercise | null {
+  if (item.role === 'warmup' || item.role === 'conditioning') return null;
+  const targets = new Set<string>([...item.targets, ...(original?.primaryTargets ?? [])]);
+  // It must train the movement's main muscle; curls are no stand-in for a pulldown.
+  const main = new Set<string>([item.targets[0], original?.primaryTargets[0]].filter((t): t is Target => !!t));
+  const best = catalog
+    .all()
+    .filter((e) => e.roles.includes('accessory') && !(ctx.exclude?.has(e.id)) && isEligible(e, ctx))
+    .map((e) => ({ e, score: e.primaryTargets.filter((t) => targets.has(t)).length }))
+    .filter((x) => x.score > 0 && x.e.primaryTargets.some((t) => main.has(t)))
+    .sort((a, b) => b.score - a.score || a.e.id.localeCompare(b.e.id))[0];
+  return best?.e ?? null;
+}
+

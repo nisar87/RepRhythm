@@ -10,7 +10,7 @@ import {
   type Restriction,
   type WorkoutItem,
 } from '@reprhythm/contracts';
-import { findSubstitutes, ineligibility, isEligible, type CatalogView, type PlanningContext } from './eligibility.js';
+import { findSubstitutes, ineligibility, isEligible, lighterStandIn, type CatalogView, type PlanningContext } from './eligibility.js';
 import { GENERIC_WARMUP_SECONDS, itemSeconds, type Prescription } from './duration.js';
 import { suggestNext, type ExerciseHistoryEntry } from './progression.js';
 import { RESTRICTION_RULES } from './policy.js';
@@ -67,10 +67,10 @@ function bandLevelsFor(e: Exercise, levels: BuildInput['bandLevels']): readonly 
 const MAX_SETS_PER_EXERCISE = 5;
 
 /** The built item that best stands in for a planned item with no option: same pattern, else shared primary muscles. */
-function closestHost(items: WorkoutItem[], planned: ProgramItem, catalog: CatalogView, setting: 'gym' | 'home'): WorkoutItem | null {
+function closestHost(items: WorkoutItem[], planned: ProgramItem, catalog: CatalogView, setting: 'gym' | 'home', patternOnly: boolean): WorkoutItem | null {
   const open = items.filter((i) => i.role !== 'warmup' && i.role !== 'conditioning' && i.durationSeconds === null && i.sets < MAX_SETS_PER_EXERCISE);
   const samePattern = open.find((i) => patternAccepts(setting, planned.pattern, catalog.get(i.exerciseId)!));
-  if (samePattern) return samePattern;
+  if (samePattern || patternOnly) return samePattern ?? null;
   const overlap = (i: WorkoutItem) => i.targets.filter((t) => planned.targets.includes(t)).length;
   const best = open.map((i) => ({ i, n: overlap(i) })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
   return best?.i ?? null;
@@ -115,6 +115,11 @@ export function resolveItemExercise(
   return { exercise: null, substitutedFrom: original.id, reason: why ?? 'no_compatible_option' };
 }
 
+/** Lighter work: fewer sets, higher reps, shorter rest. */
+function standInPrescription(item: ProgramItem): Prescription & { note: string | null } {
+  return { sets: Math.min(item.sets, 3), repsMin: item.durationSeconds === null ? 10 : null, repsMax: item.durationSeconds === null ? 15 : null, durationSeconds: item.durationSeconds, restSeconds: 60, note: 'Lighter stand-in: slow reps, hold the top for a second.' };
+}
+
 const REASON_TEXT: Record<string, string> = {
   wrong_setting: 'not suited to this setting',
   missing_equipment: 'needs equipment you don’t have here',
@@ -132,7 +137,39 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
   const dropped: BuiltWorkout['dropped'] = [];
   const items: WorkoutItem[] = [];
 
-  const unfilled: { item: ProgramItem; name: string }[] = [];
+  const unfilled: { item: ProgramItem; name: string; substitutedFrom: string | null; at: number }[] = [];
+  const make = (item: ProgramItem, exercise: Exercise, substitutedFrom: string | null, standIn: boolean): WorkoutItem => {
+    const p = standIn ? standInPrescription(item) : prescriptionFor(item, input.week, input.program.lighterWeek, readiness);
+    const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels));
+    const notes = [...suggestion.notes, ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];
+    const rir = item.rirTarget === null ? null : Math.max(standIn ? 2 : 0, item.rirTarget);
+    return {
+      key: item.key,
+      role: standIn ? 'accessory' : item.role,
+      exerciseId: exercise.id,
+      exerciseVersion: exercise.version,
+      name: exercise.name,
+      sets: p.sets,
+      repsMin: p.repsMin,
+      repsMax: p.repsMax,
+      durationSeconds: p.durationSeconds,
+      restSeconds: p.restSeconds,
+      effort: readiness === 'lighter' ? 'light' : standIn ? 'moderate' : item.effort,
+      rirTarget: rir === null ? null : Math.max(rirFloor(input.ctx.restrictions), readiness === 'lighter' ? Math.min(5, rir + 1) : rir),
+      loadType: exercise.load.type,
+      suggestedLoadKg: suggestion.loadKg,
+      suggestedBandLevel: suggestion.bandLevel,
+      notes,
+      setup: exercise.instructions.setup,
+      cues: exercise.instructions.cues,
+      pose: exercise.media.pose ?? null,
+      alt: exercise.media.alt ?? null,
+      youtubeUrl: exercise.media.youtube?.reviewed ? exercise.media.youtube.url : null,
+      substitutedFrom,
+      estimatedSeconds: itemSeconds(exercise, p),
+      targets: exercise.primaryTargets,
+    };
+  };
   for (const item of slot.items) {
     if (input.removed?.has(item.key)) {
       dropped.push({ key: item.key, name: item.key, reason: 'Removed today' });
@@ -143,7 +180,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
     const { exercise, substitutedFrom, reason } = resolveItemExercise(item, { ...input, ctx: { ...input.ctx, exclude: inUse } });
     if (!exercise) {
       const name = substitutedFrom ? input.catalog.get(substitutedFrom)?.name ?? substitutedFrom : item.key;
-      unfilled.push({ item, name });
+      unfilled.push({ item, name, substitutedFrom, at: items.length });
       dropped.push({ key: item.key, name, reason: `No compatible option (${REASON_TEXT[reason ?? ''] ?? 'unavailable'})` });
       continue;
     }
@@ -151,42 +188,30 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       const from = input.catalog.get(substitutedFrom);
       explanation.push(`${exercise.name} replaces ${from?.name ?? substitutedFrom} — ${REASON_TEXT[reason ?? ''] ?? 'compatible option'}.`);
     }
-    const p = prescriptionFor(item, input.week, input.program.lighterWeek, readiness);
-    const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels));
-    const notes = [...suggestion.notes, ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];
-    items.push({
-      key: item.key,
-      role: item.role,
-      exerciseId: exercise.id,
-      exerciseVersion: exercise.version,
-      name: exercise.name,
-      sets: p.sets,
-      repsMin: p.repsMin,
-      repsMax: p.repsMax,
-      durationSeconds: p.durationSeconds,
-      restSeconds: p.restSeconds,
-      effort: readiness === 'lighter' ? 'light' : item.effort,
-      rirTarget: item.rirTarget === null ? null : Math.max(rirFloor(input.ctx.restrictions), readiness === 'lighter' ? Math.min(5, item.rirTarget + 1) : item.rirTarget),
-      loadType: exercise.load.type,
-      suggestedLoadKg: suggestion.loadKg,
-      suggestedBandLevel: suggestion.bandLevel,
-      notes,
-      setup: exercise.instructions.setup,
-      cues: exercise.instructions.cues,
-      pose: exercise.media.pose ?? null,
-      alt: exercise.media.alt ?? null,
-      youtubeUrl: exercise.media.youtube?.reviewed ? exercise.media.youtube.url : null,
-      substitutedFrom: substitutedFrom,
-      estimatedSeconds: itemSeconds(exercise, p),
-      targets: exercise.primaryTargets,
-    });
+    items.push(make(item, exercise, substitutedFrom, false));
   }
 
   // Keep the planned dose when an exercise has no option here: its sets move to
-  // the closest exercise left (same movement, then same muscles), up to 5 sets.
-  for (const { item, name } of unfilled) {
+  // the same movement if one is left (up to 5 sets); otherwise a lighter
+  // accessory trains the same muscles; otherwise the closest muscles take them.
+  let inserted = 0;
+  for (const u of unfilled) {
+    const { item, name } = u;
     if (item.role === 'warmup' || item.role === 'conditioning') continue;
-    const host = closestHost(items, item, input.catalog, input.ctx.setting);
+    let host = closestHost(items, item, input.catalog, input.ctx.setting, true);
+    if (!host) {
+      const inUse = new Set([...(input.ctx.exclude ?? []), ...items.map((i) => i.exerciseId)]);
+      const alt = lighterStandIn(item, u.substitutedFrom ? input.catalog.get(u.substitutedFrom) : undefined, { ...input.ctx, exclude: inUse }, input.catalog);
+      if (alt) {
+        items.splice(u.at + inserted, 0, make(item, alt, u.substitutedFrom, true));
+        inserted++;
+        explanation.push(`${alt.name} stands in for ${name}: nothing here can load that movement, so the same muscles get lighter work.`);
+        const i = dropped.findIndex((x) => x.key === item.key);
+        if (i >= 0) dropped.splice(i, 1);
+        continue;
+      }
+      host = closestHost(items, item, input.catalog, input.ctx.setting, false);
+    }
     if (!host) continue;
     const exercise = input.catalog.get(host.exerciseId)!;
     const add = Math.min(prescriptionFor(item, input.week, input.program.lighterWeek, readiness).sets, MAX_SETS_PER_EXERCISE - host.sets);
