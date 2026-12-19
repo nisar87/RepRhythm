@@ -1,0 +1,26 @@
+/// <reference types="node" />
+/**
+ * A15: routine flows (today, start, log, swap, adapt, finish, history) never
+ * call Claude. The only path to Claude is personaliseProgram, reached from the
+ * prepare route and the background runner.
+ */
+import { readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const src = new URL('../src/', import.meta.url);
+const files = (dir: URL): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? files(new URL(`${d.name}/`, dir)).map((f) => `${d.name}/${f}`) : [d.name]));
+
+describe('A15 zero Claude calls in routine flows', () => {
+  const all = files(src).filter((f) => f.endsWith('.ts') && !f.includes('generated'));
+  const read = (f: string) => readFileSync(new URL(f, src), 'utf8');
+  it('only service.ts imports the Claude client', () => {
+    expect(all.filter((f) => /from '\.\.?\/claude\.js'/.test(read(f)))).toEqual(['service.ts']);
+  });
+  it('only the prepare route and the runner reach personaliseProgram', () => {
+    expect(all.filter((f) => f !== 'service.ts' && /personaliseProgram\(/.test(read(f))).sort()).toEqual(['routes/profile.ts', 'runner.ts']);
+  });
+  it('workout routes never touch Claude', () => {
+    expect(read('routes/workouts.ts').replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/claude|personaliseProgram|anthropic/i);
+  });
+});
