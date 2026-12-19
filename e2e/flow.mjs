@@ -55,15 +55,20 @@ check(await startBtn.isVisible(), 'Start workout is the main action');
 const todayText = await p.locator('#root').innerText();
 check(!/Barbell Back Squat|Barbell Deadlift/i.test(todayText), 'straining restriction keeps back squat/deadlift out');
 
-// Switch to home and back to show adaptation (the Place tile)
-await p.getByRole('button', { name: /Training at gym/ }).click();
-const homeOk = await p.getByRole('button', { name: /Training at home/ }).waitFor({ timeout: 15000 }).then(() => true, () => false);
+// Switch to home and back through the Place picker.
+await p.getByRole('button', { name: /Training at gym\. Change place/ }).click();
+await p.locator('.place-opt').filter({ hasText: 'Home' }).click();
+// Accounts without a home setup are asked for their equipment first.
+const save = p.getByRole('button', { name: 'Save and train at home' });
+if (await save.waitFor({ timeout: 1500 }).then(() => true, () => false)) await save.click();
+const homeOk = await p.getByRole('button', { name: /Training at home\. Change place/ }).waitFor({ timeout: 15000 }).then(() => true, () => false);
 await shot(p, '05-home-switch');
-check(homeOk, 'switched today to home');
-await p.getByRole('button', { name: /Training at home/ }).click();
-await p.getByRole('button', { name: /Training at gym/ }).waitFor({ timeout: 15000 });
-await p.getByRole('button', { name: /exercises\. View workout/ }).click();
-check(await p.locator('.sheet li').count() > 2, 'View workout lists the exercises');
+check(homeOk, 'picker switched today to home');
+await p.getByRole('button', { name: /Training at home\. Change place/ }).click();
+await p.locator('.place-opt').filter({ hasText: 'Gym' }).click();
+await p.getByRole('button', { name: /Training at gym\. Change place/ }).waitFor({ timeout: 15000 });
+await p.getByRole('button', { name: 'View workout' }).click();
+check(await p.locator('.sheet .preview li, .sheet li').count() > 2, 'View workout lists the exercises');
 await p.locator('.sheet').getByRole('button', { name: 'Close' }).click();
 
 await startBtn.click();
@@ -73,11 +78,12 @@ await shot(p, '06-player');
 check(await p.getByRole('button', { name: /Swap/ }).isVisible(), 'Swap sits beside the exercise');
 await p.getByLabel('More reps').click();
 await logBtn.click();
-check(await p.getByRole('timer').isVisible(), 'quiet rest timer starts after a set');
+check(await p.getByRole('timer').count() === 0, 'rest countdown waits for the user');
+await p.getByRole('button', { name: /rest timer/ }).click();
+check(await p.getByRole('timer').isVisible(), 'tapping Rest starts the visual countdown');
 await shot(p, '07-rest');
 await p.getByRole('button', { name: /^Start set/ }).click();
 await logBtn.click();
-await p.getByRole('button', { name: /^Start set/ }).click();
 
 // Swap the second exercise
 await p.getByRole('button', { name: 'Skip to next' }).click();

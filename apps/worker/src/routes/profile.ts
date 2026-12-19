@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { EquipmentSetting, ProfileData, RestrictionInput, type Restriction } from '@reprhythm/contracts';
+import { EquipmentSetting, ProfileData, RestrictionInput, Setting, type Restriction } from '@reprhythm/contracts';
 import { localDateInZone } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
 import { loadUserState } from '../state.js';
@@ -32,6 +32,12 @@ profileRoutes.put('/profile', async (c) => {
   const today = localDateInZone(new Date(), body.profile.timeZone);
   const settings = new Set(body.equipment.map((e) => e.setting));
   if (!settings.has(body.profile.defaultSetting)) fail(400, 'invalid_input', 'Usual setting needs equipment');
+  // The setup form doesn't edit the optional nutrition inputs (Nutrition tab does), so keep them.
+  const prev = body.expectedRevision > 0 ? (await loadUserState(c.env, acc.id)).profile : null;
+  if (prev) {
+    for (const k of ['heightCm', 'weightKg', 'equationSex', 'baselineActivity'] as const) if (body.profile[k] == null) (body.profile as Record<string, unknown>)[k] = prev[k];
+    body.profile.units = prev.units;
+  }
   const stmts: D1PreparedStatement[] = [];
   if (body.expectedRevision === 0) {
     stmts.push(db.prepare('INSERT INTO profiles (account_id, revision, data, updated_at) VALUES (?, 1, ?, ?)').bind(acc.id, JSON.stringify(body.profile), now));
@@ -61,6 +67,22 @@ profileRoutes.put('/profile', async (c) => {
   const state = await loadUserState(c.env, acc.id);
   const { program } = await ensureTemplateProgram(c.env, state, await getCatalog(c.env));
   return c.json({ revision: state.profileRevision, programId: program.id, programSource: program.source });
+});
+
+/** Add or change one place's equipment (the Gym/Home picker on Today). */
+profileRoutes.put('/equipment/:setting', async (c) => {
+  const setting = Setting.parse(c.req.param('setting'));
+  const body = await parseBody(c, EquipmentSetting.omit({ setting: true }));
+  if (body.items.length === 0) fail(400, 'invalid_input', 'Pick at least one item (bodyweight counts)');
+  const acc = c.get('account');
+  const before = await loadUserState(c.env, acc.id);
+  if (!before.profile) fail(409, 'invalid_input', 'Finish setup first');
+  const eq = { setting, ...body };
+  await c.env.DB.prepare('INSERT INTO equipment_settings (account_id, setting, data, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(account_id, setting) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at')
+    .bind(acc.id, setting, JSON.stringify(eq), nowIso()).run();
+  const state = await loadUserState(c.env, acc.id);
+  const { program } = await ensureTemplateProgram(c.env, state, await getCatalog(c.env));
+  return c.json({ ok: true, programSource: program.source, added: !before.equipment[setting] });
 });
 
 profileRoutes.post('/restrictions', async (c) => {

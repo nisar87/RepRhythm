@@ -104,7 +104,7 @@ button.tile { width: 100%; text-align: left; border: 0; min-height: 0; font-weig
 .player .art-tile { background: var(--lilac); }
 .player .art-tile svg { max-height: min(360px, 40vh); }
 .setup-cue { margin: 8px 4px 0; font-size: .95rem; font-weight: 650; color: var(--muted); text-align: center; }
-.ex-name { font-size: 1.9rem; line-height: 1.1; margin: 14px 0 4px; }
+.ex-name { font-size: 1.55rem; line-height: 1.12; margin: 4px 0 2px; }
 .ex-target { margin: 0; font-size: 1.15rem; font-weight: 750; }
 .cue.safety { background: var(--peach); }
 .rest { padding-top: 6px; }
@@ -122,3 +122,36 @@ button.tile { width: 100%; text-align: left; border: 0; min-height: 0; font-weig
 .tile-icon { width: 22px; height: 22px; color: var(--plum); margin-bottom: 6px; display: block; }
 .chip.block { display: block; width: 100%; text-align: left; border-radius: 14px; padding: 12px 14px; }
 button.link { background: none; border: 0; padding: 0; min-height: 0; color: var(--plum); font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+/* Today */
+.hero-meta { margin: -4px 0 12px; color: var(--muted); font-weight: 600; font-size: .92rem; }
+.catchup { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-size: .92rem; }
+.catchup span { flex: 1; font-weight: 600; }
+.catchup button { min-height: 38px; padding: 6px 12px; font-size: .88rem; }
+.preview { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 8px; }
+.preview li { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.preview .thumb { width: 64px; height: 64px; flex: none; border-radius: 12px; background: var(--lilac); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.preview .thumb .art { min-height: 0 !important; width: 100%; height: 100%; }
+.preview .thumb svg { width: 100%; height: 100%; }
+.preview .pv-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.place-opt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px; border-radius: 18px; background: var(--surface); border: 2px solid var(--line); }
+.place-opt.on { border-color: var(--plum); background: var(--lilac); }
+.place-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--sage); color: var(--plum); display: flex; align-items: center; justify-content: center; flex: none; }
+.place-text { display: flex; flex-direction: column; flex: 1; }
+.place-check { width: 28px; height: 28px; border-radius: 50%; background: var(--plum); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.rest-btn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; min-height: 44px; border-radius: 999px; background: var(--lilac); border: 0; text-align: left; }
+.rest-btn > span:last-child { white-space: nowrap; }
+.rest-btn .rest-ico { font-size: 1.05rem; }
+/* Finish recap */
+.recap { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.recap li { display: flex; gap: 12px; align-items: center; padding: 8px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.recap .thumb { width: 52px; height: 52px; flex: none; border-radius: 12px; background: var(--lilac); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.recap .thumb .art { min-height: 0 !important; width: 100%; height: 100%; }
+.recap .thumb svg { width: 100%; height: 100%; }
+.recap .sets { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.recap .sets span { font-size: .78rem; font-weight: 700; background: var(--sage); border-radius: 999px; padding: 2px 8px; }
+.recap li.skipped { opacity: .55; }
+
+.ex-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 6px 0 10px; }
+.ex-head .swap-btn { position: static; flex: none; margin-top: 4px; background: var(--lilac); }
+.tile .s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

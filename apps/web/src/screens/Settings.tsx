@@ -94,7 +94,8 @@ export function SettingsScreen({ me, onSignOut }: { me: Me; onSignOut: () => voi
 
       <div className="card">
         <b>Rest timer</b>
-        <div className="check"><input type="checkbox" id="rt" checked={rest} onChange={(e) => { prefs.restTimer = e.target.checked; setRest(e.target.checked); }} /><label htmlFor="rt" style={{ margin: 0, color: 'inherit' }}>Start a rest timer after each set</label></div>
+        <div className="check"><input type="checkbox" id="rt" checked={rest} onChange={(e) => { prefs.restTimer = e.target.checked; setRest(e.target.checked); }} /><label htmlFor="rt" style={{ margin: 0, color: 'inherit' }}>Start the rest countdown automatically after each set</label></div>
+        <p className="muted small" style={{ margin: '4px 0 0' }}>When off, tap Rest timer in the workout whenever you want one.</p>
         <div className="check"><input type="checkbox" id="vb" checked={vibrate} onChange={(e) => { prefs.vibrate = e.target.checked; setVibrate(e.target.checked); }} /><label htmlFor="vb" style={{ margin: 0, color: 'inherit' }}>Short vibration when rest ends (no sound)</label></div>
       </div>
 

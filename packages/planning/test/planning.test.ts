@@ -32,7 +32,8 @@ describe('dates and greeting', () => {
     expect(greeting('Nisar', 14)).toBe('Good afternoon, Nisar');
     expect(greeting('Nisar', 19)).toBe('Good evening, Nisar');
     expect(greeting('Nisar', 23)).toBe('Good evening, Nisar');
-    expect(greeting('Nisar', 2)).toBe('Hello, Nisar');
+    expect(greeting('Nisar', 2)).toBe('Good evening, Nisar');
+    expect(greeting('Nisar', 4)).toBe('Good morning, Nisar');
   });
 });
 

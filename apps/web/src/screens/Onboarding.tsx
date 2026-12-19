@@ -41,14 +41,14 @@ const RESTRICTIONS: { value: RestrictionCode; label: string; hint: string }[] = 
   { value: 'no_floor_work', label: 'No lying on the floor', hint: '' },
   { value: 'blood_sugar', label: 'Blood sugar condition', hint: 'Recorded for your plan; no automatic changes yet' },
 ];
-const HOME_OPTIONS: EquipmentId[] = ['bodyweight', 'floor_mat', 'wall', 'chair', 'step_or_box', 'mini_loop_band', 'long_loop_band', 'tube_band_handles', 'door_anchor', 'dumbbell', 'kettlebell', 'pullup_bar', 'stability_ball'];
+export const HOME_OPTIONS: EquipmentId[] = ['bodyweight', 'floor_mat', 'wall', 'chair', 'step_or_box', 'mini_loop_band', 'long_loop_band', 'tube_band_handles', 'door_anchor', 'dumbbell', 'kettlebell', 'pullup_bar', 'stability_ball'];
 
 export const emptyDraft = (): ProfileDraft => ({
   ageYears: null, experience: null, yearsTrained: null, goals: [], focusAreas: [], weekdays: [0, 2, 4], sessionMinutes: 60,
   defaultSetting: 'gym', gym: [...FULL_GYM_PRESET], home: null, miniBands: 'light, medium, heavy', longBands: '', restrictions: [],
 });
 
-const splitBands = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 8);
+export const splitBands = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 8);
 
 export function toPayload(d: ProfileDraft, revision: number) {
   return {

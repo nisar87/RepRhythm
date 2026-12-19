@@ -73,7 +73,7 @@ export async function ensureTemplateProgram(env: Env, state: UserState, catalog:
   const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view });
   if (body.slots.length === 0) fail(422, 'unsupported_scenario', 'Not enough reviewed exercises for your equipment yet');
   const { date } = todayFor(state);
-  const program = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience), model: null, signature, release: catalog.release, startDate: state.program?.startDate && state.program.inputSignature === signature ? state.program.startDate : date });
+  const program = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience), model: null, signature, release: catalog.release, startDate: state.program && state.program.body.slots.length === body.slots.length ? state.program.startDate : date });
   return { program, created: true };
 }
 

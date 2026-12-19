@@ -49,7 +49,7 @@ export function greetingPart(hour: number): GreetingPart {
 
 export function greeting(name: string | null, hour: number): string {
   const part = greetingPart(hour);
-  // Late evening still reads as evening; small hours get a neutral hello.
-  const lead = part === 'night' ? (hour >= 22 ? 'Good evening' : 'Hello') : `Good ${part}`;
+  // Late night still reads as evening until 3 am; from 3 am it is morning.
+  const lead = part === 'night' ? (hour >= 22 || hour < 3 ? 'Good evening' : 'Good morning') : `Good ${part}`;
   return name ? `${lead}, ${name}` : lead;
 }

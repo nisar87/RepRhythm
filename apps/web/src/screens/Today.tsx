@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { TodayView, Workout } from '@reprhythm/contracts';
 import { greeting } from '@reprhythm/planning';
 import { api, getToday } from '../api.js';
 import { ExerciseArt, TILE } from '../Art.js';
-import { Chips, ErrorNote, Sheet, shortDate, weekdayName } from '../ui.js';
+import { EQUIPMENT, FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/contracts';
+import { Chips, ErrorNote, MultiChips, Sheet, humanize, shortDate, weekdayName } from '../ui.js';
+import { HOME_OPTIONS, splitBands } from './Onboarding.js';
 import { Player } from './Player.js';
 
 export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: boolean) => void }) {
@@ -11,7 +13,7 @@ export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: 
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [sheet, setSheet] = useState<null | 'list' | 'time'>(null);
+  const [sheet, setSheet] = useState<null | 'list' | 'time' | 'place'>(null);
 
   const load = useCallback(async () => {
     try {
@@ -65,54 +67,34 @@ export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: 
     <div>
       <p className="greeting">{greeting(view.preferredName, new Date().getHours())}</p>
 
-      {view.reconciliation && (
-        <div className="tile peach" style={{ marginBottom: 12 }}>
-          <div className="k">Catch up</div>
-          <p style={{ margin: '6px 0 10px', fontWeight: 650 }}>Did you do {view.reconciliation.title} on {shortDate(view.reconciliation.localDate)}?</p>
-          <div className="bento2" style={{ marginTop: 0 }}>
-            <button disabled={busy} onClick={() => act(() => api('POST', `/me/days/${view.reconciliation!.localDate}/record`, { status: 'completed' }))}>Yes, done</button>
-            <button disabled={busy} onClick={() => act(() => api('POST', `/me/days/${view.reconciliation!.localDate}/record`, { status: 'skipped' }))}>Skipped</button>
-          </div>
-        </div>
-      )}
-
       {(view.state === 'workout' || view.state === 'active') && w && (
         <>
           <section className="tile lilac hero" aria-label="Today's workout">
             <div className="k">{view.state === 'active' ? 'In progress' : 'Today'}{view.program ? ` · Week ${view.program.week} of ${view.program.blockWeeks}` : ''}</div>
-            {heroItem && <ExerciseArt pose={heroItem.pose} targets={heroItem.targets} bg={TILE.lilac} frame="finish" title={heroItem.name} />}
+            {heroItem?.pose && <ExerciseArt pose={heroItem.pose} targets={heroItem.targets} bg={TILE.lilac} frame="finish" title={heroItem.name} />}
             <h1>{w.title}</h1>
+            <p className="hero-meta">{w.items.length} exercises · {w.items.reduce((n, i) => n + i.sets, 0)} sets · about {w.estimatedMinutes} min</p>
             {view.state === 'active' ? (
               <button className="primary" onClick={() => setPlaying(true)}>Continue workout</button>
             ) : (
               <button className="primary" disabled={busy} onClick={start}>Start workout</button>
             )}
+            <button className="ghost full" style={{ marginTop: 6 }} onClick={() => setSheet('list')}>View workout</button>
           </section>
 
-          <div className="bento3">
-            <button
-              className="tile sage"
-              disabled={busy || view.state === 'active'}
-              aria-label={`Training at ${w.setting}. Tap to switch.`}
-              onClick={() => adapt({ setting: w.setting === 'gym' ? 'home' : 'gym' })}
-            >
+          <div className="bento2">
+            <button className="tile sage" disabled={busy || view.state === 'active'} aria-label={`Training at ${w.setting}. Change place.`} onClick={() => setSheet('place')}>
               <div className="k">Place</div>
               <div className="v">{w.setting === 'gym' ? 'Gym' : 'Home'}</div>
-              <div className="s">{busy ? 'Updating…' : view.state === 'active' ? '' : 'Tap to switch'}</div>
+              <div className="s">{view.state === 'active' ? 'In progress' : busy ? 'Updating…' : 'Change'}</div>
             </button>
-            <button className="tile peach" disabled={view.state === 'active'} onClick={() => setSheet('time')} aria-label={`About ${w.estimatedMinutes} minutes. Tap to change.`}>
+            <button className="tile peach" disabled={view.state === 'active'} onClick={() => setSheet('time')} aria-label={`About ${w.estimatedMinutes} minutes. Change time.`}>
               <div className="k">Time</div>
               <div className="v">{w.estimatedMinutes}<span style={{ fontSize: '.9rem' }}> min</span></div>
-              <div className="s">{w.minutesCap ? 'Shortened' : 'Tap to shorten'}</div>
-            </button>
-            <button className="tile white" onClick={() => setSheet('list')} aria-label={`${w.items.length} exercises. View workout.`}>
-              <div className="k">Moves</div>
-              <div className="v">{w.items.length}</div>
-              <div className="s">exercises</div>
+              <div className="s">{w.minutesCap ? 'Shortened' : 'Shorten'}</div>
             </button>
           </div>
-          <button className="full" style={{ marginTop: 10 }} onClick={() => setSheet('list')}>View workout</button>
-          {view.program?.source === 'template' && <p className="muted small">Starter plan from your answers. Your personalised plan replaces it when ready.</p>}
+          {view.program?.source === 'template' && <p className="muted small" style={{ marginTop: 10 }}>Starter plan. Your personalised plan replaces it when ready.</p>}
         </>
       )}
 
@@ -134,17 +116,29 @@ export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: 
         </>
       )}
 
+      {view.reconciliation && (
+        <div className="catchup" role="group" aria-label="Catch up">
+          <span>Log {dayLabel(view.reconciliation.localDate, view.localDate)} {view.reconciliation.title}?</span>
+          <button disabled={busy} onClick={() => act(() => api('POST', `/me/days/${view.reconciliation!.localDate}/record`, { status: 'completed' }))}>Done</button>
+          <button className="ghost" disabled={busy} onClick={() => act(() => api('POST', `/me/days/${view.reconciliation!.localDate}/record`, { status: 'skipped' }))}>Skipped</button>
+        </div>
+      )}
+
       {view.state === 'preparing_program' && <p>Preparing your plan…</p>}
       <ErrorNote error={error} />
 
       {sheet === 'list' && w && (
         <Sheet onClose={() => setSheet(null)}>
           <h2 style={{ marginTop: 0 }}>{w.title}</h2>
-          <ul className="plain">
-            {w.items.map((i, n) => (
-              <li key={i.key} className="spread">
-                <span><span className="muted">{n + 1}.</span> {i.name}{i.substitutedFrom && <span className="pill" style={{ marginLeft: 6 }}>swapped</span>}</span>
-                <span className="muted small" style={{ whiteSpace: 'nowrap' }}>{i.sets} × {i.durationSeconds ? `${i.durationSeconds}s` : `${i.repsMin}–${i.repsMax}`}</span>
+          <p className="muted small" style={{ marginTop: -6 }}>{w.items.length} exercises · about {w.estimatedMinutes} min · {w.setting === 'gym' ? 'Gym' : 'Home'}</p>
+          <ul className="preview">
+            {w.items.map((i) => (
+              <li key={i.key}>
+                <div className="thumb"><ExerciseArt pose={i.pose} bg={TILE.lilac} frame="finish" title={i.name} /></div>
+                <div className="pv-text">
+                  <b>{i.name}</b>{i.substitutedFrom && <span className="pill" style={{ marginLeft: 6 }}>swapped</span>}
+                  <span className="muted small">{i.sets} × {i.durationSeconds ? `${i.durationSeconds}s` : `${i.repsMin === i.repsMax ? i.repsMin : `${i.repsMin}–${i.repsMax}`} reps`}</span>
+                </div>
               </li>
             ))}
           </ul>
@@ -163,6 +157,7 @@ export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: 
           <button className="full" onClick={() => setSheet(null)}>Close</button>
         </Sheet>
       )}
+      {sheet === 'place' && w && <PlaceSheet current={w.setting} busy={busy} onClose={() => setSheet(null)} onPick={(setting) => { setSheet(null); void adapt({ setting }); }} />}
       {sheet === 'time' && w && (
         <Sheet onClose={() => setSheet(null)}>
           <h2 style={{ marginTop: 0 }}>How much time do you have?</h2>
@@ -186,7 +181,6 @@ function Finished({ view, workout: w, onChanged }: { view: TodayView; workout: W
   const topSet = [...w.sets].sort((a, b) => (b.reps ?? 0) - (a.reps ?? 0))[0];
   const topReps = topSet?.reps ?? 0;
   const topRepsName = w.items.find((i) => i.key === topSet?.itemKey)?.name ?? '';
-  const heroItem = w.items.find((i) => i.pose) ?? w.items[0];
   return (
     <>
       <section className="tile plum hero" aria-label="Workout complete">
@@ -198,11 +192,6 @@ function Finished({ view, workout: w, onChanged }: { view: TodayView; workout: W
           </div>
           <div className="badge" aria-hidden="true">✓</div>
         </div>
-        {heroItem?.pose && (
-          <div style={{ background: TILE.lilac, borderRadius: 18, marginTop: 14, padding: '6px 4px' }}>
-            <ExerciseArt pose={heroItem.pose} targets={heroItem.targets} bg={TILE.lilac} frame="finish" title={heroItem.name} />
-          </div>
-        )}
       </section>
       <div className="bento2">
         <div className="tile lilac"><div className="k">Sets</div><div className="v">{w.sets.length}</div><div className="s">{done} of {w.items.length} exercises</div></div>
@@ -218,6 +207,26 @@ function Finished({ view, workout: w, onChanged }: { view: TodayView; workout: W
           <div className="tile white"><div className="k">Best set</div><div className="v">{topReps}<span style={{ fontSize: '.9rem' }}> reps</span></div><div className="s">{topRepsName}</div></div>
         )}
       </div>
+      {w.sets.length > 0 && (
+        <>
+          <h2 style={{ margin: '18px 0 0' }}>What you logged</h2>
+          <ul className="recap">
+            {w.items.filter((i) => w.sets.some((x) => x.itemKey === i.key)).map((i) => {
+              const ss = w.sets.filter((x) => x.itemKey === i.key).sort((a, b) => a.setIndex - b.setIndex);
+              return (
+                <li key={i.key}>
+                  <div className="thumb"><ExerciseArt pose={i.pose} bg={TILE.lilac} frame="finish" title={i.name} /></div>
+                  <div style={{ minWidth: 0 }}>
+                    <b>{i.name}</b>
+                    <div className="sets">{ss.map((x) => <span key={x.id}>{recapSet(x)}</span>)}</div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {done < w.items.length && <p className="muted small" style={{ margin: '8px 4px 0' }}>Not done today: {w.items.filter((i) => !w.sets.some((x) => x.itemKey === i.key)).map((i) => i.name).join(', ')}</p>}
+        </>
+      )}
       {!effort && (
         <div className="tile white" style={{ marginTop: 10 }}>
           <div className="k">How did it feel?</div>
@@ -234,4 +243,92 @@ function Finished({ view, workout: w, onChanged }: { view: TodayView; workout: W
       )}
     </>
   );
+}
+
+interface EquipmentInfo { gym: { items: EquipmentId[] } | null; home: { items: EquipmentId[] } | null }
+
+/** Gym / Home picker. A place without saved equipment is set up right here. */
+function PlaceSheet({ current, busy, onClose, onPick }: { current: Setting; busy: boolean; onClose: () => void; onPick: (s: Setting) => void }) {
+  const [eq, setEq] = useState<EquipmentInfo | null>(null);
+  const [setup, setSetup] = useState<Setting | null>(null);
+  const [items, setItems] = useState<EquipmentId[]>([]);
+  const [bands, setBands] = useState('light, medium, heavy');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  useEffect(() => void api<{ equipment: EquipmentInfo }>('GET', '/me/profile').then((r) => setEq(r.equipment)).catch(setError), []);
+
+  const begin = (s: Setting) => {
+    setItems(s === 'gym' ? [...FULL_GYM_PRESET] : ['bodyweight', 'floor_mat', 'mini_loop_band']);
+    setSetup(s);
+  };
+  const save = async () => {
+    if (!setup) return;
+    setSaving(true);
+    try {
+      await api('PUT', `/me/equipment/${setup}`, { items, bandLevels: { mini: items.includes('mini_loop_band') ? splitBands(bands) : [], long: [] } });
+      onPick(setup);
+    } catch (e) {
+      setError(e);
+      setSaving(false);
+    }
+  };
+  const option = (s: Setting, label: string, icon: ReactNode) => {
+    const have = eq?.[s];
+    const on = s === current;
+    return (
+      <button key={s} className={`place-opt ${on ? 'on' : ''}`} aria-pressed={on} disabled={busy || !eq} onClick={() => (on ? onClose() : have ? onPick(s) : begin(s))}>
+        <span className="place-icon" aria-hidden>{icon}</span>
+        <span className="place-text"><b>{label}</b><span className="small muted">{on ? 'Today’s workout' : have ? `${have.items.length} items saved` : 'Add your equipment'}</span></span>
+        {on && <span className="place-check" aria-hidden>✓</span>}
+      </button>
+    );
+  };
+  return (
+    <Sheet onClose={onClose}>
+      {!setup ? (
+        <>
+          <h2 style={{ marginTop: 0 }}>Where are you training today?</h2>
+          <div className="stack">{option('gym', 'Gym', <GymIcon />)}{option('home', 'Home', <HomeIcon />)}</div>
+          <p className="muted small">Today’s exercises change to match what’s there. Your plan stays the same.</p>
+        </>
+      ) : (
+        <>
+          <h2 style={{ marginTop: 0 }}>What do you have at {setup === 'home' ? 'home' : 'the gym'}?</h2>
+          <p className="muted small" style={{ marginTop: -6 }}>Tap to select. You can change this later in Settings.</p>
+          <MultiChips options={(setup === 'home' ? HOME_OPTIONS : [...EQUIPMENT]).map((id) => ({ value: id, label: humanize(id) }))} value={items} onChange={setItems} />
+          {items.includes('mini_loop_band') && (
+            <>
+              <label htmlFor="bandnames">Your loop bands, lightest to heaviest</label>
+              <input id="bandnames" value={bands} onChange={(e) => setBands(e.target.value)} />
+            </>
+          )}
+          <button className="primary" style={{ marginTop: 14 }} disabled={saving || items.length === 0} onClick={() => void save()}>{saving ? 'Saving…' : `Save and train at ${setup}`}</button>
+          <button className="ghost full" onClick={() => setSetup(null)}>Back</button>
+        </>
+      )}
+      <ErrorNote error={error} />
+    </Sheet>
+  );
+}
+
+const GymIcon = () => (
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><rect x="6" y="11" width="12" height="2" rx="1" /><rect x="3" y="7" width="3.5" height="10" rx="1.2" /><rect x="17.5" y="7" width="3.5" height="10" rx="1.2" /><rect x="1" y="9.5" width="2" height="5" rx="1" /><rect x="21" y="9.5" width="2" height="5" rx="1" /></svg>
+);
+const HomeIcon = () => (
+  <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z" fill="currentColor" /></svg>
+);
+
+function recapSet(x: { reps: number | null; loadKg: number | null; bandLevel: string | null; durationSeconds: number | null }) {
+  const amount = x.durationSeconds ? `${x.durationSeconds}s` : `${x.reps ?? 0}`;
+  if (x.loadKg) return `${amount} × ${x.loadKg} kg`;
+  if (x.bandLevel) return `${amount} · ${x.bandLevel}`;
+  return x.durationSeconds ? amount : `${amount} reps`;
+}
+
+/** "yesterday’s", "Thursday’s" (within a week) or "12 Dec’s". */
+function dayLabel(date: string, today: string) {
+  const days = Math.round((Date.parse(today) - Date.parse(date)) / 86_400_000);
+  if (days === 1) return 'yesterday’s';
+  if (days > 1 && days < 7) return `${weekdayName(date)}’s`;
+  return `${shortDate(date)}’s`;
 }

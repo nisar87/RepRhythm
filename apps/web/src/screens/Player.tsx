@@ -86,18 +86,20 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
         <RestView item={item} sets={itemSets} end={restEnd} onAdd={() => setRestEnd(restEnd + 30_000)} onDone={() => setRestEnd(null)} />
       ) : (
         <>
-          <div className="art-tile"  style={{ position: 'relative' }}>
-            <ExerciseArt pose={item.pose} targets={item.targets} bg={TILE.lilac} title={item.alt ? `${item.alt.start}. ${item.alt.finish}` : item.name} />
-            <button className="swap-btn" onClick={() => setSheet('swap')}>⇄ Swap</button>
+          <div className="ex-head">
+            <div style={{ minWidth: 0 }}>
+              <h1 className="ex-name">{item.name}</h1>
+              <p className="ex-target">
+                {item.sets} × {item.durationSeconds ? `${item.durationSeconds}s` : `${item.repsMin === item.repsMax ? item.repsMin : `${item.repsMin}–${item.repsMax}`} reps`}
+                <span className="muted"> · rest {fmtRest(item.restSeconds)}</span>
+              </p>
+            </div>
+            <button className="swap-btn" onClick={() => setSheet('swap')} aria-label={`Swap ${item.name}`}>⇄ Swap</button>
           </div>
-          {item.setup[0] && <p className="setup-cue">{shortCue(item.setup[0])}</p>}
-
-          <h1 className="ex-name">{item.name}</h1>
-          <p className="ex-target">
-            {item.sets} sets × {item.durationSeconds ? `${item.durationSeconds}s` : `${item.repsMin}–${item.repsMax} reps`}
-            <span className="muted"> · rest {fmtRest(item.restSeconds)}</span>
-          </p>
-          {item.cues[0] && <div className="cue"><span aria-hidden="true">✓</span><span>{shortCue(item.cues[0])}</span></div>}
+          <div className="art-tile">
+            <ExerciseArt pose={item.pose} targets={item.targets} bg={TILE.lilac} layout="row" title={item.alt ? `${item.alt.start}. ${item.alt.finish}` : item.name} />
+          </div>
+          {(item.setup[0] || item.cues[0]) && <p className="setup-cue">{shortCue(item.setup[0] ?? item.cues[0]!)}</p>}
           {item.notes.map((n, k) => <div key={k} className="cue safety"><span aria-hidden="true">!</span><span>{n}</span></div>)}
 
           <div className="row" style={{ marginTop: 10, justifyContent: 'space-between' }}>
@@ -130,9 +132,10 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
           ) : (
             <div className="dock">
               <SetEntry key={`${item.key}-${itemSets.length}`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} total={item.sets} onLog={logSet} />
-              <div className="row" style={{ justifyContent: 'space-between', marginTop: 4 }}>
+              <div className="row" style={{ justifyContent: 'space-between', marginTop: 4, alignItems: 'center' }}>
                 <button className="ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>Previous</button>
-                <button className="ghost" onClick={next}>{last ? 'Finish' : 'Skip to next'}</button>
+                {itemSets.length > 0 && <RestButton since={itemSets.at(-1)!.loggedAt} seconds={item.restSeconds} onStart={() => setRestEnd(Date.now() + item.restSeconds * 1000)} />}
+                <button className="ghost" onClick={next} aria-label={last ? 'Finish' : 'Skip to next'}>{last ? 'Finish' : 'Skip'}</button>
               </div>
             </div>
           )}
@@ -383,4 +386,16 @@ function SyncNote() {
   }, []);
   if (!n) return null;
   return <p className="sync-note" role="status">{n === 1 ? '1 set' : `${n} items`} saved on this phone · will sync when online</p>;
+}
+
+/** Quiet, user-started rest: shows time since the last set; tap to start the countdown ring. */
+function RestButton({ since, seconds, onStart }: { since: string; seconds: number; onStart: () => void }) {
+  const now = useNow(true);
+  const ago = Math.max(0, Math.floor((now - Date.parse(since)) / 1000));
+  return (
+    <button className="rest-btn" onClick={onStart} aria-label={`Start a ${fmtRest(seconds)} rest timer. ${fmtClock(ago)} since your last set.`}>
+      <span className="rest-ico" aria-hidden>⏱</span>
+      <span><b>Rest</b> <span className="muted">{fmtClock(ago)}</span></span>
+    </button>
+  );
 }

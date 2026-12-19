@@ -159,8 +159,9 @@ export function newSetId(): string {
 }
 
 export const prefs = {
+  /** Auto-start the rest countdown after a set. Off by default: rest is user-controlled. */
   get restTimer() {
-    return localStorage.getItem('rr.pref.rest') !== 'off';
+    return localStorage.getItem('rr.pref.rest') === 'on';
   },
   set restTimer(v: boolean) {
     localStorage.setItem('rr.pref.rest', v ? 'on' : 'off');
