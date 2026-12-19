@@ -18,6 +18,8 @@ import type {
   Target,
 } from '@reprhythm/contracts';
 import { isEligible, type CatalogView, type PlanningContext } from './eligibility.js';
+import { GENERIC_WARMUP_SECONDS, itemSeconds } from './duration.js';
+import { MAJOR_MUSCLES, PRIORITY_AREAS, areaForTarget, weeklyCoverage, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
 
 export const TEMPLATE_VERSION = 'templates-v2';
 
@@ -268,6 +270,8 @@ export interface TemplateInput {
   gymCtx: PlanningContext | null;
   homeCtx: PlanningContext | null;
   catalog: CatalogView;
+  /** Session length the week must fit, in minutes. */
+  sessionMinutes?: number;
 }
 
 function progressionRule(e: Exercise | null): ProgressionRuleId {
@@ -281,14 +285,48 @@ function progressionRule(e: Exercise | null): ProgressionRuleId {
 export function composeFromTemplate(input: TemplateInput): ProgramBody {
   const templateId = chooseTemplate(input.daysPerWeek, input.experience);
   const slotCodes = TEMPLATES[templateId]!;
-  const wantsGlutes = input.focusAreas.includes('glutes');
+  const areas = [...new Set(input.focusAreas.map(areaForTarget).filter((a): a is PriorityArea => a !== null))].slice(0, 2);
+  const protectedKeys = new Set<string>();
+  // Priority budget: about +50% of the area's balanced weekly direct sets (at
+  // least 4), handed out round-robin so it spreads over the week's sessions.
+  const balanced = areas.length ? composeFromTemplate({ ...input, focusAreas: [] }) : null;
+  const venue: 'gym' | 'home' = input.gymCtx ? 'gym' : 'home';
+  const baseCov = balanced ? weeklyCoverage(balanced, input.catalog, venue) : null;
+  const plan = new Map<string, { add: AreaAddon[] }>();
+  for (const area of areas) {
+    const a = PRIORITY_AREAS[area];
+    const baseDirect = a.targets.reduce((n, t) => n + (baseCov?.[t]?.direct ?? 0), 0);
+    let budget = Math.max(4, Math.ceil(baseDirect * 0.5));
+    const relevant = slotCodes.filter((c) => a.slots.includes(SLOTS[c]!.focus));
+    for (let round = 0; budget > 0 && round < a.addons.length * 2; round++) {
+      const add = a.addons[round % a.addons.length]!;
+      // Skip movements the user's kit can't do (e.g. leg curls at home).
+      const venueCtx = venue === 'gym' ? input.gymCtx : input.homeCtx;
+      if (venueCtx && !input.catalog.all().some((e) => e.patterns.includes(add.pattern) && isEligible(e, venueCtx))) continue;
+      for (const c of relevant) {
+        if (budget <= 0) break;
+        const entry = plan.get(c) ?? { add: [] };
+        if (entry.add.includes(add)) continue;
+        entry.add.push(add);
+        plan.set(c, entry);
+        budget -= add.role === 'accessory' ? 2 : 3;
+      }
+    }
+  }
   const slots: ProgramSlot[] = slotCodes.map((code) => {
     const def = SLOTS[code]!;
-    let defs = [...def.items];
-    if (wantsGlutes && (def.focus === 'lower' || def.focus === 'full_body' || def.focus === 'legs')) {
-      // Glute focus: add an abduction accessory if the slot lacks one.
-      if (!defs.some((d) => d.pattern === 'hip_abduction')) {
-        defs.push(T('accessory', 'hip_abduction', ['glute_med'], ['machine_hip_abduction', 'cable_standing_hip_abduction'], ['mini_band_lateral_walk', 'mini_band_clamshell']));
+    const defs = [...def.items];
+    const boost = new Set<number>();
+    const priorityDefs = new Set<number>();
+    for (const add of plan.get(code)?.add ?? []) {
+      // Two of this movement already here: one extra set on the first; otherwise add a variation.
+      const same = defs.map((d, i) => ({ d, i })).filter(({ d }) => d.pattern === add.pattern);
+      if (same.length >= 2) {
+        boost.add(same[0]!.i);
+        priorityDefs.add(same[0]!.i);
+      } else {
+        defs.push({ role: add.role, pattern: add.pattern, targets: add.targets, prefer: { gym: add.gym, home: add.home } });
+        priorityDefs.add(defs.length - 1);
       }
     }
     if (input.goals.includes('fat_loss')) {
@@ -300,6 +338,15 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     defs.forEach((d, i) => {
       const gym = input.gymCtx ? pickExercise(d, 'gym', input.gymCtx, input.catalog, input.experience, usedGym) : null;
       const home = input.homeCtx ? pickExercise(d, 'home', input.homeCtx, input.catalog, input.experience, usedHome) : null;
+      if (!gym && !home && priorityDefs.has(i)) {
+        // No new variation available here: one extra set on the same movement instead.
+        const host = items.find((it) => it.pattern === d.pattern && it.durationSeconds === null && it.sets < 5);
+        if (host) {
+          host.sets += 1;
+          protectedKeys.add(host.key);
+        }
+        return;
+      }
       if (!gym && !home) {
         // Home-only plan with no option for this movement: keep the dose by
         // adding the sets to an earlier item of the same movement (max 5).
@@ -309,6 +356,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
       }
       if (gym) usedGym.add(gym.id);
       if (home) usedHome.add(home.id);
+      if (priorityDefs.has(i)) protectedKeys.add(`${code}.${i + 1}`);
       const ref = gym ?? home;
       const timed = ref?.execution.mode === 'timed';
       const s = schemeFor(d.role, input.experience, input.primaryGoal);
@@ -319,7 +367,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
         targets: d.targets.slice(0, 3),
         gymExerciseId: gym?.id ?? null,
         homeExerciseId: home?.id ?? null,
-        sets: d.role === 'conditioning' ? 1 : s.sets,
+        sets: d.role === 'conditioning' ? 1 : Math.min(5, s.sets + (boost.has(i) ? 1 : 0)),
         repsMin: timed ? null : s.repsMin,
         repsMax: timed ? null : s.repsMax,
         durationSeconds: timed ? (d.role === 'conditioning' ? 600 : 45) : null,
@@ -331,6 +379,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     });
     return { slotCode: code, title: def.title, focus: def.focus, items };
   });
+  if (input.sessionMinutes) fitWeek(slots, input, protectedKeys, baseCov, venue);
 
   return {
     schemaVersion: 2,
@@ -340,6 +389,61 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     reasonCode: 'template_fallback',
     summary: `${slotCodes.length}-session rotation from a reviewed template, matched to your equipment and restrictions.`,
   };
+}
+
+/** Estimated seconds for a slot in its longest venue, including the generic warm-up. */
+export function slotSeconds(slot: ProgramSlot, catalog: CatalogView): number {
+  let gym = 0;
+  let home = 0;
+  for (const it of slot.items) {
+    const g = it.gymExerciseId ? catalog.get(it.gymExerciseId) : undefined;
+    const h = it.homeExerciseId ? catalog.get(it.homeExerciseId) : undefined;
+    if (g) gym += itemSeconds(g, it);
+    if (h) home += itemSeconds(h, it);
+  }
+  return Math.max(gym, home) + GENERIC_WARMUP_SECONDS;
+}
+
+/**
+ * Make every session fit the user's time without losing coverage: first drop
+ * non-priority accessories whose movement is trained elsewhere in the week,
+ * then trim non-priority sets (never below 2). Priority work is cut last.
+ */
+function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: ReadonlySet<string>, baseCov: Record<string, MuscleDose> | null, venue: 'gym' | 'home') {
+  const cap = input.sessionMinutes! * 60;
+  const exercise = (id: string | null) => (id ? input.catalog.get(id) : undefined);
+  const majorsOf = (it: ProgramItem) => (exercise(it.gymExerciseId) ?? exercise(it.homeExerciseId))?.primaryTargets.filter((t) => MAJOR_MUSCLES.includes(t)) ?? [];
+  const weeklyCount = (pattern: string) => slots.reduce((n, s) => n + s.items.filter((i) => i.pattern === pattern).length, 0);
+  const onlySource = (it: ProgramItem) => majorsOf(it).some((t) => slots.every((s) => s.items.every((o) => o === it || !majorsOf(o).includes(t))));
+  const rank: Record<string, number> = { conditioning: 0, accessory: 1, secondary: 2, primary: 3, warmup: 4, anchor: 5 };
+  for (const slot of slots) {
+    let guard = 40;
+    while (slotSeconds(slot, input.catalog) > cap && guard-- > 0) {
+      // Never cut another major muscle below its balanced weekly dose.
+      const cov = weeklyCoverage({ slots } as ProgramBody, input.catalog, venue);
+      const keepsBase = (it: ProgramItem, by: number) => protectedKeys.has(it.key) || !baseCov || majorsOf(it).every((t) => (cov[t]?.direct ?? 0) - by >= (baseCov[t]?.direct ?? 0));
+      const removable = slot.items
+        .map((it, idx) => ({ it, idx }))
+        .filter(({ it }) => (it.role === 'accessory' || it.role === 'conditioning') && !protectedKeys.has(it.key) && (it.role === 'conditioning' || weeklyCount(it.pattern) > 1) && !onlySource(it) && keepsBase(it, it.sets))
+        .sort((a, b) => rank[a.it.role]! - rank[b.it.role]! || b.idx - a.idx);
+      if (removable[0] && slot.items.length > 3) {
+        slot.items.splice(removable[0].idx, 1);
+        continue;
+      }
+      const trimmable = slot.items
+        .filter((it) => it.role !== 'anchor' && it.role !== 'conditioning' && it.sets > 2 && keepsBase(it, 1))
+        .sort((a, b) => Number(protectedKeys.has(a.key)) - Number(protectedKeys.has(b.key)) || rank[a.role]! - rank[b.role]!);
+      if (!trimmable[0]) {
+        // Last resort so the session fits: trim any non-anchor work, lowest priority first.
+        const any = slot.items.filter((it) => it.role !== 'anchor' && it.sets > 2).sort((a, b) => rank[a.role]! - rank[b.role]!);
+        if (!any[0]) break;
+        any[0].sets -= 1;
+        continue;
+      }
+      if (!trimmable[0]) break;
+      trimmable[0].sets -= 1;
+    }
+  }
 }
 
 export function templateIdFor(daysPerWeek: number, experience: Experience): string {

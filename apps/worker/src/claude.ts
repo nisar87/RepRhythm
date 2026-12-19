@@ -11,7 +11,7 @@ import { MOVEMENT_PATTERNS, ROLES, TARGETS, PROGRESSION_RULES, EFFORT_CODES, REA
 import { isEligible, type CatalogView, type PlanningContext } from '@reprhythm/planning';
 import type { Env } from './env.js';
 
-export const PROMPT_VERSION = 'program-v2';
+export const PROMPT_VERSION = 'program-v3';
 export const DEFAULT_MODEL = 'claude-opus-5-5';
 
 export interface ComposeInput {
@@ -117,6 +117,7 @@ Rules:
 - Fit each slot in the session time including warm-up and rest (~45 s transitions).
 - Rep items: integer repsMin ≤ repsMax and durationSeconds null. Timed items: durationSeconds set and reps null.
 - Respect the reviewed template's set/rep/rest style for this experience level; adapt structure and exercise choice to the goals, focus areas and training history.
+- Focus areas are priorities: give each about 50% more direct weekly sets than a balanced week, spread over at least 2 sessions. Every other major muscle keeps at least its balanced weekly sets and twice-weekly frequency. The template suggestion already does this; keep its dose unless history says otherwise.
 - Dose (ACSM 2026 resistance-training position stand): train each major muscle group (chest, back, quads, hamstrings, glutes, shoulders, arms) at least twice a week when the schedule allows; aim for about 10 hard sets per muscle per week for muscle gain (indirect work counts about half); strength work uses heavier loads in 2–3+ sets of about 3–8 reps.
 - Main lifts: 6–10 reps (5–8 for strength), 2–3 min rest. Accessories: 10–15 reps, 60–90 s rest. rirTarget 1–3 (beginners 2–3); training to failure is not needed.
 - When the person's goals include fat loss, keep the strength work and add conditioning rather than replacing lifting.

@@ -6,6 +6,7 @@ import { repairProgram,
   TEMPLATE_VERSION,
   buildWorkout,
   composeFromTemplate,
+  planQualityIssues,
   localDateInZone,
   resolveDay,
   templateIdFor,
@@ -70,7 +71,7 @@ export async function ensureTemplateProgram(env: Env, state: UserState, catalog:
   if (state.program && state.program.inputSignature === signature) return { program: state.program, created: false };
   const p = state.profile!;
   const { gymCtx, homeCtx } = contexts(env, state);
-  const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view });
+  const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes });
   if (body.slots.length === 0) fail(422, 'unsupported_scenario', 'Not enough reviewed exercises for your equipment yet');
   const { date } = todayFor(state);
   const program = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience), model: null, signature, release: catalog.release, startDate: state.program && state.program.body.slots.length === body.slots.length ? state.program.startDate : date });
@@ -154,6 +155,14 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
     const checked = validateProgram(repaired, { catalog: catalog.view, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist: result.allowlist });
     if (!checked.ok) {
       await finish('rejected', checked.issues.slice(0, 6).map((i) => `${i.code}@${i.path}`).join(',').slice(0, 480), { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
+      return { status: 'template', program, reason: 'validation_failed' };
+    }
+    // Same bar as the template: priorities get real extra work and nothing loses coverage.
+    const venue = p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
+    const balanced = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: [], gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes });
+    const quality = planQualityIssues(checked.body, balanced, catalog.view, venue, p.focusAreas);
+    if (quality.length) {
+      await finish('rejected', `quality:${quality.slice(0, 6).join(',')}`.slice(0, 480), { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
       return { status: 'template', program, reason: 'validation_failed' };
     }
     // Commit only if inputs did not change while generating (stale output is discarded).

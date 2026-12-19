@@ -1,11 +1,11 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { EquipmentSetting, ProfileData, RestrictionInput, Setting, type Restriction } from '@reprhythm/contracts';
-import { localDateInZone } from '@reprhythm/planning';
+import { explainPlan, localDateInZone, slotSeconds } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
-import { loadUserState } from '../state.js';
+import { loadUserState, planningContext } from '../state.js';
 import { ensureTemplateProgram, personaliseProgram } from '../service.js';
-import { getCatalog } from '../catalog.js';
+import { allowUnreviewed, getCatalog } from '../catalog.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
 
 export const profileRoutes = new Hono<AppEnv>();
@@ -143,6 +143,26 @@ profileRoutes.post('/programs/prepare', async (c) => {
 profileRoutes.get('/program', async (c) => {
   const state = await loadUserState(c.env, c.get('account').id);
   return c.json({ program: state.program });
+});
+
+/** "Why this plan?": the choices behind the current program, from the user's own inputs. No Claude calls. */
+profileRoutes.get('/plan/why', async (c) => {
+  const state = await loadUserState(c.env, c.get('account').id);
+  if (!state.profile) fail(409, 'invalid_input', 'Finish setup first');
+  const catalog = await getCatalog(c.env);
+  const { program } = await ensureTemplateProgram(c.env, state, catalog);
+  const p = state.profile!;
+  const allow = allowUnreviewed(c.env);
+  const gymCtx = planningContext(state, 'gym', allow);
+  const homeCtx = planningContext(state, 'home', allow);
+  const asked = Setting.safeParse(c.req.query('setting'));
+  const venue = asked.success && (asked.data === 'gym' ? gymCtx : homeCtx) ? asked.data : p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
+  const why = explainPlan({
+    program: program.body, catalog: catalog.view, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
+    daysPerWeek: p.weekdays.length, sessionMinutes: p.sessionMinutes, venue, gymCtx, homeCtx,
+  });
+  const sessions = program.body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));
+  return c.json({ venue, source: program.source, ...why, sessions });
 });
 
 /** Self-service deletion: disables first, then purges everything owned. */
