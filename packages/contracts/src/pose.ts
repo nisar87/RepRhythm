@@ -84,7 +84,10 @@
  *   the limbs on the viewer's left, "far" = viewer's right. Only frontal-plane
  *   moves read in front view (jacks, lateral raise, overhead press, side
  *   bends, band walks). Flexion toward the viewer cannot be shown; prefer
- *   side view whenever the movement is mostly forward/back.
+ *   side view whenever the movement is mostly forward/back. Range checks for
+ *   hip/shoulder are measured from the torso line, so a tilted body (side
+ *   plank: torso ±70) needs limb angles tilted with it. A limb pointing at the
+ *   viewer (either view) can be shortened with `foreshorten`.
  *
  * PROPS follow joints when `attach` names a body point; otherwise `attach:
  *   'fixed'` and `at` is a world point. Positions/sizes (figure units):
@@ -106,6 +109,8 @@
  *                     the knee point for a leg extension (draws the lever arm)
  *     machine_handle  attach hands (grip handle or bar end); optional `anchor` = pivot
  *     cable           attach hands | ankles | …; `anchor` = pulley point (draws pulley + line)
+ *   One-leg attach points: near_knee | far_knee | near_ankle | far_ankle | near_foot | far_foot
+ *     (ankle cuff on the working leg, a footplate under one foot).
  *     weight_stack    fixed; `at` = floor centre of the stack, height (default 120)
  *     mini_loop_band  attach knees (just above the knees) | thighs | ankles | feet
  *     long_loop_band  attach hands/feet/…; `anchor` = other end (e.g. under feet or a post)
@@ -169,6 +174,14 @@ export const Limb2 = z.object({
    * on a back-squat bar, wide-grip pulldown). Skips elbow/shoulder range checks.
    */
   projected: z.boolean().optional(),
+  /**
+   * The upper segment points toward (or away from) the viewer, so it is drawn
+   * shorter (1 = full length). E.g. thighs ~0.25 for a seated figure seen from
+   * the front (hip abduction machine); arms ~0.3 for a prone T raise seen from the side.
+   */
+  foreshorten: z.number().min(0.1).max(1).optional(),
+  /** Same for the lower segment (forearm + hand, or shin): a whole arm out to the side, seen from the side. */
+  foreshortenLower: z.number().min(0.1).max(1).optional(),
 });
 export type Limb2 = z.infer<typeof Limb2>;
 
@@ -230,6 +243,12 @@ export const PropAttach = z.enum([
   'shins',
   'ankles',
   'feet',
+  'near_knee',
+  'far_knee',
+  'near_ankle',
+  'far_ankle',
+  'near_foot',
+  'far_foot',
   'fixed',
 ]);
 export type PropAttach = z.infer<typeof PropAttach>;

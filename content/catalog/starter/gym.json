@@ -80,6 +80,89 @@
       "alt": {
         "start": "Kneeling on a mat, hips over knees, arms straight down holding an ab wheel on the floor under the shoulders.",
         "finish": "Rolled out: arms extended overhead, body in a straight line from knees to hands, close to the floor, back flat."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 66,
+          "head": 60,
+          "nearArm": {
+            "upper": -6.4,
+            "lower": 5.6
+          },
+          "farArm": {
+            "upper": -6.4,
+            "lower": 5.6
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -60
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -60
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 74,
+          "head": 80,
+          "nearArm": {
+            "upper": 47.3,
+            "lower": 82.2
+          },
+          "farArm": {
+            "upper": 47.3,
+            "lower": 82.2
+          },
+          "nearLeg": {
+            "upper": -74,
+            "lower": -90,
+            "end": -60
+          },
+          "farLeg": {
+            "upper": -74,
+            "lower": -90,
+            "end": -60
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 60,
+              "y": 0
+            },
+            "length": 200
+          },
+          {
+            "type": "plate",
+            "attach": "hands",
+            "size": 9
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Kneel",
+          "finish": "Roll out"
+        },
+        "depth": 4,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -202,6 +285,101 @@
       "alt": {
         "start": "Lying face-down on a 45-degree bench, hips on the pad, heels hooked, arms crossed, body in one straight line from head to heels.",
         "finish": "Bottom: hinged at the hips over the pad, torso hanging close to vertical, head lowest, back flat, arms crossed at the chest."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 92
+          },
+          "torso": 45,
+          "head": 45,
+          "nearArm": {
+            "upper": -76.2,
+            "lower": 66.8
+          },
+          "farArm": {
+            "upper": -76.2,
+            "lower": 66.8
+          },
+          "nearLeg": {
+            "upper": -45,
+            "lower": -47,
+            "end": 45
+          },
+          "farLeg": {
+            "upper": -45,
+            "lower": -47,
+            "end": 45
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 92
+          },
+          "torso": 158,
+          "head": 158,
+          "nearArm": {
+            "upper": -189.2,
+            "lower": -46.2
+          },
+          "farArm": {
+            "upper": -189.2,
+            "lower": -46.2
+          },
+          "nearLeg": {
+            "upper": -45,
+            "lower": -47,
+            "end": 45
+          },
+          "farLeg": {
+            "upper": -45,
+            "lower": -47,
+            "end": 45
+          }
+        },
+        "props": [
+          {
+            "type": "machine_pad",
+            "attach": "fixed",
+            "at": {
+              "x": 3,
+              "y": 72
+            },
+            "size": 9,
+            "anchor": {
+              "x": -3,
+              "y": 0
+            }
+          },
+          {
+            "type": "machine_pad",
+            "attach": "fixed",
+            "at": {
+              "x": -68,
+              "y": 44
+            },
+            "size": 6.5,
+            "anchor": {
+              "x": -64,
+              "y": 0
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Straight line",
+          "finish": "Hinge down"
+        },
+        "depth": 0,
+        "motion": "auto"
       }
     },
     "provenance": {
@@ -304,6 +482,96 @@
       "alt": {
         "start": "Standing at a high cable, elbows tucked, forearms about parallel to the floor holding a bar overhand.",
         "finish": "Arms fully straight with the bar at the front of the thighs, elbows by the sides."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 8,
+          "head": 10,
+          "nearArm": {
+            "upper": 4,
+            "lower": 82
+          },
+          "farArm": {
+            "upper": 4,
+            "lower": 82
+          },
+          "nearLeg": {
+            "upper": 4,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 8,
+          "head": 10,
+          "nearArm": {
+            "upper": 4,
+            "lower": 6
+          },
+          "farArm": {
+            "upper": 4,
+            "lower": 6
+          },
+          "nearLeg": {
+            "upper": 4,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 52,
+              "y": 0
+            },
+            "height": 205
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 34,
+              "y": 199
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Elbows bent",
+          "finish": "Push down"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -643,6 +911,89 @@
       "alt": {
         "start": "Lying on a flat bench, feet flat, barbell held over the shoulders with straight arms, hands slightly wider than shoulders.",
         "finish": "Bar lowered to touch the lower chest, elbows bent about 45 degrees from the torso, forearms vertical, shoulder blades pinched."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -90,
+          "head": -88,
+          "nearArm": {
+            "upper": 161.5,
+            "lower": 189.3
+          },
+          "farArm": {
+            "upper": 161.5,
+            "lower": 189.3
+          },
+          "nearLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -90,
+          "head": -88,
+          "nearArm": {
+            "upper": 63.9,
+            "lower": 198.8
+          },
+          "farArm": {
+            "upper": 63.9,
+            "lower": 198.8
+          },
+          "nearLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": 22,
+              "y": 44
+            },
+            "length": 104
+          },
+          {
+            "type": "barbell",
+            "attach": "hands",
+            "size": 13
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms straight",
+          "finish": "Lower"
+        },
+        "depth": 6,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -744,6 +1095,78 @@
       "alt": {
         "start": "Standing tall, arms straight down holding a barbell with an underhand shoulder-width grip in front of the thighs.",
         "finish": "Bar curled up to shoulder height, elbows bent fully and still by the sides, upper arms vertical."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 4,
+            "lower": 10
+          },
+          "farArm": {
+            "upper": 4,
+            "lower": 10
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 145
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 145
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "barbell",
+            "attach": "hands",
+            "size": 14
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms down",
+          "finish": "Curl"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -881,6 +1304,80 @@
       "alt": {
         "start": "Bent at hips and knees over a barbell on the floor, shins touching the bar, hands just outside the legs, back flat, shoulders over the bar.",
         "finish": "Standing fully upright holding the barbell at arm length against the thighs, hips locked out, shoulders back, knees straight."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 62,
+          "head": 42,
+          "nearArm": {
+            "upper": -26.9,
+            "lower": 4.3
+          },
+          "farArm": {
+            "upper": -26.9,
+            "lower": 4.3
+          },
+          "nearLeg": {
+            "upper": 75,
+            "lower": -28,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 75,
+            "lower": -28,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": -3,
+          "head": 0,
+          "nearArm": {
+            "upper": 6,
+            "lower": 6
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 6
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "barbell",
+            "attach": "hands",
+            "size": 20
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Set up",
+          "finish": "Stand"
+        },
+        "depth": 0,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -1009,6 +1506,89 @@
       "alt": {
         "start": "Seated on the floor, upper back against a bench, padded barbell across the hip crease, knees bent, feet flat, hips near the floor.",
         "finish": "Top: hips lifted so shoulders, hips and knees form a straight tabletop line, shins vertical, chin tucked, bar steady on the hips."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 50
+          },
+          "torso": -42,
+          "head": -15,
+          "nearArm": {
+            "upper": 41.2,
+            "lower": 82.1
+          },
+          "farArm": {
+            "upper": 41.2,
+            "lower": 82.1
+          },
+          "nearLeg": {
+            "upper": 130.7,
+            "lower": 39.3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 130.7,
+            "lower": 39.3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 50
+          },
+          "torso": -92,
+          "head": -50,
+          "nearArm": {
+            "upper": 87.5,
+            "lower": 126.3
+          },
+          "farArm": {
+            "upper": 87.5,
+            "lower": 126.3
+          },
+          "nearLeg": {
+            "upper": 87.6,
+            "lower": 0.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 87.6,
+            "lower": 0.1,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -30,
+              "y": 42
+            },
+            "length": 60
+          },
+          {
+            "type": "barbell",
+            "attach": "hips",
+            "size": 20
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hips down",
+          "finish": "Drive up"
+        },
+        "depth": 6,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -1128,6 +1708,79 @@
       "alt": {
         "start": "Standing tall, feet hip-width, barbell resting on the front of the shoulders, hands just outside the shoulders, elbows slightly forward.",
         "finish": "Barbell pressed overhead with arms straight, bar above the back of the head and mid-foot, body in a straight vertical line."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 12.1,
+            "lower": 168.6
+          },
+          "farArm": {
+            "upper": 12.1,
+            "lower": 168.6
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 3,
+          "nearArm": {
+            "upper": 166.3,
+            "lower": 185.3
+          },
+          "farArm": {
+            "upper": 166.3,
+            "lower": 185.3
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "barbell",
+            "attach": "hands",
+            "size": 15
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Rack",
+          "finish": "Press"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -1257,6 +1910,80 @@
       "alt": {
         "start": "Standing tall holding a barbell at arm length against the thighs, feet hip-width, knees slightly bent.",
         "finish": "Hinged: hips pushed back, torso about 45 degrees or lower, back flat, knees still slightly bent, bar at mid-shin close to the legs."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 4,
+            "lower": 4
+          },
+          "farArm": {
+            "upper": 4,
+            "lower": 4
+          },
+          "nearLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 82,
+          "head": 66,
+          "nearArm": {
+            "upper": -17.5,
+            "lower": -17.5
+          },
+          "farArm": {
+            "upper": -17.5,
+            "lower": -17.5
+          },
+          "nearLeg": {
+            "upper": 30,
+            "lower": -5,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 30,
+            "lower": -5,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "barbell",
+            "attach": "hands",
+            "size": 15
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Hinge"
+        },
+        "depth": 0,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -1363,6 +2090,101 @@
       "alt": {
         "start": "Kneeling upright facing a high cable, hips over knees, hands holding rope ends beside the head.",
         "finish": "Spine curled forward, elbows moving toward the thighs, hips still over the knees, rope pulled down."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 6,
+          "head": 8,
+          "nearArm": {
+            "upper": 52.5,
+            "lower": 203.2
+          },
+          "farArm": {
+            "upper": 52.5,
+            "lower": 203.2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -60
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -60
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 58,
+          "head": 82,
+          "nearArm": {
+            "upper": -18.9,
+            "lower": 133.7
+          },
+          "farArm": {
+            "upper": -18.9,
+            "lower": 133.7
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -60
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -60
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 0
+            },
+            "length": 90
+          },
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 74,
+              "y": 0
+            },
+            "height": 200
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 74,
+              "y": 194
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Kneel tall",
+          "finish": "Crunch"
+        },
+        "depth": 4,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -1465,6 +2287,90 @@
       "alt": {
         "start": "Standing close to a low cable, arms straight down holding a bar with an underhand grip.",
         "finish": "Bar curled up to shoulder height, elbows fully bent and still by the sides."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 4,
+            "lower": 12
+          },
+          "farArm": {
+            "upper": 4,
+            "lower": 12
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 145
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 145
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 66,
+              "y": 0
+            },
+            "height": 130
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 52,
+              "y": 10
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms down",
+          "finish": "Curl"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -1567,6 +2473,92 @@
       "alt": {
         "start": "Standing in a staggered stance between two cables, arms spread wide at shoulder height, elbows slightly bent, chest open.",
         "finish": "Hands brought together in front of the chest at shoulder height, elbows still slightly bent, torso leaning slightly forward."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 6,
+          "nearArm": {
+            "upper": -84,
+            "lower": -74,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -84,
+            "lower": -74,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": 6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -0.9,
+            "lower": -31.6,
+            "end": 76
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 12,
+          "nearArm": {
+            "upper": 78,
+            "lower": 92
+          },
+          "farArm": {
+            "upper": 78,
+            "lower": 92
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": 6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -0.9,
+            "lower": -31.6,
+            "end": 76
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -82,
+              "y": 0
+            },
+            "height": 146
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": -82,
+              "y": 140
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms wide",
+          "finish": "Hug"
+        },
+        "depth": 6,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -1676,6 +2668,100 @@
       "alt": {
         "start": "Facing a low cable, hands on the frame, torso leaning slightly forward, cuffed foot under the hip just off the floor.",
         "finish": "Cuffed leg extended back and slightly up behind the body, glute squeezed, torso still and lower back neutral."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 22,
+          "head": 10,
+          "nearArm": {
+            "upper": -4.7,
+            "lower": 76.3
+          },
+          "farArm": {
+            "upper": -4.7,
+            "lower": 76.3
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": -2,
+            "end": 92
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -2,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 22,
+          "head": 10,
+          "nearArm": {
+            "upper": -4.7,
+            "lower": 76.3
+          },
+          "farArm": {
+            "upper": -4.7,
+            "lower": 76.3
+          },
+          "nearLeg": {
+            "upper": -34,
+            "lower": -58,
+            "end": 20
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 72,
+              "y": 0
+            },
+            "height": 150
+          },
+          {
+            "type": "cable",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": 64,
+              "y": 8
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 52,
+              "y": 104
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Foot under hip",
+          "finish": "Kick back"
+        },
+        "depth": 6,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -1771,6 +2857,90 @@
       "alt": {
         "start": "Standing side-on to a low cable, far hand holding the handle in front of the hips, cable crossing the body, free hand on the frame.",
         "finish": "Working arm raised out to the side at shoulder height, elbow slightly bent, torso upright."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 36,
+            "lower": 40
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": -12
+          },
+          "nearLeg": {
+            "upper": 4,
+            "lower": 4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4,
+            "lower": 4,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 36,
+            "lower": 40
+          },
+          "farArm": {
+            "upper": 86,
+            "lower": 92
+          },
+          "nearLeg": {
+            "upper": 4,
+            "lower": 4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4,
+            "lower": 4,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -62,
+              "y": 0
+            },
+            "height": 140
+          },
+          {
+            "type": "cable",
+            "attach": "far_hand",
+            "anchor": {
+              "x": -50,
+              "y": 14
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hand at hip",
+          "finish": "Raise"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -1886,6 +3056,92 @@
       "alt": {
         "start": "Standing facing away from a low cable, feet wide, hips hinged back, back flat, both hands holding a rope between the legs.",
         "finish": "Standing fully upright, hips locked forward, arms long with the rope in front of the hips, cable running back between the legs."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 75,
+          "head": 60,
+          "nearArm": {
+            "upper": -50.6,
+            "lower": -18.2
+          },
+          "farArm": {
+            "upper": -50.6,
+            "lower": -18.2
+          },
+          "nearLeg": {
+            "upper": 30,
+            "lower": -6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 30,
+            "lower": -6,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": -5.8,
+            "lower": 19
+          },
+          "farArm": {
+            "upper": -5.8,
+            "lower": 19
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -94,
+              "y": 0
+            },
+            "height": 120
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": -78,
+              "y": 12
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hinge",
+          "finish": "Hips through"
+        },
+        "depth": 0,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -1991,6 +3247,94 @@
       "alt": {
         "start": "Standing side-on to a low cable, cuff on the outside ankle, that leg crossed slightly in front of the standing leg, hand on the frame.",
         "finish": "Working leg lifted out to the side about 30–40 degrees, toes forward, torso upright, standing leg straight."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 6,
+            "lower": 4
+          },
+          "farArm": {
+            "upper": 48,
+            "lower": 20
+          },
+          "nearLeg": {
+            "upper": -10,
+            "lower": -10
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 6,
+            "lower": 4
+          },
+          "farArm": {
+            "upper": 48,
+            "lower": 20
+          },
+          "nearLeg": {
+            "upper": 34,
+            "lower": 34
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 59.92302963739456,
+              "y": 0
+            },
+            "height": 150
+          },
+          {
+            "type": "cable",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": 51.92302963739456,
+              "y": 8
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 44.92302963739456,
+              "y": 93.97653270251337
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs crossed",
+          "finish": "Lift out"
+        },
+        "depth": 0,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -2108,6 +3452,89 @@
       "alt": {
         "start": "Lying on a flat bench, barbell held over the shoulders with straight arms, hands about shoulder-width apart.",
         "finish": "Bar lowered to the lower chest, elbows tucked close to the torso, forearms vertical."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -90,
+          "head": -88,
+          "nearArm": {
+            "upper": 160.9,
+            "lower": 188.2
+          },
+          "farArm": {
+            "upper": 160.9,
+            "lower": 188.2
+          },
+          "nearLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -90,
+          "head": -88,
+          "nearArm": {
+            "upper": 58.8,
+            "lower": 189.6
+          },
+          "farArm": {
+            "upper": 58.8,
+            "lower": 189.6
+          },
+          "nearLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": 22,
+              "y": 44
+            },
+            "length": 104
+          },
+          {
+            "type": "barbell",
+            "attach": "hands",
+            "size": 13
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms straight",
+          "finish": "Lower"
+        },
+        "depth": 4,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -2223,6 +3650,122 @@
       "alt": {
         "start": "Seated at a pulldown, thighs locked, arms straight overhead holding a close neutral-grip handle, torso slightly reclined.",
         "finish": "Handle pulled to the upper chest, elbows tucked beside the ribs, chest lifted."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": -12,
+          "head": -6,
+          "nearArm": {
+            "upper": 164,
+            "lower": 170
+          },
+          "farArm": {
+            "upper": 164,
+            "lower": 170
+          },
+          "nearLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": -18,
+          "head": -4,
+          "nearArm": {
+            "upper": -0.9,
+            "lower": 133.8
+          },
+          "farArm": {
+            "upper": -0.9,
+            "lower": 133.8
+          },
+          "nearLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 82,
+              "y": 0
+            },
+            "height": 200
+          },
+          {
+            "type": "cable",
+            "attach": "fixed",
+            "at": {
+              "x": 10,
+              "y": 238
+            },
+            "anchor": {
+              "x": 82,
+              "y": 194
+            }
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 18,
+              "y": 50
+            },
+            "angle": -1,
+            "length": 40
+          },
+          {
+            "type": "machine_pad",
+            "attach": "knees",
+            "anchor": {
+              "x": 68,
+              "y": 72
+            }
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 10,
+              "y": 238
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms up",
+          "finish": "Pull down"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -2347,6 +3890,88 @@
       "alt": {
         "start": "Split stance: front foot flat, top of the back foot resting on a bench behind, torso upright, a dumbbell in each hand at the sides.",
         "finish": "Bottom: front thigh about parallel to the floor, front knee over the foot, back knee a few centimetres above the floor, dumbbells hanging."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 3,
+          "head": 3,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -29.5,
+            "lower": -86.9,
+            "end": -66.9
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 12,
+          "head": 6,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 86,
+            "lower": -12,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -27.5,
+            "lower": -147,
+            "end": -95
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -100,
+              "y": 44
+            },
+            "length": 70
+          },
+          {
+            "type": "dumbbell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Split stance",
+          "finish": "Lower"
+        },
+        "depth": 0,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -2448,6 +4073,81 @@
       "alt": {
         "start": "Standing tall, arms straight at the sides holding dumbbells, palms facing the thighs.",
         "finish": "One dumbbell curled to the shoulder with palm facing the body, elbow by the side; the other arm still straight."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 3
+          },
+          "farArm": {
+            "upper": -3,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 140
+          },
+          "farArm": {
+            "upper": -3,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "near_hand"
+          },
+          {
+            "type": "dumbbell",
+            "attach": "far_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms down",
+          "finish": "Curl one"
+        },
+        "depth": 6,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -2544,6 +4244,77 @@
       "alt": {
         "start": "Standing tall, arms straight at the sides holding dumbbells with palms facing in.",
         "finish": "Both dumbbells curled to shoulder height, palms still facing each other, elbows by the sides."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 3
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 3
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 140
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 140
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms down",
+          "finish": "Curl"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -2651,6 +4422,85 @@
       "alt": {
         "start": "Standing tall, feet hip-width, arms by the sides holding light dumbbells, elbows slightly bent.",
         "finish": "Arms raised out to the sides to shoulder height, elbows slightly bent and level with the hands, shoulders down."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 14
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 14
+          },
+          "nearLeg": {
+            "upper": 4,
+            "lower": 4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4,
+            "lower": 4,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 86,
+            "lower": 92
+          },
+          "farArm": {
+            "upper": 86,
+            "lower": 92
+          },
+          "nearLeg": {
+            "upper": 4,
+            "lower": 4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4,
+            "lower": 4,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "near_hand",
+            "angle": 0,
+            "size": 9
+          },
+          {
+            "type": "dumbbell",
+            "attach": "far_hand",
+            "angle": 0,
+            "size": 9
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms down",
+          "finish": "Raise"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -2760,6 +4610,93 @@
       "alt": {
         "start": "Lying chest-down on an incline bench, arms hanging straight down holding light dumbbells, palms facing each other.",
         "finish": "Arms raised out to the sides to shoulder height, elbows slightly bent, chest still on the bench."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 1.575835392097357,
+            "y": 84.12502139361828
+          },
+          "torso": 50,
+          "head": 30,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": -0.7,
+            "lower": -58.3,
+            "end": 50
+          },
+          "farLeg": {
+            "upper": -0.7,
+            "lower": -58.3,
+            "end": 50
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 1.575835392097357,
+            "y": 84.12502139361828
+          },
+          "torso": 50,
+          "head": 30,
+          "nearArm": {
+            "upper": -96,
+            "lower": -86,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -96,
+            "lower": -86,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": -0.7,
+            "lower": -58.3,
+            "end": 50
+          },
+          "farLeg": {
+            "upper": -0.7,
+            "lower": -58.3,
+            "end": 50
+          }
+        },
+        "props": [
+          {
+            "type": "incline_bench",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 58
+            },
+            "angle": -50,
+            "length": 68
+          },
+          {
+            "type": "dumbbell",
+            "attach": "hands",
+            "angle": 90,
+            "size": 8
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms hang",
+          "finish": "Raise out"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -2872,6 +4809,79 @@
       "alt": {
         "start": "Standing tall, feet hip-width, arms long with a dumbbell in each hand.",
         "finish": "Lunge: one foot stepped back, both knees bent about 90 degrees, back knee just above the floor, torso upright, dumbbells at the sides."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 4,
+          "head": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 88,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 16.6,
+            "lower": -104.1,
+            "end": 13.900000000000006
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Step back"
+        },
+        "depth": 0,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -3007,6 +5017,79 @@
       "alt": {
         "start": "Standing tall, feet hip-width, dumbbells held in front of the thighs, palms facing the body, knees slightly bent.",
         "finish": "Hinged: hips back, torso about 45 degrees or lower, back flat, knees slightly bent, dumbbells at mid-shin close to the legs."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 5,
+            "lower": 5
+          },
+          "farArm": {
+            "upper": 5,
+            "lower": 5
+          },
+          "nearLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 82,
+          "head": 66,
+          "nearArm": {
+            "upper": -26.2,
+            "lower": -12
+          },
+          "farArm": {
+            "upper": -26.2,
+            "lower": -12
+          },
+          "nearLeg": {
+            "upper": 30,
+            "lower": -5,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 30,
+            "lower": -5,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Hinge"
+        },
+        "depth": 6,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -3120,6 +5203,88 @@
       "alt": {
         "start": "Standing facing a knee-high box, one foot flat on top, the other on the floor, a dumbbell in each hand at the sides.",
         "finish": "Standing fully upright on top of the box on the working leg, other foot beside it or knee lifted, dumbbells at the sides."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 45
+          },
+          "torso": 18,
+          "head": 8,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 88,
+            "lower": -18,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 18,
+            "lower": -24.5,
+            "end": 70
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 45
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 18,
+              "y": 45
+            },
+            "length": 44
+          },
+          {
+            "type": "dumbbell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Foot on box",
+          "finish": "Step up"
+        },
+        "depth": 6,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -3232,6 +5397,81 @@
       "alt": {
         "start": "Standing tall in a very wide stance, toes turned out, both hands holding one dumbbell hanging at arm length between the legs.",
         "finish": "Bottom of a wide squat: thighs near parallel, knees pushed out over the toes, torso upright, dumbbell hanging just above the floor."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": -3,
+            "lower": 9.4
+          },
+          "farArm": {
+            "upper": -3,
+            "lower": 9.4
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 22,
+          "head": 8,
+          "nearArm": {
+            "upper": -6.7,
+            "lower": 7.6
+          },
+          "farArm": {
+            "upper": -6.7,
+            "lower": 7.6
+          },
+          "nearLeg": {
+            "upper": 76,
+            "lower": -28,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 76,
+            "lower": -28,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "near_hand",
+            "angle": 0,
+            "size": 12
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand wide",
+          "finish": "Squat"
+        },
+        "depth": 10,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -3343,6 +5583,79 @@
       "alt": {
         "start": "Standing tall at the start of a clear lane, feet together, a dumbbell in each hand at the sides.",
         "finish": "Mid-lunge: long step forward, front thigh about parallel, back knee just above the floor, torso upright, dumbbells hanging."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farToe",
+            "x": 24,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farToe",
+            "x": 24,
+            "y": 0
+          },
+          "torso": 3,
+          "head": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 65.9,
+            "lower": -21.9,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -6,
+            "lower": -88,
+            "end": 30
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Step forward"
+        },
+        "depth": 0,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -3447,6 +5760,148 @@
       "alt": {
         "start": "Standing upright on an elliptical, feet flat on the pedals, one foot forward, hands on the moving handles.",
         "finish": "Pedals swapped mid-stride, other foot forward, arms pushing and pulling the handles in opposition."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 112
+          },
+          "torso": 3,
+          "head": 2,
+          "nearArm": {
+            "upper": -21.2,
+            "lower": 45.2
+          },
+          "farArm": {
+            "upper": 15.1,
+            "lower": 60.1
+          },
+          "nearLeg": {
+            "upper": 38.7,
+            "lower": -7.2,
+            "end": 92
+          },
+          "farLeg": {
+            "upper": -2.3,
+            "lower": -24.5,
+            "end": 84
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 112
+          },
+          "torso": 3,
+          "head": 2,
+          "nearArm": {
+            "upper": 15.1,
+            "lower": 60.1
+          },
+          "farArm": {
+            "upper": -21.2,
+            "lower": 45.2
+          },
+          "nearLeg": {
+            "upper": -2.3,
+            "lower": -24.5,
+            "end": 84
+          },
+          "farLeg": {
+            "upper": 38.7,
+            "lower": -7.2,
+            "end": 92
+          }
+        },
+        "props": [
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 64,
+              "y": 3
+            },
+            "anchor": {
+              "x": 58,
+              "y": 60
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 64,
+              "y": 3
+            },
+            "anchor": {
+              "x": -58,
+              "y": 3
+            }
+          },
+          {
+            "type": "machine_pad",
+            "attach": "fixed",
+            "at": {
+              "x": -58,
+              "y": 30
+            },
+            "size": 16
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 28,
+              "y": 27
+            },
+            "anchor": {
+              "x": -58,
+              "y": 30
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": -14,
+              "y": 21
+            },
+            "anchor": {
+              "x": -58,
+              "y": 30
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "near_hand",
+            "anchor": {
+              "x": 58,
+              "y": 60
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "far_hand",
+            "anchor": {
+              "x": 58,
+              "y": 60
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stride",
+          "finish": "Switch"
+        },
+        "depth": 6,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -3548,6 +6003,77 @@
       "alt": {
         "start": "Standing tall, arms straight holding an EZ bar on the angled grips in front of the thighs.",
         "finish": "EZ bar curled to shoulder height, elbows fully bent and pinned by the sides."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 4,
+            "lower": 10
+          },
+          "farArm": {
+            "upper": 4,
+            "lower": 10
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 145
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 145
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "ez_bar",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms down",
+          "finish": "Curl"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -3647,6 +6173,123 @@
       "alt": {
         "start": "Seated at a preacher bench, upper arms flat on the angled pad, arms nearly straight holding an EZ bar.",
         "finish": "EZ bar curled up with forearms near vertical, upper arms still on the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": 14,
+          "head": 16,
+          "nearArm": {
+            "upper": 48,
+            "lower": 64
+          },
+          "farArm": {
+            "upper": 48,
+            "lower": 64
+          },
+          "nearLeg": {
+            "upper": 78.3,
+            "lower": -11.9,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 78.3,
+            "lower": -11.9,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": 14,
+          "head": 16,
+          "nearArm": {
+            "upper": 48,
+            "lower": 160
+          },
+          "farArm": {
+            "upper": 48,
+            "lower": 160
+          },
+          "nearLeg": {
+            "upper": 78.3,
+            "lower": -11.9,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 78.3,
+            "lower": -11.9,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 16,
+              "y": 50
+            },
+            "angle": -1,
+            "length": 40
+          },
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 27.712164534360582,
+              "y": 72.40823501260662
+            },
+            "length": 6
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 34.38868695979601,
+              "y": 77.3808143145162
+            },
+            "anchor": {
+              "x": 11.351197369996791,
+              "y": 98.12386311164082
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 31.712164534360582,
+              "y": 74.40823501260662
+            },
+            "anchor": {
+              "x": 8.674674944561358,
+              "y": 95.15128380973124
+            }
+          },
+          {
+            "type": "ez_bar",
+            "attach": "hands",
+            "size": 11
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms long",
+          "finish": "Curl"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -3753,6 +6396,89 @@
       "alt": {
         "start": "Lying on a flat bench, arms straight up and angled slightly back over the head, holding an EZ bar.",
         "finish": "Elbows bent about 90 degrees or more, bar lowered just behind the top of the head, upper arms unchanged."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -90,
+          "head": -88,
+          "nearArm": {
+            "upper": 196,
+            "lower": 196
+          },
+          "farArm": {
+            "upper": 196,
+            "lower": 196
+          },
+          "nearLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -90,
+          "head": -88,
+          "nearArm": {
+            "upper": 196,
+            "lower": 296
+          },
+          "farArm": {
+            "upper": 196,
+            "lower": 296
+          },
+          "nearLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": 18,
+              "y": 44
+            },
+            "length": 112
+          },
+          {
+            "type": "ez_bar",
+            "attach": "hands",
+            "size": 12
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms straight",
+          "finish": "Lower"
+        },
+        "depth": 4,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -3859,6 +6585,92 @@
       "alt": {
         "start": "Standing facing a cable at forehead height, arms straight forward holding the rope ends, feet hip-width.",
         "finish": "Rope pulled to the face, hands apart beside the ears, elbows high and out to the sides, shoulder blades squeezed."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": -2,
+          "nearArm": {
+            "upper": 98,
+            "lower": 102
+          },
+          "farArm": {
+            "upper": 98,
+            "lower": 102
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": -2,
+          "nearArm": {
+            "upper": -80,
+            "lower": 128,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -80,
+            "lower": 128,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 112,
+              "y": 0
+            },
+            "height": 180
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 98,
+              "y": 160
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms long",
+          "finish": "Pull to face"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -3971,6 +6783,79 @@
       "alt": {
         "start": "Standing tall, a heavy dumbbell hanging in each hand at the sides, shoulders down, feet hip-width.",
         "finish": "Mid-stride walking forward, torso upright, dumbbells still at the sides, one foot ahead of the other."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "auto",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 2,
+          "nearArm": {
+            "upper": -4,
+            "lower": -2
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 8
+          },
+          "nearLeg": {
+            "upper": 20,
+            "lower": 8,
+            "end": 105
+          },
+          "farLeg": {
+            "upper": -14,
+            "lower": -30,
+            "end": 55
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "hands",
+            "angle": 90,
+            "size": 13
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand tall",
+          "finish": "Walk"
+        },
+        "depth": 6,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -4331,6 +7216,81 @@
       "alt": {
         "start": "Standing tall, feet slightly wider than shoulders, toes slightly out, one dumbbell held vertically against the upper chest with both hands.",
         "finish": "Deep squat: thighs at or below parallel, torso upright, elbows just inside the knees, weight still at the chest, heels flat."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 2,
+          "head": 0,
+          "nearArm": {
+            "upper": -14.9,
+            "lower": 128.8
+          },
+          "farArm": {
+            "upper": -14.9,
+            "lower": 128.8
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 30,
+          "head": 12,
+          "nearArm": {
+            "upper": -42.9,
+            "lower": 100.8
+          },
+          "farArm": {
+            "upper": -42.9,
+            "lower": 100.8
+          },
+          "nearLeg": {
+            "upper": 95,
+            "lower": -38,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 95,
+            "lower": -38,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "hands",
+            "angle": 0,
+            "size": 11
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Squat"
+        },
+        "depth": 0,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -4435,6 +7395,81 @@
       "alt": {
         "start": "Hanging from a bar (or supported in a captain's chair) with legs straight down and body still.",
         "finish": "Knees raised to chest height, hips curled up slightly, torso upright."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearGrip",
+            "x": 0,
+            "y": 225
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 172,
+            "lower": 176
+          },
+          "farArm": {
+            "upper": 172,
+            "lower": 176
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 60
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 60
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearGrip",
+            "x": 0,
+            "y": 225
+          },
+          "torso": -12,
+          "nearArm": {
+            "upper": 176,
+            "lower": 178
+          },
+          "farArm": {
+            "upper": 176,
+            "lower": 178
+          },
+          "nearLeg": {
+            "upper": 128,
+            "lower": 18,
+            "end": 85
+          },
+          "farLeg": {
+            "upper": 128,
+            "lower": 18,
+            "end": 85
+          }
+        },
+        "props": [
+          {
+            "type": "pullup_bar",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 225
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hang",
+          "finish": "Knees up"
+        },
+        "depth": 4,
+        "motion": "knees"
       }
     },
     "provenance": {
@@ -4525,6 +7560,83 @@
       "alt": {
         "start": "Standing tall facing away from a wall, feet hip-width, knees soft, hands on hips.",
         "finish": "Hinged: hips pushed back touching the wall, torso tilted about 45 degrees forward, back flat, knees slightly bent."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": -44.5,
+            "lower": 52.7
+          },
+          "farArm": {
+            "upper": -44.5,
+            "lower": 52.7
+          },
+          "nearLeg": {
+            "upper": 5,
+            "lower": -3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 5,
+            "lower": -3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 55,
+          "head": 45,
+          "nearArm": {
+            "upper": -99.5,
+            "lower": -2.3
+          },
+          "farArm": {
+            "upper": -99.5,
+            "lower": -2.3
+          },
+          "nearLeg": {
+            "upper": 36,
+            "lower": -6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 36,
+            "lower": -6,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": -37,
+              "y": 0
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Hips back"
+        },
+        "depth": 0,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -4643,6 +7755,91 @@
       "alt": {
         "start": "Reclined on a bench at about 30 degrees, feet flat, dumbbells pressed up over the upper chest with straight arms.",
         "finish": "Dumbbells lowered beside the upper chest, elbows bent and slightly below the bench, about 45 degrees from the torso."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -60,
+          "head": -40,
+          "nearArm": {
+            "upper": 150.5,
+            "lower": 184.7
+          },
+          "farArm": {
+            "upper": 150.5,
+            "lower": 184.7
+          },
+          "nearLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -60,
+          "head": -40,
+          "nearArm": {
+            "upper": 60,
+            "lower": 204.3
+          },
+          "farArm": {
+            "upper": 60,
+            "lower": 204.3
+          },
+          "nearLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "incline_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -6,
+              "y": 46
+            },
+            "angle": 60,
+            "length": 80
+          },
+          {
+            "type": "dumbbell",
+            "attach": "hands",
+            "angle": 90,
+            "size": 10
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Press",
+          "finish": "Lower"
+        },
+        "depth": 8,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -4761,6 +7958,90 @@
       "alt": {
         "start": "Lying chest-down on an incline bench, toes on the floor, arms hanging straight down holding dumbbells.",
         "finish": "Dumbbells rowed up beside the lower ribs, elbows bent behind the torso, shoulder blades squeezed, chest on the bench."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 1.575835392097357,
+            "y": 84.12502139361828
+          },
+          "torso": 50,
+          "head": 30,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": -0.7,
+            "lower": -58.3,
+            "end": 50
+          },
+          "farLeg": {
+            "upper": -0.7,
+            "lower": -58.3,
+            "end": 50
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 1.575835392097357,
+            "y": 84.12502139361828
+          },
+          "torso": 50,
+          "head": 30,
+          "nearArm": {
+            "upper": -82,
+            "lower": 14
+          },
+          "farArm": {
+            "upper": -82,
+            "lower": 14
+          },
+          "nearLeg": {
+            "upper": -0.7,
+            "lower": -58.3,
+            "end": 50
+          },
+          "farLeg": {
+            "upper": -0.7,
+            "lower": -58.3,
+            "end": 50
+          }
+        },
+        "props": [
+          {
+            "type": "incline_bench",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 58
+            },
+            "angle": -50,
+            "length": 68
+          },
+          {
+            "type": "dumbbell",
+            "attach": "hands",
+            "angle": 90
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms hang",
+          "finish": "Row"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -4885,6 +8166,92 @@
       "alt": {
         "start": "Straddling a landmine bar, hips hinged so the torso is about 45 degrees, back flat, arms straight holding a V-handle under the bar.",
         "finish": "Handle rowed to the stomach, elbows behind the torso, shoulder blades squeezed, torso angle unchanged."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 48,
+          "head": 30,
+          "nearArm": {
+            "upper": 2,
+            "lower": 4
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 4
+          },
+          "nearLeg": {
+            "upper": 22,
+            "lower": -8,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 22,
+            "lower": -8,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 48,
+          "head": 30,
+          "nearArm": {
+            "upper": -86.8,
+            "lower": 21.3
+          },
+          "farArm": {
+            "upper": -86.8,
+            "lower": 21.3
+          },
+          "nearLeg": {
+            "upper": 22,
+            "lower": -8,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 22,
+            "lower": -8,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "machine_handle",
+            "attach": "hands",
+            "anchor": {
+              "x": -78,
+              "y": 4
+            }
+          },
+          {
+            "type": "plate",
+            "attach": "hands",
+            "at": {
+              "x": 9,
+              "y": 4
+            },
+            "size": 14
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms long",
+          "finish": "Row"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -5248,6 +8615,115 @@
       "alt": {
         "start": "Seated in a 45-degree leg press, back flat on the pad, legs nearly straight with feet hip-width on the platform, hands on the side handles.",
         "finish": "Bottom position: knees bent to about 90 degrees or a little deeper, thighs approaching the chest, hips and lower back still on the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 46
+          },
+          "torso": -52,
+          "head": -32,
+          "nearArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "farArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "nearLeg": {
+            "upper": 131.3,
+            "lower": 131.3,
+            "end": 216
+          },
+          "farLeg": {
+            "upper": 131.3,
+            "lower": 131.3,
+            "end": 216
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 46
+          },
+          "torso": -52,
+          "head": -32,
+          "nearArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "farArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "nearLeg": {
+            "upper": 177.2,
+            "lower": 89.4,
+            "end": 216
+          },
+          "farLeg": {
+            "upper": 177.2,
+            "lower": 89.4,
+            "end": 216
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 30,
+              "y": 38
+            },
+            "angle": 52,
+            "length": 42
+          },
+          {
+            "type": "machine_pad",
+            "attach": "feet",
+            "at": {
+              "x": -0.8751796986563329,
+              "y": 14.814994448026628
+            },
+            "size": 7,
+            "anchor": {
+              "x": 121.35254915624212,
+              "y": 144.16778784387097
+            }
+          },
+          {
+            "type": "plate",
+            "attach": "feet",
+            "at": {
+              "x": 23.385582862918525,
+              "y": 12.046348582104512
+            },
+            "size": 13
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 4,
+              "y": 44
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs extended",
+          "finish": "Lower"
+        },
+        "depth": 5,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -5351,6 +8827,118 @@
       "alt": {
         "start": "Seated upright on a stationary bike, hands relaxed on the bars, one pedal at the top.",
         "finish": "Pedals rotated half a turn, other leg at the bottom with a slight knee bend, relaxed posture."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 100
+          },
+          "torso": 10,
+          "head": 6,
+          "nearArm": {
+            "upper": 26.3,
+            "lower": 68.8
+          },
+          "farArm": {
+            "upper": 26.3,
+            "lower": 68.8
+          },
+          "nearLeg": {
+            "upper": 87.8,
+            "lower": -15.8,
+            "end": 95
+          },
+          "farLeg": {
+            "upper": 43.3,
+            "lower": 2.4,
+            "end": 100
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 100
+          },
+          "torso": 10,
+          "head": 6,
+          "nearArm": {
+            "upper": 26.3,
+            "lower": 68.8
+          },
+          "farArm": {
+            "upper": 26.3,
+            "lower": 68.8
+          },
+          "nearLeg": {
+            "upper": 43.3,
+            "lower": 2.4,
+            "end": 100
+          },
+          "farLeg": {
+            "upper": 87.8,
+            "lower": -15.8,
+            "end": 95
+          }
+        },
+        "props": [
+          {
+            "type": "machine_pad",
+            "attach": "fixed",
+            "at": {
+              "x": 80,
+              "y": 40
+            },
+            "size": 16
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 10,
+              "y": 92
+            },
+            "angle": -1,
+            "length": 24
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 54,
+              "y": 112
+            },
+            "anchor": {
+              "x": 80,
+              "y": 40
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": -2,
+              "y": 22
+            },
+            "anchor": {
+              "x": 32,
+              "y": 40
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Easy pedal",
+          "finish": "Half turn"
+        },
+        "depth": 6,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -5463,6 +9051,105 @@
       "alt": {
         "start": "Lying face down on a leg curl bench, knees just past the pad edge, legs straight, ankle roller just above the heels.",
         "finish": "Knees bent about 90 degrees or more, ankle roller pulled toward the glutes, hips still pressed into the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 57
+          },
+          "torso": 92,
+          "head": 80,
+          "nearArm": {
+            "upper": -24.5,
+            "lower": 107.3
+          },
+          "farArm": {
+            "upper": -24.5,
+            "lower": 107.3
+          },
+          "nearLeg": {
+            "upper": -88,
+            "lower": -88,
+            "end": -45
+          },
+          "farLeg": {
+            "upper": -88,
+            "lower": -88,
+            "end": -45
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 57
+          },
+          "torso": 92,
+          "head": 80,
+          "nearArm": {
+            "upper": -24.5,
+            "lower": 107.3
+          },
+          "farArm": {
+            "upper": -24.5,
+            "lower": 107.3
+          },
+          "nearLeg": {
+            "upper": -86,
+            "lower": -196,
+            "end": -161
+          },
+          "farLeg": {
+            "upper": -86,
+            "lower": -196,
+            "end": -161
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": 18,
+              "y": 46
+            },
+            "length": 112
+          },
+          {
+            "type": "machine_pad",
+            "attach": "feet",
+            "at": {
+              "x": 2.5,
+              "y": 0.5
+            },
+            "size": 6.5,
+            "anchor": {
+              "x": -43.973196388840215,
+              "y": 55.464422145089955
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 72,
+              "y": 38
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs long",
+          "finish": "Curl"
+        },
+        "depth": 4,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -5556,6 +9243,106 @@
       "alt": {
         "start": "Seated upright in an ab crunch machine, chest against the pads or hands on the handles.",
         "finish": "Torso curled forward, ribs toward hips, pads pushed down, hips on the seat."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": -4,
+          "head": 0,
+          "nearArm": {
+            "upper": -14.5,
+            "lower": 135.3
+          },
+          "farArm": {
+            "upper": -14.5,
+            "lower": 135.3
+          },
+          "nearLeg": {
+            "upper": 88,
+            "lower": -8,
+            "end": 82
+          },
+          "farLeg": {
+            "upper": 88,
+            "lower": -8,
+            "end": 82
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": 46,
+          "head": 70,
+          "nearArm": {
+            "upper": -64.5,
+            "lower": 85.3
+          },
+          "farArm": {
+            "upper": -64.5,
+            "lower": 85.3
+          },
+          "nearLeg": {
+            "upper": 88,
+            "lower": -8,
+            "end": 82
+          },
+          "farLeg": {
+            "upper": 88,
+            "lower": -8,
+            "end": 82
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -62,
+              "y": 0
+            },
+            "height": 130
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 30,
+              "y": 50
+            },
+            "angle": 6,
+            "length": 40
+          },
+          {
+            "type": "machine_pad",
+            "attach": "chest",
+            "anchor": {
+              "x": 6,
+              "y": 74
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Sit tall",
+          "finish": "Crunch"
+        },
+        "depth": 0,
+        "motion": "auto"
       }
     },
     "provenance": {
@@ -5661,6 +9448,100 @@
       "alt": {
         "start": "Kneeling on the assistance pad, gripping the dip handles at the sides with straight arms, torso upright.",
         "finish": "Elbows bent about 90 degrees, body lowered with the pad, shoulders down and slightly forward."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearGrip",
+            "x": 0,
+            "y": 128
+          },
+          "torso": 4,
+          "head": 4,
+          "nearArm": {
+            "upper": -2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": -2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 4,
+            "lower": -88,
+            "end": -40
+          },
+          "farLeg": {
+            "upper": 4,
+            "lower": -88,
+            "end": -40
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearGrip",
+            "x": 0,
+            "y": 128
+          },
+          "torso": 18,
+          "head": 16,
+          "nearArm": {
+            "upper": -76,
+            "lower": 8
+          },
+          "farArm": {
+            "upper": -76,
+            "lower": 8
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": -78,
+            "end": -30
+          },
+          "farLeg": {
+            "upper": 14,
+            "lower": -78,
+            "end": -30
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -78,
+              "y": 0
+            },
+            "height": 150
+          },
+          {
+            "type": "pullup_bar",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 128
+            }
+          },
+          {
+            "type": "machine_pad",
+            "attach": "shins",
+            "anchor": {
+              "x": 40,
+              "y": 30
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms straight",
+          "finish": "Dip"
+        },
+        "depth": 0,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -5773,6 +9654,102 @@
       "alt": {
         "start": "Kneeling on the assistance pad, arms straight overhead gripping the pull-up handles, torso upright.",
         "finish": "Pulled up with chin at handle height, elbows bent and tucked to the sides, pad risen with the body."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearGrip",
+            "x": 0,
+            "y": 215
+          },
+          "torso": -4,
+          "nearArm": {
+            "upper": 172,
+            "lower": 176
+          },
+          "farArm": {
+            "upper": 172,
+            "lower": 176
+          },
+          "nearLeg": {
+            "upper": 6,
+            "lower": -88,
+            "end": -66
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -88,
+            "end": -66
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": -11,
+            "y": 211
+          },
+          "torso": -10,
+          "head": 0,
+          "nearArm": {
+            "upper": 12,
+            "lower": 172,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 12,
+            "lower": 172,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 6,
+            "lower": -88,
+            "end": -66
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -88,
+            "end": -66
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -96,
+              "y": 0
+            },
+            "height": 150
+          },
+          {
+            "type": "pullup_bar",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 215
+            }
+          },
+          {
+            "type": "machine_pad",
+            "attach": "shins",
+            "size": 7,
+            "anchor": {
+              "x": -78,
+              "y": 80
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms straight",
+          "finish": "Pull up"
+        },
+        "depth": 0,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -5893,6 +9870,102 @@
       "alt": {
         "start": "Seated in a chest press machine, back on the pad, handles beside the mid-chest, elbows bent behind the body line.",
         "finish": "Arms pressed forward almost straight at chest height, back still on the pad, shoulders down."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 56
+          },
+          "torso": -10,
+          "head": -4,
+          "nearArm": {
+            "upper": -25.9,
+            "lower": 117.7
+          },
+          "farArm": {
+            "upper": -25.9,
+            "lower": 117.7
+          },
+          "nearLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 56
+          },
+          "torso": -10,
+          "head": -4,
+          "nearArm": {
+            "upper": 64.5,
+            "lower": 92.9
+          },
+          "farArm": {
+            "upper": 64.5,
+            "lower": 92.9
+          },
+          "nearLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -55,
+              "y": 0
+            },
+            "height": 130
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 30,
+              "y": 48
+            },
+            "angle": 10,
+            "length": 42
+          },
+          {
+            "type": "machine_handle",
+            "attach": "hands",
+            "anchor": {
+              "x": 18,
+              "y": 190
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Handles in",
+          "finish": "Press"
+        },
+        "depth": 6,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -6006,6 +10079,102 @@
       "alt": {
         "start": "Seated with the chest against a pad, arms straight forward gripping the row handles, shoulders reaching forward.",
         "finish": "Handles pulled back to the sides of the torso, elbows behind the body, shoulder blades squeezed, chest still on the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": 16,
+          "head": 10,
+          "nearArm": {
+            "upper": 94,
+            "lower": 97
+          },
+          "farArm": {
+            "upper": 94,
+            "lower": 97
+          },
+          "nearLeg": {
+            "upper": 79.4,
+            "lower": -4.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 79.4,
+            "lower": -4.2,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": 16,
+          "head": 10,
+          "nearArm": {
+            "upper": -57.3,
+            "lower": 69.8
+          },
+          "farArm": {
+            "upper": -57.3,
+            "lower": 69.8
+          },
+          "nearLeg": {
+            "upper": 79.4,
+            "lower": -4.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 79.4,
+            "lower": -4.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 16,
+              "y": 50
+            },
+            "angle": -1,
+            "length": 40
+          },
+          {
+            "type": "machine_pad",
+            "attach": "fixed",
+            "at": {
+              "x": 31,
+              "y": 95
+            },
+            "size": 7.5
+          },
+          {
+            "type": "machine_handle",
+            "attach": "hands",
+            "anchor": {
+              "x": 96,
+              "y": 160
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms long",
+          "finish": "Row"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -6115,6 +10284,110 @@
       "alt": {
         "start": "Supported on a kickback machine, torso on the pad, working foot on the plate with knee bent under the hip.",
         "finish": "Working leg pushed back to full hip extension, glute squeezed, torso and lower back unchanged."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 50,
+          "head": 40,
+          "nearArm": {
+            "upper": -13.9,
+            "lower": 90.6
+          },
+          "farArm": {
+            "upper": -13.9,
+            "lower": 90.6
+          },
+          "nearLeg": {
+            "upper": 62,
+            "lower": -12,
+            "end": 78
+          },
+          "farLeg": {
+            "upper": 10,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 50,
+          "head": 40,
+          "nearArm": {
+            "upper": -13.9,
+            "lower": 90.6
+          },
+          "farArm": {
+            "upper": -13.9,
+            "lower": 90.6
+          },
+          "nearLeg": {
+            "upper": -52,
+            "lower": -64,
+            "end": 20
+          },
+          "farLeg": {
+            "upper": 10,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 92,
+              "y": 0
+            },
+            "height": 140
+          },
+          {
+            "type": "machine_pad",
+            "attach": "fixed",
+            "at": {
+              "x": 34.72865455619315,
+              "y": 98.57985578012685
+            },
+            "size": 9
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 64,
+              "y": 98
+            }
+          },
+          {
+            "type": "machine_pad",
+            "attach": "near_foot",
+            "size": 6.5,
+            "anchor": {
+              "x": -38,
+              "y": 9
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Knee in",
+          "finish": "Push back"
+        },
+        "depth": 6,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -6250,6 +10523,94 @@
       "alt": {
         "start": "Standing in a hack squat machine, back against the angled pad, shoulder pads on the shoulders, legs nearly straight, feet hip-width on the platform.",
         "finish": "Bottom position: knees bent with thighs about parallel to the platform, back and hips still on the pad, heels flat."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -10,
+            "y": 85
+          },
+          "torso": -38,
+          "head": -20,
+          "nearArm": {
+            "upper": 51.1,
+            "lower": 205.7
+          },
+          "farArm": {
+            "upper": 51.1,
+            "lower": 205.7
+          },
+          "nearLeg": {
+            "upper": 36.5,
+            "lower": 7.7,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 36.5,
+            "lower": 7.7,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 9.085505735095403,
+            "y": 60.571666638191616
+          },
+          "torso": -38,
+          "head": -20,
+          "nearArm": {
+            "upper": 51.1,
+            "lower": 205.7
+          },
+          "farArm": {
+            "upper": 51.1,
+            "lower": 205.7
+          },
+          "nearLeg": {
+            "upper": 63.7,
+            "lower": -37.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 63.7,
+            "lower": -37.1,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 4.439979578690483,
+              "y": 45.5690400185542
+            },
+            "angle": 38,
+            "length": 1
+          },
+          {
+            "type": "machine_pad",
+            "attach": "upper_back",
+            "at": {
+              "x": 18.784023835887005,
+              "y": 21.82045144243528
+            },
+            "size": 6.5
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Squat"
+        },
+        "depth": 5,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -6364,6 +10725,117 @@
       "alt": {
         "start": "Seated in an abduction machine, back on the pad, knees together with the outer thighs against the pads, hands on the handles.",
         "finish": "Knees pushed wide apart against the pads, hips still on the seat, torso tall or leaning slightly forward."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 60
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 36,
+            "lower": 24
+          },
+          "farArm": {
+            "upper": 36,
+            "lower": 24
+          },
+          "nearLeg": {
+            "upper": -10,
+            "lower": 10,
+            "foreshorten": 0.25
+          },
+          "farLeg": {
+            "upper": -10,
+            "lower": 10,
+            "foreshorten": 0.25
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 60
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 36,
+            "lower": 24
+          },
+          "farArm": {
+            "upper": 36,
+            "lower": 24
+          },
+          "nearLeg": {
+            "upper": 50,
+            "lower": 10,
+            "foreshorten": 0.375
+          },
+          "farLeg": {
+            "upper": 50,
+            "lower": 10,
+            "foreshorten": 0.375
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 24,
+              "y": 52
+            },
+            "angle": -1,
+            "length": 48
+          },
+          {
+            "type": "machine_pad",
+            "attach": "near_ankle",
+            "at": {
+              "x": -19.31565506790941,
+              "y": 39.002412183493206
+            },
+            "size": 6
+          },
+          {
+            "type": "machine_pad",
+            "attach": "far_ankle",
+            "at": {
+              "x": -5.304538757395797,
+              "y": 34.66120774181995
+            },
+            "size": 6
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": -48.4626034333514,
+              "y": 56.668944608903146
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 48.4626034333514,
+              "y": 56.668944608903146
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Knees in",
+          "finish": "Push out"
+        },
+        "depth": 0,
+        "motion": "knees"
       }
     },
     "provenance": {
@@ -6462,6 +10934,117 @@
       "alt": {
         "start": "Seated in an adduction machine, back on the pad, legs spread wide with the inner knees against the pads.",
         "finish": "Knees squeezed together in the middle, pads touching, back still on the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 60
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 36,
+            "lower": 24
+          },
+          "farArm": {
+            "upper": 36,
+            "lower": 24
+          },
+          "nearLeg": {
+            "upper": 58,
+            "lower": 18,
+            "foreshorten": 0.42
+          },
+          "farLeg": {
+            "upper": 58,
+            "lower": 18,
+            "foreshorten": 0.42
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 60
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 36,
+            "lower": 24
+          },
+          "farArm": {
+            "upper": 36,
+            "lower": 24
+          },
+          "nearLeg": {
+            "upper": 20,
+            "lower": 18,
+            "foreshorten": 0.25
+          },
+          "farLeg": {
+            "upper": 20,
+            "lower": 18,
+            "foreshorten": 0.25
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 24,
+              "y": 52
+            },
+            "angle": -1,
+            "length": 48
+          },
+          {
+            "type": "machine_pad",
+            "attach": "near_ankle",
+            "at": {
+              "x": 11.595613910376343,
+              "y": 38.96870064756317
+            },
+            "size": 4.5
+          },
+          {
+            "type": "machine_pad",
+            "attach": "far_ankle",
+            "at": {
+              "x": -32.51885726886972,
+              "y": 32.17032677131432
+            },
+            "size": 4.5
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": -48.4626034333514,
+              "y": 56.668944608903146
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 48.4626034333514,
+              "y": 56.668944608903146
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs wide",
+          "finish": "Squeeze"
+        },
+        "depth": 0,
+        "motion": "none"
       }
     },
     "provenance": {
@@ -6597,6 +11180,97 @@
       "alt": {
         "start": "Seated in a hip thrust machine, upper back on the pad, hip pad across the hips, knees bent, feet flat, hips low.",
         "finish": "Top: hips fully extended so shoulders, hips and knees are in a line, shins vertical, chin tucked."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 50
+          },
+          "torso": -42,
+          "head": -15,
+          "nearArm": {
+            "upper": 41.2,
+            "lower": 82.1
+          },
+          "farArm": {
+            "upper": 41.2,
+            "lower": 82.1
+          },
+          "nearLeg": {
+            "upper": 130.7,
+            "lower": 39.3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 130.7,
+            "lower": 39.3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 50
+          },
+          "torso": -92,
+          "head": -50,
+          "nearArm": {
+            "upper": 87.5,
+            "lower": 126.3
+          },
+          "farArm": {
+            "upper": 87.5,
+            "lower": 126.3
+          },
+          "nearLeg": {
+            "upper": 87.6,
+            "lower": 0.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 87.6,
+            "lower": 0.1,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -30,
+              "y": 42
+            },
+            "length": 60
+          },
+          {
+            "type": "machine_pad",
+            "attach": "thighs",
+            "at": {
+              "x": -14,
+              "y": 0
+            },
+            "size": 9,
+            "anchor": {
+              "x": 81,
+              "y": 13
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hips down",
+          "finish": "Drive up"
+        },
+        "depth": 6,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -6700,6 +11374,102 @@
       "alt": {
         "start": "Seated in an incline press machine, back on the pad, handles beside the upper chest, elbows bent.",
         "finish": "Arms pressed up and forward almost straight, above upper-chest height, back on the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 56
+          },
+          "torso": -18,
+          "head": -8,
+          "nearArm": {
+            "upper": -6.1,
+            "lower": 153.3
+          },
+          "farArm": {
+            "upper": -6.1,
+            "lower": 153.3
+          },
+          "nearLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 56
+          },
+          "torso": -18,
+          "head": -8,
+          "nearArm": {
+            "upper": 115.8,
+            "lower": 153.7
+          },
+          "farArm": {
+            "upper": 115.8,
+            "lower": 153.7
+          },
+          "nearLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -60,
+              "y": 0
+            },
+            "height": 130
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 30,
+              "y": 48
+            },
+            "angle": 18,
+            "length": 42
+          },
+          {
+            "type": "machine_handle",
+            "attach": "hands",
+            "anchor": {
+              "x": -2,
+              "y": 200
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Handles in",
+          "finish": "Press"
+        },
+        "depth": 6,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -6794,6 +11564,99 @@
       "alt": {
         "start": "Seated in a lateral raise machine, arms by the sides against the pads, shoulders aligned with the pivots.",
         "finish": "Arms raised out to the sides to shoulder height against the pads, shoulders down."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 93
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 6,
+            "lower": 14
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 14
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": 4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 14,
+            "lower": 4,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 93
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 86,
+            "lower": 94
+          },
+          "farArm": {
+            "upper": 86,
+            "lower": 94
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": 4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 14,
+            "lower": 4,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 32,
+              "y": 84
+            },
+            "angle": -1,
+            "length": 64
+          },
+          {
+            "type": "machine_handle",
+            "attach": "near_hand",
+            "anchor": {
+              "x": -17,
+              "y": 151
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "far_hand",
+            "anchor": {
+              "x": 17,
+              "y": 151
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms down",
+          "finish": "Raise"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -6895,6 +11758,104 @@
       "alt": {
         "start": "Seated in a pec deck, back on the pad, arms spread wide at chest height holding the handles, elbows slightly bent.",
         "finish": "Handles brought together in front of the chest, arms in a wide hugging arc, back still on the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 56
+          },
+          "torso": -6,
+          "head": -2,
+          "nearArm": {
+            "upper": -80,
+            "lower": -70,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -80,
+            "lower": -70,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 56
+          },
+          "torso": -6,
+          "head": -2,
+          "nearArm": {
+            "upper": 80,
+            "lower": 92
+          },
+          "farArm": {
+            "upper": 80,
+            "lower": 92
+          },
+          "nearLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -80,
+              "y": 0
+            },
+            "height": 130
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 30,
+              "y": 48
+            },
+            "angle": 6,
+            "length": 42
+          },
+          {
+            "type": "machine_handle",
+            "attach": "hands",
+            "anchor": {
+              "x": -6,
+              "y": 200
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms wide",
+          "finish": "Squeeze"
+        },
+        "depth": 6,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -6998,6 +11959,104 @@
       "alt": {
         "start": "Seated facing the pec deck pad, chest against it, arms straight forward at shoulder height holding the handles.",
         "finish": "Arms swept back out to the sides in line with the body at shoulder height, nearly straight."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 56
+          },
+          "torso": 4,
+          "head": 4,
+          "nearArm": {
+            "upper": 88,
+            "lower": 92
+          },
+          "farArm": {
+            "upper": 86,
+            "lower": 90
+          },
+          "nearLeg": {
+            "upper": 82.1,
+            "lower": 3.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 82.1,
+            "lower": 3.2,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 56
+          },
+          "torso": 4,
+          "head": 4,
+          "nearArm": {
+            "upper": -84,
+            "lower": -80,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -80,
+            "lower": -76,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 82.1,
+            "lower": 3.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 82.1,
+            "lower": 3.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 18,
+              "y": 48
+            },
+            "angle": -1,
+            "length": 40
+          },
+          {
+            "type": "machine_pad",
+            "attach": "fixed",
+            "at": {
+              "x": 24.627336634694515,
+              "y": 87.87333061351086
+            },
+            "size": 8
+          },
+          {
+            "type": "machine_handle",
+            "attach": "hands",
+            "anchor": {
+              "x": 5.627336634694515,
+              "y": 196
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms forward",
+          "finish": "Sweep back"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -7095,6 +12154,99 @@
       "alt": {
         "start": "Seated, knees bent at 90 degrees under a thigh pad, balls of the feet on the platform, heels dropped below it.",
         "finish": "Heels raised high, up on the balls of the feet, thigh pad lifted, torso upright."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 60
+          },
+          "torso": 2,
+          "head": 4,
+          "nearArm": {
+            "upper": -2.7,
+            "lower": 63.3
+          },
+          "farArm": {
+            "upper": -2.7,
+            "lower": 63.3
+          },
+          "nearLeg": {
+            "upper": 81.4,
+            "lower": -12.3,
+            "end": 112
+          },
+          "farLeg": {
+            "upper": 81.4,
+            "lower": -12.3,
+            "end": 112
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 60
+          },
+          "torso": 2,
+          "head": 4,
+          "nearArm": {
+            "upper": -11,
+            "lower": 87.3
+          },
+          "farArm": {
+            "upper": -11,
+            "lower": 87.3
+          },
+          "nearLeg": {
+            "upper": 104.7,
+            "lower": -2,
+            "end": 58
+          },
+          "farLeg": {
+            "upper": 104.7,
+            "lower": -2,
+            "end": 58
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 14,
+              "y": 52
+            },
+            "angle": -1,
+            "length": 34
+          },
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 58,
+              "y": 12
+            },
+            "length": 22
+          },
+          {
+            "type": "machine_pad",
+            "attach": "knees",
+            "size": 7.5
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Heels down",
+          "finish": "Rise"
+        },
+        "depth": 4,
+        "motion": "knees"
       }
     },
     "provenance": {
@@ -7210,6 +12362,106 @@
       "alt": {
         "start": "Seated in a shoulder press machine, back on the pad, hands on the handles at shoulder height, elbows bent below.",
         "finish": "Handles pressed overhead with arms almost straight, back still on the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 56
+          },
+          "torso": -8,
+          "head": -3,
+          "nearArm": {
+            "upper": 10,
+            "lower": 180,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 10,
+            "lower": 180,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 56
+          },
+          "torso": -8,
+          "head": -3,
+          "nearArm": {
+            "upper": 168,
+            "lower": 176,
+            "projected": false
+          },
+          "farArm": {
+            "upper": 168,
+            "lower": 176,
+            "projected": false
+          },
+          "nearLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 81.1,
+            "lower": 11.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -60,
+              "y": 0
+            },
+            "height": 156
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 30,
+              "y": 48
+            },
+            "angle": 8,
+            "length": 42
+          },
+          {
+            "type": "machine_handle",
+            "attach": "hands",
+            "anchor": {
+              "x": -60,
+              "y": 150
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Shoulders",
+          "finish": "Press"
+        },
+        "depth": 6,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -7309,6 +12561,106 @@
       "alt": {
         "start": "Standing under shoulder pads, balls of the feet on a step edge, heels dropped below the step, knees straight.",
         "finish": "Up on the toes as high as possible, heels well above the step, body tall under the pads."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearToe",
+            "x": 0,
+            "y": 14
+          },
+          "torso": 0,
+          "head": 2,
+          "nearArm": {
+            "upper": 7.4,
+            "lower": 159.1
+          },
+          "farArm": {
+            "upper": 7.4,
+            "lower": 159.1
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": -1,
+            "end": 118
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -1,
+            "end": 118
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearToe",
+            "x": 0,
+            "y": 14
+          },
+          "torso": 0,
+          "head": 2,
+          "nearArm": {
+            "upper": 7.4,
+            "lower": 159.1
+          },
+          "farArm": {
+            "upper": 7.4,
+            "lower": 159.1
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": -1,
+            "end": 52
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -1,
+            "end": 52
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -48,
+              "y": 0
+            },
+            "height": 175
+          },
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 2,
+              "y": 14
+            },
+            "length": 22
+          },
+          {
+            "type": "machine_pad",
+            "attach": "upper_back",
+            "at": {
+              "x": 19.809146980370812,
+              "y": 2.3342510071439206
+            },
+            "size": 5.5,
+            "anchor": {
+              "x": -48,
+              "y": 169
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Heels down",
+          "finish": "Rise"
+        },
+        "depth": 4,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -7431,6 +12783,90 @@
       "alt": {
         "start": "One knee and one hand on a flat bench, back flat and level, other arm hanging straight down holding a dumbbell.",
         "finish": "Dumbbell rowed up beside the hip, elbow bent and pointing back past the torso, shoulders still square to the floor."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farKnee",
+            "x": 0,
+            "y": 48
+          },
+          "torso": 80,
+          "head": 72,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": -11,
+            "lower": 22,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": 16.9,
+            "lower": -3.7,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -75
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farKnee",
+            "x": 0,
+            "y": 48
+          },
+          "torso": 80,
+          "head": 72,
+          "nearArm": {
+            "upper": -120,
+            "lower": -10
+          },
+          "farArm": {
+            "upper": -11,
+            "lower": 22,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": 16.9,
+            "lower": -3.7,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -75
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": 8,
+              "y": 42
+            },
+            "length": 112
+          },
+          {
+            "type": "dumbbell",
+            "attach": "near_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arm long",
+          "finish": "Row"
+        },
+        "depth": 6,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -7528,6 +12964,92 @@
       "alt": {
         "start": "Staggered stance facing away from a cable, elbows bent and pointing forward by the head, hands holding a rope behind the head.",
         "finish": "Arms extended straight forward and slightly up from the head, rope in front, elbows in the same place."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 24,
+          "head": 30,
+          "nearArm": {
+            "upper": 150,
+            "lower": 290
+          },
+          "farArm": {
+            "upper": 150,
+            "lower": 290
+          },
+          "nearLeg": {
+            "upper": 22,
+            "lower": 10,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4.5,
+            "lower": -36.7,
+            "end": 76
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 24,
+          "head": 30,
+          "nearArm": {
+            "upper": 150,
+            "lower": 154
+          },
+          "farArm": {
+            "upper": 150,
+            "lower": 154
+          },
+          "nearLeg": {
+            "upper": 22,
+            "lower": 10,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4.5,
+            "lower": -36.7,
+            "end": 76
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -78,
+              "y": 0
+            },
+            "height": 156
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": -78,
+              "y": 150
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Behind head",
+          "finish": "Extend"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -7631,6 +13153,90 @@
       "alt": {
         "start": "Standing side-on to a chest-height cable, feet hip-width, both hands holding the handle against the chest.",
         "finish": "Arms pressed straight out in front of the chest, handle centred, torso square and not twisted."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": -26.3,
+            "lower": 101.7
+          },
+          "farArm": {
+            "upper": -26.3,
+            "lower": 101.7
+          },
+          "nearLeg": {
+            "upper": 8,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 8,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 53.3,
+            "lower": 86.5
+          },
+          "farArm": {
+            "upper": 53.3,
+            "lower": 86.5
+          },
+          "nearLeg": {
+            "upper": 8,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 8,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -7.123616442242878,
+              "y": 0
+            },
+            "height": 121.5717950246291
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": -7.123616442242878,
+              "y": 115.5717950246291
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hold",
+          "finish": "Press out"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -7739,6 +13345,83 @@
       "alt": {
         "start": "Supported on parallel bars with straight arms, body slightly leaning forward, knees bent, feet off the floor.",
         "finish": "Lowered with elbows bent about 90 degrees, shoulders level with or slightly below the elbows, torso leaning forward."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearGrip",
+            "x": 0,
+            "y": 128
+          },
+          "torso": 14,
+          "head": 12,
+          "nearArm": {
+            "upper": -4,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": -4,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 12,
+            "lower": -62,
+            "end": 10
+          },
+          "farLeg": {
+            "upper": 18,
+            "lower": -56,
+            "end": 16
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearGrip",
+            "x": 0,
+            "y": 128
+          },
+          "torso": 30,
+          "head": 26,
+          "nearArm": {
+            "upper": -82,
+            "lower": 6
+          },
+          "farArm": {
+            "upper": -82,
+            "lower": 6
+          },
+          "nearLeg": {
+            "upper": 12,
+            "lower": -62,
+            "end": 10
+          },
+          "farLeg": {
+            "upper": 18,
+            "lower": -56,
+            "end": 16
+          }
+        },
+        "props": [
+          {
+            "type": "pullup_bar",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 128
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms straight",
+          "finish": "Dip"
+        },
+        "depth": 0,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -7854,6 +13537,84 @@
       "alt": {
         "start": "Hanging from a pull-up bar with straight arms, hands just wider than shoulders, palms forward, feet off the floor.",
         "finish": "Pulled up with chin above the bar, elbows bent and down beside the ribs, chest close to the bar."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearGrip",
+            "x": 0,
+            "y": 225
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 172,
+            "lower": 176
+          },
+          "farArm": {
+            "upper": 172,
+            "lower": 176
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 60
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 60
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": -11,
+            "y": 221
+          },
+          "torso": -10,
+          "head": 2,
+          "nearArm": {
+            "upper": 12,
+            "lower": 172,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 12,
+            "lower": 172,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 8,
+            "lower": 2,
+            "end": 60
+          },
+          "farLeg": {
+            "upper": 8,
+            "lower": 2,
+            "end": 60
+          }
+        },
+        "props": [
+          {
+            "type": "pullup_bar",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 225
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hang",
+          "finish": "Pull up"
+        },
+        "depth": 0,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -7957,6 +13718,92 @@
       "alt": {
         "start": "Standing at a high cable, elbows tucked by the sides, forearms about parallel to the floor holding a rope.",
         "finish": "Arms straight down, rope ends spread beside the thighs, elbows still by the sides."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 8,
+          "head": 10,
+          "nearArm": {
+            "upper": 4,
+            "lower": 82
+          },
+          "farArm": {
+            "upper": 4,
+            "lower": 82
+          },
+          "nearLeg": {
+            "upper": 4,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 8,
+          "head": 10,
+          "nearArm": {
+            "upper": 2,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 4,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 52,
+              "y": 0
+            },
+            "height": 205
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 34,
+              "y": 199
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Elbows bent",
+          "finish": "Push down"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -8064,6 +13911,101 @@
       "alt": {
         "start": "The catch: seated on the rower, knees bent with shins near vertical, arms straight forward holding the handle, torso leaning slightly forward.",
         "finish": "The finish: legs straight, torso leaning slightly back, handle pulled to the lower ribs, elbows behind the body."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 33
+          },
+          "torso": 22,
+          "head": 28,
+          "nearArm": {
+            "upper": 51.3,
+            "lower": 81.1
+          },
+          "farArm": {
+            "upper": 51.3,
+            "lower": 81.1
+          },
+          "nearLeg": {
+            "upper": 124.6,
+            "lower": -1.6,
+            "end": 122
+          },
+          "farLeg": {
+            "upper": 124.6,
+            "lower": -1.6,
+            "end": 122
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -50,
+            "y": 33
+          },
+          "torso": -22,
+          "head": -14,
+          "nearArm": {
+            "upper": -16.9,
+            "lower": 117.7
+          },
+          "farArm": {
+            "upper": -16.9,
+            "lower": 117.7
+          },
+          "nearLeg": {
+            "upper": 85.6,
+            "lower": 69.2,
+            "end": 122
+          },
+          "farLeg": {
+            "upper": 85.6,
+            "lower": 69.2,
+            "end": 122
+          }
+        },
+        "props": [
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": -30,
+              "y": 22
+            },
+            "length": 116
+          },
+          {
+            "type": "machine_pad",
+            "attach": "fixed",
+            "at": {
+              "x": 74,
+              "y": 40
+            },
+            "size": 13
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 74,
+              "y": 40
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Catch",
+          "finish": "Finish"
+        },
+        "depth": 5,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -8189,6 +14131,111 @@
       "alt": {
         "start": "Seated at a low cable, feet on the platform, knees soft, torso upright, arms straight forward holding a V-handle.",
         "finish": "Handle pulled to the stomach, elbows behind the torso, shoulder blades squeezed, torso still upright."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 48
+          },
+          "torso": 0,
+          "head": 2,
+          "nearArm": {
+            "upper": 70.1,
+            "lower": 83.6
+          },
+          "farArm": {
+            "upper": 70.1,
+            "lower": 83.6
+          },
+          "nearLeg": {
+            "upper": 95.1,
+            "lower": 65.9,
+            "end": 172
+          },
+          "farLeg": {
+            "upper": 95.1,
+            "lower": 65.9,
+            "end": 172
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 48
+          },
+          "torso": 0,
+          "head": 2,
+          "nearArm": {
+            "upper": -36.7,
+            "lower": 86.7
+          },
+          "farArm": {
+            "upper": -36.7,
+            "lower": 86.7
+          },
+          "nearLeg": {
+            "upper": 95.1,
+            "lower": 65.9,
+            "end": 172
+          },
+          "farLeg": {
+            "upper": 95.1,
+            "lower": 65.9,
+            "end": 172
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 126,
+              "y": 0
+            },
+            "height": 120
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 24,
+              "y": 40
+            },
+            "angle": -1,
+            "length": 52
+          },
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 96,
+              "y": 50
+            },
+            "length": 8
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 104,
+              "y": 46
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms long",
+          "finish": "Row"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -8311,6 +14358,93 @@
       "alt": {
         "start": "Seated upright on a bench with back support, dumbbells held at shoulder height, palms forward, elbows below the wrists.",
         "finish": "Dumbbells pressed overhead with arms straight, dumbbells above the shoulders, back still against the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -6,
+          "head": -2,
+          "nearArm": {
+            "upper": 8,
+            "lower": 180,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 180,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 82.9,
+            "lower": 8.3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 82.9,
+            "lower": 8.3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -6,
+          "head": -2,
+          "nearArm": {
+            "upper": 176,
+            "lower": 178
+          },
+          "farArm": {
+            "upper": 176,
+            "lower": 178
+          },
+          "nearLeg": {
+            "upper": 82.9,
+            "lower": 8.3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 82.9,
+            "lower": 8.3,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "incline_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -8,
+              "y": 46
+            },
+            "angle": 8,
+            "length": 85
+          },
+          {
+            "type": "dumbbell",
+            "attach": "hands",
+            "angle": 90,
+            "size": 10
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Shoulders",
+          "finish": "Press"
+        },
+        "depth": 6,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -8419,6 +14553,124 @@
       "alt": {
         "start": "Seated in a leg curl machine, back against the pad, thigh pad locked, legs nearly straight out front with heels on the lower pad.",
         "finish": "Knees bent about 90 degrees or more, heels pulled down and under the seat, back still against the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 64
+          },
+          "torso": -10,
+          "head": -2,
+          "nearArm": {
+            "upper": 5.4,
+            "lower": 36.5
+          },
+          "farArm": {
+            "upper": 5.4,
+            "lower": 36.5
+          },
+          "nearLeg": {
+            "upper": 92,
+            "lower": 80,
+            "end": 124
+          },
+          "farLeg": {
+            "upper": 92,
+            "lower": 80,
+            "end": 124
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 64
+          },
+          "torso": -10,
+          "head": -2,
+          "nearArm": {
+            "upper": 5.4,
+            "lower": 36.5
+          },
+          "farArm": {
+            "upper": 5.4,
+            "lower": 36.5
+          },
+          "nearLeg": {
+            "upper": 92,
+            "lower": -22,
+            "end": 13
+          },
+          "farLeg": {
+            "upper": 92,
+            "lower": -22,
+            "end": 13
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -55,
+              "y": 0
+            },
+            "height": 130
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 38,
+              "y": 56
+            },
+            "angle": 10,
+            "length": 46
+          },
+          {
+            "type": "machine_pad",
+            "attach": "thighs",
+            "at": {
+              "x": 6,
+              "y": 0
+            },
+            "size": 6
+          },
+          {
+            "type": "machine_pad",
+            "attach": "feet",
+            "at": {
+              "x": -2.8,
+              "y": -0.1
+            },
+            "size": 6.5,
+            "anchor": {
+              "x": 43.973196388840215,
+              "y": 65.53557785491003
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 14,
+              "y": 58
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs out",
+          "finish": "Curl"
+        },
+        "depth": 0,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -8526,6 +14778,79 @@
       "alt": {
         "start": "Standing on one slightly bent leg, other foot just off the floor, one dumbbell hanging in the opposite hand, torso upright.",
         "finish": "Torso and free leg in a straight line nearly parallel to the floor, hips level, dumbbell hanging below the shoulder near the shin."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 4,
+            "lower": 4
+          },
+          "farArm": {
+            "upper": 4,
+            "lower": 4
+          },
+          "nearLeg": {
+            "upper": -4,
+            "lower": -28,
+            "end": 75
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 80,
+          "head": 68,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 8
+          },
+          "nearLeg": {
+            "upper": -80,
+            "lower": -82,
+            "end": 10
+          },
+          "farLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "near_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Hinge"
+        },
+        "depth": 6,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -8653,6 +14978,98 @@
       "alt": {
         "start": "Seated on the floor in a Smith machine, upper back on a bench, padded bar across the hip crease, knees bent, feet flat.",
         "finish": "Top: hips lifted level with shoulders and knees, shins vertical, padded bar raised along its rails, chin tucked."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 50
+          },
+          "torso": -42,
+          "head": -15,
+          "nearArm": {
+            "upper": 41.2,
+            "lower": 82.1
+          },
+          "farArm": {
+            "upper": 41.2,
+            "lower": 82.1
+          },
+          "nearLeg": {
+            "upper": 130.7,
+            "lower": 39.3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 130.7,
+            "lower": 39.3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 50
+          },
+          "torso": -92,
+          "head": -50,
+          "nearArm": {
+            "upper": 87.5,
+            "lower": 126.3
+          },
+          "farArm": {
+            "upper": 87.5,
+            "lower": 126.3
+          },
+          "nearLeg": {
+            "upper": 87.6,
+            "lower": 0.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 87.6,
+            "lower": 0.1,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -30,
+              "y": 42
+            },
+            "length": 60
+          },
+          {
+            "type": "rack",
+            "attach": "fixed",
+            "at": {
+              "x": 60,
+              "y": 0
+            },
+            "height": 26
+          },
+          {
+            "type": "barbell",
+            "attach": "hips",
+            "size": 20
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hips down",
+          "finish": "Drive up"
+        },
+        "depth": 6,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -8777,6 +15194,92 @@
       "alt": {
         "start": "Standing in a Smith machine, bar on the upper back, hands just outside shoulders, feet shoulder-width and a little in front of the bar.",
         "finish": "Bottom position: thighs about parallel to the floor, torso fairly upright, knees over toes, heels flat, bar moving straight down the rails."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 6.249897875859396,
+            "y": 0
+          },
+          "torso": 2,
+          "head": 0,
+          "nearArm": {
+            "upper": -14,
+            "lower": 173,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -14,
+            "lower": 173,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 6.595944944039195,
+            "y": 0
+          },
+          "torso": 30,
+          "head": 12,
+          "nearArm": {
+            "upper": -42,
+            "lower": 145,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -42,
+            "lower": 145,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 86,
+            "lower": -25,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 86,
+            "lower": -25,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "rack",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 0
+            },
+            "height": 144
+          },
+          {
+            "type": "barbell",
+            "attach": "upper_back"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Squat"
+        },
+        "depth": 0,
+        "motion": "auto"
       }
     },
     "provenance": {
@@ -8893,6 +15396,114 @@
       "alt": {
         "start": "Standing upright on the stair climber, one foot on a higher step, the other on a lower step, hands lightly on the rails.",
         "finish": "Stepped up: the back foot now on the higher step, knee rising, torso upright."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -14,
+            "y": 109
+          },
+          "torso": 6,
+          "head": 4,
+          "nearArm": {
+            "upper": -34.5,
+            "lower": 80.6
+          },
+          "farArm": {
+            "upper": -34.5,
+            "lower": 80.6
+          },
+          "nearLeg": {
+            "upper": 59.8,
+            "lower": -33.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 2.3,
+            "lower": -32.7,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -4,
+            "y": 132
+          },
+          "torso": 6,
+          "head": 4,
+          "nearArm": {
+            "upper": -21.5,
+            "lower": 54.2
+          },
+          "farArm": {
+            "upper": -21.5,
+            "lower": 54.2
+          },
+          "nearLeg": {
+            "upper": 23.9,
+            "lower": -18.3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 83.9,
+            "lower": -10.1,
+            "end": 100
+          }
+        },
+        "props": [
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": -30,
+              "y": 22
+            },
+            "length": 40
+          },
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 10,
+              "y": 44
+            },
+            "length": 40
+          },
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 50,
+              "y": 66
+            },
+            "length": 40
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 50,
+              "y": 153.5
+            },
+            "anchor": {
+              "x": -40,
+              "y": 104
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Step",
+          "finish": "Step up"
+        },
+        "depth": 6,
+        "motion": "knees"
       }
     },
     "provenance": {
@@ -8998,6 +15609,118 @@
       "alt": {
         "start": "Seated on a stationary bike, hands on the bars, one pedal at the top and the other at the bottom, knee slightly bent.",
         "finish": "Pedals rotated half a turn, other leg now at the bottom with a slight knee bend, torso steady."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 100
+          },
+          "torso": 18,
+          "head": 12,
+          "nearArm": {
+            "upper": 16,
+            "lower": 82.2
+          },
+          "farArm": {
+            "upper": 16,
+            "lower": 82.2
+          },
+          "nearLeg": {
+            "upper": 87.8,
+            "lower": -15.8,
+            "end": 95
+          },
+          "farLeg": {
+            "upper": 43.3,
+            "lower": 2.4,
+            "end": 100
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 100
+          },
+          "torso": 18,
+          "head": 12,
+          "nearArm": {
+            "upper": 16,
+            "lower": 82.2
+          },
+          "farArm": {
+            "upper": 16,
+            "lower": 82.2
+          },
+          "nearLeg": {
+            "upper": 43.3,
+            "lower": 2.4,
+            "end": 100
+          },
+          "farLeg": {
+            "upper": 87.8,
+            "lower": -15.8,
+            "end": 95
+          }
+        },
+        "props": [
+          {
+            "type": "machine_pad",
+            "attach": "fixed",
+            "at": {
+              "x": 80,
+              "y": 40
+            },
+            "size": 16
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 10,
+              "y": 92
+            },
+            "angle": -1,
+            "length": 24
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 58,
+              "y": 116
+            },
+            "anchor": {
+              "x": 80,
+              "y": 40
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": -2,
+              "y": 22
+            },
+            "anchor": {
+              "x": 32,
+              "y": 40
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Pedal",
+          "finish": "Half turn"
+        },
+        "depth": 6,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -9104,6 +15827,92 @@
       "alt": {
         "start": "Standing a step back from a high cable, hips slightly hinged, arms nearly straight reaching up and forward holding a bar at head height.",
         "finish": "Bar swept down to the front of the thighs, arms still nearly straight, torso angle unchanged, lats squeezed."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 24,
+          "head": 14,
+          "nearArm": {
+            "upper": 116,
+            "lower": 124
+          },
+          "farArm": {
+            "upper": 116,
+            "lower": 124
+          },
+          "nearLeg": {
+            "upper": 4,
+            "lower": -6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4,
+            "lower": -6,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 24,
+          "head": 14,
+          "nearArm": {
+            "upper": -8,
+            "lower": -4
+          },
+          "farArm": {
+            "upper": -8,
+            "lower": -4
+          },
+          "nearLeg": {
+            "upper": 4,
+            "lower": -6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 4,
+            "lower": -6,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 118,
+              "y": 0
+            },
+            "height": 210
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 118,
+              "y": 204
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms up",
+          "finish": "Sweep down"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {
@@ -9240,6 +16049,80 @@
       "alt": {
         "start": "Standing inside a hex bar, hips back and knees bent, hands on the side handles, back flat, arms straight.",
         "finish": "Standing fully upright inside the hex bar, arms long holding the handles at the sides, hips and knees locked out."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 48,
+          "head": 30,
+          "nearArm": {
+            "upper": -13,
+            "lower": -0.1
+          },
+          "farArm": {
+            "upper": -13,
+            "lower": -0.1
+          },
+          "nearLeg": {
+            "upper": 80,
+            "lower": -22,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 80,
+            "lower": -22,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": -2,
+          "head": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "barbell",
+            "attach": "hands",
+            "size": 17
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Set up",
+          "finish": "Stand"
+        },
+        "depth": 0,
+        "motion": "hips"
       }
     },
     "provenance": {
@@ -9348,6 +16231,111 @@
       "alt": {
         "start": "Walking upright on an inclined treadmill, arms swinging naturally, one foot forward heel first.",
         "finish": "Mid-stride on the inclined belt, opposite foot forward, torso upright, hands free of the rails."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 106
+          },
+          "torso": 4,
+          "head": 2,
+          "nearArm": {
+            "upper": -22,
+            "lower": -12
+          },
+          "farArm": {
+            "upper": 22,
+            "lower": 42
+          },
+          "nearLeg": {
+            "upper": 38.1,
+            "lower": -1.5,
+            "end": 108
+          },
+          "farLeg": {
+            "upper": 2.3,
+            "lower": -35.8,
+            "end": 52
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 106
+          },
+          "torso": 4,
+          "head": 2,
+          "nearArm": {
+            "upper": 22,
+            "lower": 42
+          },
+          "farArm": {
+            "upper": -22,
+            "lower": -12
+          },
+          "nearLeg": {
+            "upper": 2.3,
+            "lower": -35.8,
+            "end": 52
+          },
+          "farLeg": {
+            "upper": 38.1,
+            "lower": -1.5,
+            "end": 108
+          }
+        },
+        "props": [
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 88,
+              "y": 29.081125205358717
+            },
+            "anchor": {
+              "x": -62,
+              "y": 8
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 84,
+              "y": 122
+            },
+            "anchor": {
+              "x": 88,
+              "y": 29.081125205358717
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 50,
+              "y": 106
+            },
+            "anchor": {
+              "x": 84,
+              "y": 122
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Heel strike",
+          "finish": "Next stride"
+        },
+        "depth": 6,
+        "motion": "feet"
       }
     },
     "provenance": {
@@ -9466,6 +16454,122 @@
       "alt": {
         "start": "Seated at a pulldown station, thighs under the pad, arms straight overhead holding a wide bar, torso leaning back slightly.",
         "finish": "Bar pulled to the top of the chest, elbows down and slightly back beside the ribs, chest lifted."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": -10,
+          "head": -4,
+          "nearArm": {
+            "upper": 166,
+            "lower": 172
+          },
+          "farArm": {
+            "upper": 166,
+            "lower": 172
+          },
+          "nearLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": -16,
+          "head": -2,
+          "nearArm": {
+            "upper": -5.4,
+            "lower": 137
+          },
+          "farArm": {
+            "upper": -5.4,
+            "lower": 137
+          },
+          "nearLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 82,
+              "y": 0
+            },
+            "height": 200
+          },
+          {
+            "type": "cable",
+            "attach": "fixed",
+            "at": {
+              "x": 10,
+              "y": 238
+            },
+            "anchor": {
+              "x": 82,
+              "y": 194
+            }
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 18,
+              "y": 50
+            },
+            "angle": -1,
+            "length": 40
+          },
+          {
+            "type": "machine_pad",
+            "attach": "knees",
+            "anchor": {
+              "x": 68,
+              "y": 72
+            }
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 10,
+              "y": 238
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms up",
+          "finish": "Pull down"
+        },
+        "depth": 0,
+        "motion": "hands"
       }
     },
     "provenance": {

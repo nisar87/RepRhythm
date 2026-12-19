@@ -49,6 +49,22 @@ export function attachPoint(sk: Skeleton, p: Prop): Vec {
     case 'feet':
       base = both((s) => avg(s.heel, s.toe));
       break;
+    case 'near_knee':
+    case 'far_knee':
+      base = lerp(sk[p.attach === 'near_knee' ? 'near' : 'far'].hip, sk[p.attach === 'near_knee' ? 'near' : 'far'].knee, 0.8);
+      break;
+    case 'near_ankle':
+    case 'far_ankle': {
+      const s = sk[p.attach === 'near_ankle' ? 'near' : 'far'];
+      base = lerp(s.knee, s.ankle, 0.85);
+      break;
+    }
+    case 'near_foot':
+    case 'far_foot': {
+      const s = sk[p.attach === 'near_foot' ? 'near' : 'far'];
+      base = avg(s.heel, s.toe);
+      break;
+    }
     case 'fixed':
       return p.at ?? v(0, 0);
   }
@@ -56,9 +72,29 @@ export function attachPoint(sk: Skeleton, p: Prop): Vec {
 }
 
 /** Unit direction of the limb segment the prop is attached to (for orienting bands/pads). */
+type Side = Skeleton['near'];
+const LEG_POINT = {
+  thighs: (s: Side) => lerp(s.hip, s.knee, 0.5),
+  knees: (s: Side) => lerp(s.hip, s.knee, 0.8),
+  shins: (s: Side) => lerp(s.knee, s.ankle, 0.5),
+  ankles: (s: Side) => lerp(s.knee, s.ankle, 0.85),
+  feet: (s: Side) => avg(s.heel, s.toe),
+};
+const NEAR_ATTACH = { thighs: 'near_knee', knees: 'near_knee', shins: 'near_ankle', ankles: 'near_ankle', feet: 'near_foot' } as const;
+const FAR_ATTACH = { thighs: 'far_knee', knees: 'far_knee', shins: 'far_ankle', ankles: 'far_ankle', feet: 'far_foot' } as const;
+
 function segmentDir(sk: Skeleton, p: Prop): { dir: Vec; half: number } {
-  const s = sk.near;
+  const s = p.attach?.startsWith('far_') ? sk.far : sk.near;
   switch (p.attach) {
+    case 'near_knee':
+    case 'far_knee':
+      return { dir: norm(sub(s.knee, s.hip)), half: HALF_THICKNESS.thigh };
+    case 'near_ankle':
+    case 'far_ankle':
+      return { dir: norm(sub(s.ankle, s.knee)), half: HALF_THICKNESS.shin };
+    case 'near_foot':
+    case 'far_foot':
+      return { dir: s.footUp, half: 5 };
     case 'thighs':
     case 'knees':
       return { dir: norm(sub(s.knee, s.hip)), half: HALF_THICKNESS.thigh };
@@ -309,9 +345,27 @@ export function drawProp(c: Canvas, sk: Skeleton, p: Prop, th: Theme) {
         roundedRect(c, mid, v(1, 0), halfW, 4, { fill: 'none', stroke: th.band, width: 3.5, halo: true });
         return;
       }
-      // Side view: a cuff wrapped around the limb (both legs overlap).
+      // Side view: a cuff wrapped around the limb (both legs overlap). When the legs
+      // are apart (split stance, kickback), draw a cuff on each leg and the band
+      // stretched between them instead of one cuff floating in the gap.
       const { dir, half } = segmentDir(sk, p);
-      roundedRect(c, at, dir, 3, half + 2.5, { fill: th.band, stroke: th.band, width: 2.5, halo: true });
+      const cuff = { fill: th.band, stroke: th.band, width: 2.5, halo: true } as const;
+      const legPoint = LEG_POINT[p.attach as keyof typeof LEG_POINT];
+      if (legPoint) {
+        const a = legPoint(sk.near);
+        const b = legPoint(sk.far);
+        if (Math.hypot(a.x - b.x, a.y - b.y) > 8) {
+          const da = segmentDir(sk, { ...p, attach: NEAR_ATTACH[p.attach as keyof typeof NEAR_ATTACH] });
+          const db = segmentDir(sk, { ...p, attach: FAR_ATTACH[p.attach as keyof typeof FAR_ATTACH] });
+          const across = perpCCW(norm(sub(b, a)));
+          c.line(add(a, mul(across, 2)), add(b, mul(across, 2)), { stroke: th.band, width: 3, halo: true });
+          c.line(add(a, mul(across, -2)), add(b, mul(across, -2)), { stroke: th.band, width: 3 });
+          roundedRect(c, a, da.dir, 3, da.half + 2.5, cuff);
+          roundedRect(c, b, db.dir, 3, db.half + 2.5, cuff);
+          return;
+        }
+      }
+      roundedRect(c, at, dir, 3, half + 2.5, cuff);
       return;
     }
     case 'pullup_bar': {

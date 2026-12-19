@@ -1,5 +1,17 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["src", "test", "samples"],
-  "exclude": ["samples/render-samples.ts"]
+  "include": [
+    "src",
+    "test",
+    "samples",
+    "catalog-poses"
+  ],
+  "exclude": [
+    "samples/render-samples.ts"
+  ],
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
+  }
 }

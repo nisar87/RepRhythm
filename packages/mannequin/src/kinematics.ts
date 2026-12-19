@@ -81,12 +81,12 @@ function sideChain(
   dir: (deg: number) => Vec,
   front: boolean,
 ): SideJoints {
-  const elbow = add(shoulder, mul(dir(arm.upper), SEGMENT.upperArm));
-  const wrist = add(elbow, mul(dir(arm.lower), SEGMENT.forearm));
+  const elbow = add(shoulder, mul(dir(arm.upper), SEGMENT.upperArm * (arm.foreshorten ?? 1)));
+  const wrist = add(elbow, mul(dir(arm.lower), SEGMENT.forearm * (arm.foreshortenLower ?? 1)));
   const handDir = dir(front ? arm.end ?? arm.lower : handAngle(arm));
-  const grip = add(wrist, mul(handDir, SEGMENT.grip));
-  const knee = add(hip, mul(dir(leg.upper), SEGMENT.thigh));
-  const ankle = add(knee, mul(dir(leg.lower), SEGMENT.shin));
+  const grip = add(wrist, mul(handDir, SEGMENT.grip * (arm.foreshortenLower ?? 1)));
+  const knee = add(hip, mul(dir(leg.upper), SEGMENT.thigh * (leg.foreshorten ?? 1)));
+  const ankle = add(knee, mul(dir(leg.lower), SEGMENT.shin * (leg.foreshortenLower ?? 1)));
   let footDir: Vec;
   let footUp: Vec;
   if (front) {

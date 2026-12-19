@@ -43,9 +43,9 @@ export const SIDE_RANGES = {
 } satisfies Record<string, Range>;
 
 export const FRONT_RANGES = {
-  shoulder: { name: 'shoulder abduction (upper arm)', min: -30, max: 190, hint: '0 = down, 180 = overhead' },
+  shoulder: { name: 'shoulder abduction (upper arm)', min: -30, max: 190, hint: 'relative to the torso line: 0 = down by the side, 180 = overhead' },
   elbow: { name: 'elbow (forearm − upper arm)', min: -150, max: 150, hint: 'forearm wildly off the upper arm' },
-  hip: { name: 'hip abduction (thigh)', min: -25, max: 80, hint: '0 = down, positive = leg out to the side' },
+  hip: { name: 'hip abduction (thigh)', min: -25, max: 80, hint: 'relative to the torso line: 0 = along the body, positive = leg out to the side' },
   knee: { name: 'knee (shin − thigh)', min: -40, max: 40, hint: 'front view cannot show much knee bend' },
   neck: { name: 'neck (head − torso)', min: -40, max: 40, hint: 'head tilted too far' },
 } satisfies Record<string, Range>;
@@ -84,13 +84,18 @@ function checkSidePose(issues: PoseIssue[], frame: string, pose: Pose) {
   if (pose.head !== undefined) check(issues, `${frame}.head`, pose.head - pose.torso, SIDE_RANGES.neck);
 }
 
+/** Front view: limb angle measured from the torso line. Near limbs mirror (left), so torso tilt subtracts; far limbs add. */
+function frontRel(pose: Pose, k: 'nearArm' | 'farArm' | 'nearLeg' | 'farLeg'): number {
+  return k.startsWith('near') ? pose[k].upper - pose.torso : pose[k].upper + pose.torso;
+}
+
 function checkFrontPose(issues: PoseIssue[], frame: string, pose: Pose) {
   for (const k of ['nearArm', 'farArm'] as const) {
-    check(issues, `${frame}.${k}`, pose[k].upper, FRONT_RANGES.shoulder);
+    check(issues, `${frame}.${k}`, frontRel(pose, k), FRONT_RANGES.shoulder);
     check(issues, `${frame}.${k}`, pose[k].lower - pose[k].upper, FRONT_RANGES.elbow);
   }
   for (const k of ['nearLeg', 'farLeg'] as const) {
-    check(issues, `${frame}.${k}`, pose[k].upper, FRONT_RANGES.hip);
+    check(issues, `${frame}.${k}`, frontRel(pose, k), FRONT_RANGES.hip);
     check(issues, `${frame}.${k}`, pose[k].lower - pose[k].upper, FRONT_RANGES.knee);
   }
   if (pose.head !== undefined) check(issues, `${frame}.head`, pose.head - pose.torso, FRONT_RANGES.neck);
