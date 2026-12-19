@@ -353,7 +353,8 @@ workoutRoutes.post('/workouts/:id/finish', async (c) => {
 workoutRoutes.post('/workouts/:id/effort', async (c) => {
   const { effort } = await parseBody(c, z.object({ effort: z.enum(['easy', 'about_right', 'too_hard']) }));
   const acc = c.get('account');
-  await c.env.DB.prepare('UPDATE workouts SET effort_feedback = ?, updated_at = ? WHERE id = ? AND account_id = ?').bind(effort, nowIso(), c.req.param('id'), acc.id).run();
+  const res = await c.env.DB.prepare('UPDATE workouts SET effort_feedback = ?, updated_at = ? WHERE id = ? AND account_id = ?').bind(effort, nowIso(), c.req.param('id'), acc.id).run();
+  if (!res.meta.changes) fail(404, 'not_found', 'Workout not found');
   return c.json({ ok: true });
 });
 
