@@ -479,6 +479,7 @@ function ExerciseCard(props: {
 
       <Visual exercise={e} />
       <h3 style={{ margin: '10px 0 2px', overflowWrap: 'anywhere' }}>{e.name}</h3>
+      <div className="muted small" style={{ overflowWrap: 'anywhere' }}><code>{e.id}</code> · v{e.version}</div>
       <div className="rv-status">{statusLine}</div>
       {mainIssue && <div className="rv-issue"><b>{item.flagged ? 'Flagged: ' : 'Check: '}</b>{mainIssue}</div>}
 

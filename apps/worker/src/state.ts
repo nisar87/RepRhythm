@@ -110,7 +110,7 @@ export async function loadUserState(env: Env, accountId: string): Promise<UserSt
   };
 }
 
-export function planningContext(state: UserState, setting: Setting, allowUnreviewed: boolean): PlanningContext | null {
+export function planningContext(state: UserState, setting: Setting): PlanningContext | null {
   const eq = state.equipment[setting];
   if (!eq) return null;
   return {
@@ -118,7 +118,6 @@ export function planningContext(state: UserState, setting: Setting, allowUnrevie
     inventory: new Set(['bodyweight', ...eq.items]),
     restrictions: state.restrictions,
     hidden: state.hidden,
-    allowUnreviewed,
   };
 }
 

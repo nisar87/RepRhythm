@@ -18,11 +18,6 @@ export interface PlanningContext {
   hidden: readonly HiddenExercise[];
   /** Exercises excluded for this specific decision (e.g. already swapped away). */
   exclude?: ReadonlySet<string>;
-  /**
-   * STAGING ONLY: treat unreviewed drafts as usable so the owner can test the
-   * workout flow before review finishes. Never enabled in the pilot.
-   */
-  allowUnreviewed?: boolean;
 }
 
 export type IneligibleReason =
@@ -36,9 +31,10 @@ export type IneligibleReason =
   | 'excluded';
 
 export function ineligibility(e: Exercise, ctx: PlanningContext): IneligibleReason | null {
-  if (ctx.allowUnreviewed) {
-    if (e.review.status === 'rejected' || e.review.status === 'retired') return 'not_prescribable';
-  } else if (!isPrescribable(e)) return 'not_prescribable';
+  // Only approved records with media are ever prescribed: starter plans,
+  // personalised plans and swaps all pass through here. Same display name
+  // does not matter; the record (id) must be approved.
+  if (!isPrescribable(e)) return 'not_prescribable';
   if (!e.settings.includes(ctx.setting)) return 'wrong_setting';
   if (!equipmentSatisfied(e.equipment, ctx.inventory)) return 'missing_equipment';
   if (ctx.exclude?.has(e.id)) return 'excluded';

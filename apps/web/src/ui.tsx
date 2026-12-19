@@ -1,9 +1,36 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-export function Sheet({ children, onClose }: { children: ReactNode; onClose: () => void }) {
+/**
+ * Bottom sheet. Always dismissible three ways: the × button, Escape, and a tap
+ * outside. Focus moves into the sheet when it opens and returns to whatever
+ * opened it (e.g. “+ Log”) when it closes.
+ */
+export function Sheet({ children, onClose, label }: { children: ReactNode; onClose: () => void; label?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // Focus the sheet itself (not a field) so phones don't pop the keyboard up.
+    ref.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close.current();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, []);
   return (
     <div className="sheet-bg" onClick={onClose}>
-      <div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+      <div ref={ref} tabIndex={-1} className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={label}>
+        <button type="button" className="sheet-x" aria-label="Close" onClick={onClose}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+        </button>
         {children}
       </div>
     </div>

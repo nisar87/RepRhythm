@@ -16,7 +16,8 @@ export function HistoryScreen() {
   const [error, setError] = useState<unknown>(null);
   const [loaded, setLoaded] = useState(false);
   const [strength, setStrength] = useState<StrengthEx[]>([]);
-  const [units, setUnits] = useState<'metric' | 'imperial'>('metric');
+  // null until the profile loads, so the body log never opens in the wrong units.
+  const [units, setUnits] = useState<'metric' | 'imperial' | null>(null);
 
   const load = async (before: string | null) => {
     try {

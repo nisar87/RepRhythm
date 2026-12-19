@@ -5,7 +5,7 @@ import { explainPlan, localDateInZone, slotSeconds } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
 import { loadUserState, planningContext } from '../state.js';
 import { ensureTemplateProgram, personaliseProgram } from '../service.js';
-import { allowUnreviewed, getCatalog } from '../catalog.js';
+import { getCatalog } from '../catalog.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
 
 export const profileRoutes = new Hono<AppEnv>();
@@ -66,7 +66,8 @@ profileRoutes.put('/profile', async (c) => {
   await db.batch(rest);
   const state = await loadUserState(c.env, acc.id);
   const { program } = await ensureTemplateProgram(c.env, state, await getCatalog(c.env));
-  return c.json({ revision: state.profileRevision, programId: program.id, programSource: program.source });
+  // Setup always saves; with no approved exercises for this kit yet, Today shows the coverage gap.
+  return c.json({ revision: state.profileRevision, programId: program?.id ?? null, programSource: program?.source ?? null });
 });
 
 /** Add or change one place's equipment (the Gym/Home picker on Today). */
@@ -82,7 +83,7 @@ profileRoutes.put('/equipment/:setting', async (c) => {
     .bind(acc.id, setting, JSON.stringify(eq), nowIso()).run();
   const state = await loadUserState(c.env, acc.id);
   const { program } = await ensureTemplateProgram(c.env, state, await getCatalog(c.env));
-  return c.json({ ok: true, programSource: program.source, added: !before.equipment[setting] });
+  return c.json({ ok: true, programSource: program?.source ?? null, added: !before.equipment[setting] });
 });
 
 profileRoutes.post('/restrictions', async (c) => {
@@ -151,18 +152,19 @@ profileRoutes.get('/plan/why', async (c) => {
   if (!state.profile) fail(409, 'invalid_input', 'Finish setup first');
   const catalog = await getCatalog(c.env);
   const { program } = await ensureTemplateProgram(c.env, state, catalog);
+  if (!program) fail(409, 'unsupported_scenario', 'No approved exercises fit your equipment yet');
   const p = state.profile!;
-  const allow = allowUnreviewed(c.env);
-  const gymCtx = planningContext(state, 'gym', allow);
-  const homeCtx = planningContext(state, 'home', allow);
+  const gymCtx = planningContext(state, 'gym');
+  const homeCtx = planningContext(state, 'home');
   const asked = Setting.safeParse(c.req.query('setting'));
   const venue = asked.success && (asked.data === 'gym' ? gymCtx : homeCtx) ? asked.data : p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
   const why = explainPlan({
-    program: program.body, catalog: catalog.view, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
+    program: program!.body, catalog: catalog.view, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
     daysPerWeek: p.weekdays.length, sessionMinutes: p.sessionMinutes, venue, gymCtx, homeCtx,
   });
-  const sessions = program.body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));
-  return c.json({ venue, source: program.source, ...why, sessions });
+  const sessions = program!.body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));
+  // The plan revision lets the app check that Today shows the same plan.
+  return c.json({ venue, source: program!.source, program: { id: program!.id, revision: program!.revision }, ...why, sessions });
 });
 
 /** Self-service deletion: disables first, then purges everything owned. */

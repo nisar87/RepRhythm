@@ -9,7 +9,7 @@ import { Chips, ErrorNote, Sheet, shortDate, weekdayName } from '../ui.js';
 import { EquipmentPicker, HOME_BASE, kitPayload, type PlaceKit } from '../EquipmentPicker.js';
 import { Player } from './Player.js';
 
-export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: boolean) => void }) {
+export function TodayScreen({ onWorkoutChange, onOpenReview }: { onWorkoutChange: (inWorkout: boolean) => void; onOpenReview?: () => void }) {
   const [view, setView] = useState<TodayView | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
@@ -129,9 +129,17 @@ export function TodayScreen({ onWorkoutChange }: { onWorkoutChange: (inWorkout: 
       )}
 
       {view.state === 'preparing_program' && <p>Preparing your plan…</p>}
+      {view.state === 'no_coverage' && (
+        <section className="tile lilac hero" aria-label="No workout yet">
+          <div className="k">Today</div>
+          <h1 style={{ marginTop: 8 }}>No workout yet</h1>
+          <p style={{ marginTop: 0 }}>None of the reviewed exercises fit your equipment yet. Your workouts appear as soon as they are approved.</p>
+          {onOpenReview && <button className="primary" onClick={onOpenReview}>Open Review</button>}
+        </section>
+      )}
       <ErrorNote error={error} />
 
-      {sheet === 'why' && w && <WhySheet setting={w.setting} today={[...w.explanation, ...droppedLines(w.droppedItems)]} onClose={() => setSheet(null)} />}
+      {sheet === 'why' && w && <WhySheet workout={w} today={[...w.explanation, ...droppedLines(w.droppedItems)]} onStale={load} onClose={() => setSheet(null)} />}
       {sheet === 'list' && w && (
         <Sheet onClose={() => setSheet(null)}>
           <h2 style={{ marginTop: 0 }}>{w.title}</h2>

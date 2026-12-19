@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { EquipmentId, LocalDate, Setting, type Restriction, type Workout, type WorkoutItem } from '@reprhythm/contracts';
 import { CORRECTION_WINDOW_DAYS, addDays, daysBetween, findSubstitutes, nextSlotIndex, resolveDay, type PlanningContext } from '@reprhythm/planning';
 import type { AppEnv, Env } from '../env.js';
-import { allowUnreviewed, getCatalog } from '../catalog.js';
+import { getCatalog } from '../catalog.js';
 import { historyRecords, loadUserState, planningContext, type DayOverride, type UserState, type WorkoutRow } from '../state.js';
 import { recordGaps } from '../gaps.js';
 import { buildForDay, deriveToday, ensureTemplateProgram, getOverride, plannedWorkout, todayFor, workoutFromRow } from '../service.js';
@@ -129,7 +129,7 @@ function currentWorkout(state: UserState, view: Awaited<ReturnType<typeof derive
 }
 
 async function contextFor(env: Env, state: UserState, setting: 'gym' | 'home'): Promise<PlanningContext> {
-  const ctx = planningContext(state, setting, allowUnreviewed(env));
+  const ctx = planningContext(state, setting);
   if (!ctx) fail(400, 'invalid_input', 'No equipment saved for that setting');
   return ctx!;
 }

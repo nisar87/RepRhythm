@@ -5,7 +5,7 @@
 import type { Experience, Goal, ProgramBody, Restriction, Target } from '@reprhythm/contracts';
 import type { CatalogView, PlanningContext } from './eligibility.js';
 import { RESTRICTION_RULES } from './policy.js';
-import { MAJOR_MUSCLES, PRIORITY_AREAS, areaForTarget, areaKey, weeklyCoverage, type PriorityArea } from './priority.js';
+import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, type PriorityArea } from './priority.js';
 import { chooseTemplate, composeFromTemplate, slotSeconds } from './templates.js';
 
 export interface WhyLine {
@@ -85,29 +85,41 @@ export function explainPlan(x: WhyInput): WhyPlan {
     detail: `Main lifts use ${lo}–${hi} reps, stopping about ${rir} rep${rir === 1 ? '' : 's'} before failure.${x.goals.includes('fat_loss') ? ' Each session ends with 10 min of steady cardio.' : ''}`,
   });
 
-  // Priority area(s)
-  const areas = [...new Set(x.focusAreas.map(areaForTarget).filter((a): a is PriorityArea => a !== null))];
-  for (const area of areas) {
-    const direct = (c: typeof cov) => ({ sets: c[areaKey(area)]?.direct ?? 0, sessions: c[areaKey(area)]?.sessions ?? 0 });
-    const now = direct(cov);
-    const then = direct(balCov);
-    const pct = then.sets > 0 ? Math.round((now.sets / then.sets - 1) * 100) : 0;
+  // Priority area(s): the same areas the plan builder used (at most two).
+  const areas = priorityAreas(x.focusAreas);
+  const keys: { key: string; label: string; targets: Target[]; priority: boolean }[] = [
+    ...areas.map((a) => ({ key: a, label: PRIORITY_AREAS[a].label, targets: PRIORITY_AREAS[a].targets, priority: true })),
+    ...MAJOR_MUSCLES.filter((m) => !areas.some((a) => PRIORITY_AREAS[a].targets.includes(m))).map((m) => ({ key: m, label: MUSCLE[m]!, targets: [m], priority: false })),
+  ];
+  // One set of rows feeds both the chart and the sentences, so they cannot disagree.
+  const coverage = keys.map((k) => {
+    const ck = k.priority ? areaKey(k.key as PriorityArea) : k.key;
+    return { key: k.key, label: k.label, priority: k.priority, sets: round(cov[ck]?.direct ?? 0), balanced: round(balCov[ck]?.direct ?? 0), sessions: cov[ck]?.sessions ?? 0 };
+  });
+  const vs = (c: (typeof coverage)[number]) => `${c.label.toLowerCase()} ${c.sets} vs ${c.balanced}`;
+  for (const c of coverage.filter((r) => r.priority)) {
+    const pct = c.balanced > 0 ? Math.round((c.sets / c.balanced - 1) * 100) : 0;
     lines.push({
       kind: 'priority',
-      title: `Priority: ${PRIORITY_AREAS[area].label}`,
-      detail: now.sets > then.sets
-        ? `${round(now.sets)} sets a week instead of ${round(then.sets)} (+${pct}%), spread over ${now.sessions} sessions.`
-        : `Your kit has no extra ${PRIORITY_AREAS[area].label.toLowerCase()} exercises here, so the dose stays at ${round(now.sets)} sets a week.`,
+      title: `Priority: ${c.label}`,
+      detail: c.sets > c.balanced
+        ? `${c.sets} sets a week instead of ${c.balanced} (+${pct}%), spread over ${c.sessions} sessions.`
+        : c.sets < c.balanced
+          ? `${c.sets} sets a week instead of ${c.balanced}: your session time leaves no room for more.`
+          : `Your kit has no extra ${c.label.toLowerCase()} exercises here, so the dose stays at ${c.sets} sets a week.`,
     });
   }
   if (areas.length) {
-    const lower = MAJOR_MUSCLES.filter((m) => !areas.some((a) => PRIORITY_AREAS[a].targets.includes(m)) && (cov[m]?.direct ?? 0) < (balCov[m]?.direct ?? 0));
+    const others = coverage.filter((r) => !r.priority);
+    const down = others.filter((r) => r.sets < r.balanced);
+    const up = others.filter((r) => r.sets > r.balanced);
+    const parts: string[] = [];
+    if (down.length) parts.push(`To fit your time, ${down.map(vs).join(', ')} get${down.length === 1 ? 's' : ''} fewer sets; ${down.length === 1 ? 'it is' : 'they are'} still trained.`);
+    if (up.length) parts.push(`${up.map(vs).join(', ')} also get${up.length === 1 ? 's' : ''} more, from the extra priority exercises.`);
     lines.push({
       kind: 'coverage',
       title: 'The rest of your body stays covered',
-      detail: lower.length === 0
-        ? 'Every other major muscle keeps its usual weekly sets.'
-        : `To fit your time, ${lower.map((m) => `${MUSCLE[m]!.toLowerCase()} (${cov[m]?.direct ?? 0} vs ${balCov[m]?.direct ?? 0})`).join(', ')} lose${lower.length === 1 ? 's' : ''} a set; everything is still trained.`,
+      detail: parts.length ? parts.join(' ') : 'Every other major muscle keeps its usual weekly sets.',
     });
   } else {
     lines.push({ kind: 'coverage', title: 'Balanced', detail: 'No area is prioritised; work is spread evenly across your body.' });
@@ -169,18 +181,6 @@ export function explainPlan(x: WhyInput): WhyPlan {
     detail: `Sessions run about ${min === max ? `${min}` : `${min}–${max}`} min, counting warm-up, setup, rests and moving between exercises.`,
   });
 
-  const keys: { key: string; label: string; targets: Target[]; priority: boolean }[] = [
-    ...areas.map((a) => ({ key: a, label: PRIORITY_AREAS[a].label, targets: PRIORITY_AREAS[a].targets, priority: true })),
-    ...MAJOR_MUSCLES.filter((m) => !areas.some((a) => PRIORITY_AREAS[a].targets.includes(m))).map((m) => ({ key: m, label: MUSCLE[m]!, targets: [m], priority: false })),
-  ];
-  const coverage = keys.map((k) => ({
-    key: k.key,
-    label: k.label,
-    priority: k.priority,
-    sets: round(cov[k.priority ? areaKey(k.key as PriorityArea) : k.key]?.direct ?? 0),
-    balanced: round(balCov[k.priority ? areaKey(k.key as PriorityArea) : k.key]?.direct ?? 0),
-    sessions: cov[k.priority ? areaKey(k.key as PriorityArea) : k.key]?.sessions ?? 0,
-  }));
   return { lines, coverage, minutes: { min, max, cap: x.sessionMinutes } };
 }
 

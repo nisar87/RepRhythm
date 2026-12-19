@@ -8,8 +8,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, FULL_GYM_PRESET, HOME_BANDS_PRESET, type Goal, type Restriction, type RestrictionCode } from '@reprhythm/contracts';
 import { buildWorkout, catalogView, composeFromTemplate, findSubstitutes, rirFloor, RESTRICTION_RULES, type PlanningContext } from '../src/index.js';
+import { asApproved } from './approved.js';
 
-const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
+const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => asApproved(Exercise.parse(x)));
 const catalog = catalogView([...load('gym'), ...load('home-bands')]);
 
 const restriction = (code: RestrictionCode): Restriction => ({ id: `r-${code}`, code, status: 'active', duration: 'ongoing', note: null, clinicianProvided: false, exerciseId: null, similarityGroup: null, startedOn: '2026-12-01', resolvedOn: null });
@@ -18,7 +19,6 @@ const ctxFor = (setting: 'gym' | 'home', restrictions: Restriction[]): PlanningC
   inventory: new Set(['bodyweight', ...(setting === 'gym' ? FULL_GYM_PRESET : [...HOME_BANDS_PRESET, 'long_loop_band'])]),
   restrictions,
   hidden: [],
-  allowUnreviewed: true,
 });
 const TAGGED = (Object.keys(RESTRICTION_RULES) as RestrictionCode[]).filter((c) => RESTRICTION_RULES[c].blocks.length > 0);
 const GOALS: Goal[] = ['muscle_gain', 'fat_loss', 'strength', 'maintenance'];

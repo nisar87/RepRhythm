@@ -86,3 +86,14 @@ seated-abduction moves can be drawn. Remaining 2-D limits: flyes and other sidew
 projections; barbell/EZ/lat bars look alike end-on; Smith, trap bar, landmine, preacher and cardio
 machines are drawn from generic parts; clamshell and seated band abduction show only a small opening.
 Poses ship with `motionChecked: false` and are part of review.
+
+## D-18 — One plan revision, approved exercises only
+Today, the weekly view and "Why this plan?" all read the program from `ensureTemplateProgram`, which
+rebuilds when the inputs or template version change or when the plan names an exercise that is no longer
+approved. Before this, Today read the stored revision while Why rebuilt it, so they could show different
+revisions. Priorities are capped at two by `priorityAreas()`, which the builder, the explanation and the
+wizard all share; the explanation's sentences are derived from the chart rows, so they cannot disagree.
+Workouts, starter plans, personalised plans and swaps use only prescribable records (approved, with
+media), checked by record id, never by display name. The staging-only "allow unreviewed" preview flag is
+gone: until the owner approves exercises in Review, Today shows "No workout yet" with a link to Review.
+Review shows each record's id and version under its name.

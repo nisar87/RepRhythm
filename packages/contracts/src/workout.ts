@@ -83,6 +83,8 @@ export const TodayState = z.enum([
   'needs_name',
   'needs_onboarding',
   'preparing_program',
+  /** No approved exercises fit this person's kit yet: nothing to prescribe. */
+  'no_coverage',
   'workout',
   'active',
   'done',

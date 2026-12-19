@@ -67,7 +67,7 @@ export function validateProgram(raw: unknown, v: ValidationContext): { ok: true;
           add('unknown_exercise', `${path}.${venue}ExerciseId`, `${id} does not exist`);
           continue;
         }
-        if (!ctx.allowUnreviewed && !isPrescribable(e)) add('unpublished', `${path}.${venue}ExerciseId`, `${id} is not approved with media`);
+        if (!isPrescribable(e)) add('unpublished', `${path}.${venue}ExerciseId`, `${id} is not approved with media`);
         const why = ineligibility(e, ctx);
         if (why) add(why, `${path}.${venue}ExerciseId`, `${id} is ineligible: ${why}`);
         if (!roleAccepts(venue, item.role, e)) add('role_mismatch', `${path}.${venue}ExerciseId`, `${id} is not suited to role ${item.role}`);

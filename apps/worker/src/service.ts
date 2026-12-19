@@ -1,5 +1,5 @@
 /** Planning service: program lifecycle, Today derivation and workout building. */
-import { ProgramBody } from '@reprhythm/contracts';
+import { ProgramBody, isPrescribable } from '@reprhythm/contracts';
 import type { Program, Setting, TodayView, Workout } from '@reprhythm/contracts';
 import { repairProgram,
   POLICY_VERSION,
@@ -15,7 +15,7 @@ import { repairProgram,
   type CatalogView,
 } from '@reprhythm/planning';
 import type { Env } from './env.js';
-import { allowUnreviewed, getCatalog } from './catalog.js';
+import { getCatalog } from './catalog.js';
 import { composeWithClaude, PROMPT_VERSION } from './claude.js';
 import { historyLookup, historyRecords, planningContext, type DayOverride, type UserState, type WorkoutRow } from './state.js';
 import { canonical, fail, newId, nowIso, sha256Hex } from './util.js';
@@ -38,8 +38,7 @@ export async function programSignature(state: UserState): Promise<string> {
 }
 
 function contexts(env: Env, state: UserState) {
-  const allow = allowUnreviewed(env);
-  return { gymCtx: planningContext(state, 'gym', allow), homeCtx: planningContext(state, 'home', allow) };
+  return { gymCtx: planningContext(state, 'gym'), homeCtx: planningContext(state, 'home') };
 }
 
 async function storeProgram(env: Env, state: UserState, body: ProgramBody, meta: { source: Program['source']; templateId: string | null; model: string | null; signature: string; release: string; startDate: string }): Promise<Program> {
@@ -65,14 +64,28 @@ export function todayFor(state: UserState, tzOverride?: string | null): { date: 
   return { date: localDateInZone(new Date(), tz), tz };
 }
 
-/** Ensures a valid template program exists right away (never blocks on Claude). */
-export async function ensureTemplateProgram(env: Env, state: UserState, catalog: { view: CatalogView; release: string }): Promise<{ program: Program; created: boolean }> {
+/** Exercise ids the program names that are no longer approved (or gone). */
+export function unpublishedIds(program: Program, catalog: CatalogView): string[] {
+  const ids = program.body.slots.flatMap((s) => s.items.flatMap((i) => [i.gymExerciseId, i.homeExerciseId])).filter((x): x is string => !!x);
+  return [...new Set(ids)].filter((id) => {
+    const e = catalog.get(id);
+    return !e || !isPrescribable(e);
+  });
+}
+
+/**
+ * The program every view must use (Today, "Why this plan?", workouts). Rebuilt
+ * from the template when its inputs changed (profile, template version) or when
+ * it names exercises that are not approved any more. Returns null when no
+ * approved exercise fits yet (Today then shows the coverage gap).
+ */
+export async function ensureTemplateProgram(env: Env, state: UserState, catalog: { view: CatalogView; release: string }): Promise<{ program: Program | null; created: boolean }> {
   const signature = await programSignature(state);
-  if (state.program && state.program.inputSignature === signature) return { program: state.program, created: false };
+  if (state.program && state.program.inputSignature === signature && unpublishedIds(state.program, catalog.view).length === 0) return { program: state.program, created: false };
   const p = state.profile!;
   const { gymCtx, homeCtx } = contexts(env, state);
   const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes });
-  if (body.slots.length === 0) fail(422, 'unsupported_scenario', 'Not enough reviewed exercises for your equipment yet');
+  if (body.slots.length === 0 || body.slots.every((s) => s.items.length === 0)) return { program: null, created: false };
   const { date } = todayFor(state);
   const program = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience), model: null, signature, release: catalog.release, startDate: state.program && state.program.body.slots.length === body.slots.length ? state.program.startDate : date });
   return { program, created: true };
@@ -94,7 +107,9 @@ function monthStart(): string {
  */
 export async function personaliseProgram(env: Env, state: UserState, opts: { force: boolean }): Promise<PrepareOutcome> {
   const catalog = await getCatalog(env);
-  const { program } = await ensureTemplateProgram(env, state, catalog);
+  const ensured = await ensureTemplateProgram(env, state, catalog);
+  if (!ensured.program) fail(409, 'unsupported_scenario', 'No approved exercises fit your equipment yet');
+  const program = ensured.program!;
   const signature = await programSignature(state);
   if (!opts.force && program.source !== 'template' && program.inputSignature === signature) return { status: 'reused', program };
   if (!env.ANTHROPIC_API_KEY) return { status: 'template', program, reason: 'claude_unconfigured' };
@@ -212,10 +227,10 @@ export function buildForDay(env: Env, state: UserState, catalog: CatalogView, sl
   const p = state.profile!;
   const program = state.program!;
   let setting: Setting = override.setting ?? p.defaultSetting;
-  let ctx = planningContext(state, setting, allowUnreviewed(env));
+  let ctx = planningContext(state, setting);
   if (!ctx) {
     setting = setting === 'gym' ? 'home' : 'gym';
-    ctx = planningContext(state, setting, allowUnreviewed(env));
+    ctx = planningContext(state, setting);
   }
   if (!ctx) return null;
   const built = buildWorkout({
@@ -274,14 +289,25 @@ export function plannedWorkout(state: UserState, date: string, tz: string, slotI
   };
 }
 
+/** No approved exercise fits: keep a recorded or active workout visible, otherwise show the gap. */
+function noCoverage(base: TodayView, state: UserState): TodayView {
+  const active = state.workouts.find((w) => w.status === 'active');
+  if (active) return { ...base, state: 'active', workout: workoutFromRow(active, state) };
+  return { ...base, state: 'no_coverage' };
+}
+
 export async function deriveToday(env: Env, state: UserState, preferredName: string | null, isReviewer: boolean, tzParam: string | null): Promise<TodayView> {
   const { date, tz } = todayFor(state, tzParam);
   const base: TodayView = { preferredName, localDate: date, timeZone: tz, state: 'needs_onboarding', workout: null, nextTraining: null, reconciliation: null, program: null, isReviewer };
   if (!preferredName) return { ...base, state: 'needs_name' };
   if (!state.profile) return base;
-  if (!state.program) return { ...base, state: 'preparing_program' };
   const catalog = await getCatalog(env);
-  const program = state.program;
+  // Same program "Why this plan?" reads: rebuilt here if its inputs or the template changed,
+  // or if it names exercises that are no longer approved. A workout already recorded today
+  // keeps its own snapshot, so this never rewrites what the user is doing.
+  const ensured = await ensureTemplateProgram(env, state, catalog);
+  if (!ensured.program) return state.program ? noCoverage(base, state) : { ...base, state: 'no_coverage' };
+  const program = ensured.program;
   const day = resolveDay({ startDate: program.startDate, slotCount: program.body.slots.length, blockWeeks: program.body.blockWeeks }, state.profile.weekdays, historyRecords(state), date);
   const slotTitle = (i: number) => program.body.slots[i % program.body.slots.length]?.title ?? 'Workout';
   const programInfo = { id: program.id, summary: program.body.summary, week: day.week, blockWeeks: program.body.blockWeeks, source: program.source };
@@ -306,5 +332,6 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   }
   const b = buildForDay(env, state, catalog.view, day.slotIndex, day.week, ov.data);
   if (!b) return { ...base, state: 'needs_onboarding' };
+  if (b.built.items.length === 0) return { ...base, state: 'no_coverage', program: programInfo, nextTraining };
   return { ...base, state: 'workout', workout: plannedWorkout(state, date, tz, day.slotIndex, b.built, b.setting, ov.data.minutesCap ?? null), program: programInfo, reconciliation, nextTraining };
 }

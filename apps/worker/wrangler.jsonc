@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true, "head_sampling_rate": 1 },
-  "vars": { "ENVIRONMENT": "test", "ALLOW_UNREVIEWED": "true", "VAPID_SUBJECT": "https://reprhythm-staging.reprhythm.workers.dev" },
+  "vars": { "ENVIRONMENT": "test", "VAPID_SUBJECT": "https://reprhythm-staging.reprhythm.workers.dev" },
   "triggers": { "crons": ["*/15 * * * *"] },
   "durable_objects": { "bindings": [{ "name": "PROGRAM_RUNNER", "class_name": "ProgramRunner" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProgramRunner"] }],
@@ -16,7 +16,7 @@
     "staging": {
       "name": "reprhythm-staging",
       "workers_dev": true,
-      "vars": { "ENVIRONMENT": "staging", "ALLOW_UNREVIEWED": "true", "VAPID_SUBJECT": "https://reprhythm-staging.reprhythm.workers.dev" },
+      "vars": { "ENVIRONMENT": "staging", "VAPID_SUBJECT": "https://reprhythm-staging.reprhythm.workers.dev" },
       "triggers": { "crons": ["*/15 * * * *"] },
       "durable_objects": { "bindings": [{ "name": "PROGRAM_RUNNER", "class_name": "ProgramRunner" }] },
       "d1_databases": [

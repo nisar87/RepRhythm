@@ -38,7 +38,8 @@ bodyRoutes.put('/body-logs/:date', async (c) => {
   if (!date.success) fail(400, 'invalid_input', 'Unknown date');
   if (date.data! > (await today(c))) fail(400, 'invalid_input', 'That date hasn’t happened yet');
   const b = await parseBody(c, BodyLog);
-  const round = (v: number | null) => (v === null ? null : Math.round(v * 10) / 10);
+  // Two decimals so a value typed in lb or in reads back exactly after conversion.
+  const round = (v: number | null) => (v === null ? null : Math.round(v * 100) / 100);
   await c.env.DB.prepare(
     `INSERT INTO body_logs (account_id, local_date, weight_kg, waist_cm, updated_at) VALUES (?, ?, ?, ?, ?)
      ON CONFLICT (account_id, local_date) DO UPDATE SET weight_kg = excluded.weight_kg, waist_cm = excluded.waist_cm, updated_at = excluded.updated_at`,

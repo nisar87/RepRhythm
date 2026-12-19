@@ -69,7 +69,7 @@ export function App() {
 
   return (
     <>
-      {tab === 'today' && <TodayScreen onWorkoutChange={setInWorkout} />}
+      {tab === 'today' && <TodayScreen onWorkoutChange={setInWorkout} onOpenReview={me.role !== 'user' ? () => setTab('review') : undefined} />}
       {tab === 'history' && <HistoryScreen />}
       {tab === 'nutrition' && <NutritionScreen />}
       {tab === 'review' && <ReviewScreen onBack={() => setTab('settings')} />}

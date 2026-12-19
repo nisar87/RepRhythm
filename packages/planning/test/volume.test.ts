@@ -8,12 +8,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, FULL_GYM_PRESET, HOME_BANDS_PRESET } from '@reprhythm/contracts';
 import { catalogView, composeFromTemplate, GENERIC_WARMUP_SECONDS, itemSeconds, validateProgram, type PlanningContext } from '../src/index.js';
+import { asApproved } from './approved.js';
 
-const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
+const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => asApproved(Exercise.parse(x)));
 const catalog = catalogView([...load('gym'), ...load('home-bands')]);
 
 function weekly(setting: 'gym' | 'home', days: number) {
-  const ctx: PlanningContext = { setting, inventory: new Set(setting === 'gym' ? FULL_GYM_PRESET : [...HOME_BANDS_PRESET, 'long_loop_band']), restrictions: [], hidden: [], allowUnreviewed: true };
+  const ctx: PlanningContext = { setting, inventory: new Set(setting === 'gym' ? FULL_GYM_PRESET : [...HOME_BANDS_PRESET, 'long_loop_band']), restrictions: [], hidden: [] };
   const body = composeFromTemplate({ daysPerWeek: days, experience: 'experienced', primaryGoal: 'muscle_gain', goals: ['muscle_gain'], focusAreas: [], gymCtx: setting === 'gym' ? ctx : null, homeCtx: setting === 'home' ? ctx : null, catalog });
   const check = validateProgram(body, { catalog, gymCtx: setting === 'gym' ? ctx : null, homeCtx: setting === 'home' ? ctx : null, sessionMinutes: 60 });
   const sets: Record<string, number> = {};

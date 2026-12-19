@@ -9,7 +9,6 @@ export interface Env {
   ANTHROPIC_API_KEY?: string;
   CLAUDE_MODEL?: string;
   /** Staging only: allow unreviewed drafts in workouts (flagged in UI). */
-  ALLOW_UNREVIEWED?: string;
   /** Staging only: key for the dev Claude proxy used by catalog tooling. */
   DEV_TOOLS_KEY?: string;
   /** Monthly per-account cap on paid program generations. */

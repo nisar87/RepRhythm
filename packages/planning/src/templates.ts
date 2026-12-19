@@ -19,7 +19,7 @@ import type {
 } from '@reprhythm/contracts';
 import { isEligible, lighterStandIn, type CatalogView, type PlanningContext } from './eligibility.js';
 import { GENERIC_WARMUP_SECONDS, itemSeconds } from './duration.js';
-import { MAJOR_MUSCLES, PRIORITY_AREAS, areaForTarget, areaKey, weeklyCoverage, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
+import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
 
 export const TEMPLATE_VERSION = 'templates-v2';
 
@@ -285,7 +285,7 @@ function progressionRule(e: Exercise | null): ProgressionRuleId {
 export function composeFromTemplate(input: TemplateInput): ProgramBody {
   const templateId = chooseTemplate(input.daysPerWeek, input.experience);
   const slotCodes = TEMPLATES[templateId]!;
-  const areas = [...new Set(input.focusAreas.map(areaForTarget).filter((a): a is PriorityArea => a !== null))].slice(0, 2);
+  const areas = priorityAreas(input.focusAreas);
   const protectedKeys = new Set<string>();
   // Priority budget: about +50% of the area's balanced weekly direct sets (at
   // least 4, at most 9), handed out round-robin so it spreads over the week's

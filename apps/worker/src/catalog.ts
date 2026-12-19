@@ -28,10 +28,6 @@ export async function getCatalog(env: Env): Promise<{ view: CatalogView; release
   return { view: cache.view, release: `cat-r${revision}` };
 }
 
-export function allowUnreviewed(env: Env): boolean {
-  return env.ENVIRONMENT !== 'pilot' && env.ALLOW_UNREVIEWED === 'true';
-}
-
 export async function bumpCatalogRevision(db: D1Database): Promise<D1PreparedStatement> {
   return db.prepare("UPDATE catalog_meta SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT) WHERE key = 'revision'");
 }

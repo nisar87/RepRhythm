@@ -92,6 +92,19 @@ export function areaForTarget(t: Target): PriorityArea | null {
   if (t === 'side_delts' || t === 'rear_delts' || t === 'front_delts') return 'shoulders';
   return null;
 }
+/** At most this many areas get extra sets; the rest of the body stays balanced. */
+export const MAX_PRIORITIES = 2;
+
+/**
+ * The priority areas a profile actually gets: its stored focus targets mapped
+ * to areas, de-duplicated, first {@link MAX_PRIORITIES} kept. Every view (plan
+ * builder, "Why this plan?", Settings) must use this, so older profiles that
+ * stored more targets read the same everywhere.
+ */
+export function priorityAreas(focusAreas: readonly Target[]): PriorityArea[] {
+  return [...new Set(focusAreas.map(areaForTarget).filter((a): a is PriorityArea => a !== null))].slice(0, MAX_PRIORITIES);
+}
+
 export const AREA_TARGET: Record<PriorityArea, Target> = {
   glutes: 'glutes', legs: 'quads', hamstrings: 'hamstrings', calves: 'calves', chest: 'chest', back: 'lats', shoulders: 'side_delts', arms: 'biceps', core: 'abs',
 };

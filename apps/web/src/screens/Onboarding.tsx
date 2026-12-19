@@ -5,7 +5,7 @@
  */
 import { useEffect, useState, type ReactNode } from 'react';
 import { FULL_GYM_PRESET, type EquipmentId, type Experience, type Goal, type RestrictionCode, type Target } from '@reprhythm/contracts';
-import { AREA_TARGET, PRIORITY_AREAS, areaForTarget, type PriorityArea } from '@reprhythm/planning';
+import { AREA_TARGET, PRIORITY_AREAS, priorityAreas, type PriorityArea } from '@reprhythm/planning';
 import { api } from '../api.js';
 import { ErrorNote, NumBox, WEEKDAYS, humanize } from '../ui.js';
 import { BodyMap } from '../BodyMap.js';
@@ -116,7 +116,8 @@ export const emptyDraft = (): ProfileDraft => ({
   defaultSetting: 'gym', gym: null, home: null, restrictions: [], limitInfo: {}, units: 'metric', heightCm: null, weightKg: null, equationSex: null, baselineActivity: null,
 });
 
-export const areasFromTargets = (t: readonly Target[]): PriorityArea[] => [...new Set(t.map(areaForTarget).filter((a): a is PriorityArea => !!a))].slice(0, 2);
+/** Same rule as the plan builder and “Why this plan?”: at most two areas, in stored order. */
+export const areasFromTargets = (t: readonly Target[]): PriorityArea[] => priorityAreas(t);
 
 export function toPayload(d: ProfileDraft, revision: number) {
   return {

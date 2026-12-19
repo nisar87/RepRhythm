@@ -8,11 +8,12 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, FULL_GYM_PRESET, HOME_BANDS_PRESET } from '@reprhythm/contracts';
 import { buildWorkout, catalogView, composeFromTemplate, findSubstitutes, isEligible, type PlanningContext } from '../src/index.js';
+import { asApproved } from './approved.js';
 
-const read = (p: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/${p}`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
+const read = (p: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/${p}`, import.meta.url), 'utf8')) as unknown[]).map((x) => asApproved(Exercise.parse(x)));
 const records = [...read('imported/fedb.json'), ...read('starter/gym.json'), ...read('starter/home-bands.json')];
-const gym: PlanningContext = { setting: 'gym', inventory: new Set(FULL_GYM_PRESET), restrictions: [], hidden: [], allowUnreviewed: true };
-const home: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', ...HOME_BANDS_PRESET]), restrictions: [], hidden: [], allowUnreviewed: true };
+const gym: PlanningContext = { setting: 'gym', inventory: new Set(FULL_GYM_PRESET), restrictions: [], hidden: [] };
+const home: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', ...HOME_BANDS_PRESET]), restrictions: [], hidden: [] };
 
 describe('catalog at 1,000+ records (B18)', () => {
   it('loads and indexes over 1,000 valid, unique records quickly', () => {

@@ -7,11 +7,12 @@ import {
   AREA_TARGET, MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, buildWorkout, catalogView, composeFromTemplate, explainPlan, slotSeconds, validateProgram, weeklyCoverage,
   type PlanningContext, type PriorityArea,
 } from '../src/index.js';
+import { asApproved } from './approved.js';
 
-const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
+const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => asApproved(Exercise.parse(x)));
 const catalog = catalogView([...load('gym'), ...load('home-bands')]);
-const gym: PlanningContext = { setting: 'gym', inventory: new Set(FULL_GYM_PRESET), restrictions: [], hidden: [], allowUnreviewed: true };
-const home: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', ...HOME_BANDS_PRESET, 'long_loop_band']), restrictions: [], hidden: [], allowUnreviewed: true };
+const gym: PlanningContext = { setting: 'gym', inventory: new Set(FULL_GYM_PRESET), restrictions: [], hidden: [] };
+const home: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', ...HOME_BANDS_PRESET, 'long_loop_band']), restrictions: [], hidden: [] };
 const direct = (c: ReturnType<typeof weeklyCoverage>, area: PriorityArea) => c[areaKey(area)]?.direct ?? 0;
 
 const CASES = [
@@ -72,7 +73,7 @@ describe('why this plan', () => {
 });
 
 describe('mini bands only at home', () => {
-  const mini: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', ...HOME_BANDS_PRESET]), restrictions: [], hidden: [], allowUnreviewed: true };
+  const mini: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', ...HOME_BANDS_PRESET]), restrictions: [], hidden: [] };
   const program = composeFromTemplate({ daysPerWeek: 4, experience: 'intermediate', primaryGoal: 'muscle_gain', goals: ['muscle_gain'], focusAreas: [], gymCtx: null, homeCtx: mini, catalog, sessionMinutes: 45 });
   it('keeps the upper back trained with lighter floor raises instead of dropping rows', () => {
     const cov = weeklyCoverage(program, catalog, 'home');

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
+import type { Workout } from '@reprhythm/contracts';
 import { api } from '../api.js';
 import { ErrorNote, Sheet } from '../ui.js';
 
 interface Line { kind: string; title: string; detail: string }
 interface Cov { key: string; label: string; sets: number; balanced: number; sessions: number; priority: boolean }
-interface Why { venue: 'gym' | 'home'; lines: Line[]; coverage: Cov[]; minutes: { min: number; max: number; cap: number }; sessions: { title: string; minutes: number; exercises: number; sets: number }[] }
+interface Why { venue: 'gym' | 'home'; program: { id: string; revision: number }; lines: Line[]; coverage: Cov[]; minutes: { min: number; max: number; cap: number }; sessions: { title: string; minutes: number; exercises: number; sets: number }[] }
 
 /** Small line icons, one per kind of reason. */
 function Icon({ kind }: { kind: string }) {
@@ -22,12 +23,39 @@ function Icon({ kind }: { kind: string }) {
   return <svg className="why-icon" viewBox="0 0 24 24" aria-hidden><path d={p[kind] ?? p.goal} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
-export function WhySheet({ setting, today, onClose }: { setting: 'gym' | 'home'; today: string[]; onClose: () => void }) {
+/**
+ * Why today's session time can differ from the plan's: a short, honest label.
+ * Returns null when Today runs the session exactly as planned.
+ */
+export function todayDiffLabel(w: Workout, planned: number): string | null {
+  if (w.estimatedMinutes === planned) return null;
+  if (w.minutesCap) return `shortened to ${w.minutesCap} min`;
+  if (w.explanation.some((e) => /lighter/i.test(e))) return 'lighter today';
+  if (w.items.some((i) => i.substitutedFrom) || w.droppedItems.length > 0) return 'after today’s swaps';
+  return 'adjusted for today';
+}
+
+export function WhySheet({ workout, today, onStale, onClose }: { workout: Workout; today: string[]; onStale: () => void; onClose: () => void }) {
+  const setting = workout.setting;
   const [why, setWhy] = useState<Why | null>(null);
   const [error, setError] = useState<unknown>(null);
   useEffect(() => {
     api<Why>('GET', `/me/plan/why?setting=${setting}`).then(setWhy).catch(setError);
   }, [setting]);
+  // Today was loaded from an older plan revision (the plan changed since): refresh it so both agree.
+  const stale = !!why && why.program.id !== workout.programId && workout.status === 'planned';
+  useEffect(() => {
+    if (stale) onStale();
+  }, [stale, onStale]);
+  const samePlan = !!why && why.program.id === workout.programId;
+  const todayIndex = why && samePlan ? workout.slotIndex % why.sessions.length : -1;
+  const planned = why && todayIndex >= 0 ? why.sessions[todayIndex]!.minutes : null;
+  const diff = planned !== null ? todayDiffLabel(workout, planned) : null;
+  const todayNote = !why || stale
+    ? null
+    : !samePlan
+      ? 'Today’s session started before your plan changed, so it keeps its own exercises.'
+      : `Today: ${workout.title}, about ${workout.estimatedMinutes} min${diff ? ` (${diff}; planned ${planned} min)` : ', as planned'}.`;
   const max = why ? Math.max(...why.coverage.map((c) => Math.max(c.sets, c.balanced)), 1) : 1;
   return (
     <Sheet onClose={onClose}>
@@ -65,13 +93,14 @@ export function WhySheet({ setting, today, onClose }: { setting: 'gym' | 'home';
           <h3 className="why-h">Your week</h3>
           <div className="week-strip">
             {why.sessions.map((s, i) => (
-              <div key={i} className="week-day">
+              <div key={i} className={`week-day${i === todayIndex ? ' today' : ''}`} aria-current={i === todayIndex ? 'date' : undefined}>
                 <span className="wd-bar" style={{ height: Math.round(Math.min(1, s.minutes / why.minutes.cap) * 60) }} />
                 <b>{s.title}</b>
                 <span className="muted small">{s.minutes} min</span>
               </div>
             ))}
           </div>
+          {todayNote && <p className="wd-note"><span className="dot" aria-hidden />{todayNote}</p>}
         </>
       )}
       <button className="ghost full" style={{ marginTop: 10 }} onClick={onClose}>Close</button>
