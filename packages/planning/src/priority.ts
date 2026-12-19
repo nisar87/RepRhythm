@@ -110,30 +110,69 @@ export const AREA_TARGET: Record<PriorityArea, Target> = {
 };
 
 export interface MuscleDose {
-  /** Sets where the muscle is a primary target. */
+  /** Sets where the muscle is a main target of the movement (see {@link muscleContribution}). */
   direct: number;
-  /** Sets where it is a secondary target, counted at half. */
+  /** Sets where it only helps, already counted at half. */
   indirect: number;
-  /** Sessions with direct work. */
+  /** Sessions where it is a listed primary target. */
   sessions: number;
 }
 
-/** Weekly dose per muscle for one venue (direct sets + half of indirect sets). */
+/**
+ * The muscles each movement is built to train. Catalog records list every
+ * muscle that works hard as "primary" (a dumbbell press lists chest, triceps
+ * and front delts), so the movement decides which of them a set counts for in
+ * full; the others helped and count at half.
+ */
+const PRIME: Partial<Record<MovementPattern, Target[]>> = {
+  horizontal_push: ['chest'], vertical_push: ['front_delts'],
+  horizontal_pull: ['upper_back', 'lats'], vertical_pull: ['lats', 'upper_back'],
+  elbow_flexion: ['biceps'], elbow_extension: ['triceps'],
+  shoulder_raise: ['side_delts'], rear_delt: ['rear_delts'], scapular: ['upper_back', 'traps'], shoulder_rotation: ['rear_delts'],
+  squat: ['quads', 'glutes'], lunge: ['quads', 'glutes'], step_up: ['quads', 'glutes'], hinge: ['hamstrings', 'glutes'],
+  hip_extension: ['glutes'], hip_abduction: ['glute_med'], hip_adduction: ['adductors'],
+  knee_flexion: ['hamstrings'], knee_extension: ['quads'], calf_raise: ['calves'],
+  core_anti_extension: ['abs'], core_flexion: ['abs'], core_rotation: ['obliques', 'abs'], core_anti_rotation: ['obliques', 'abs'], core_lateral: ['obliques'],
+};
+
+/**
+ * How much one set counts for each muscle: 1 for the muscles the movement is
+ * built to train, 0.5 for muscles that help (other listed primaries and all
+ * secondaries). This is the "fractional" counting that best predicted growth
+ * in the weekly-volume meta-regressions (Pelland et al. 2024), and it stops a
+ * press from counting as a full set of chest, shoulders and arms at once.
+ */
+export function muscleContribution(e: { patterns: readonly MovementPattern[]; primaryTargets: readonly Target[]; secondaryTargets: readonly Target[] }): Partial<Record<Target, number>> {
+  const prime = new Set(e.patterns.flatMap((p) => PRIME[p] ?? []));
+  const main = e.primaryTargets.filter((t) => prime.has(t));
+  const full = main.length ? main : e.primaryTargets;
+  const out: Partial<Record<Target, number>> = {};
+  for (const t of [...e.primaryTargets, ...e.secondaryTargets]) out[t] = full.includes(t) ? 1 : Math.max(out[t] ?? 0, 0.5);
+  return out;
+}
+
+/** Weekly dose per muscle and per priority area for one venue. */
 export function weeklyCoverage(program: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home'): Record<string, MuscleDose> {
   const out: Record<string, MuscleDose> = {};
   const get = (t: string) => (out[t] ??= { direct: 0, indirect: 0, sessions: 0 });
+  const add = (k: string, w: number, sets: number) => {
+    if (w >= 1) get(k).direct += sets; else if (w > 0) get(k).indirect += sets * w;
+  };
   for (const slot of program.slots) {
     const hit = new Set<string>();
     for (const it of slot.items) {
       const id = venue === 'gym' ? it.gymExerciseId ?? it.homeExerciseId : it.homeExerciseId ?? it.gymExerciseId;
       const e = id ? catalog.get(id) : undefined;
       if (!e || it.role === 'conditioning' || it.role === 'warmup') continue;
-      for (const t of e.primaryTargets) { get(t).direct += it.sets; hit.add(t); }
-      for (const t of e.secondaryTargets) get(t).indirect += it.sets / 2;
-      // Areas count each set once, even when it trains two of the area's muscles.
+      const c = muscleContribution(e);
+      for (const [t, w] of Object.entries(c)) add(t, w!, it.sets);
+      // A session trains a muscle when it is a listed primary target (a shoulder
+      // press trains the side delts that day, even though its sets count at half).
+      for (const t of e.primaryTargets) hit.add(t);
+      // An area counts each set once, at the best weight among its muscles.
       for (const [a, def] of Object.entries(PRIORITY_AREAS)) {
-        if (e.primaryTargets.some((t) => def.targets.includes(t))) { get(areaKey(a as PriorityArea)).direct += it.sets; hit.add(areaKey(a as PriorityArea)); }
-        else if (e.secondaryTargets.some((t) => def.targets.includes(t))) get(areaKey(a as PriorityArea)).indirect += it.sets / 2;
+        add(areaKey(a as PriorityArea), Math.max(0, ...def.targets.map((t) => c[t] ?? 0)), it.sets);
+        if (e.primaryTargets.some((t) => def.targets.includes(t))) hit.add(areaKey(a as PriorityArea));
       }
     }
     for (const t of hit) get(t).sessions += 1;

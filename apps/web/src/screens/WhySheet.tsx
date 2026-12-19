@@ -4,7 +4,7 @@ import { api } from '../api.js';
 import { ErrorNote, Sheet } from '../ui.js';
 
 interface Line { kind: string; title: string; detail: string }
-interface Cov { key: string; label: string; sets: number; balanced: number; sessions: number; priority: boolean }
+interface Cov { key: string; label: string; sets: number; balanced: number; sessions: number; priority: boolean; helper?: number; parts?: { key: string; label: string; sets: number; balanced: number }[] }
 interface Why { venue: 'gym' | 'home'; program: { id: string; revision: number }; lines: Line[]; coverage: Cov[]; minutes: { min: number; max: number; cap: number }; sessions: { title: string; minutes: number; exercises: number; sets: number }[] }
 
 /** Small line icons, one per kind of reason. */
@@ -86,10 +86,11 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
                   {c.balanced !== c.sets && <span className="cov-base" style={{ left: `${(c.balanced / max) * 100}%` }} title="Balanced week" />}
                 </span>
                 <span className="cov-n">{c.sets}<small>×{c.sessions}</small></span>
+                {c.parts && <span className="cov-parts muted small">{c.parts.map((p) => `${p.label} ${p.sets}`).join(' · ')}</span>}
               </div>
             ))}
           </div>
-          <p className="muted small" style={{ marginTop: 6 }}>Sets a week × sessions. {why.coverage.some((c) => c.priority) ? 'The thin line marks a balanced week.' : ''}</p>
+          <p className="muted small" style={{ marginTop: 6 }}>Sets aimed at each muscle a week × sessions. Lifts that only help (a press for the triceps) count at half and aren’t in the bars.{why.coverage.some((c) => c.priority) ? ' The thin line marks a balanced week.' : ''}</p>
           <h3 className="why-h">Your week</h3>
           <div className="week-strip">
             {why.sessions.map((s, i) => (

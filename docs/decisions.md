@@ -118,3 +118,22 @@ read in full; 24 were edited (mostly added demand tags, which only make restrict
 and became version 2; "duplicate" flags name imported records, which are never prescribed, and were
 dismissed with a note. `apply-review.mjs` makes the same edits in the repo and through the Review API, then
 approves each record with its notes.
+
+## D-21 — Weekly sets count a set in full only for the muscle the movement trains
+Catalog records list every hard-working muscle as primary (a dumbbell press: chest, triceps, front delts),
+and coverage counted each of them as a full set, so one press set appeared in Chest, Shoulders and Arms.
+A six-day Chest + Shoulders + Arms plan showed 45 shoulder and 48 arm sets; 21 of the shoulder sets and 21
+of the arm sets were chest and shoulder presses. Now a set counts 1 for the muscles its movement pattern is
+built to train (`muscleContribution` in `packages/planning/src/priority.ts`: press → chest, overhead press →
+front delts, row → upper back and lats, curl → biceps) and 0.5 for helpers, the fractional counting that best
+predicted growth in the weekly-volume meta-regressions (Pelland et al. 2024). Exercises tagged with two
+movements (close-grip push-up) count in full for both. Sessions still count where a muscle is a listed primary.
+The chart shows the full-count sets; Arms and Shoulders also show their muscles (they never share a set, so
+the parts add up), and the priority line states the helper work at half.
+
+The priority planner charges every placed set at its real count (it charged 2 for 3-set accessories),
+sizes the budget from the corrected count, lets an area's muscles take turns starting with the one a
+balanced week trains least, adds a whole exercise only when the budget covers it, and places work only where
+the session's estimated time still fits. Other muscles never lose sets to a priority. In short sessions
+(45 min) that can leave a priority unraised; "Why this plan?" then says time is the limit.
+`packages/planning/scripts/trace-volume.ts` traces any plan to its prescriptions.

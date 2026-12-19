@@ -41,6 +41,15 @@ for (const venue of ((process.env.VENUE ?? 'gym,home').split(',') as ('gym' | 'h
       if (b > 0 && n < b * 1.3) { note(`priority<+30% ${a}`); if (!process.env.SHOW && examples.length < 40) examples.push(`${tag}: ${a} ${n} vs ${b}`); }
       if (days >= 2 && (pc[areaKey(a)]?.sessions ?? 0) < 2 && (bc[areaKey(a)]?.sessions ?? 0) >= 1) note(`priority<2 sessions ${a}`);
     }
+    // Dose sanity: no muscle above 24 weekly sets counted fractionally (direct + half of helper
+    // work), no area more than its +9 cap, and each muscle of a multi-muscle area gets some of the extra.
+    for (const [m, d] of Object.entries(pc)) if (!m.startsWith('area:') && d.direct + d.indirect > 24 && d.direct + d.indirect > (bc[m]?.direct ?? 0) + (bc[m]?.indirect ?? 0)) { note(`over 24 ${m}`); if (process.env.SHOW === 'dose' && examples.length < 40) examples.push(`${tag}: ${m} ${d.direct}+${d.indirect}`); }
+    for (const a of combo) {
+      const added = (pc[areaKey(a)]?.direct ?? 0) - (bc[areaKey(a)]?.direct ?? 0);
+      if (added > 10) { note(`added >10 ${a}`); if (process.env.SHOW === 'dose' && examples.length < 40) examples.push(`${tag}: ${a} +${added}`); }
+      const muscles = [...new Set(PRIORITY_AREAS[a].addons.map((x) => x.targets[0]!))];
+      if (muscles.length > 1 && added >= 6 && muscles.some((m) => (pc[m]?.direct ?? 0) <= (bc[m]?.direct ?? 0) && PRIORITY_AREAS[a].addons.some((x) => x.targets[0] === m && (venue === 'gym' ? x.gym : x.home).some((id) => catalog.get(id))))) { note(`lopsided ${a}`); if (process.env.SHOW === 'lopsided' && examples.length < 40) examples.push(`${tag}: ${a} ${muscles.map((m) => `${m} ${pc[m]?.direct ?? 0}/${bc[m]?.direct ?? 0}`).join(' ')}`); }
+    }
     for (const m of MAJOR_MUSCLES) {
       if ((pc[m]?.sessions ?? 0) < Math.min(2, bc[m]?.sessions ?? 0)) { note(`sessions ${m}`); if ((!process.env.SHOW || process.env.SHOW === 'major') && examples.length < 40) examples.push(`${tag}: ${m} sessions ${pc[m]?.sessions ?? 0} vs ${bc[m]?.sessions}`); }
       if ((pc[m]?.direct ?? 0) < (bc[m]?.direct ?? 0)) { note(`sets ${m}`); if ((!process.env.SHOW || process.env.SHOW === 'major') && examples.length < 40) examples.push(`${tag}: ${m} sets ${pc[m]?.direct ?? 0} vs ${bc[m]?.direct}`); }

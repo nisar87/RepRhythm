@@ -3,7 +3,7 @@
  * current program, built from the user's own inputs. No Claude calls.
  */
 import type { Experience, Goal, ProgramBody, Restriction, Target } from '@reprhythm/contracts';
-import type { CatalogView, PlanningContext } from './eligibility.js';
+import { isEligible, type CatalogView, type PlanningContext } from './eligibility.js';
 import { RESTRICTION_RULES } from './policy.js';
 import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, type PriorityArea } from './priority.js';
 import { chooseTemplate, composeFromTemplate, slotSeconds } from './templates.js';
@@ -30,10 +30,22 @@ export interface WhyInput {
   homeCtx: PlanningContext | null;
 }
 
+/**
+ * One chart row. `sets` are sets aimed at the muscle or area (each set counted
+ * once); `helper` is work from lifts aimed elsewhere, counted at half (a press
+ * helps the triceps). Areas whose muscles never share a set (Arms: biceps and
+ * triceps) list each in `parts`, which add up to `sets`.
+ */
+export interface WhyCoverage {
+  key: string; label: string; sets: number; balanced: number; sessions: number; priority: boolean;
+  helper: number; balancedHelper: number;
+  parts?: { key: string; label: string; sets: number; balanced: number }[];
+}
+
 export interface WhyPlan {
   lines: WhyLine[];
   /** Weekly sets for each major muscle and any priority area, this plan vs a balanced week. */
-  coverage: { key: string; label: string; sets: number; balanced: number; sessions: number; priority: boolean }[];
+  coverage: WhyCoverage[];
   minutes: { min: number; max: number; cap: number };
 }
 
@@ -47,6 +59,11 @@ const SPLIT: Record<string, string> = {
 const GOAL: Record<Goal, string> = { muscle_gain: 'Build muscle', strength: 'Get stronger', fat_loss: 'Lose fat', maintenance: 'Stay fit' };
 const EXPERIENCE: Record<Experience, string> = { beginner: 'new to training', returning: 'coming back', intermediate: '1–3 years in', experienced: '3+ years in' };
 const MUSCLE: Partial<Record<Target, string>> = { chest: 'Chest', lats: 'Lats', upper_back: 'Upper back', side_delts: 'Shoulders', quads: 'Front thighs', hamstrings: 'Back of thighs', glutes: 'Glutes' };
+/** Names for the muscles inside an area (Arms → biceps, triceps). */
+const PART: Partial<Record<Target, string>> = {
+  biceps: 'Biceps', triceps: 'Triceps', side_delts: 'Side delts', rear_delts: 'Rear delts', front_delts: 'Front delts',
+  lats: 'Lats', upper_back: 'Upper back', glutes: 'Glutes', glute_med: 'Side glutes', abs: 'Abs', obliques: 'Obliques',
+};
 const RESTRICTION_TEXT: Record<string, string> = {
   avoid_heavy_straining: 'Avoid heavy straining',
   high_blood_pressure: 'High blood pressure',
@@ -55,6 +72,8 @@ const RESTRICTION_TEXT: Record<string, string> = {
 };
 
 const round = (n: number) => Math.round(n * 10) / 10;
+/** A breakdown is shown only when each set belongs to one muscle, so the parts add up to the total. */
+const sum = (parts: { sets: number }[]) => round(parts.reduce((n, p) => n + p.sets, 0));
 
 export function explainPlan(x: WhyInput): WhyPlan {
   const lines: WhyLine[] = [];
@@ -85,7 +104,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
     detail: `Main lifts use ${lo}–${hi} reps, stopping about ${rir} rep${rir === 1 ? '' : 's'} before failure.${x.goals.includes('fat_loss') ? ' Each session ends with 10 min of steady cardio.' : ''}`,
   });
 
-  // Priority area(s): the same areas the plan builder used (at most two).
+  // Priority areas: the same ones the plan builder used (at most three).
   const areas = priorityAreas(x.focusAreas);
   const keys: { key: string; label: string; targets: Target[]; priority: boolean }[] = [
     ...areas.map((a) => ({ key: a, label: PRIORITY_AREAS[a].label, targets: PRIORITY_AREAS[a].targets, priority: true })),
@@ -94,18 +113,34 @@ export function explainPlan(x: WhyInput): WhyPlan {
   // One set of rows feeds both the chart and the sentences, so they cannot disagree.
   const coverage = keys.map((k) => {
     const ck = k.priority ? areaKey(k.key as PriorityArea) : k.key;
-    return { key: k.key, label: k.label, priority: k.priority, sets: round(cov[ck]?.direct ?? 0), balanced: round(balCov[ck]?.direct ?? 0), sessions: cov[ck]?.sessions ?? 0 };
+    const parts = k.priority && k.targets.length > 1
+      ? k.targets.map((t) => ({ key: t, label: PART[t] ?? t, sets: round(cov[t]?.direct ?? 0), balanced: round(balCov[t]?.direct ?? 0) })).filter((r) => r.sets > 0 || r.balanced > 0)
+      : undefined;
+    return {
+      key: k.key, label: k.label, priority: k.priority, sets: round(cov[ck]?.direct ?? 0), balanced: round(balCov[ck]?.direct ?? 0), sessions: cov[ck]?.sessions ?? 0,
+      helper: round(cov[ck]?.indirect ?? 0), balancedHelper: round(balCov[ck]?.indirect ?? 0), ...(parts && parts.length > 1 && sum(parts) === round(cov[ck]?.direct ?? 0) ? { parts } : {}),
+    };
   });
   const vs = (c: (typeof coverage)[number]) => `${c.label.toLowerCase()} ${c.sets} vs ${c.balanced}`;
+  // Spare time in the roomiest session; under ~6 min there is no room for another exercise.
+  const spare = Math.max(...x.program.slots.map((s) => x.sessionMinutes * 60 - slotSeconds(s, x.catalog))) / 60;
+  const venueCtx = x.venue === 'gym' ? x.gymCtx : x.homeCtx;
+  const kitHasExtra = (a: PriorityArea) => !!venueCtx && PRIORITY_AREAS[a].addons.some((add) => (x.venue === 'gym' ? add.gym : add.home).some((id) => {
+    const e = x.catalog.get(id);
+    return !!e && isEligible(e, venueCtx);
+  }));
   for (const c of coverage.filter((r) => r.priority)) {
     const pct = c.balanced > 0 ? Math.round((c.sets / c.balanced - 1) * 100) : 0;
+    const split = c.parts ? ` ${c.parts.map((p, i) => `${i === 0 ? p.label : p.label.toLowerCase()} ${p.sets}`).join(', ')}.` : '';
+    const helper = c.helper >= 1 ? ` Other lifts also help, worth about ${Math.round(c.helper)} more.` : '';
+    const short = pct < 30 && spare < 6 ? ' Your session time leaves no room for more.' : '';
     lines.push({
       kind: 'priority',
       title: `Priority: ${c.label}`,
       detail: c.sets > c.balanced
-        ? `${c.sets} sets a week instead of ${c.balanced} (+${pct}%), spread over ${c.sessions} sessions.`
-        : c.sets < c.balanced
-          ? `${c.sets} sets a week instead of ${c.balanced}: your session time leaves no room for more.`
+        ? `${c.sets} sets a week instead of ${c.balanced} (+${pct}%), spread over ${c.sessions} sessions.${split}${helper}${short}`
+        : c.sets < c.balanced || kitHasExtra(c.key as PriorityArea)
+          ? `${c.sets} sets a week, the same as a balanced week: your session time leaves no room for more.${split}`
           : `Your kit has no extra ${c.label.toLowerCase()} exercises here, so the dose stays at ${c.sets} sets a week.`,
     });
   }

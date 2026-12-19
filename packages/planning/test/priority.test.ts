@@ -33,7 +33,11 @@ describe('priority areas', () => {
     it.each(areas)(`${c.venue} ${c.days} days, ${c.mins} min: %s gets ≥30% more, others keep their dose, sessions fit`, (area) => {
       const p = mk([area]);
       const pc = weeklyCoverage(p, catalog, c.venue);
-      expect(direct(pc, area)).toBeGreaterThanOrEqual(direct(bc, area) * 1.3);
+      // +30% or more, unless every session is already full (Why then says time is the limit).
+      const why = explainPlan({ program: p, catalog, goals: ["muscle_gain"], primaryGoal: "muscle_gain", experience: "intermediate", focusAreas: [AREA_TARGET[area]], daysPerWeek: c.days, sessionMinutes: c.mins, venue: c.venue, gymCtx: c.venue === "gym" ? c.ctx : null, homeCtx: c.venue === "home" ? c.ctx : null });
+      const line = why.lines.find((l) => l.kind === "priority")!.detail;
+      if (direct(pc, area) < direct(bc, area) * 1.3) expect(line).toMatch(/session time leaves no room/);
+      expect(direct(pc, area)).toBeGreaterThan(direct(bc, area));
       expect(Math.max(...PRIORITY_AREAS[area].targets.map((t) => pc[t]?.sessions ?? 0))).toBeGreaterThanOrEqual(2);
       for (const m of MAJOR_MUSCLES) {
         expect(pc[m]?.sessions ?? 0, `${m} sessions`).toBeGreaterThanOrEqual(Math.min(2, bc[m]?.sessions ?? 0));
