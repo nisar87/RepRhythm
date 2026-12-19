@@ -471,7 +471,7 @@ function Summary({ d, edit }: { d: ProfileDraft; edit: (s: StepId) => void }) {
     };
     return extras.map(name).join(', ');
   };
-  const focus = d.priorities?.length ? `${d.priorities.map((a) => PRIORITY_AREAS[a].label).join(' + ')} first` : 'Balanced';
+  const focus = d.priorities?.length ? listOf(d.priorities.map((a) => PRIORITY_AREAS[a].label)) : 'Balanced';
   const goal = d.goals.map((g) => GOALS.find((x) => x.value === g)!.label).join(' + ');
   return (
     <>

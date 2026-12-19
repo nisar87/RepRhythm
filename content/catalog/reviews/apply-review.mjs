@@ -46,7 +46,8 @@ if (mode === 'repo') {
     }
     // The staging record must now match the repo record field for field (review metadata aside).
     const strip = ({ review, ...rest }) => rest;
-    if (JSON.stringify(strip(cur.exercise)) !== JSON.stringify(strip(repo.get(id)))) throw new Error(`${id}: staging differs from repo`);
+    const sorted = (v) => (Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted(v[k])])) : v);
+    if (JSON.stringify(sorted(strip(cur.exercise))) !== JSON.stringify(sorted(strip(repo.get(id))))) throw new Error(`${id}: staging differs from repo`);
     if (cur.usableAfterApproval?.length) throw new Error(`${id}: not usable after approval: ${cur.usableAfterApproval.join('; ')}`);
     await call('POST', `/review/exercises/${id}/decision`, { decision: 'approve', version: cur.exercise.version, notes: noteFor(id) }, t);
     const done = await call('GET', `/review/exercises/${id}`, undefined, t);
