@@ -1721,13 +1721,13 @@
           "torso": 72.1,
           "head": 76.1,
           "nearArm": {
-            "upper": -12.9,
-            "lower": 7.1,
+            "upper": -2.6,
+            "lower": 15.1,
             "end": 90
           },
           "farArm": {
-            "upper": -12.9,
-            "lower": 7.1,
+            "upper": -2.6,
+            "lower": 15.1,
             "end": 90
           },
           "nearLeg": {
@@ -1750,13 +1750,13 @@
           "torso": 86.1,
           "head": 90.1,
           "nearArm": {
-            "upper": -86.3,
-            "lower": 35,
+            "upper": -70.8,
+            "lower": 58.3,
             "end": 90
           },
           "farArm": {
-            "upper": -86.3,
-            "lower": 35,
+            "upper": -70.8,
+            "lower": 58.3,
             "end": 90
           },
           "nearLeg": {
@@ -4186,13 +4186,13 @@
           "torso": 71.7,
           "head": 75.7,
           "nearArm": {
-            "upper": -3.2,
-            "lower": 3.6,
+            "upper": 8.5,
+            "lower": 10.6,
             "end": 90
           },
           "farArm": {
-            "upper": -3.2,
-            "lower": 3.6,
+            "upper": 8.5,
+            "lower": 10.6,
             "end": 90
           },
           "nearLeg": {
@@ -4215,13 +4215,13 @@
           "torso": 87,
           "head": 91,
           "nearArm": {
-            "upper": -86.5,
-            "lower": 42,
+            "upper": -66.4,
+            "lower": 68.4,
             "end": 90
           },
           "farArm": {
-            "upper": -86.5,
-            "lower": 42,
+            "upper": -66.4,
+            "lower": 68.4,
             "end": 90
           },
           "nearLeg": {
@@ -4249,7 +4249,7 @@
             "type": "long_loop_band",
             "attach": "upper_back",
             "anchor": {
-              "x": 128.3,
+              "x": 137.8,
               "y": 1
             }
           }
@@ -8036,13 +8036,13 @@
           "torso": 71.7,
           "head": 75.7,
           "nearArm": {
-            "upper": -3.2,
-            "lower": 3.6,
+            "upper": 8.5,
+            "lower": 10.6,
             "end": 90
           },
           "farArm": {
-            "upper": -3.2,
-            "lower": 3.6,
+            "upper": 8.5,
+            "lower": 10.6,
             "end": 90
           },
           "nearLeg": {
@@ -8065,13 +8065,13 @@
           "torso": 87,
           "head": 91,
           "nearArm": {
-            "upper": -86.5,
-            "lower": 42,
+            "upper": -66.4,
+            "lower": 68.4,
             "end": 90
           },
           "farArm": {
-            "upper": -86.5,
-            "lower": 42,
+            "upper": -66.4,
+            "lower": 68.4,
             "end": 90
           },
           "nearLeg": {

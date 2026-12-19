@@ -47,8 +47,13 @@ function tiltFor(y: number): number {
   return r1((lo + hi) / 2);
 }
 
-/** Heel of the flat hands on the floor, under the shoulder of the straight-arm plank. */
-const WRIST = { x: r1(solvePose(body(tiltFor(61.8))).shoulder.x), y: 5 };
+/**
+ * Heel of the flat hands on the floor: between the shoulder positions of the
+ * top and the bottom (the shoulders travel forward as the body pivots on the
+ * toes), so the forearms stay near vertical at the bottom with the elbows back.
+ */
+const sx = (y: number) => solvePose(body(tiltFor(y))).shoulder.x;
+const WRIST = { x: r1(sx(61.8) * 0.2 + sx(27) * 0.8), y: 5 };
 
 /** Plank with the shoulder at height `y`, hands flat on WRIST. */
 function plank(y: number): Pose {
