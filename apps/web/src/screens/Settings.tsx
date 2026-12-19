@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { EquipmentSetting, ProfileData, Restriction, RestrictionCode } from '@reprhythm/contracts';
 import { api, prefs } from '../api.js';
 import type { Me } from '../App.js';
-import { ErrorNote, Sheet, humanize } from '../ui.js';
+import { Chips, ErrorNote, Sheet, humanize } from '../ui.js';
 import { Onboarding, type ProfileDraft } from './Onboarding.js';
 
 interface ProfileResponse {
@@ -31,6 +31,7 @@ export function SettingsScreen({ me, onSignOut }: { me: Me; onSignOut: () => voi
   const [vibrate, setVibrate] = useState(prefs.vibrate);
   const [confirmDelete, setConfirmDelete] = useState('');
   const [showDelete, setShowDelete] = useState(false);
+  const [feedback, setFeedback] = useState(false);
 
   const load = () => api<ProfileResponse>('GET', '/me/profile').then(setData).catch(setError);
   useEffect(() => void load(), []);
@@ -96,7 +97,12 @@ export function SettingsScreen({ me, onSignOut }: { me: Me; onSignOut: () => voi
         <div className="check"><input type="checkbox" id="vb" checked={vibrate} onChange={(e) => { prefs.vibrate = e.target.checked; setVibrate(e.target.checked); }} /><label htmlFor="vb" style={{ margin: 0, color: 'inherit' }}>Short vibration when rest ends (no sound)</label></div>
       </div>
 
+      <div className="card">
+        <div className="spread"><span><b>Feedback</b><br /><span className="muted small">Something wrong, missing or confusing?</span></span><button onClick={() => setFeedback(true)}>Send feedback</button></div>
+      </div>
+
       {me.role === 'admin' && <People />}
+      {me.role === 'admin' && <FeedbackInbox />}
 
       <div className="card stack">
         <button className="full" onClick={() => api('GET', '/me/export').then((d) => download(d)).catch(setError)}>Download my data</button>
@@ -104,6 +110,8 @@ export function SettingsScreen({ me, onSignOut }: { me: Me; onSignOut: () => voi
         <button className="danger full" onClick={() => setShowDelete(true)}>Delete my account</button>
       </div>
       <ErrorNote error={error} />
+
+      {feedback && <FeedbackSheet onClose={() => setFeedback(false)} />}
 
       {showDelete && (
         <Sheet onClose={() => setShowDelete(false)}>
@@ -197,6 +205,62 @@ function People() {
           <button className="ghost full" onClick={() => setShown(null)}>Done</button>
         </Sheet>
       )}
+    </div>
+  );
+}
+
+type FeedbackKind = 'problem' | 'idea' | 'exercise' | 'other';
+
+function FeedbackSheet({ onClose }: { onClose: () => void }) {
+  const [kind, setKind] = useState<FeedbackKind | null>(null);
+  const [message, setMessage] = useState('');
+  const [contactOk, setContactOk] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const send = () => api('POST', '/me/feedback', { kind, message: message.trim(), screen: 'settings', contactOk }).then(() => setSent(true)).catch(setError);
+  if (sent) {
+    return (
+      <Sheet onClose={onClose}>
+        <h2 style={{ marginTop: 0 }}>Thank you</h2>
+        <p>Your feedback was sent{contactOk ? '. We may reach out to you about it.' : ' without your name.'}</p>
+        <button className="primary" onClick={onClose}>Done</button>
+      </Sheet>
+    );
+  }
+  return (
+    <Sheet onClose={onClose}>
+      <h2 style={{ marginTop: 0 }}>Send feedback</h2>
+      <Chips label="What is it about?" options={[{ value: 'problem', label: 'Something’s wrong' }, { value: 'idea', label: 'An idea' }, { value: 'exercise', label: 'An exercise' }, { value: 'other', label: 'Other' }]} value={kind} onChange={setKind} />
+      <label htmlFor="fbm">Tell us more</label>
+      <textarea id="fbm" rows={5} maxLength={1000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="What happened, or what would help?" />
+      <p className="note" style={{ margin: '4px 0 0' }}>Only what you type is sent. Please don’t include health details you’d rather keep private.</p>
+      <div className="check"><input type="checkbox" id="fbc" checked={contactOk} onChange={(e) => setContactOk(e.target.checked)} /><label htmlFor="fbc" style={{ margin: 0, color: 'inherit' }}>It’s OK to contact me about this</label></div>
+      <ErrorNote error={error} />
+      <button className="primary" style={{ marginTop: 12 }} disabled={!kind || message.trim().length < 3} onClick={() => void send()}>Send</button>
+      <button className="ghost full" onClick={onClose}>Cancel</button>
+    </Sheet>
+  );
+}
+
+interface FeedbackItem { id: string; kind: string; message: string; screen: string | null; status: string; created_at: string; sender: string | null }
+
+function FeedbackInbox() {
+  const [items, setItems] = useState<FeedbackItem[]>([]);
+  const load = () => api<{ items: FeedbackItem[] }>('GET', '/admin/feedback').then((r) => setItems(r.items)).catch(() => undefined);
+  useEffect(() => void load(), []);
+  const open = items.filter((i) => i.status === 'new');
+  return (
+    <div className="card">
+      <b>Feedback inbox</b> <span className="muted small">{open.length} new</span>
+      {open.length === 0 && <p className="muted small" style={{ marginBottom: 0 }}>Nothing new.</p>}
+      <ul className="plain">
+        {open.map((f) => (
+          <li key={f.id} className="spread" style={{ alignItems: 'flex-start' }}>
+            <span><span className="muted small">{humanize(f.kind)} · {f.created_at.slice(0, 10)} · {f.sender ?? 'anonymous'}</span><br />{f.message}</span>
+            <button onClick={() => api('POST', `/admin/feedback/${f.id}/done`, {}).then(load)}>Done</button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

@@ -14,6 +14,7 @@ import { adminAccountRoutes, authRoutes, bootstrapRoute, requireAccount, session
 import { profileRoutes } from './routes/profile.js';
 import { workoutRoutes } from './routes/workouts.js';
 import { nutritionRoutes } from './routes/nutrition.js';
+import { adminFeedbackRoutes, feedbackRoutes } from './routes/feedback.js';
 import { devRoutes, reviewRoutes } from './routes/review.js';
 import { ApiFailure, errorResponse, newId } from './util.js';
 import { serveStatic } from './static.js';
@@ -37,6 +38,8 @@ app.route('/v1/me', sessionRoutes);
 app.route('/v1/me', profileRoutes);
 app.route('/v1/me', workoutRoutes);
 app.route('/v1/me', nutritionRoutes);
+app.route('/v1/me', feedbackRoutes);
+app.route('/v1/admin/feedback', adminFeedbackRoutes);
 
 app.route('/v1/review', reviewRoutes);
 app.route('/v1/dev', devRoutes);

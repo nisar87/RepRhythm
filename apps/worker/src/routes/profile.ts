@@ -130,7 +130,7 @@ profileRoutes.delete('/account', async (c) => {
   const id = c.get('account').id;
   const db = c.env.DB;
   await db.prepare("UPDATE accounts SET status = 'deleting', updated_at = ? WHERE id = ?").bind(nowIso(), id).run();
-  const tables = ['nutrition_snapshots', 'set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions'];
+  const tables = ['feedback', 'nutrition_snapshots', 'set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions'];
   await db.batch([...tables.map((t) => db.prepare(`DELETE FROM ${t} WHERE account_id = ?`).bind(id)), db.prepare('DELETE FROM accounts WHERE id = ?').bind(id)]);
   const left = await db.prepare('SELECT (SELECT COUNT(*) FROM workouts WHERE account_id = ?) + (SELECT COUNT(*) FROM accounts WHERE id = ?) AS n').bind(id, id).first<{ n: number }>();
   if (left?.n) fail(503, 'temporarily_unavailable', 'Deletion is still in progress. Try again.');
@@ -141,7 +141,7 @@ profileRoutes.get('/export', async (c) => {
   const id = c.get('account').id;
   const db = c.env.DB;
   const pick = (sql: string) => db.prepare(sql).bind(id);
-  const [acc, prof, eq, rs, hid, progs, ws, sets, nut] = await db.batch([
+  const [acc, prof, eq, rs, hid, progs, ws, sets, nut, fb] = await db.batch([
     pick('SELECT preferred_name, created_at FROM accounts WHERE id = ?'),
     pick('SELECT data FROM profiles WHERE account_id = ?'),
     pick('SELECT data FROM equipment_settings WHERE account_id = ?'),
@@ -151,9 +151,10 @@ profileRoutes.get('/export', async (c) => {
     pick('SELECT id, local_date, status, snapshot, effort_feedback, started_at, finished_at FROM workouts WHERE account_id = ?'),
     pick('SELECT workout_id, exercise_id, set_index, reps, load_kg, band_level, duration_s, rir, logged_at FROM set_logs WHERE account_id = ? AND deleted_at IS NULL'),
     pick('SELECT method, inputs, targets, created_at FROM nutrition_snapshots WHERE account_id = ?'),
+    pick('SELECT kind, message, screen, contact_ok, created_at FROM feedback WHERE account_id = ?'),
   ]);
   return c.json(
-    { exportedAt: nowIso(), account: acc!.results[0], profile: prof!.results, equipment: eq!.results, restrictions: rs!.results, hidden: hid!.results, programs: progs!.results, workouts: ws!.results, sets: sets!.results, nutritionSnapshots: nut!.results },
+    { exportedAt: nowIso(), account: acc!.results[0], profile: prof!.results, equipment: eq!.results, restrictions: rs!.results, hidden: hid!.results, programs: progs!.results, workouts: ws!.results, sets: sets!.results, nutritionSnapshots: nut!.results, feedback: fb!.results },
     200,
     { 'content-disposition': 'attachment; filename="reprhythm-export.json"' },
   );
