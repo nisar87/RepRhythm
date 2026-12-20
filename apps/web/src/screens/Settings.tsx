@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { EquipmentSetting, ProfileData, Restriction } from '@reprhythm/contracts';
 import { api, prefs } from '../api.js';
 import type { Me } from '../App.js';
@@ -371,7 +371,7 @@ function Reminders() {
   const [busy, setBusy] = useState(false);
   const support = pushSupport();
 
-  const load = async () => {
+  const load = useCallback(async () => {
     try {
       setR(await api<ReminderSettings>('GET', '/me/reminders'));
       if (support !== 'ok') setHere(support);
@@ -379,8 +379,8 @@ function Reminders() {
     } catch (e) {
       setError(e);
     }
-  };
-  useEffect(() => void load(), []);
+  }, [support]);
+  useEffect(() => void load(), [load]);
   if (!r) return null;
 
   const save = async (next: Pick<ReminderSettings, 'daily' | 'missedPrompt' | 'time'>) => {

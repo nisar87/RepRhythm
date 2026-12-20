@@ -1,9 +1,9 @@
 {
-  "release": "catalog-r170",
-  "createdAt": "2026-12-20T14:28:54.867Z",
+  "release": "catalog-r208",
+  "createdAt": "2026-12-20T14:37:25.430Z",
   "source": "staging",
   "count": 112,
-  "digest": "55372902d6e5fea4cbc89be4e1fd783bc885bc0fc2f3247e2dcd42b7a3470e59",
+  "digest": "84e2a6eafa956dfc8fde6f75ae115444dd44e047361eeb9786735c614f3bfc67",
   "records": [
     {
       "id": "ab_wheel_rollout",
@@ -1589,7 +1589,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:36:08.371Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Unsupported hinge held through the set, so heavy_bracing and breath_hold_risk stay; supported rows are the swaps."
       }
     },
@@ -2305,7 +2306,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:34:33.074Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Standard supine bridge (glutes, hamstrings secondary); lying_supine and floor_transition present, so no-floor limits block it."
       }
     },
@@ -3338,7 +3340,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:36:02.616Z",
         "notes": "New record drafted for this batch; picture drawn and checked. No equipment; wide-stance squat with deep knee and hip flexion tags. No jumping."
       }
     },
@@ -4458,7 +4461,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:36:10.320Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Underhand grip; breath_hold_risk kept as drafted (conservative), grip_intensive present."
       }
     },
@@ -5254,7 +5258,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:34:31.112Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Home added to settings (dumbbells plus a flat or adjustable bench); content otherwise unchanged."
       }
     },
@@ -6421,7 +6426,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:23:09.055Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:36:18.059Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Low impact; feet stay on the pedals."
       }
     },
@@ -7219,7 +7225,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:34:27.981Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Home added to settings for people with dumbbells at home; content otherwise unchanged."
       }
     },
@@ -8140,7 +8147,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:36:06.456Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Staggered-stance RDL, intermediate. Bracing tags kept as drafted (conservative)."
       }
     },
@@ -8319,7 +8327,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:36:04.536Z",
         "notes": "New record drafted for this batch; picture drawn and checked. No equipment; standard easier push-up. kneeling, floor_transition and wrist_extension_load present."
       }
     },
@@ -8955,7 +8964,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:36:00.668Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs a rated high anchor and a chair; setup tells people to check both."
       }
     },
@@ -9146,7 +9156,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:26:17.283Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:37.246Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs only a long band under the feet: no anchor. Light band load in a 45-degree hinge, so no heavy-bracing tag."
       }
     },
@@ -9325,7 +9336,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:41:56.522Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:50.918Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs only a long band under the feet: no anchor. Elbows-pinned cue present."
       }
     },
@@ -9485,7 +9497,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:47.036Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs only a long band under the feet: no anchor. Mistakes added (rounding, band on the neck). Bracing tags kept as drafted: the load sits on the upper back."
       }
     },
@@ -9648,7 +9661,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:52.848Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs only a long band under the feet: no anchor. Neutral grip; biceps with forearms secondary."
       }
     },
@@ -9836,7 +9850,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:41:56.522Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:56.730Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs only a long band under the feet: no anchor. Raise stops at shoulder height."
       }
     },
@@ -10032,7 +10047,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:41:56.522Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:33.334Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs only a long band under the feet: no anchor. overhead_loading present; ribs-down cue against arching."
       }
     },
@@ -10208,7 +10224,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:41.158Z",
         "notes": "New record drafted for this batch; picture drawn and checked. Needs only a long band under the feet: no anchor. Pull-apart pulldown finishing in front of the head (not behind the neck); overhead_loading present."
       }
     },
@@ -10393,7 +10410,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:41:56.522Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:54.784Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs only a long band under the feet: no anchor. Band under the back foot, as drawn. overhead_loading present."
       }
     },
@@ -10606,7 +10624,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:26:05.967Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:31.369Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Band across the upper back, ends pinned under the hands; intermediate. floor_transition and wrist_extension_load present."
       }
     },
@@ -10790,7 +10809,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:45.094Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs only a long band under the feet: no anchor. Removed the alias \"Band good morning (hands version)\": a good morning is a separate exercise."
       }
     },
@@ -10941,7 +10961,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:58.739Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs only a long band under the feet: no anchor. Band under the opposite foot gives a longer range for one arm."
       }
     },
@@ -11111,7 +11132,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:35.278Z",
         "notes": "New record drafted for this batch; picture drawn and checked. Needs only a long band under the feet: no anchor. One arm at a time; overhead_loading present; cue against leaning away."
       }
     },
@@ -11285,7 +11307,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:43.192Z",
         "notes": "New record drafted for this batch; picture drawn and checked. Needs only a long band under the feet: no anchor. The top hand holds the band still as the anchor; overhead_loading present."
       }
     },
@@ -11449,7 +11472,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:48.999Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs only a long band under the feet: no anchor. Band front squat; deep knee and hip flexion tags present."
       }
     },
@@ -11608,7 +11632,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:39.225Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Needs only a long band under the feet: no anchor. Free hand on the thigh supports the hinge."
       }
     },
@@ -12187,7 +12212,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:23:54.365Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:36:12.243Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Seated, no kneeling or floor work; exhale-on-the-crunch cue present."
       }
     },
@@ -14479,7 +14505,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:25:25.993Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:34:35.045Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Side-lying clamshell, an established glute medius exercise; hips stacked cue present. floor_transition present."
       }
     },
@@ -15583,7 +15610,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:25:25.993Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:34:38.933Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Banded walk on diagonals in a quarter squat; glute medius and glutes. needs_space present; no floor work."
       }
     },
@@ -16103,7 +16131,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:25:25.993Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:34:36.998Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Side-lying abduction, among the highest glute medius activation in EMG studies; toes-forward cue avoids hip-flexor takeover."
       }
     },
@@ -16285,7 +16314,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:27.206Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. deep_hip_flexion added: a squat to parallel flexes the hip deeply, as on the goblet and long-band squats."
       }
     },
@@ -16628,7 +16658,8 @@
       },
       "review": {
         "status": "approved",
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:35:29.405Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. deep_knee_flexion added: a wide squat to near-parallel still bends the knee deeply."
       }
     },
@@ -19338,7 +19369,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:26:17.283Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:36:20.007Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Obliques; floor_transition present. Easier bent-knee option in setup."
       }
     },
@@ -20342,7 +20374,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:24:56.188Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:36:16.119Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Seated and low impact; saddle height cue present."
       }
     },
@@ -20928,7 +20961,8 @@
           "promptVersion": "autocheck-v1",
           "checkedAt": "2026-12-19T04:24:56.188Z"
         },
-        "reviewedAt": "2026-12-20T14:28:54.867Z",
+        "reviewer": "776e0ebc2612",
+        "reviewedAt": "2026-12-20T14:36:14.149Z",
         "notes": "Checked targets, equipment, level, roles, demand tags, setup, cues, mistakes and pictures. Walking only: no jumping or impact tag needed. Safety-key cue present."
       }
     },
