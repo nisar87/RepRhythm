@@ -5,7 +5,7 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { EquipmentId, LocalDate, Setting, type Restriction, type Workout, type WorkoutItem } from '@reprhythm/contracts';
-import { CORRECTION_WINDOW_DAYS, addDays, daysBetween, findSubstitutes, nextSlotIndex, resolveDay, type PlanningContext } from '@reprhythm/planning';
+import { CORRECTION_WINDOW_DAYS, addDays, blockPosition, daysBetween, findSubstitutes, nextSlotIndex, resolveDay, type PlanningContext } from '@reprhythm/planning';
 import type { AppEnv, Env } from '../env.js';
 import { getCatalog } from '../catalog.js';
 import { historyRecords, loadUserState, planningContext, type DayOverride, type UserState, type WorkoutRow } from '../state.js';
@@ -56,7 +56,7 @@ async function rebuildActive(env: Env, state: UserState, row: WorkoutRow, overri
   const catalog = await getCatalog(env);
   const current = workoutFromRow(row, state);
   const logged = new Set(current.sets.map((s) => s.itemKey));
-  const week = Math.min(state.program!.body.blockWeeks, Math.floor(daysBetween(state.program!.startDate, row.local_date) / 7) + 1);
+  const week = blockPosition(state.program!.startDate, row.local_date, state.program!.body.blockWeeks).week;
   const b = buildForDay(env, state, catalog.view, row.slot_index, week, override);
   if (!b) fail(400, 'invalid_input', 'No equipment saved for that setting');
   const rebuilt = new Map(b!.built.items.map((i) => [i.key, i]));
@@ -338,7 +338,7 @@ workoutRoutes.post('/days/:date/start', async (c) => {
 async function noteGaps(env: Env, state: UserState, slotIndex: number, date: string) {
   const catalog = await getCatalog(env);
   const ov = await getOverride(env, state.accountId, date);
-  const week = Math.min(state.program!.body.blockWeeks, Math.max(1, Math.floor(daysBetween(state.program!.startDate, date) / 7) + 1));
+  const week = blockPosition(state.program!.startDate, date, state.program!.body.blockWeeks).week;
   const b = buildForDay(env, state, catalog.view, slotIndex, week, ov.data);
   if (b) await recordGaps(env, state, b.built, b.setting, ov.data.minutesCap ?? state.profile!.sessionMinutes);
 }
@@ -429,7 +429,7 @@ workoutRoutes.post('/days/:date/record', async (c) => {
   const program = state.program!;
   const { tz } = todayFor(state);
   const slotIndex = nextSlotIndex({ startDate: program.startDate, slotCount: program.body.slots.length, blockWeeks: program.body.blockWeeks }, historyRecords(state), date);
-  const week = Math.min(program.body.blockWeeks, Math.max(1, Math.floor(daysBetween(program.startDate, date) / 7) + 1));
+  const week = blockPosition(program.startDate, date, program.body.blockWeeks).week;
   const catalog = await getCatalog(c.env);
   const ov = await getOverride(c.env, acc.id, date);
   const b = buildForDay(c.env, state, catalog.view, slotIndex, week, ov.data);

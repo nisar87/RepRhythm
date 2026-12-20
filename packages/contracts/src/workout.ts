@@ -104,7 +104,13 @@ export const TodayView = z.object({
   nextTraining: z.object({ localDate: LocalDate, title: z.string() }).nullable(),
   /** "Did you train on …?" prompt for the most recent unlogged planned day. */
   reconciliation: z.object({ localDate: LocalDate, title: z.string() }).nullable(),
-  program: z.object({ id: z.string(), summary: z.string(), week: z.number().int(), blockWeeks: z.number().int(), source: z.string() }).nullable(),
+  program: z.object({
+    id: z.string(), summary: z.string(), week: z.number().int(), blockWeeks: z.number().int(), source: z.string(),
+    /** 1 for the first block; blocks repeat after blockWeeks. */
+    block: z.number().int().default(1),
+    /** In the first week of a new block: how the previous block went (spec §6 rule 7). */
+    lastBlock: z.object({ done: z.number().int(), planned: z.number().int() }).nullable().default(null),
+  }).nullable(),
   isReviewer: z.boolean(),
 });
 export type TodayView = z.infer<typeof TodayView>;

@@ -15,6 +15,7 @@ import { repairProgram,
   buildWorkout,
   composeFromTemplate,
   localDateInZone,
+  addDays,
   resolveDay,
   templateIdFor,
   validateProgram,
@@ -425,7 +426,14 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   const program = ensured.program;
   const day = resolveDay({ startDate: program.startDate, slotCount: program.body.slots.length, blockWeeks: program.body.blockWeeks }, state.profile.weekdays, historyRecords(state), date);
   const slotTitle = (i: number) => program.body.slots[i % program.body.slots.length]?.title ?? 'Workout';
-  const programInfo = { id: program.id, summary: program.body.summary, week: day.week, blockWeeks: program.body.blockWeeks, source: program.source };
+  // First week of a new block: a brief review of the block just finished.
+  const lastBlock = day.block > 1 && day.week === 1 ? (() => {
+    const from = addDays(program.startDate, (day.block - 2) * program.body.blockWeeks * 7);
+    const to = addDays(from, program.body.blockWeeks * 7);
+    const done = state.workouts.filter((w) => w.local_date >= from && w.local_date < to && (w.status === 'completed' || w.status === 'partial')).length;
+    return { done, planned: state.profile!.weekdays.length * program.body.blockWeeks };
+  })() : null;
+  const programInfo = { id: program.id, summary: program.body.summary, week: day.week, blockWeeks: program.body.blockWeeks, source: program.source, block: day.block, lastBlock };
   const reconciliation = day.reconciliationDate ? { localDate: day.reconciliationDate, title: slotTitle(day.slotIndex) } : null;
   const row = state.workouts.find((w) => w.local_date === date);
   // Once today's session is recorded, the next training day gets the following slot.

@@ -293,3 +293,8 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .why-ex-item .thumb { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: #EDE6F6; display: flex; align-items: center; justify-content: center; }
 .why-ex-item .thumb .art, .why-ex-item .thumb svg { width: 100%; height: auto; max-height: 100%; display: block; }
 .why-ex-item small { font-size: 10.5px; line-height: 1.2; margin-top: 3px; color: var(--muted, #6b6478); }
+.block-review { background: var(--sage); border-radius: 20px; padding: 14px 16px; margin: 12px 0; display: grid; gap: 8px; }
+.block-review .bar { height: 10px; border-radius: 5px; background: rgba(0,0,0,.08); overflow: hidden; }
+.block-review .bar span { display: block; height: 100%; background: var(--plum); border-radius: 5px; }
+.block-review p { margin: 0; }
+.block-review button { justify-self: start; }

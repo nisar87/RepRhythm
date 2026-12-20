@@ -12,6 +12,7 @@ import { Player } from './Player.js';
 export function TodayScreen({ onWorkoutChange, onOpenReview }: { onWorkoutChange: (inWorkout: boolean) => void; onOpenReview?: () => void }) {
   const [view, setView] = useState<TodayView | null>(null);
   const [error, setError] = useState<unknown>(null);
+  const [blockDismissed, setBlockSeen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<null | 'list' | 'time' | 'place' | 'why'>(null);
@@ -49,6 +50,8 @@ export function TodayScreen({ onWorkoutChange, onOpenReview }: { onWorkoutChange
   };
 
   if (!view) return error ? <ErrorNote error={error} /> : <p className="muted">Loading…</p>;
+  const blockKey = `rr.blockSeen.${view.program?.id ?? ''}.${view.program?.block ?? 1}`;
+  const blockSeen = blockDismissed || localStorage.getItem(blockKey) === '1';
   const w = view.workout;
   if (playing && w && view.state === 'active') return <Player view={view} onView={setView} onExit={() => { setPlaying(false); void load(); }} />;
 
@@ -71,7 +74,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview }: { onWorkoutChange
       {(view.state === 'workout' || view.state === 'active') && w && (
         <>
           <section className="tile lilac hero" aria-label="Today's workout">
-            <div className="k">{view.state === 'active' ? 'In progress' : 'Today'}{view.program ? ` · Week ${view.program.week} of ${view.program.blockWeeks}` : ''}</div>
+            <div className="k">{view.state === 'active' ? 'In progress' : 'Today'}{view.program ? ` · Week ${view.program.week} of ${view.program.blockWeeks}${view.program.block > 1 ? ` · Block ${view.program.block}` : ''}` : ''}</div>
             {heroItem?.pose && <ExerciseArt pose={heroItem.pose} targets={overlayTargets(heroItem)} bg={TILE.lilac} frame="finish" title={heroItem.name} />}
             {heroItem?.pose && <TargetsLabel lead={heroItem.name} targets={overlayTargets(heroItem)} />}
             <h1>{w.title}</h1>
@@ -127,6 +130,17 @@ export function TodayScreen({ onWorkoutChange, onOpenReview }: { onWorkoutChange
           <button disabled={busy} onClick={() => act(() => api('POST', `/me/days/${view.reconciliation!.localDate}/record`, { status: 'completed' }))}>Done</button>
           <button className="ghost" disabled={busy} onClick={() => act(() => api('POST', `/me/days/${view.reconciliation!.localDate}/record`, { status: 'skipped' }))}>Skipped</button>
         </div>
+      )}
+
+      {view.program?.lastBlock && !blockSeen && (
+        <section className="block-review" aria-label="Block review">
+          <div className="k">Block {view.program.block - 1} done</div>
+          <div className="bar" role="img" aria-label={`${view.program.lastBlock.done} of ${view.program.lastBlock.planned} sessions`}>
+            <span style={{ width: `${Math.min(100, Math.round((100 * view.program.lastBlock.done) / Math.max(1, view.program.lastBlock.planned)))}%` }} />
+          </div>
+          <p><b>{view.program.lastBlock.done}</b> of {view.program.lastBlock.planned} sessions. A new block starts today: same exercises, loads keep building.</p>
+          <button className="ghost" onClick={() => { localStorage.setItem(blockKey, '1'); setBlockSeen(true); }}>Got it</button>
+        </section>
       )}
 
       {view.state === 'preparing_program' && <p>Preparing your plan…</p>}

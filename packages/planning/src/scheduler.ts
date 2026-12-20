@@ -27,6 +27,8 @@ export interface DayResolution {
   /** Slot to train today (training days) or next (rest days). */
   slotIndex: number;
   week: number;
+  /** 1 for the first block; blocks repeat after blockWeeks (spec §6 rule 7). */
+  block: number;
   /** Existing record for today, if any. */
   todayRecord: HistoryRecord | null;
   reconciliationDate: string | null;
@@ -34,6 +36,17 @@ export interface DayResolution {
 }
 
 export const CORRECTION_WINDOW_DAYS = 7;
+
+/**
+ * Where a date sits in the program's blocks. Blocks repeat: after the last
+ * (lighter) week the next block starts again at week 1, so nobody stays on a
+ * lighter week once a block ends. Loads keep progressing from history.
+ */
+export function blockPosition(startDate: string, date: string, blockWeeks: number): { block: number; week: number } {
+  const weeks = Math.max(0, Math.floor(daysBetween(startDate, date) / 7));
+  const len = Math.max(1, blockWeeks);
+  return { block: Math.floor(weeks / len) + 1, week: (weeks % len) + 1 };
+}
 
 const credited = (s: HistoryRecord['status']) => s === 'completed' || s === 'partial';
 
@@ -53,7 +66,7 @@ export function resolveDay(
 ): DayResolution {
   const todayRecord = history.find((h) => h.localDate === today) ?? null;
   const isTrainingDay = weekdays.includes(isoWeekday(today));
-  const week = Math.min(program.blockWeeks, Math.max(1, Math.floor(daysBetween(program.startDate, today) / 7) + 1));
+  const { block, week } = blockPosition(program.startDate, today, program.blockWeeks);
   const slotIndex = todayRecord ? todayRecord.slotIndex : nextSlotIndex(program, history, today);
 
   // Reconciliation: most recent scheduled training day before today, inside the
@@ -86,6 +99,7 @@ export function resolveDay(
     kind: isTrainingDay || (todayRecord !== null && todayRecord.status !== 'planned') ? 'training' : 'rest',
     slotIndex,
     week,
+    block,
     todayRecord,
     reconciliationDate,
     nextTrainingDate,
