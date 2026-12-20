@@ -93,3 +93,43 @@ The coverage report now lists 8 rows, each with its decision. Three remain open,
 - Bodyweight Squat
 - Low-Impact Cardio Circuit
 - Step Jack
+
+## Staging verification (build 8559abc / 36b2ceb)
+
+Worker 31b9a6be (8559abc) ran the full Claude e2e; worker ec632b0a (36b2ceb, a CSS-only change to the
+Why thumbnails) ran the phone walks. Disposable "E2E fix test" accounts only; all were deleted afterwards.
+
+| Check | Result |
+|---|---|
+| Claude e2e (`apps/worker/scripts/claude-e2e.ts`, profiles owner6, home3, reject) | 41 passed, 0 failed |
+| Gym 6-day, chest/side delts/biceps | running → personal in 128 s; source claude, program-v4, guidance-2026-12-20b |
+| Home 3-day mini band, beginner | running → personal in 63 s; Today "Full body A · 38 min" with the new mini-band lateral raise and cardio circuit |
+| Validation rejection (sabotaged ID) | status template, reason validation_failed; app says "The personal plan didn’t pass the app’s checks, so your starter plan stays."; Today unchanged |
+| Routine changes (shorten, swap, weekday move) | same program, prepare "reused", no Claude call |
+| Phone walk, iPhone 13, home and gym | 15/15 each: wizard, Today, Why (facts match the plan, no digits in Claude text, no overflow), swap, player |
+
+### Claude plan vs starter (weekly direct sets × sessions)
+
+| Muscle | Gym starter | Gym Claude | Home starter | Home Claude |
+|---|---|---|---|---|
+| Chest ★ | 16 × 2 | 17 × 2 | 10 × 3 | 11 × 3 |
+| Side delts ★ | 10 × 3 | 14 × 4 | 2 × 1 | 4 × 2 |
+| Biceps ★ | 9 × 3 | 12 × 3 | 0 | 0 |
+| Upper back | 20 × 2 | 26 × 3 | 3 × 1 | 5 × 2 |
+| Quads | 20 × 3 | 16 × 2 | 5 × 2 | 5 × 2 |
+| Hamstrings | 15 × 3 | 10 × 2 | 5 × 2 | 5 × 2 |
+| Glutes | 24 × 3 | 21 × 2 | 15 × 3 | 15 × 3 |
+| Weekly sets | 127 | 129 | 39 | 37 |
+| Session length | 46–58 min | 44–57 min | 38–44 min | 38–41 min |
+
+★ = gym priorities. Claude moved the gym plan to push/pull/legs twice a week. That buys priority volume
+with lower-body volume; the Why chips show the starter numbers next to each change, so the trade-off is
+visible. Every exercise in both plans is approved and kit-compatible (validator plus plan-references test).
+
+### Still open
+- Rotator cuff and obliques: no `rotator_cuff` target exists (shared taxonomy change), and the 2-D figure
+  cannot show a torso turning.
+- Mini-band-only home kit: no lat or biceps option. A mini loop is too short for a realistic row or curl;
+  a long band or a door anchor is needed. Why names this limit.
+- High blood pressure, gym: dumbbell loads cap the squat pattern for very strong users.
+- `cable_standing_hip_abduction` now needs an ankle cuff (Codex edit), so it drops for kits without one.
