@@ -118,8 +118,12 @@ describe.each(CASES)('Chest + Shoulders + Arms: $name', ({ days, mins }) => {
       expect(pc.biceps!.direct).toBeGreaterThan(bc.biceps!.direct);
       expect(pc.triceps!.direct).toBeGreaterThan(bc.triceps!.direct);
     }
-    // No muscle above ~24 sets a week counting helper work at half.
-    for (const [m, d] of Object.entries(pc)) if (!m.startsWith('area:')) expect(d.direct + d.indirect, m).toBeLessThanOrEqual(24);
+    // No muscle above 24 direct sets a week, or ~26 counting helper work at half
+    // (glutes: three lower days of squats, hinges and thrusts plus side-glute work).
+    for (const [m, d] of Object.entries(pc)) if (!m.startsWith('area:')) {
+      expect(d.direct, m).toBeLessThanOrEqual(24);
+      expect(d.direct + d.indirect, m).toBeLessThanOrEqual(26);
+    }
   });
 
   it('keeps the rest of the body, the time limit and the limit on straining', () => {
@@ -157,22 +161,26 @@ describe('six-day owner profile: exact weekly numbers', () => {
 });
 
 describe('short sessions keep balanced coverage and say which priority missed out', () => {
-  it('4 days × 45 min: Shoulders and Arms are named, and either can be put first', () => {
-    const { why } = build(4, 45, FOCUS);
+  it('4 days × 45 min: sessions are full, so all three are named and no put-first choice is offered', () => {
+    const { why, pc, bc } = build(4, 45, FOCUS);
     const room = why.lines.find((l) => l.kind === 'room')!;
-    expect(room.title).toBe('No time for more Shoulders and Arms');
-    expect(room.detail).toMatch(/45-min sessions are full.*Put one priority first/);
-    expect(why.firstChoices.map((c) => c.key)).toEqual(['shoulders', 'arms']);
-    expect(why.coverage.filter((c) => c.timeLimited).map((c) => c.key)).toEqual(['shoulders', 'arms']);
+    expect(room.title).toBe('No time for more Chest, Shoulders and Arms');
+    expect(room.detail).toMatch(/45-min sessions are full.*Longer sessions leave room/);
+    expect(why.firstChoices).toEqual([]);
+    for (const m of MAJOR_MUSCLES) expect(pc[m]?.direct ?? 0, m).toBeGreaterThanOrEqual(bc[m]?.direct ?? 0);
+    // Each lower day keeps a main lift even though the limit blocks every barbell and machine squat.
+    const lower = build(4, 45, FOCUS).plan.slots.filter((s) => s.slotCode.startsWith('LOWER'));
+    for (const s of lower) expect(s.items.find((i) => i.role === 'anchor'), s.slotCode).toBeTruthy();
   });
-  it('putting Shoulders first gives it the room and names Chest instead', () => {
+  it('putting Shoulders first moves the extra room from Chest to Shoulders', () => {
     const order = putPriorityFirst(FOCUS, 'shoulders');
     expect(order).toEqual(['side_delts', 'chest', 'biceps', 'lats']);
-    const { why, pc, bc } = build(4, 45, order);
-    expect(why.coverage.filter((c) => c.priority).map((c) => c.key)).toEqual(['shoulders', 'chest', 'arms']);
-    expect(pc[areaKey('shoulders')]!.direct).toBeGreaterThan(bc[areaKey('shoulders')]!.direct);
-    expect(why.lines.find((l) => l.kind === 'room')!.title).toBe('No time for more Chest and Arms');
-    for (const m of MAJOR_MUSCLES) expect(pc[m]?.direct ?? 0, m).toBeGreaterThanOrEqual(bc[m]?.direct ?? 0);
+    const a = build(2, 60, FOCUS);
+    const b = build(2, 60, order);
+    expect(b.why.coverage.filter((c) => c.priority).map((c) => c.key)).toEqual(['shoulders', 'chest', 'arms']);
+    expect(b.pc[areaKey('shoulders')]!.direct).toBeGreaterThan(a.pc[areaKey('shoulders')]!.direct);
+    expect(b.pc[areaKey('chest')]!.direct).toBeLessThan(a.pc[areaKey('chest')]!.direct);
+    for (const m of MAJOR_MUSCLES) expect(b.pc[m]?.direct ?? 0, m).toBeGreaterThanOrEqual(b.bc[m]?.direct ?? 0);
   });
   it('a single time-limited priority is named without a put-first choice', () => {
     const { why } = build(4, 45, ['side_delts']);

@@ -155,15 +155,19 @@ export function explainPlan(x: WhyInput): WhyPlan {
     });
   }
   const limited = coverage.filter((r) => r.timeLimited);
-  const firstChoices = areas.length > 1 ? limited.map((r) => ({ key: r.key, label: r.label })) : [];
+  // Putting one priority first only helps when some priority got extra work:
+  // if none did, the sessions are full and order changes nothing.
+  const someRoom = coverage.some((r) => r.priority && r.sets > r.balanced);
+  const reorder = areas.length > 1 && someRoom;
+  const firstChoices = reorder ? limited.map((r) => ({ key: r.key, label: r.label })) : [];
   if (limited.length) {
     const names = listOf(limited.map((r) => r.label));
     lines.push({
       kind: 'room',
       title: `No time for more ${names}`,
-      detail: areas.length > 1
+      detail: reorder
         ? `Your ${x.sessionMinutes}-min sessions are full, so ${names} ${limited.length === 1 ? 'stays' : 'stay'} near a balanced week. Put one priority first and it gets the room first.`
-        : `Your ${x.sessionMinutes}-min sessions are full, so ${names} stays near a balanced week. Longer sessions leave room for more.`,
+        : `Your ${x.sessionMinutes}-min sessions are full, so ${names} ${limited.length === 1 ? 'stays' : 'stay'} near a balanced week. Longer sessions leave room for more.`,
     });
   }
   if (areas.length) {
@@ -201,10 +205,22 @@ export function explainPlan(x: WhyInput): WhyPlan {
     for (const r of active) {
       const mine = out.filter((id) => RESTRICTION_RULES[r.code].blocks.some((t) => x.catalog.get(id)?.demandTags.includes(t))).map((id) => x.catalog.get(id)!.name);
       const extra = RESTRICTION_RULES[r.code].minRir ? ` Sets stop at least ${RESTRICTION_RULES[r.code].minRir} reps short of failure.` : '';
+      // Main lifts the limit replaced, slot by slot, so the real coverage limit is visible.
+      const anchorOf = (p: ProgramBody, si: number) => {
+        const it = p.slots[si]?.items.find((i) => i.role === 'anchor');
+        return it ? (x.venue === 'gym' ? it.gymExerciseId : it.homeExerciseId) ?? null : null;
+      };
+      const swaps = new Map<string, string>();
+      x.program.slots.forEach((_, si) => {
+        const was = anchorOf(unrestricted, si);
+        const now = anchorOf(x.program, si);
+        if (was && now && was !== now && mine.includes(x.catalog.get(was)!.name)) swaps.set(x.catalog.get(was)!.name, x.catalog.get(now)!.name);
+      });
+      const mainSwap = swaps.size ? ` Main lifts: ${[...new Set(swaps.values())].join(', ')} instead.` : '';
       lines.push({
         kind: 'restriction',
         title: RESTRICTION_TEXT[r.code] ?? r.code,
-        detail: (mine.length ? `Leaves out ${mine.slice(0, 3).join(', ')}${mine.length > 3 ? ` and ${mine.length - 3} more` : ''}; similar safer exercises take their place.` : 'None of your exercises needed changing.') + extra,
+        detail: (mine.length ? `Leaves out ${mine.slice(0, 3).join(', ')}${mine.length > 3 ? ` and ${mine.length - 3} more` : ''}; similar safer exercises take their place.${mainSwap}` : 'None of your exercises needed changing.') + extra,
       });
     }
   }

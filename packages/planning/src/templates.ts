@@ -107,7 +107,7 @@ const SLOTS: Record<string, TemplateSlot> = {
   LOWER_A: {
     slotCode: 'LOWER_A', title: 'Lower A', focus: 'lower',
     items: [
-      T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'machine_hack_squat', 'leg_press'], ['mini_band_squat', 'bodyweight_squat']),
+      T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'machine_hack_squat', 'leg_press', 'goblet_squat'], ['mini_band_squat', 'bodyweight_squat']),
       T('primary', 'hinge', ['hamstrings', 'glutes'], ['dumbbell_romanian_deadlift', 'barbell_romanian_deadlift'], ['bodyweight_single_leg_rdl', 'long_band_romanian_deadlift']),
       T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_reverse_lunge', 'dumbbell_bulgarian_split_squat'], ['bodyweight_reverse_lunge', 'bodyweight_split_squat']),
       T('accessory', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl']),
@@ -149,11 +149,10 @@ const SLOTS: Record<string, TemplateSlot> = {
   LEGS: {
     slotCode: 'LEGS', title: 'Legs', focus: 'legs',
     items: [
-      T('anchor', 'squat', ['quads', 'glutes'], ['machine_hack_squat', 'leg_press', 'barbell_back_squat'], ['mini_band_squat', 'bodyweight_split_squat']),
+      T('anchor', 'squat', ['quads', 'glutes'], ['machine_hack_squat', 'leg_press', 'barbell_back_squat', 'dumbbell_bulgarian_split_squat'], ['mini_band_squat', 'bodyweight_split_squat']),
       T('primary', 'hinge', ['hamstrings', 'glutes'], ['barbell_romanian_deadlift', 'dumbbell_romanian_deadlift'], ['long_band_romanian_deadlift', 'bodyweight_single_leg_rdl']),
-      T('secondary', 'hip_extension', ['glutes'], ['machine_hip_thrust', 'barbell_hip_thrust'], ['mini_band_glute_bridge', 'mini_band_hip_thrust']),
-      T('accessory', 'knee_extension', ['quads'], ['leg_extension']),
-      T('accessory', 'knee_flexion', ['hamstrings'], ['seated_leg_curl']),
+      T('secondary', 'knee_extension', ['quads'], ['leg_extension'], ['seated_unloaded_knee_extension']),
+      T('accessory', 'knee_flexion', ['hamstrings'], ['seated_leg_curl'], ['mini_band_prone_leg_curl', 'mini_band_standing_leg_curl']),
       T('accessory', 'calf_raise', ['calves'], ['machine_standing_calf_raise', 'machine_seated_calf_raise']),
     ],
   },
@@ -222,9 +221,16 @@ const EXP_LEVEL: Record<Experience, number> = { beginner: 0, returning: 1, inter
  */
 const HOME_ROLE_FALLBACK: Partial<Record<Role, Role>> = { anchor: 'primary', primary: 'secondary' };
 const HOME_PATTERN_FALLBACK: Partial<Record<MovementPattern, MovementPattern>> = { vertical_pull: 'horizontal_pull' };
+/**
+ * In a gym, a main-lift slot may also take a primary lift. Ranking still
+ * prefers true anchors; this matters when a health limit blocks every anchor
+ * of a pattern (for example heavy bracing with high blood pressure), so the
+ * week keeps a squat or hinge as its main lift instead of dropping it.
+ */
+const GYM_ROLE_FALLBACK: Partial<Record<Role, Role>> = { anchor: 'primary' };
 export function roleAccepts(venue: 'gym' | 'home', slotRole: Role, e: Pick<Exercise, 'roles'>): boolean {
   if (e.roles.includes(slotRole)) return true;
-  const alt = venue === 'home' ? HOME_ROLE_FALLBACK[slotRole] : undefined;
+  const alt = (venue === 'home' ? HOME_ROLE_FALLBACK : GYM_ROLE_FALLBACK)[slotRole];
   return alt !== undefined && e.roles.includes(alt);
 }
 export function patternAccepts(venue: 'gym' | 'home', slotPattern: MovementPattern, e: Pick<Exercise, 'patterns'>): boolean {
