@@ -140,7 +140,12 @@ async function run(tag: string, setup: { profile: Json; equipment: Json; restric
     const v = await call('GET', '/me/today', undefined, t);
     const item = v.workout.items.find((i: Json) => i.role !== 'warmup');
     check(`${tag}: shortening keeps the session within 30 min`, v.workout.estimatedMinutes <= 30, v.workout.estimatedMinutes);
-    const opts = await call('GET', `/me/days/${today.localDate}/swap-options?itemKey=${encodeURIComponent(item.key)}`, undefined, t, false);
+    // Swap the first exercise that has an approved alternative.
+    let opts: Json = { options: [] };
+    for (const it of v.workout.items.filter((i: Json) => i.role !== 'warmup')) {
+      opts = await call('GET', `/me/days/${today.localDate}/swap-options?itemKey=${encodeURIComponent(it.key)}`, undefined, t, false);
+      if (opts.options?.length) { item.key = it.key; item.exerciseId = it.exerciseId; break; }
+    }
     if (opts.options?.length) {
       const pick = opts.options[0];
       await call('POST', `/me/days/${today.localDate}/swap`, { itemKey: item.key, exerciseId: pick.id, expectedRevision: v.workout.revision }, t, false);
@@ -149,7 +154,7 @@ async function run(tag: string, setup: { profile: Json; equipment: Json; restric
       check(`${tag}: swap shows the chosen exercise with its own name, cues and picture`, !!swapped && swapped.name === pick.name && swapped.cues.length > 0 && !!swapped.pose, { pick: pick.id, got: swapped?.exerciseId });
       const again2 = await call('GET', '/me/today', undefined, t);
       check(`${tag}: reopening Today shows the same adjusted session`, JSON.stringify(again2.workout.items.map((i: Json) => [i.exerciseId, i.sets])) === JSON.stringify(reopened.workout.items.map((i: Json) => [i.exerciseId, i.sets])));
-    } else console.log(`   no swap options for ${item.exerciseId}`);
+    } else check(`${tag}: some exercise today has an approved swap`, false);
   }
   const cur = await call('GET', '/me/profile', undefined, t);
   const moved = { ...cur.profile, weekdays: cur.profile.weekdays.map((d: number) => d) };

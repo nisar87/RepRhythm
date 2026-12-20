@@ -69,6 +69,7 @@ export function stripNumericClaims(text: string): string {
 }
 
 const VALID = new Set<string>(TARGETS);
+const listOf = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
 /** Clean one stored entry: keep only known targets, ids in the plan, and text without number claims. */
 export function cleanRationale(items: readonly RationaleItem[], program: ProgramBody): RationaleItem[] {
@@ -104,9 +105,23 @@ export function rationaleView(items: readonly RationaleItem[], program: ProgramB
         starterSessions: base?.[t]?.sessions ?? 0,
       }));
       const exercises = r.exerciseIds!.map((id) => catalog.get(id)).filter((e) => !!e).map((e) => ({ id: e!.id, name: e!.name, pose: e!.media.pose ?? null, mainTargets: mainTargetsOf(e!) }));
-      // A headline that was only a number claim becomes the facts it was about.
-      const change = r.change || (facts.length ? facts.map((f) => f.label).join(', ') : exercises.map((e) => e.name).join(', '));
-      return { change, why: r.why, evidence: r.evidence, facts, exercises };
+      // A headline that was only a number claim: lead with the first reason sentence,
+      // or else say which way the plan's own numbers moved.
+      let change = r.change;
+      let why = r.why;
+      if (!change && why) {
+        const [first, ...rest] = why.match(/[^.!?]+[.!?]*/g) ?? [why];
+        change = first!.trim().replace(/[.!]$/, '');
+        why = rest.join(' ').trim();
+      }
+      if (!change && facts.length) {
+        const labels = listOf(facts.map((f) => f.label));
+        const up = facts.every((f) => f.sets >= f.starterSets) && facts.some((f) => f.sets > f.starterSets);
+        const down = facts.every((f) => f.sets <= f.starterSets) && facts.some((f) => f.sets < f.starterSets);
+        change = up ? `More ${labels} work` : down ? `Less ${labels} work` : `${labels} reshaped`;
+      }
+      if (!change) change = exercises.map((e) => e.name).join(', ');
+      return { change, why, evidence: r.evidence, facts, exercises };
     })
     .filter((r) => r.change);
 }

@@ -51,8 +51,21 @@ describe('facts come from the saved plan', () => {
   it('the wrong session count never reaches the screen; the real one does', () => {
     const text = view.map((v) => `${v.change} ${v.why}`).join(' ');
     expect(text).not.toMatch(/\d/);
-    expect(view[0]!.change).toBe('Biceps');
+    // The headline was a count claim: the remaining reason sentence leads instead.
+    expect(view[0]!.change).toBe('Spreading curls keeps each session short');
     expect(view[0]!.facts).toEqual([{ key: 'biceps', label: 'Biceps', sets: cov.biceps!.direct, sessions: cov.biceps!.sessions, starterSets: base.biceps!.direct, starterSessions: base.biceps!.sessions }]);
+  });
+  it('a headline that was only a count claim leads with the first reason instead', () => {
+    const [v] = rationaleView([{ change: 'Lower day count drops to 2', why: 'Your priorities are all upper body, so a lower day becomes an upper day. Squats stay the main quad work.', evidence: [], targets: ['quads' as Target] }], plan, starter, catalog, 'gym');
+    expect(v!.change).toBe('Your priorities are all upper body, so a lower day becomes an upper day');
+    expect(v!.why).toBe('Squats stay the main quad work.');
+    expect(v!.facts[0]!.sets).toBe(cov.quads!.direct);
+  });
+  it('with no text left, the headline says which way the plan moved', () => {
+    const [v] = rationaleView([{ change: 'Biceps on 4 days', why: 'Biceps get 12 sets.', evidence: [], targets: ['biceps' as Target] }], plan, starter, catalog, 'gym');
+    const f = v!.facts[0]!;
+    expect(v!.change).toBe(f.sets > f.starterSets ? 'More Biceps work' : f.sets < f.starterSets ? 'Less Biceps work' : 'Biceps reshaped');
+    expect(v!.why).toBe('');
   });
   it('infers the muscle from the text when Claude gave no targets', () => {
     expect(view[1]!.facts.map((f) => f.key)).toEqual(['side_delts']);
