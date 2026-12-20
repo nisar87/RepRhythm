@@ -438,12 +438,26 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     const usedGym = new Set<string>();
     const usedHome = new Set<string>();
     const items: ProgramItem[] = [];
-    defs.forEach((d, i) => {
-      const gym = input.gymCtx ? pickExercise(d, 'gym', input.gymCtx, input.catalog, input.experience, usedGym) : null;
-      const home = input.homeCtx ? pickExercise(d, 'home', input.homeCtx, input.catalog, input.experience, usedHome) : null;
+    defs.forEach((d0, i) => {
+      let d = d0;
+      const pick = (t: TemplateItem) => ({
+        gym: input.gymCtx ? pickExercise(t, 'gym', input.gymCtx, input.catalog, input.experience, usedGym) : null,
+        home: input.homeCtx ? pickExercise(t, 'home', input.homeCtx, input.catalog, input.experience, usedHome) : null,
+      });
+      let { gym, home } = pick(d);
+      // Priority work is extra volume: an accessory variation of the same movement
+      // (a band leg curl for a hamstring priority) is fine when no exercise is
+      // reviewed for the add-on's usual role.
+      if (!gym && !home && priorityDefs.has(i) && i >= def.items.length && d.role !== 'accessory') {
+        const alt = { ...d, role: 'accessory' as const };
+        const p = pick(alt);
+        if (p.gym || p.home) ({ gym, home, d } = { ...p, d: alt });
+      }
       if (!gym && !home && priorityDefs.has(i) && i >= def.items.length) {
-        // No new variation available here: one extra set on the same movement instead.
-        const host = items.find((it) => it.pattern === d.pattern && it.durationSeconds === null && it.sets < 5);
+        // No new variation available here: one extra set on the same movement,
+        // else on an exercise in this session that trains the same muscle.
+        const host = items.find((it) => it.pattern === d.pattern && it.durationSeconds === null && it.sets < 5)
+          ?? items.find((it) => it.role !== 'warmup' && it.role !== 'conditioning' && it.durationSeconds === null && it.sets < 5 && it.targets.includes(d.targets[0]!));
         if (host) {
           host.sets += 1;
           protectedKeys.add(host.key);

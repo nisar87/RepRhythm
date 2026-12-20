@@ -47,7 +47,7 @@ export const PRIORITY_AREAS: Record<PriorityArea, AreaDef> = {
   hamstrings: {
     label: 'Back of thighs', targets: ['hamstrings'], slots: ['lower', 'glutes_lower', 'legs', 'full_body'],
     addons: [
-      A('secondary', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl'], []),
+      A('secondary', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl'], ['mini_band_standing_leg_curl', 'mini_band_prone_leg_curl', 'long_band_prone_leg_curl', 'long_band_standing_leg_curl']),
       A('secondary', 'hinge', ['hamstrings', 'glutes'], ['dumbbell_romanian_deadlift', 'back_extension'], ['long_band_romanian_deadlift', 'bodyweight_single_leg_rdl']),
     ],
   },

@@ -7,12 +7,3 @@ import type { Exercise } from '@reprhythm/contracts';
  */
 export const asApproved = (e: Exercise): Exercise => ({ ...e, review: { ...e.review, status: 'approved' } });
 
-/**
- * Keep the existing constrained home-priority regression on its reviewed
- * exercise pool. With either new curl promoted, the balanced comparator
- * gains hamstring work and measures a different planning scenario.
- */
-const newMiniBandCurls = new Set(['mini_band_prone_leg_curl', 'mini_band_standing_leg_curl']);
-
-export const asPriorityBaseline = (e: Exercise): Exercise =>
-  newMiniBandCurls.has(e.id) ? e : asApproved(e);
