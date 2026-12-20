@@ -284,3 +284,4 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 /* Muscle overlay label: text twin of the red highlight */
 .targets-label { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: .8rem; color: var(--muted, #6b6475); }
 .targets-dot { width: 9px; height: 9px; border-radius: 50%; background: #D7372F; flex: none; }
+.why-line .evidence { display: block; margin-top: 4px; font-style: italic; }

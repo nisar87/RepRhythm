@@ -98,7 +98,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview }: { onWorkoutChange
           </div>
           <div className="why-row">
             <button className="ghost" onClick={() => setSheet('why')}>Why this plan?</button>
-            {view.program?.source === 'template' && <span className="muted small">Starter plan · personalising</span>}
+            {view.program && <PlanStatus programId={view.program.id} source={view.program.source} onChanged={load} />}
           </div>
         </>
       )}
@@ -356,4 +356,52 @@ function droppedLines(items: { name: string; reason: string }[]): string[] {
     if (key === 'kit') return `Not possible with this kit: ${list}.`;
     return `${list}: ${key}.`;
   });
+}
+
+interface GenStatus { state: 'personal' | 'running' | 'not_started' | 'failed' | 'off'; message: string; canRetry: boolean; programId: string | null }
+
+/**
+ * Accurate personal-plan status. Starts a design only when none exists for the
+ * current plan inputs (first plan, or goals/priorities/schedule changed); the
+ * server dedupes and reuses saved plans, so routine use never triggers one.
+ */
+function PlanStatus({ programId, source, onChanged }: { programId: string; source: string; onChanged: () => void }) {
+  const [st, setSt] = useState<GenStatus | null>(null);
+  const [asked, setAsked] = useState<string | null>(null);
+  const check = useCallback(async () => {
+    try {
+      const s = await api<GenStatus>('GET', '/me/programs/status');
+      setSt(s);
+      return s;
+    } catch {
+      return null;
+    }
+  }, []);
+  const begin = useCallback(async (force: boolean) => {
+    setAsked(programId);
+    setSt((s) => ({ state: 'running', message: 'Starter plan · designing your personal plan', canRetry: false, programId: s?.programId ?? null }));
+    await api('POST', '/me/programs/prepare', { force }).catch(() => undefined);
+  }, [programId]);
+  useEffect(() => { void check(); }, [check, programId]);
+  // A personal plan for these inputs is saved but this screen still shows the starter: reload.
+  useEffect(() => { if (st?.state === 'personal' && st.programId && st.programId !== programId) onChanged(); }, [st, programId, onChanged]);
+  useEffect(() => {
+    if (st?.state === 'not_started' && asked !== programId) void begin(false);
+  }, [st, asked, programId, begin]);
+  useEffect(() => {
+    if (st?.state !== 'running') return;
+    const t = setInterval(async () => {
+      await check();
+    }, 12000);
+    return () => clearInterval(t);
+  }, [st?.state, check, programId, onChanged]);
+  if (source !== 'template') return <span className="muted small">Personal plan</span>;
+  if (!st) return <span className="muted small">Starter plan</span>;
+  if (st.state === 'personal') return <span className="muted small">Personal plan ready</span>;
+  return (
+    <span className="muted small plan-status" role="status">
+      {st.state === 'not_started' ? 'Starter plan' : st.message}
+      {st.state === 'failed' && st.canRetry && <> · <button className="link" onClick={() => void begin(true)}>Try again</button></>}
+    </span>
+  );
 }

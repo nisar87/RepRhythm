@@ -217,6 +217,9 @@ export function planQualityIssues(program: ProgramBody, balanced: ProgramBody, c
   }
   for (const m of MAJOR_MUSCLES) {
     if ((pc[m]?.sessions ?? 0) < Math.min(2, bc[m]?.sessions ?? 0)) issues.push(`coverage_${m}`);
+    // Dose ceiling (G-DOSE): very high weekly volume adds fatigue for little gain.
+    const total = (c: Record<string, MuscleDose>) => (c[m]?.direct ?? 0) + (c[m]?.indirect ?? 0);
+    if (total(pc) > Math.max(24, total(bc) * 1.6)) issues.push(`overdose_${m}`);
   }
   return issues;
 }

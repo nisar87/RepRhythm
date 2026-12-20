@@ -2,6 +2,7 @@
 import { ProgramBody, isPrescribable } from '@reprhythm/contracts';
 import type { Program, Setting, TodayView, Workout } from '@reprhythm/contracts';
 import { repairProgram,
+  GUIDANCE_VERSION,
   POLICY_VERSION,
   TEMPLATE_VERSION,
   buildWorkout,
@@ -25,7 +26,8 @@ export async function programSignature(state: UserState): Promise<string> {
   const p = state.profile!;
   return sha256Hex(
     canonical({
-      v: [POLICY_VERSION, TEMPLATE_VERSION, PROMPT_VERSION],
+      // Template and prompt versions are not inputs: a template bump rebuilds only template plans (below), and a saved Claude plan stays valid.
+      v: [POLICY_VERSION],
       goals: [...p.goals].sort(),
       primaryGoal: p.primaryGoal,
       // Order matters: the first priority gets session room first, and only the first three count.
@@ -82,7 +84,9 @@ export function unpublishedIds(program: Program, catalog: CatalogView): string[]
  */
 export async function ensureTemplateProgram(env: Env, state: UserState, catalog: { view: CatalogView; release: string }): Promise<{ program: Program | null; created: boolean }> {
   const signature = await programSignature(state);
-  if (state.program && state.program.inputSignature === signature && unpublishedIds(state.program, catalog.view).length === 0) return { program: state.program, created: false };
+  const current = state.program;
+  const outdatedTemplate = current?.source === 'template' && !(current.templateId ?? '').startsWith(`${TEMPLATE_VERSION}/`);
+  if (current && current.inputSignature === signature && !outdatedTemplate && unpublishedIds(current, catalog.view).length === 0) return { program: current, created: false };
   const p = state.profile!;
   const { gymCtx, homeCtx } = contexts(env, state);
   const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes });
@@ -96,6 +100,75 @@ export type PrepareOutcome =
   | { status: 'reused'; program: Program }
   | { status: 'generated'; program: Program; model: string }
   | { status: 'template'; program: Program; reason: string };
+
+/** Keep Claude's rationale within the stored limits instead of rejecting a good plan over wording length. */
+function tidyRationale(raw: unknown): unknown {
+  if (!raw || typeof raw !== 'object') return raw;
+  const r = raw as { rationale?: unknown };
+  if (!Array.isArray(r.rationale)) return raw;
+  const cut = (x: unknown, n: number) => (typeof x === 'string' ? (x.length > n ? `${x.slice(0, n - 1)}…` : x) : '');
+  return {
+    ...r,
+    rationale: r.rationale.slice(0, 8).map((e: { change?: unknown; why?: unknown; evidence?: unknown }) => ({
+      change: cut(e?.change, 240),
+      why: cut(e?.why, 360),
+      evidence: Array.isArray(e?.evidence) ? e.evidence.filter((x): x is string => typeof x === 'string').slice(0, 4) : [],
+    })),
+  };
+}
+
+export type GenerationState = 'personal' | 'running' | 'not_started' | 'failed' | 'off';
+export interface GenerationStatus {
+  state: GenerationState;
+  /** Machine reason for failed/off. */
+  reason: string | null;
+  /** One short line for the app. */
+  message: string;
+  canRetry: boolean;
+  model: string | null;
+  lastAttemptAt: string | null;
+}
+
+const FAIL_MESSAGE: Array<[RegExp, string]> = [
+  [/^quality:.*priority_/, 'The personal plan didn’t give your priorities enough extra work, so your starter plan stays.'],
+  [/^quality:.*coverage_/, 'The personal plan trained a muscle less than twice a week, so your starter plan stays.'],
+  [/^quality:.*overdose_/, 'The personal plan gave a muscle too many sets, so your starter plan stays.'],
+  [/^stale_inputs/, 'Your settings changed while it was being designed.'],
+  [/time|minutes|too_long/i, 'The personal plan didn’t fit your session time, so your starter plan stays.'],
+  [/timeout|ECONN|aborted|network/i, 'Couldn’t reach the plan designer, so your starter plan stays.'],
+  [/refusal|truncated|no_text|bad_json/, 'The plan designer didn’t return a usable plan, so your starter plan stays.'],
+];
+
+/**
+ * Where personalisation stands for the current plan inputs. Reads only: never
+ * starts a generation (the app asks via the prepare route).
+ */
+export async function generationStatus(env: Env, state: UserState): Promise<GenerationStatus> {
+  const program = state.program;
+  const base = { reason: null, canRetry: false, model: null, lastAttemptAt: null };
+  const signature = await programSignature(state);
+  if (program && program.source !== 'template' && program.inputSignature === signature) return { ...base, state: 'personal', message: 'Personal plan', model: program.model };
+  if (!env.ANTHROPIC_API_KEY) return { ...base, state: 'off', reason: 'claude_unconfigured', message: 'Starter plan' };
+  const cap = Number(env.GENERATION_CAP_PER_MONTH ?? '10');
+  const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM generation_requests WHERE account_id = ? AND created_at >= ? AND status IN ('succeeded','rejected','uncertain','failed')")
+    .bind(state.accountId, monthStart())
+    .first<{ n: number }>();
+  const budgetLeft = (used?.n ?? 0) < cap;
+  const last = await env.DB.prepare('SELECT status, outcome, model, created_at FROM generation_requests WHERE account_id = ? AND input_signature = ? ORDER BY created_at DESC LIMIT 1')
+    .bind(state.accountId, signature)
+    .first<{ status: string; outcome: string | null; model: string | null; created_at: string }>();
+  if (last?.status === 'running' && Date.parse(last.created_at) > Date.now() - 10 * 60_000) {
+    return { ...base, state: 'running', message: 'Starter plan · designing your personal plan', lastAttemptAt: last.created_at };
+  }
+  if (last && ['rejected', 'failed', 'uncertain'].includes(last.status)) {
+    const outcome = last.outcome ?? last.status;
+    const message = FAIL_MESSAGE.find(([re]) => re.test(outcome))?.[1] ?? 'The personal plan didn’t pass the app’s checks, so your starter plan stays.';
+    return { state: 'failed', reason: outcome, message: budgetLeft ? message : `${message} Monthly limit reached.`, canRetry: budgetLeft, model: last.model, lastAttemptAt: last.created_at };
+  }
+  if (!budgetLeft) return { ...base, state: 'failed', reason: 'budget_exhausted', message: 'Starter plan · monthly personal-plan limit reached' };
+  // No attempt for these inputs yet (or the personal plan was retired because an exercise left the catalog).
+  return { ...base, state: 'not_started', message: 'Starter plan', lastAttemptAt: last?.created_at ?? null };
+}
 
 function monthStart(): string {
   const d = new Date();
@@ -166,7 +239,7 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
       homeCtx,
       catalog: catalog.view,
     });
-    const parsed = ProgramBody.safeParse(result.raw);
+    const parsed = ProgramBody.safeParse(tidyRationale(result.raw));
     const repaired = parsed.success ? repairProgram(parsed.data).body : result.raw;
     const checked = validateProgram(repaired, { catalog: catalog.view, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist: result.allowlist });
     if (!checked.ok) {
@@ -187,7 +260,7 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
       await finish('rejected', 'stale_inputs', { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
       return { status: 'template', program, reason: 'stale_inputs' };
     }
-    const stored = await storeProgram(env, state, checked.body, { source: 'claude', templateId: null, model: result.model, signature, release: catalog.release, startDate: program.startDate });
+    const stored = await storeProgram(env, state, { ...checked.body, guidanceVersion: GUIDANCE_VERSION }, { source: 'claude', templateId: null, model: result.model, signature, release: catalog.release, startDate: program.startDate });
     await finish('succeeded', 'ok', { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
     return { status: 'generated', program: stored, model: result.model };
   } catch (e) {

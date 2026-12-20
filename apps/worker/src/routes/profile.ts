@@ -4,7 +4,7 @@ import { EquipmentSetting, ProfileData, RestrictionInput, Setting, type Restrict
 import { PRIORITY_AREAS, explainPlan, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
 import { loadUserState, planningContext } from '../state.js';
-import { ensureTemplateProgram, personaliseProgram } from '../service.js';
+import { ensureTemplateProgram, generationStatus, personaliseProgram } from '../service.js';
 import { getCatalog } from '../catalog.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
 
@@ -162,6 +162,13 @@ profileRoutes.post('/programs/prepare', async (c) => {
   return c.json({ status: out.status, programId: out.program.id, source: out.program.source, summary: out.program.body.summary, ...('reason' in out ? { reason: out.reason } : {}) });
 });
 
+/** Where personalisation stands, for the Today label. Reads only. */
+profileRoutes.get('/programs/status', async (c) => {
+  const state = await loadUserState(c.env, c.get('account').id);
+  if (!state.profile) fail(409, 'invalid_input', 'Finish setup first');
+  return c.json({ programId: state.program?.id ?? null, source: state.program?.source ?? null, ...(await generationStatus(c.env, state)) });
+});
+
 profileRoutes.get('/program', async (c) => {
   const state = await loadUserState(c.env, c.get('account').id);
   return c.json({ program: state.program });
@@ -185,7 +192,7 @@ profileRoutes.get('/plan/why', async (c) => {
   });
   const sessions = program!.body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));
   // The plan revision lets the app check that Today shows the same plan.
-  return c.json({ venue, profileRevision: state.profileRevision, source: program!.source, program: { id: program!.id, revision: program!.revision }, ...why, sessions });
+  return c.json({ venue, profileRevision: state.profileRevision, source: program!.source, model: program!.model, rationale: program!.body.rationale ?? [], guidanceVersion: program!.body.guidanceVersion ?? null, program: { id: program!.id, revision: program!.revision }, ...why, sessions });
 });
 
 /** Self-service deletion: disables first, then purges everything owned. */

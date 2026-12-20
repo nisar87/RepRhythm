@@ -8,10 +8,10 @@
  */
 import Anthropic from '@anthropic-ai/sdk';
 import { MOVEMENT_PATTERNS, ROLES, TARGETS, PROGRESSION_RULES, EFFORT_CODES, REASON_CODES, type Exercise, type ProgramBody } from '@reprhythm/contracts';
-import { isEligible, type CatalogView, type PlanningContext } from '@reprhythm/planning';
+import { GUIDANCE_IDS, GUIDANCE_VERSION, TRAINING_GUIDANCE, isEligible, type CatalogView, type PlanningContext } from '@reprhythm/planning';
 import type { Env } from './env.js';
 
-export const PROMPT_VERSION = 'program-v3';
+export const PROMPT_VERSION = 'program-v4';
 export const DEFAULT_MODEL = 'claude-opus-5-5';
 
 export interface ComposeInput {
@@ -42,6 +42,8 @@ interface ShortItem {
   roles: string[];
   level: string;
   mode: string;
+  load: string;
+  equipment: string[][];
 }
 
 function shortlist(catalog: CatalogView, ctx: PlanningContext | null): ShortItem[] {
@@ -49,7 +51,7 @@ function shortlist(catalog: CatalogView, ctx: PlanningContext | null): ShortItem
   return catalog
     .all()
     .filter((e: Exercise) => isEligible(e, ctx))
-    .map((e) => ({ id: e.id, name: e.name, patterns: e.patterns, targets: e.primaryTargets, roles: e.roles, level: e.level, mode: e.execution.mode }));
+    .map((e) => ({ id: e.id, name: e.name, patterns: e.patterns, targets: e.primaryTargets, roles: e.roles, level: e.level, mode: e.execution.mode, load: e.load.type, equipment: e.equipment }));
 }
 
 const nullableEnum = (values: string[]) => (values.length ? { anyOf: [{ type: 'string', enum: values }, { type: 'null' }] } : { type: 'null' });
@@ -80,8 +82,21 @@ function programSchema(gymIds: string[], homeIds: string[]) {
   return {
     type: 'object',
     additionalProperties: false,
-    required: ['schemaVersion', 'blockWeeks', 'lighterWeek', 'slots', 'reasonCode', 'summary'],
+    required: ['schemaVersion', 'blockWeeks', 'lighterWeek', 'slots', 'reasonCode', 'summary', 'rationale'],
     properties: {
+      rationale: {
+        type: 'array',
+        items: {
+          type: 'object',
+          additionalProperties: false,
+          required: ['change', 'why', 'evidence'],
+          properties: {
+            change: { type: 'string' },
+            why: { type: 'string' },
+            evidence: { type: 'array', items: { type: 'string', enum: GUIDANCE_IDS } },
+          },
+        },
+      },
       schemaVersion: { type: 'integer', enum: [2] },
       blockWeeks: { type: 'integer' },
       lighterWeek: nullableInt,
@@ -118,13 +133,15 @@ Rules:
 - Rep items: integer repsMin ≤ repsMax and durationSeconds null. Timed items: durationSeconds set and reps null.
 - Respect the reviewed template's set/rep/rest style for this experience level; adapt structure and exercise choice to the goals, focus areas and training history.
 - Focus areas are priorities: give each about 50% more direct weekly sets than a balanced week, spread over at least 2 sessions. Every other major muscle keeps at least its balanced weekly sets and twice-weekly frequency. The template suggestion already does this; keep its dose unless history says otherwise.
-- Dose (ACSM 2026 resistance-training position stand): train each major muscle group (chest, back, quads, hamstrings, glutes, shoulders, arms) at least twice a week when the schedule allows; aim for about 10 hard sets per muscle per week for muscle gain (indirect work counts about half); strength work uses heavier loads in 2–3+ sets of about 3–8 reps.
+- Dose: train each major muscle group (chest, back, quads, hamstrings, glutes, shoulders, arms) at least twice a week when the schedule allows; about 10+ hard sets per muscle per week for muscle gain, counting a set fully only for its prime mover and half for assisting muscles; keep every muscle under ~22 weekly sets.
 - Main lifts: 6–10 reps (5–8 for strength), 2–3 min rest. Accessories: 10–15 reps, 60–90 s rest. rirTarget 1–3 (beginners 2–3); training to failure is not needed.
 - When the person's goals include fat loss, keep the strength work and add conditioning rather than replacing lifting.
 - At home, a band row may fill a vertical pull and a primary-level exercise may fill an anchor slot when nothing heavier fits the kit.
 - blockWeeks 4–6 with lighterWeek = the last week (or null when not needed).
 - Do not give medical advice or diagnoses. Restriction codes are already enforced by the shortlist; do not add intensity rules for them.
+- Follow the reviewed training guidance in the request (rule ids G-…). It is the evidence base; do not rely on other claims.
 - summary: one plain-language sentence (≤ 200 chars) the person will read, explaining the block.
+- rationale: 2–6 entries, one per MEANINGFUL difference from reviewedTemplate (exercise choice, split, weekly sets per muscle, rep range, rest, effort, block length). change ≤ 200 chars says what differs; why ≤ 300 chars says why it fits this person (goals, priorities, schedule, equipment, history); evidence lists 1–3 guidance rule ids. Plain words, no medical advice. If you keep the template unchanged, say so in one entry.
 - Item keys: "<slotCode>.<n>".`;
 
 export interface ComposeResult {
@@ -153,6 +170,8 @@ export async function composeWithClaude(env: Env, input: ComposeInput): Promise<
       usualSetting: input.defaultSetting,
       restrictionCodes: input.restrictionCodes,
     },
+    equipment: { gym: input.gymCtx ? [...input.gymCtx.inventory].sort() : null, home: input.homeCtx ? [...input.homeCtx.inventory].sort() : null },
+    trainingGuidance: { version: GUIDANCE_VERSION, rules: TRAINING_GUIDANCE },
     reason: input.reasonCode,
     trainingSummary: input.trainingSummary,
     reviewedTemplate: input.templateSuggestion,
