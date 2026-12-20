@@ -57,7 +57,7 @@ export function E(o) {
     substitutions: o.subs ?? [],
     instructions: { setup: o.setup, cues: o.cues, mistakes: o.mis ?? [] },
     media: { alt: { start: o.a0, finish: o.a1 } },
-    provenance: { ...PROVENANCE },
+    provenance: { ...PROVENANCE, ...(o.draftedBy ? { draftedBy: o.draftedBy } : {}) },
     review: { status: 'draft' },
   };
 }

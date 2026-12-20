@@ -574,7 +574,7 @@
       "Standing calf raise",
       "Step calf raise"
     ],
-    "description": "Rise onto the toes, ideally with heels hanging off a step. Go single-leg to make it harder.",
+    "description": "Raise both heels from level ground with no required equipment.",
     "patterns": [
       "calf_raise"
     ],
@@ -607,6 +607,10 @@
     "similarityGroup": "calf_raise",
     "substitutions": [
       {
+        "to": "supported_single_leg_calf_raise",
+        "why": "Single-leg calf raise on level ground."
+      },
+      {
         "to": "machine_standing_calf_raise",
         "settings": [
           "gym"
@@ -623,10 +627,10 @@
     ],
     "instructions": {
       "setup": [
-        "Stand on the edge of a step with heels hanging off (or flat on the floor), holding a wall or rail for balance."
+        "Stand on level ground with both feet flat. Use a wall for balance if needed."
       ],
       "cues": [
-        "Lower heels slowly into a stretch.",
+        "Lower both heels slowly to the floor.",
         "Rise as high as you can and pause.",
         "No bouncing."
       ],
@@ -637,8 +641,8 @@
     },
     "media": {
       "alt": {
-        "start": "Standing on a step edge, balls of the feet on the step, heels dropped below it, one hand on a wall.",
-        "finish": "Up on the toes as high as possible, heels well above the step, body tall."
+        "start": "Standing tall on level ground with both heels down.",
+        "finish": "Standing tall with both heels raised and weight on the balls of both feet."
       },
       "pose": {
         "schemaVersion": 1,
@@ -649,41 +653,41 @@
           "anchor": {
             "joint": "nearToe",
             "x": 0,
-            "y": 20
+            "y": 0
           },
           "torso": 0,
           "nearArm": {
-            "upper": 47.4,
-            "lower": 72.2
+            "upper": 0,
+            "lower": 0
           },
           "farArm": {
-            "upper": -4,
+            "upper": 0,
             "lower": 0
           },
           "nearLeg": {
             "upper": 0,
             "lower": 0,
-            "end": 120
+            "end": 90
           },
           "farLeg": {
             "upper": 0,
             "lower": 0,
-            "end": 120
+            "end": 90
           }
         },
         "finish": {
           "anchor": {
             "joint": "nearToe",
             "x": 0,
-            "y": 20
+            "y": 0
           },
           "torso": 0,
           "nearArm": {
-            "upper": 30.7,
-            "lower": 61.2
+            "upper": 0,
+            "lower": 0
           },
           "farArm": {
-            "upper": -4,
+            "upper": 0,
             "lower": 0
           },
           "nearLeg": {
@@ -697,25 +701,7 @@
             "end": 48
           }
         },
-        "props": [
-          {
-            "type": "box",
-            "attach": "fixed",
-            "at": {
-              "x": 13,
-              "y": 20
-            },
-            "length": 40
-          },
-          {
-            "type": "wall",
-            "attach": "fixed",
-            "at": {
-              "x": 38,
-              "y": 0
-            }
-          }
-        ],
+        "props": [],
         "motionChecked": false,
         "labels": {
           "start": "Heels down",
@@ -1294,6 +1280,10 @@
     "demandTagsReviewed": false,
     "similarityGroup": "squat_free_weight",
     "substitutions": [
+      {
+        "to": "chair_sit_to_stand",
+        "why": "Use a stable seat for a defined starting height."
+      },
       {
         "to": "mini_band_squat",
         "why": "Same squat with a mini band."
@@ -2706,7 +2696,7 @@
     "aliases": [
       "Hands-elevated push-up"
     ],
-    "description": "Push-up with hands on a bench, sturdy chair, counter or wall. Higher hands make it easier; no floor transition needed.",
+    "description": "Push-up with hands on a flat bench. The raised support makes it easier than a floor push-up.",
     "patterns": [
       "horizontal_push"
     ],
@@ -2720,10 +2710,7 @@
     ],
     "equipment": [
       [
-        "flat_bench",
-        "chair",
-        "step_or_box",
-        "wall"
+        "flat_bench"
       ]
     ],
     "settings": [
@@ -2754,6 +2741,10 @@
     "similarityGroup": "push_up",
     "substitutions": [
       {
+        "to": "wall_push_up",
+        "why": "Standing wall press with no bench."
+      },
+      {
         "to": "push_up",
         "why": "Harder floor push-up."
       },
@@ -2774,7 +2765,7 @@
     ],
     "instructions": {
       "setup": [
-        "Place hands slightly wider than shoulders on a stable raised surface (a chair must be against a wall).",
+        "Place hands slightly wider than shoulders on the edge of a stable flat bench.",
         "Walk feet back until your body is a straight line."
       ],
       "cues": [
@@ -7901,6 +7892,14 @@
     "similarityGroup": "push_up",
     "substitutions": [
       {
+        "to": "wall_push_up",
+        "roles": [
+          "secondary",
+          "accessory"
+        ],
+        "why": "Standing wall press without a floor transition."
+      },
+      {
         "to": "incline_push_up",
         "why": "Easier push-up with hands raised."
       },
@@ -8746,6 +8745,472 @@
         "promptVersion": "autocheck-v1",
         "checkedAt": "2026-12-19T04:25:37.773Z"
       }
+    }
+  },
+  {
+    "id": "wall_push_up",
+    "version": 1,
+    "familyId": "push_up",
+    "name": "Wall Push-Up",
+    "aliases": [],
+    "description": "Standing push-up against a wall with no bench or floor transition.",
+    "patterns": [
+      "horizontal_push"
+    ],
+    "primaryTargets": [
+      "chest"
+    ],
+    "secondaryTargets": [
+      "triceps",
+      "front_delts"
+    ],
+    "equipment": [
+      [
+        "wall"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "secondary",
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 5
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "wrist_extension_load"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "push_up",
+    "substitutions": [
+      {
+        "to": "incline_push_up",
+        "why": "A lower, stable surface makes this press harder."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Face a solid wall. Place both palms against it at chest height and step back."
+      ],
+      "cues": [
+        "Bend your elbows and bring your chest toward the wall.",
+        "Keep your body in one line as you press away."
+      ],
+      "mistakes": [
+        "Letting the hips sag or moving the feet during the rep."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Feet on the floor, body leaning toward the wall, palms at chest height and arms extended.",
+        "finish": "Chest closer to the wall, elbows bent, palms and feet still in place."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 12,
+          "nearArm": {
+            "upper": 74.8,
+            "lower": 93.3
+          },
+          "farArm": {
+            "upper": 74.8,
+            "lower": 93.3
+          },
+          "nearLeg": {
+            "upper": -12,
+            "lower": -12,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -12,
+            "lower": -12,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 27,
+          "nearArm": {
+            "upper": 32.2,
+            "lower": 158.5
+          },
+          "farArm": {
+            "upper": 32.2,
+            "lower": 158.5
+          },
+          "nearLeg": {
+            "upper": -27,
+            "lower": -27,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -27,
+            "lower": -27,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": 99,
+              "y": 0
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms long",
+          "finish": "Lower"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "chair_sit_to_stand",
+    "version": 1,
+    "familyId": "bodyweight_squat",
+    "name": "Chair Sit-to-Stand",
+    "aliases": [],
+    "description": "A chair-height squat pattern using a stable seat as the starting position.",
+    "patterns": [
+      "squat"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "secondary",
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 4,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "squat_free_weight",
+    "substitutions": [
+      {
+        "to": "bodyweight_squat",
+        "roles": [
+          "accessory",
+          "warmup"
+        ],
+        "why": "Free squat for the same movement pattern."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a sturdy, non-wheeled chair against a wall. Sit near the front with both feet flat."
+      ],
+      "cues": [
+        "Lean slightly forward and stand through both feet.",
+        "Bend knees and hips to sit down under control."
+      ],
+      "mistakes": [
+        "Dropping onto the chair or letting it slide."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Seated near the front of a stable chair with both feet flat and torso slightly forward.",
+        "finish": "Standing upright directly in front of the chair, with the feet still in place."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 16,
+          "nearArm": {
+            "upper": 68,
+            "lower": 75
+          },
+          "farArm": {
+            "upper": 68,
+            "lower": 75
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 39,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 42
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Sit",
+          "finish": "Stand tall"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "supported_single_leg_calf_raise",
+    "version": 1,
+    "familyId": "bodyweight_calf_raise",
+    "name": "Supported Single-Leg Calf Raise",
+    "aliases": [],
+    "description": "Unilateral calf raise on level ground with a wall for balance.",
+    "patterns": [
+      "calf_raise"
+    ],
+    "primaryTargets": [
+      "calves"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "wall"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 5
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "calf_raise",
+    "substitutions": [
+      {
+        "to": "bodyweight_calf_raise",
+        "why": "Use both legs for a lighter calf raise."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand beside a wall on level ground. Touch it lightly for balance and lift one foot."
+      ],
+      "cues": [
+        "Lift the standing heel slowly.",
+        "Lower the heel under control and repeat on both sides."
+      ],
+      "mistakes": [
+        "Bouncing or pushing against the wall to lift yourself."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "One heel rests on the floor, the other foot is lifted, and one hand rests on the wall.",
+        "finish": "The standing heel is raised, the free foot remains off the floor, and the hand still supports balance."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearToe",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 44.4,
+            "lower": 90.7
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -9,
+            "lower": -48,
+            "end": 80
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearToe",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 24.5,
+            "lower": 81.7
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 48
+          },
+          "farLeg": {
+            "upper": -9,
+            "lower": -48,
+            "end": 80
+          }
+        },
+        "props": [
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": 38,
+              "y": 0
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Heel down",
+          "finish": "Rise"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
     }
   }
 ]

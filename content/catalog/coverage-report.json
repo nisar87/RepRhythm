@@ -1,10 +1,10 @@
 {
   "records": {
-    "total": 1016,
+    "total": 1019,
     "byStatus": {
       "imported": 887,
-      "draft": 75,
-      "checked": 54
+      "draft": 79,
+      "checked": 53
     },
     "prescribable": 0
   },
@@ -90,8 +90,8 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 9,
-        "draft": 5,
-        "checked": 3,
+        "draft": 6,
+        "checked": 2,
         "approved": 0
       },
       "matchingAnyStatus": 17,
@@ -193,11 +193,11 @@
       "minAlternatives": 2,
       "matchingByStatus": {
         "imported": 13,
-        "draft": 0,
+        "draft": 1,
         "checked": 3,
         "approved": 0
       },
-      "matchingAnyStatus": 16,
+      "matchingAnyStatus": 17,
       "distinctSimilarityGroups": 7,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
@@ -328,11 +328,11 @@
       "minAlternatives": 2,
       "matchingByStatus": {
         "imported": 10,
-        "draft": 3,
+        "draft": 4,
         "checked": 2,
         "approved": 0
       },
-      "matchingAnyStatus": 15,
+      "matchingAnyStatus": 16,
       "distinctSimilarityGroups": 6,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
@@ -463,12 +463,12 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 74,
-        "draft": 6,
+        "draft": 5,
         "checked": 5,
         "approved": 0
       },
-      "matchingAnyStatus": 85,
-      "distinctSimilarityGroups": 56,
+      "matchingAnyStatus": 84,
+      "distinctSimilarityGroups": 55,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
       "diagnosis": "needs_review",
@@ -699,8 +699,8 @@
       "minAlternatives": 2,
       "matchingByStatus": {
         "imported": 1,
-        "draft": 1,
-        "checked": 1,
+        "draft": 2,
+        "checked": 0,
         "approved": 0
       },
       "matchingAnyStatus": 3,
@@ -1079,8 +1079,8 @@
       "minAlternatives": 2,
       "matchingByStatus": {
         "imported": 1,
-        "draft": 1,
-        "checked": 1,
+        "draft": 2,
+        "checked": 0,
         "approved": 0
       },
       "matchingAnyStatus": 3,
@@ -1365,7 +1365,7 @@
       "suspension": 0,
       "cardio_machine": 0,
       "other_implement": 0,
-      "bodyweight": 3
+      "bodyweight": 4
     },
     "carry": {
       "barbell": 0,
@@ -1605,7 +1605,7 @@
       "suspension": 2,
       "cardio_machine": 0,
       "other_implement": 2,
-      "bodyweight": 29
+      "bodyweight": 30
     },
     "knee_extension": {
       "barbell": 0,
@@ -1749,7 +1749,7 @@
       "suspension": 0,
       "cardio_machine": 0,
       "other_implement": 0,
-      "bodyweight": 13
+      "bodyweight": 14
     },
     "step_up": {
       "barbell": 1,
