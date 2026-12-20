@@ -343,6 +343,15 @@ export function drawProp(c: Canvas, sk: Skeleton, p: Prop, th: Theme) {
         c.line(add(at, v(2.5, 0)), add(anchor, v(2.5, 0)), { stroke: th.band, width: 3.5 });
         return;
       }
+      if (!side && p.attach === 'hands') {
+        // Front view: a loop around both wrists, stretched between them.
+        const l = sk.near.wrist;
+        const r = sk.far.wrist;
+        const d = v(r.x - l.x, r.y - l.y);
+        const len = Math.hypot(d.x, d.y) || 1;
+        roundedRect(c, avg(l, r), v(d.x / len, d.y / len), len / 2 + 3, 1.6, { fill: 'none', stroke: th.band, width: 2.5, halo: true });
+        return;
+      }
       if (!side) {
         // Front view: a loop around both legs.
         const l = p.attach === 'feet' ? sk.near.ankle : lerp(sk.near.hip, sk.near.knee, 0.8);

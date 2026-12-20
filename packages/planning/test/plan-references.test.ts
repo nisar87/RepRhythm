@@ -4,19 +4,16 @@
  * names: the workout shows that record's name, version, cues and illustration.
  * Draft, unknown and kit-incompatible ids are rejected before activation, and
  * swaps offer only approved, eligible records. Uses the merged catalog with
- * only the reviewed batch approved, as on staging.
+ * only the reviewed batches approved, as on staging.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, type ProgramBody, type Restriction } from '@reprhythm/contracts';
 import { buildWorkout, catalogView, composeFromTemplate, findSubstitutes, isEligible, validateProgram, type PlanningContext } from '../src/index.js';
+import { approvedIds } from './approved.js';
 
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
-const batchIds = (file: string) => {
-  const src = readFileSync(new URL(`../../../content/catalog/reviews/${file}`, import.meta.url), 'utf8');
-  return [...src.split('export const BATCH = [')[1]!.split('];')[0]!.matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]!);
-};
-const APPROVED = new Set(batchIds('starter-batch-1.mjs'));
+const APPROVED = approvedIds();
 const records = [...load('gym'), ...load('home-bands')];
 const catalog = catalogView(records.map((e) => (APPROVED.has(e.id) ? { ...e, review: { ...e.review, status: 'approved' as const } } : e)));
 const hbp: Restriction = { id: 'r', code: 'high_blood_pressure', status: 'active', duration: 'ongoing', note: null, clinicianProvided: false, exerciseId: null, similarityGroup: null, startedOn: '2026-12-01', resolvedOn: null };

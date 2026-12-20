@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { Exercise } from '@reprhythm/contracts';
 
 /**
@@ -7,3 +8,16 @@ import type { Exercise } from '@reprhythm/contracts';
  */
 export const asApproved = (e: Exercise): Exercise => ({ ...e, review: { ...e.review, status: 'approved' } });
 
+
+/** Ids approved on staging: every reviewed batch, in order. */
+export const REVIEW_BATCHES = ['starter-batch-1.mjs', 'starter-batch-2.mjs'];
+export function approvedIds(batches: string[] = REVIEW_BATCHES): Set<string> {
+  const ids = batches.flatMap((f) => {
+    const src = readFileSync(new URL(`../../../content/catalog/reviews/${f}`, import.meta.url), 'utf8');
+    return ['BATCH', 'REVISED'].flatMap((k) => {
+      const part = src.split(`export const ${k} = [`)[1];
+      return part ? [...part.split('];')[0]!.matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]!) : [];
+    });
+  });
+  return new Set(ids);
+}

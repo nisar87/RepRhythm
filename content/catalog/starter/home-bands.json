@@ -567,7 +567,7 @@
   },
   {
     "id": "bodyweight_calf_raise",
-    "version": 1,
+    "version": 2,
     "familyId": "bodyweight_calf_raise",
     "name": "Bodyweight Calf Raise",
     "aliases": [
@@ -718,18 +718,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "checked",
-      "autoCheck": {
-        "verdict": "pass",
-        "confidence": 0.85,
-        "issues": [
-          "aliases: 'Standing calf raise' could be confused with the existing 'Standing Calf Raise Machine'; consider a clearer alias such as 'Bodyweight standing calf raise'.",
-          "demandTags: consider balance_demanding for the single-leg-on-step option, though holding a rail reduces the demand (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:26:30.341Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -1410,7 +1399,7 @@
   },
   {
     "id": "bodyweight_step_up",
-    "version": 2,
+    "version": 3,
     "familyId": "step_up",
     "name": "Bodyweight Step-Up",
     "aliases": [
@@ -2695,7 +2684,7 @@
   },
   {
     "id": "incline_push_up",
-    "version": 2,
+    "version": 3,
     "familyId": "push_up",
     "name": "Incline Push-Up",
     "aliases": [
@@ -3274,6 +3263,168 @@
         "promptVersion": "autocheck-v1",
         "checkedAt": "2026-12-19T04:26:17.283Z"
       }
+    }
+  },
+  {
+    "id": "mini_band_lateral_raise",
+    "version": 1,
+    "familyId": "band_lateral_raise",
+    "name": "Mini-Band Bent-Arm Lateral Raise",
+    "aliases": [
+      "Mini band lateral raise"
+    ],
+    "description": "Elbows bent, a light mini loop around both wrists; lift the elbows out to the sides. Side-shoulder work with only a mini band.",
+    "patterns": [
+      "shoulder_raise"
+    ],
+    "primaryTargets": [
+      "side_delts"
+    ],
+    "secondaryTargets": [
+      "upper_back"
+    ],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "lateral_raise",
+    "substitutions": [
+      {
+        "to": "long_band_lateral_raise",
+        "why": "Long band for more range."
+      },
+      {
+        "to": "dumbbell_lateral_raise",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym dumbbell raise."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand tall. Bend the elbows to 90° with the forearms pointing forward and loop a light mini band around both wrists."
+      ],
+      "cues": [
+        "Lift the elbows out to the sides, about halfway to shoulder height.",
+        "Keep the forearms forward and the shoulders down.",
+        "Lower slowly against the band."
+      ],
+      "mistakes": [
+        "Shrugging the shoulders toward the ears.",
+        "Pulling the wrists apart instead of lifting the elbows."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with elbows bent at the sides, forearms forward, a mini band around both wrists.",
+        "finish": "Elbows lifted out to the sides about 45°, band stretched between the wrists, shoulders relaxed."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 8,
+            "foreshortenLower": 0.25
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 8,
+            "foreshortenLower": 0.25
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 45,
+            "lower": 45,
+            "foreshortenLower": 0.25
+          },
+          "farArm": {
+            "upper": 45,
+            "lower": 45,
+            "foreshortenLower": 0.25
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "mini_loop_band",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms down",
+          "finish": "Elbows out"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
     }
   },
   {
@@ -5389,7 +5540,7 @@
   },
   {
     "id": "mini_band_glute_bridge",
-    "version": 1,
+    "version": 2,
     "familyId": "glute_bridge",
     "name": "Mini Band Glute Bridge",
     "aliases": [
@@ -5587,19 +5738,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.7,
-        "issues": [
-          "duplicates: the existing 'Hip Lift with Band' is likely the same banded glute bridge (an alias, not a distinct variant); confirm before adding.",
-          "settings: listed as home only, but a mini band is portable and gym use plausibly applies too (minor).",
-          "equipment: setup mentions a mat that is not in the equipment list; fine if mats are treated as optional (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:25:16.191Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -7869,7 +8008,7 @@
   },
   {
     "id": "push_up",
-    "version": 1,
+    "version": 2,
     "familyId": "push_up",
     "name": "Push-Up",
     "aliases": [
@@ -8060,17 +8199,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.8,
-        "issues": [
-          "duplicates: the existing 'Pushups' entry is the same standard push-up; merge it or list it as an alias rather than keeping a separate record."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:26:05.967Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -17632,7 +17761,7 @@
   },
   {
     "id": "mini_band_prone_leg_curl",
-    "version": 1,
+    "version": 2,
     "familyId": "prone_leg_curl",
     "name": "Mini-Band Prone Leg Curl",
     "aliases": [],
@@ -17685,7 +17814,7 @@
     ],
     "instructions": {
       "setup": [
-        "Lie face down and set the loop from the supporting foot to the working ankle. Check the band or cable and the connection before moving."
+        "Lie face down with a light mini loop around both ankles. Check the band for nicks or tears before you start."
       ],
       "cues": [
         "Bend the working knee without lifting your thigh or rotating the hips.",

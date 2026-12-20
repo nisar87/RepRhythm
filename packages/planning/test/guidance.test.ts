@@ -4,11 +4,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, type Target } from '@reprhythm/contracts';
 import { GUIDANCE_IDS, GUIDANCE_VERSION, TRAINING_GUIDANCE, catalogView, composeFromTemplate, planQualityIssues, type PlanningContext } from '../src/index.js';
-import { asApproved } from './approved.js';
+import { approvedIds, asApproved } from './approved.js';
 
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
-const batchSrc = readFileSync(new URL('../../../content/catalog/reviews/starter-batch-1.mjs', import.meta.url), 'utf8');
-const BATCH = new Set([...batchSrc.split('export const BATCH = [')[1]!.split('];')[0]!.matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]!));
+const BATCH = approvedIds();
 const catalog = catalogView([...load('gym'), ...load('home-bands')].filter((e) => BATCH.has(e.id)).map(asApproved));
 const gym: PlanningContext = { setting: 'gym', inventory: new Set(['bodyweight', 'floor_mat', 'flat_bench', 'adjustable_bench', 'dumbbell', 'barbell', 'squat_rack', 'cable_station', 'lat_pulldown', 'leg_press', 'lying_leg_curl', 'leg_extension', 'chest_press_machine', 'shoulder_press_machine', 'seated_row_machine', 'pullup_bar', 'dip_station']), restrictions: [], hidden: [] };
 const home: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', 'floor_mat', 'wall', 'chair', 'mini_loop_band']), restrictions: [], hidden: [] };

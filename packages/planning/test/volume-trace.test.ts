@@ -12,12 +12,11 @@ import {
   MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, putPriorityFirst, catalogView, composeFromTemplate, explainPlan, isEligible, muscleContribution, slotSeconds, validateProgram, weeklyCoverage,
   type PlanningContext, type PriorityArea,
 } from '../src/index.js';
-import { asApproved } from './approved.js';
+import { approvedIds, asApproved } from './approved.js';
 
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
-// Only the reviewed starter batch is approved on staging.
-const batchSrc = readFileSync(new URL('../../../content/catalog/reviews/starter-batch-1.mjs', import.meta.url), 'utf8');
-const BATCH = new Set([...batchSrc.split('export const BATCH = [')[1]!.split('];')[0]!.matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]!));
+// Only the reviewed starter batches are approved on staging.
+const BATCH = approvedIds();
 const catalog = catalogView([...load('gym'), ...load('home-bands')].filter((e) => BATCH.has(e.id)).map(asApproved));
 
 // The staging owner's gym kit and active limit.

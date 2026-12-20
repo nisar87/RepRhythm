@@ -4,7 +4,7 @@
  * the rationale Claude gave (with the guidance it cited). Markdown to stdout.
  *
  * DIR=<dir with template.json and claude.json> VENUE=gym|home FOCUS=chest,side_delts \
- *   [APPROVED=content/catalog/reviews/starter-batch-1.mjs] tsx scripts/compare-programs.ts
+ *   [APPROVED=<comma-separated review batch files>] tsx scripts/compare-programs.ts
  */
 import { readFileSync } from 'node:fs';
 import { Exercise, ProgramBody, type Target } from '@reprhythm/contracts';
@@ -12,9 +12,11 @@ import { MAJOR_MUSCLES, TRAINING_GUIDANCE, catalogView, muscleContribution, slot
 
 const root = new URL('../../../', import.meta.url);
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`content/catalog/starter/${f}.json`, root), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
-const batchSrc = readFileSync(new URL(process.env.APPROVED ?? 'content/catalog/reviews/starter-batch-1.mjs', root), 'utf8');
-const BATCH = new Set([...batchSrc.split('export const BATCH = [')[1]!.split('];')[0]!.matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]!));
-const catalog = catalogView([...load('gym'), ...load('home-bands')].filter((e) => BATCH.has(e.id)).map((e) => ({ ...e, lifecycle: { ...e.lifecycle, status: 'approved' as const } })));
+const BATCH = new Set((process.env.APPROVED ?? 'content/catalog/reviews/starter-batch-1.mjs,content/catalog/reviews/starter-batch-2.mjs').split(',').flatMap((f) => {
+  const src = readFileSync(new URL(f, root), 'utf8');
+  return ['BATCH', 'REVISED'].flatMap((k) => { const part = src.split(`export const ${k} = [`)[1]; return part ? [...part.split('];')[0]!.matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]!) : []; });
+}));
+const catalog = catalogView([...load('gym'), ...load('home-bands')].filter((e) => BATCH.has(e.id)).map((e) => ({ ...e, review: { ...e.review, status: 'approved' as const } })));
 const dir = process.env.DIR!;
 const venue = (process.env.VENUE ?? 'gym') as 'gym' | 'home';
 const focus = (process.env.FOCUS ?? '').split(',').filter(Boolean) as Target[];

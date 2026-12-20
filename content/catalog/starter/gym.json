@@ -2915,7 +2915,7 @@
   },
   {
     "id": "cable_pull_through",
-    "version": 1,
+    "version": 2,
     "familyId": "cable_pull_through",
     "name": "Cable Pull-Through",
     "aliases": [
@@ -3105,20 +3105,12 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "checked",
-      "autoCheck": {
-        "verdict": "pass",
-        "confidence": 0.85,
-        "issues": [],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:22:36.072Z"
-      }
+      "status": "draft"
     }
   },
   {
     "id": "cable_standing_hip_abduction",
-    "version": 1,
+    "version": 2,
     "familyId": "cable_hip_abduction",
     "name": "Cable Standing Hip Abduction",
     "aliases": [
@@ -3305,18 +3297,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "checked",
-      "autoCheck": {
-        "verdict": "pass",
-        "confidence": 0.8,
-        "issues": [
-          "equipment: ankle cuff/strap attachment used in setup is not listed (minor if assumed part of cable_station).",
-          "mistakes: 'Turning the toes up toward the ceiling' is awkward for a standing raise; 'rotating the toes outward' is clearer (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:22:36.072Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -4847,7 +4828,7 @@
   },
   {
     "id": "dumbbell_romanian_deadlift",
-    "version": 2,
+    "version": 3,
     "familyId": "romanian_deadlift",
     "name": "Dumbbell Romanian Deadlift",
     "aliases": [
@@ -6821,7 +6802,7 @@
   },
   {
     "id": "flat_dumbbell_press",
-    "version": 1,
+    "version": 2,
     "familyId": "dumbbell_bench_press",
     "name": "Flat Dumbbell Bench Press",
     "aliases": [
@@ -7028,18 +7009,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "checked",
-      "autoCheck": {
-        "verdict": "pass",
-        "confidence": 0.8,
-        "issues": [
-          "primaryTargets: triceps and front_delts are usually secondary targets for a flat press (minor note).",
-          "demandTags: consider heavy_bracing for heavy dumbbell pressing (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:23:25.985Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -7600,7 +7570,7 @@
   },
   {
     "id": "incline_dumbbell_press",
-    "version": 2,
+    "version": 3,
     "familyId": "incline_dumbbell_press",
     "name": "Incline Dumbbell Press",
     "aliases": [
@@ -7796,7 +7766,7 @@
   },
   {
     "id": "incline_dumbbell_row",
-    "version": 1,
+    "version": 2,
     "familyId": "chest_supported_row",
     "name": "Chest-Supported Dumbbell Row",
     "aliases": [
@@ -7982,17 +7952,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "checked",
-      "autoCheck": {
-        "verdict": "pass",
-        "confidence": 0.85,
-        "issues": [
-          "settings: dumbbells plus an adjustable bench are also common at home; 'home' could be added (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:23:41.078Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -8209,7 +8169,7 @@
   },
   {
     "id": "leg_extension",
-    "version": 1,
+    "version": 2,
     "familyId": "leg_extension",
     "name": "Leg Extension",
     "aliases": [
@@ -8417,17 +8377,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.5,
-        "issues": [
-          "duplicates: this is the same exercise as the existing 'Leg Extensions'; it should be an alias, not a new record."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:23:41.078Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -8890,7 +8840,7 @@
   },
   {
     "id": "lying_leg_curl",
-    "version": 1,
+    "version": 2,
     "familyId": "leg_curl",
     "name": "Lying Leg Curl",
     "aliases": [
@@ -9087,17 +9037,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.55,
-        "issues": [
-          "duplicates: same exercise as existing 'Lying Leg Curls' (plural alias, not a distinct variant)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:23:54.365Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -12591,7 +12531,7 @@
   },
   {
     "id": "one_arm_dumbbell_row",
-    "version": 1,
+    "version": 2,
     "familyId": "one_arm_row",
     "name": "One-Arm Dumbbell Row",
     "aliases": [
@@ -12789,18 +12729,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.6,
-        "issues": [
-          "duplicates: same exercise as existing 'One-Arm Dumbbell Row'.",
-          "settings: dumbbell plus bench is common home equipment; consider adding home."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:24:29.448Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -12979,7 +12908,7 @@
   },
   {
     "id": "pallof_press",
-    "version": 1,
+    "version": 2,
     "familyId": "pallof_press",
     "name": "Cable Pallof Press",
     "aliases": [
@@ -13153,18 +13082,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.6,
-        "issues": [
-          "duplicates: same exercise as existing 'Pallof Press'.",
-          "equipment: setup uses a single handle attachment that is not listed (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:24:29.448Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -13356,7 +13274,7 @@
   },
   {
     "id": "pull_up",
-    "version": 2,
+    "version": 3,
     "familyId": "pull_up",
     "name": "Pull-Up",
     "aliases": [
@@ -14157,7 +14075,7 @@
   },
   {
     "id": "seated_dumbbell_shoulder_press",
-    "version": 2,
+    "version": 3,
     "familyId": "dumbbell_shoulder_press",
     "name": "Seated Dumbbell Shoulder Press",
     "aliases": [
@@ -14360,7 +14278,7 @@
   },
   {
     "id": "seated_leg_curl",
-    "version": 1,
+    "version": 2,
     "familyId": "leg_curl",
     "name": "Seated Leg Curl",
     "aliases": [
@@ -14574,17 +14492,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.6,
-        "issues": [
-          "duplicates: exact same name as the existing 'Seated Leg Curl'; this is a duplicate record."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:24:42.476Z"
-      }
+      "status": "draft"
     }
   },
   {

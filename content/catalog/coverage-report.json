@@ -1,10 +1,10 @@
 {
   "records": {
-    "total": 1102,
+    "total": 1103,
     "byStatus": {
       "imported": 887,
-      "draft": 162,
-      "checked": 53
+      "draft": 168,
+      "checked": 48
     },
     "prescribable": 0
   },
@@ -117,8 +117,8 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 9,
-        "draft": 6,
-        "checked": 3,
+        "draft": 7,
+        "checked": 2,
         "approved": 0
       },
       "matchingAnyStatus": 18,
@@ -195,8 +195,8 @@
       "minAlternatives": 2,
       "matchingByStatus": {
         "imported": 13,
-        "draft": 1,
-        "checked": 3,
+        "draft": 2,
+        "checked": 2,
         "approved": 0
       },
       "matchingAnyStatus": 17,
@@ -222,8 +222,8 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 41,
-        "draft": 3,
-        "checked": 4,
+        "draft": 4,
+        "checked": 3,
         "approved": 0
       },
       "matchingAnyStatus": 48,
@@ -276,8 +276,8 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 18,
-        "draft": 2,
-        "checked": 3,
+        "draft": 3,
+        "checked": 2,
         "approved": 0
       },
       "matchingAnyStatus": 23,
@@ -546,8 +546,8 @@
       "minAlternatives": 2,
       "matchingByStatus": {
         "imported": 16,
-        "draft": 1,
-        "checked": 2,
+        "draft": 2,
+        "checked": 1,
         "approved": 0
       },
       "matchingAnyStatus": 19,
@@ -1243,8 +1243,8 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 35,
-        "draft": 3,
-        "checked": 1,
+        "draft": 4,
+        "checked": 0,
         "approved": 0
       },
       "matchingAnyStatus": 39,
@@ -1270,8 +1270,8 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 4,
-        "draft": 2,
-        "checked": 1,
+        "draft": 3,
+        "checked": 0,
         "approved": 0
       },
       "matchingAnyStatus": 7,
@@ -1753,7 +1753,7 @@
       "kettlebell": 0,
       "machine": 2,
       "cable": 5,
-      "mini_band": 0,
+      "mini_band": 1,
       "long_band": 4,
       "suspension": 0,
       "cardio_machine": 0,
@@ -1843,9 +1843,10 @@
   },
   "loopBands": {
     "miniLoopBand": {
-      "total": 22,
+      "total": 23,
       "byPattern": {
         "hip_abduction": 13,
+        "shoulder_raise": 1,
         "hip_extension": 6,
         "conditioning": 1,
         "squat": 3,
@@ -1855,6 +1856,7 @@
       },
       "ids": [
         "fedb_monster_walk",
+        "mini_band_lateral_raise",
         "mini_band_bridge_abduction_pulse",
         "mini_band_clamshell",
         "mini_band_donkey_kick",
