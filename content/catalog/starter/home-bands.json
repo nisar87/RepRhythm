@@ -1461,6 +1461,10 @@
     "similarityGroup": "step_up",
     "substitutions": [
       {
+        "to": "lateral_step_up",
+        "why": "A sideways step-up using the same stable platform."
+      },
+      {
         "to": "bodyweight_reverse_lunge",
         "why": "Single-leg work with no step."
       },
@@ -6797,6 +6801,10 @@
     "similarityGroup": "squat_free_weight",
     "substitutions": [
       {
+        "to": "mini_band_chair_squat",
+        "why": "A stable seat gives the banded squat a clear bottom position."
+      },
+      {
         "to": "mini_band_sumo_squat",
         "why": "Wide-stance banded squat."
       },
@@ -10413,6 +10421,10 @@
     "similarityGroup": "long_band_squat",
     "substitutions": [
       {
+        "to": "long_band_chair_squat",
+        "why": "Use a stable chair as a depth target."
+      },
+      {
         "to": "chair_sit_to_stand",
         "roles": [
           "secondary"
@@ -13948,6 +13960,3663 @@
           "finish": "Walk"
         },
         "depth": 6,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "mini_band_chair_squat",
+    "version": 1,
+    "familyId": "chair_sit_to_stand",
+    "name": "Mini-Band Chair Squat",
+    "aliases": [],
+    "description": "Sit and stand from a stable chair with a mini loop above the knees.",
+    "patterns": [
+      "squat"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ],
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "deep_knee_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "mini_band_chair_squat",
+    "substitutions": [
+      {
+        "to": "chair_sit_to_stand",
+        "why": "Remove the band for a lighter option."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a sturdy chair against a wall. Put a light mini loop above the knees."
+      ],
+      "cues": [
+        "Stand through both feet without letting the knees pull inward.",
+        "Sit back onto the chair under control."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Sitting with both feet flat and a mini loop above the knees.",
+        "finish": "Standing in front of the chair with the loop still above the knees."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 16,
+          "nearArm": {
+            "upper": 68,
+            "lower": 75
+          },
+          "farArm": {
+            "upper": 68,
+            "lower": 75
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 39,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 42
+            }
+          },
+          {
+            "type": "mini_loop_band",
+            "attach": "knees"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Sit",
+          "finish": "Stand tall"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_chair_squat",
+    "version": 1,
+    "familyId": "chair_sit_to_stand",
+    "name": "Long-Band Chair Squat",
+    "aliases": [],
+    "description": "Sit to a stable seat with a long band anchored beneath both feet.",
+    "patterns": [
+      "squat"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "deep_knee_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_chair_squat",
+    "substitutions": [
+      {
+        "to": "long_band_squat",
+        "why": "Use the same band without the chair target."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Place a sturdy chair against a wall. Pin the band beneath both feet and hold the upper part near the shoulders."
+      ],
+      "cues": [
+        "Rise with both feet planted and the hands at the shoulders.",
+        "Sit under control and keep the band pinned throughout."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Seated on a chair with a long band under both feet and held at the shoulders.",
+        "finish": "Standing tall in front of the chair with the same band placement."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 16,
+          "nearArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "farArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 39,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "farArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 42
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "hands",
+            "anchor": {
+              "x": 55,
+              "y": 0
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Sit",
+          "finish": "Stand tall"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "mini_band_step_up",
+    "version": 1,
+    "familyId": "step_up",
+    "name": "Mini-Band Forward Step-Up",
+    "aliases": [],
+    "description": "Forward low step-up with a light mini loop above the knees.",
+    "patterns": [
+      "step_up"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ],
+      [
+        "step_or_box"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "mini_band_step_up",
+    "substitutions": [
+      {
+        "to": "bodyweight_step_up",
+        "why": "Use the same step without the loop."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a stable, low step. Set a light loop above both knees and place one whole foot on the step."
+      ],
+      "cues": [
+        "Stand up through the planted foot with the knee following the toes.",
+        "Step down slowly. Repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Facing the step with one foot on it and a mini loop above the knees.",
+        "finish": "Standing on the step with the loop still above the knees."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -2,
+            "y": 86
+          },
+          "torso": 12,
+          "head": 6,
+          "nearArm": {
+            "upper": 4,
+            "lower": 12
+          },
+          "farArm": {
+            "upper": -10,
+            "lower": -2
+          },
+          "nearLeg": {
+            "upper": 86.4,
+            "lower": -26.9,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 6.4,
+            "lower": -34.5,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearAnkle",
+            "x": 22,
+            "y": 44
+          },
+          "torso": 2,
+          "nearArm": {
+            "upper": -6,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 10
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 32,
+            "lower": -18,
+            "end": 75
+          }
+        },
+        "props": [
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 26,
+              "y": 38
+            },
+            "length": 48
+          },
+          {
+            "type": "mini_loop_band",
+            "attach": "knees"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Foot up",
+          "finish": "Stand tall"
+        },
+        "depth": 6,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "lateral_step_up",
+    "version": 1,
+    "familyId": "lateral_step_up",
+    "name": "Bodyweight Lateral Step-Up",
+    "aliases": [],
+    "description": "Step sideways up onto a stable low platform.",
+    "patterns": [
+      "step_up"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "step_or_box"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "lateral_step_up",
+    "substitutions": [
+      {
+        "to": "bodyweight_step_up",
+        "why": "Forward step-up on the same platform."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand sideways to a stable low step. Put the nearer foot fully on it."
+      ],
+      "cues": [
+        "Press through the foot on the step to stand tall.",
+        "Lower the other foot to the floor with control, then switch sides."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Facing forward with the nearer foot on a step beside the body.",
+        "finish": "Standing upright on the step after moving sideways."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 30,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 35,
+            "lower": 10,
+            "foreshorten": 0.62,
+            "foreshortenLower": 0.96
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": -22,
+            "y": 24
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": -15,
+              "y": 24
+            },
+            "length": 54
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Foot on step",
+          "finish": "Stand on step"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "dumbbell_lateral_step_up",
+    "version": 1,
+    "familyId": "lateral_step_up",
+    "name": "Dumbbell Lateral Step-Up",
+    "aliases": [],
+    "description": "Step sideways up onto a stable low platform. Hold a dumbbell at each side.",
+    "patterns": [
+      "step_up"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "step_or_box"
+      ],
+      [
+        "dumbbell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "dumbbell_lateral_step_up",
+    "substitutions": [
+      {
+        "to": "lateral_step_up",
+        "why": "Remove the extra load and keep the side step."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand sideways to a stable low step. Put the nearer foot fully on it. Hold a dumbbell at each side."
+      ],
+      "cues": [
+        "Press through the foot on the step to stand tall.",
+        "Lower the other foot to the floor with control, then switch sides."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Facing forward with the nearer foot on a step beside the body. Hold a dumbbell at each side.",
+        "finish": "Standing upright on the step after moving sideways. Hold a dumbbell at each side."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 30,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 35,
+            "lower": 10,
+            "foreshorten": 0.62,
+            "foreshortenLower": 0.96
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": -22,
+            "y": 24
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": -15,
+              "y": 24
+            },
+            "length": 54
+          },
+          {
+            "type": "dumbbell",
+            "attach": "near_hand"
+          },
+          {
+            "type": "dumbbell",
+            "attach": "far_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Foot on step",
+          "finish": "Stand on step"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "mini_band_lateral_step_up",
+    "version": 1,
+    "familyId": "lateral_step_up",
+    "name": "Mini-Band Lateral Step-Up",
+    "aliases": [],
+    "description": "Step sideways up onto a stable low platform. Place a light loop above both knees.",
+    "patterns": [
+      "step_up"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "step_or_box"
+      ],
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "mini_band_lateral_step_up",
+    "substitutions": [
+      {
+        "to": "lateral_step_up",
+        "why": "Remove the extra load and keep the side step."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand sideways to a stable low step. Put the nearer foot fully on it. Place a light loop above both knees."
+      ],
+      "cues": [
+        "Press through the foot on the step to stand tall.",
+        "Lower the other foot to the floor with control, then switch sides."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Facing forward with the nearer foot on a step beside the body. Place a light loop above both knees.",
+        "finish": "Standing upright on the step after moving sideways. Place a light loop above both knees."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 30,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 35,
+            "lower": 10,
+            "foreshorten": 0.62,
+            "foreshortenLower": 0.96
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": -22,
+            "y": 24
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": -15,
+              "y": 24
+            },
+            "length": 54
+          },
+          {
+            "type": "mini_loop_band",
+            "attach": "knees"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Foot on step",
+          "finish": "Stand on step"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "dumbbell_bench_hip_thrust",
+    "version": 1,
+    "familyId": "hip_thrust",
+    "name": "Dumbbell Bench Hip Thrust",
+    "aliases": [],
+    "description": "Hip thrust with the upper back on a bench and one dumbbell steadied at the hips.",
+    "patterns": [
+      "hip_extension"
+    ],
+    "primaryTargets": [
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "hamstrings"
+    ],
+    "equipment": [
+      [
+        "dumbbell"
+      ],
+      [
+        "flat_bench"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "dumbbell_bench_hip_thrust",
+    "substitutions": [
+      {
+        "to": "dumbbell_floor_glute_bridge",
+        "why": "Floor option without a bench."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Brace the bench against movement. Support the upper back on the bench edge and steady one dumbbell over the hips."
+      ],
+      "cues": [
+        "Lift the hips until the torso and thighs form a line.",
+        "Lower under control with the bench and feet staying in place."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Upper back on a bench, feet planted, holding a dumbbell at the hips.",
+        "finish": "Hips raised, with the dumbbell steadied by both hands."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 50
+          },
+          "torso": -42,
+          "head": -15,
+          "nearArm": {
+            "upper": 41.2,
+            "lower": 82.1
+          },
+          "farArm": {
+            "upper": 41.2,
+            "lower": 82.1
+          },
+          "nearLeg": {
+            "upper": 130.7,
+            "lower": 39.3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 130.7,
+            "lower": 39.3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 50
+          },
+          "torso": -92,
+          "head": -50,
+          "nearArm": {
+            "upper": 87.5,
+            "lower": 126.3
+          },
+          "farArm": {
+            "upper": 87.5,
+            "lower": 126.3
+          },
+          "nearLeg": {
+            "upper": 87.6,
+            "lower": 0.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 87.6,
+            "lower": 0.1,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -30,
+              "y": 42
+            },
+            "length": 60
+          },
+          {
+            "type": "dumbbell",
+            "attach": "hips",
+            "angle": 90,
+            "size": 10
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hips down",
+          "finish": "Drive up"
+        },
+        "depth": 6,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "standing_bodyweight_hip_abduction",
+    "version": 1,
+    "familyId": "standing_hip_abduction",
+    "name": "Supported Standing Hip Abduction",
+    "aliases": [],
+    "description": "Raise one leg to the side while holding a stable chair for balance.",
+    "patterns": [
+      "hip_abduction"
+    ],
+    "primaryTargets": [
+      "glute_med"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "standing_bodyweight_hip_abduction",
+    "substitutions": [
+      {
+        "to": "unloaded_side_lying_hip_abduction",
+        "why": "Floor variation without a chair."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand by a stable chair that cannot slide. Touch the chair lightly for balance."
+      ],
+      "cues": [
+        "Lift one leg sideways with the toes pointing forward.",
+        "Lower under control without leaning to the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing upright beside a chair, feet together.",
+        "finish": "One leg lifted sideways, with the standing foot and torso steady."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 6,
+            "lower": 4
+          },
+          "farArm": {
+            "upper": 48,
+            "lower": 20
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 6,
+            "lower": 4
+          },
+          "farArm": {
+            "upper": 48,
+            "lower": 20
+          },
+          "nearLeg": {
+            "upper": 34,
+            "lower": 34
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 69,
+              "y": 52
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs together",
+          "finish": "Lift out"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "bodyweight_side_lying_hip_adduction",
+    "version": 1,
+    "familyId": "side_lying_hip_adduction",
+    "name": "Side-Lying Hip Adduction",
+    "aliases": [],
+    "description": "Lift the bottom leg from a supported side-lying position.",
+    "patterns": [
+      "hip_adduction"
+    ],
+    "primaryTargets": [
+      "adductors"
+    ],
+    "secondaryTargets": [],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "bodyweight_side_lying_hip_adduction",
+    "substitutions": [],
+    "instructions": {
+      "setup": [
+        "Lie on one side. Put the top foot on the floor in front of the bottom leg."
+      ],
+      "cues": [
+        "Keep the bottom leg straight as you lift it slightly.",
+        "Lower slowly without rolling the pelvis."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Side-lying with the top leg bent and supported in front.",
+        "finish": "Bottom leg lifted slightly while the top leg stays supported."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 17
+          },
+          "torso": -84,
+          "head": -92,
+          "nearArm": {
+            "upper": 91,
+            "lower": 91
+          },
+          "farArm": {
+            "upper": 88,
+            "lower": 66
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farLeg": {
+            "upper": 66,
+            "lower": 87
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 17
+          },
+          "torso": -84,
+          "head": -92,
+          "nearArm": {
+            "upper": 91,
+            "lower": 91
+          },
+          "farArm": {
+            "upper": 88,
+            "lower": 66
+          },
+          "nearLeg": {
+            "upper": -103,
+            "lower": -103
+          },
+          "farLeg": {
+            "upper": 66,
+            "lower": 87
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 0
+            },
+            "length": 200
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Leg down",
+          "finish": "Lift lower leg"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_curl",
+    "version": 1,
+    "familyId": "kettlebell_curl",
+    "name": "Two-Hand Kettlebell Curl",
+    "aliases": [],
+    "description": "Bilateral curl holding one kettlebell at the sides of its handle.",
+    "patterns": [
+      "elbow_flexion"
+    ],
+    "primaryTargets": [
+      "biceps"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_curl",
+    "substitutions": [
+      {
+        "to": "kettlebell_single_arm_curl",
+        "why": "One side at a time with an appropriate bell."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Hold the sides of the kettlebell handle in both hands in front of the thighs."
+      ],
+      "cues": [
+        "Curl while the upper arms stay by your sides.",
+        "Lower the bell without leaning or swinging."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with a single kettlebell in both hands and arms long.",
+        "finish": "Elbows bent with the single bell in both hands."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 6
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 6
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 6,
+            "lower": 150
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 150
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "kettlebell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Bell down",
+          "finish": "Curl both arms"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_single_arm_curl",
+    "version": 1,
+    "familyId": "kettlebell_curl",
+    "name": "Single-Arm Kettlebell Curl",
+    "aliases": [],
+    "description": "Curl one kettlebell at a time without moving the shoulder or torso.",
+    "patterns": [
+      "elbow_flexion"
+    ],
+    "primaryTargets": [
+      "biceps"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_single_arm_curl",
+    "substitutions": [
+      {
+        "to": "kettlebell_curl",
+        "why": "Use both hands on one bell."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Take a secure grip on one kettlebell at the side, with room for the bell to hang freely."
+      ],
+      "cues": [
+        "Bend the working elbow while the upper arm stays still.",
+        "Lower slowly, then perform the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with a kettlebell in one hand and both arms down.",
+        "finish": "The kettlebell lifted by bending one elbow while the other arm stays down."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 6
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 6
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 6,
+            "lower": 150
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 6
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "kettlebell",
+            "attach": "near_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arm down",
+          "finish": "Curl one arm"
+        },
+        "depth": 6,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "dumbbell_side_bend",
+    "version": 1,
+    "familyId": "loaded_side_bend",
+    "name": "Single-Dumbbell Side Bend",
+    "aliases": [],
+    "description": "Controlled side bend with one dumbbell held at the side.",
+    "patterns": [
+      "core_lateral"
+    ],
+    "primaryTargets": [
+      "obliques"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "dumbbell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "dumbbell_side_bend",
+    "substitutions": [
+      {
+        "to": "side_plank",
+        "why": "Unloaded floor-based lateral trunk work."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand upright with one dumbbell at the side."
+      ],
+      "cues": [
+        "Slide the weight a short distance down the side without rotating.",
+        "Return to upright and repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing front-on with one dumbbell beside the thigh.",
+        "finish": "Torso tilted slightly toward the dumbbell while the hips and feet stay in place."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 5,
+            "lower": 5
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": -20,
+          "nearArm": {
+            "upper": 3,
+            "lower": 3
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "near_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand tall",
+          "finish": "Bend sideways"
+        },
+        "depth": 0,
+        "motion": "auto"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "split_stance_band_pallof",
+    "version": 1,
+    "familyId": "pallof_press",
+    "name": "Split-Stance Long-Band Pallof Press",
+    "aliases": [],
+    "description": "Anti-rotation press from a staggered stance using a band.",
+    "patterns": [
+      "core_anti_rotation"
+    ],
+    "primaryTargets": [
+      "obliques",
+      "abs"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "split_stance_band_pallof",
+    "substitutions": [
+      {
+        "to": "long_band_pallof_press",
+        "why": "Square-stance variation using the same equipment."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand side-on to the chest-height band with one foot slightly forward and both feet planted."
+      ],
+      "cues": [
+        "Press the hands forward without letting the torso rotate.",
+        "Return to the chest slowly. Change sides after the set."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing sideways to the band with feet staggered and hands near the chest.",
+        "finish": "Arms extended forward in the same stance with the torso unchanged."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": -26.3,
+            "lower": 101.7
+          },
+          "farArm": {
+            "upper": -26.3,
+            "lower": 101.7
+          },
+          "nearLeg": {
+            "upper": 20,
+            "lower": -17,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -3.1,
+            "lower": -26.2,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 53.3,
+            "lower": 86.5
+          },
+          "farArm": {
+            "upper": 53.3,
+            "lower": 86.5
+          },
+          "nearLeg": {
+            "upper": 20,
+            "lower": -17,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -3.1,
+            "lower": -26.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": -24,
+              "y": 0
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "hands",
+            "anchor": {
+              "x": -24,
+              "y": 112
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stagger feet",
+          "finish": "Press out"
+        },
+        "depth": 8,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_standing_hip_abduction",
+    "version": 1,
+    "familyId": "standing_hip_abduction",
+    "name": "Long-Band Standing Hip Abduction",
+    "aliases": [],
+    "description": "Standing Hip Abduction with a cuff and a low band anchor.",
+    "patterns": [
+      "hip_abduction"
+    ],
+    "primaryTargets": [
+      "glute_med"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ],
+      [
+        "ankle_cuff"
+      ],
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "home",
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_standing_hip_abduction",
+    "substitutions": [],
+    "instructions": {
+      "setup": [
+        "Use a compatible cuff and a rated low anchor. Check the band and both connections before loading it.",
+        "Stand side-on to the low attachment with the cuff on the leg farther from it. Hold a stable chair for balance."
+      ],
+      "cues": [
+        "Move the cuffed leg away from the anchor without leaning.",
+        "Slowly return while keeping your pelvis steady."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing side-on holding a chair, with the outside ankle cuffed and the leg close to the body.",
+        "finish": "Outside leg raised to the side, with the ankle cuff still connected to the low attachment."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 48,
+            "lower": 20
+          },
+          "nearLeg": {
+            "upper": 3,
+            "lower": 3
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 48,
+            "lower": 20
+          },
+          "nearLeg": {
+            "upper": 33,
+            "lower": 33
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 69,
+              "y": 49
+            }
+          },
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": 107,
+              "y": 0
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": 107,
+              "y": 11
+            }
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "near_ankle"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs together",
+          "finish": "Lift out"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_standing_hip_adduction",
+    "version": 1,
+    "familyId": "standing_hip_adduction",
+    "name": "Long-Band Standing Hip Adduction",
+    "aliases": [],
+    "description": "Standing Hip Adduction with a cuff and a low band anchor.",
+    "patterns": [
+      "hip_adduction"
+    ],
+    "primaryTargets": [
+      "adductors"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ],
+      [
+        "ankle_cuff"
+      ],
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "home",
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_standing_hip_adduction",
+    "substitutions": [],
+    "instructions": {
+      "setup": [
+        "Use a compatible cuff and a rated low anchor. Check the band and both connections before loading it.",
+        "Stand side-on to the low attachment with the cuff on the nearer leg. Hold a stable chair for balance."
+      ],
+      "cues": [
+        "Draw the cuffed leg toward and slightly across the standing leg.",
+        "Return in control without turning your pelvis."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing side-on holding a chair, with the ankle nearest the anchor cuffed and slightly out.",
+        "finish": "Cuffed leg drawn in front of the standing leg toward the center."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 48,
+            "lower": 18
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 28,
+            "lower": 28
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 48,
+            "lower": 18
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -20,
+            "lower": -20
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": -14,
+              "y": 49
+            }
+          },
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": 107,
+              "y": 0
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "far_ankle",
+            "anchor": {
+              "x": 107,
+              "y": 11
+            }
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "far_ankle"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Leg out",
+          "finish": "Draw in"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_seated_knee_extension",
+    "version": 1,
+    "familyId": "seated_knee_extension",
+    "name": "Long-Band Seated Knee Extension",
+    "aliases": [],
+    "description": "Seated Knee Extension with a cuff and a low band anchor.",
+    "patterns": [
+      "knee_extension"
+    ],
+    "primaryTargets": [
+      "quads"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ],
+      [
+        "ankle_cuff"
+      ],
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "home",
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "deep_knee_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_seated_knee_extension",
+    "substitutions": [],
+    "instructions": {
+      "setup": [
+        "Use a compatible cuff and a rated low anchor. Check the band and both connections before loading it.",
+        "Sit on a stable chair facing away from the low attachment. Keep your thigh supported and connect the cuff above the ankle."
+      ],
+      "cues": [
+        "Straighten the working knee while the thigh remains still.",
+        "Lower slowly and keep the chair from moving."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Sitting with both knees bent and the cuff running to a low anchor behind.",
+        "finish": "Working knee extended in front of the chair with the cuff still connected."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 83,
+            "end": 145
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 2,
+              "y": 42
+            }
+          },
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": -70,
+              "y": 0
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": -70,
+              "y": 10
+            }
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "near_ankle"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Knee bent",
+          "finish": "Straighten"
+        },
+        "depth": 6,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_standing_leg_curl",
+    "version": 1,
+    "familyId": "standing_leg_curl",
+    "name": "Long-Band Standing Leg Curl",
+    "aliases": [],
+    "description": "Standing Leg Curl with a cuff and a low band anchor.",
+    "patterns": [
+      "knee_flexion"
+    ],
+    "primaryTargets": [
+      "hamstrings"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ],
+      [
+        "ankle_cuff"
+      ],
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "home",
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_standing_leg_curl",
+    "substitutions": [
+      {
+        "to": "seated_leg_curl",
+        "settings": [
+          "gym"
+        ],
+        "why": "Use a seated curl machine if available."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a compatible cuff and a rated low anchor. Check the band and both connections before loading it.",
+        "Face the low attachment with the cuff fitted above one ankle. Hold a stable chair for balance."
+      ],
+      "cues": [
+        "Bend the working knee to bring the heel back without moving the thigh.",
+        "Lower with control and repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing facing the low anchor with the working leg almost straight and one hand supported.",
+        "finish": "Working knee bent and heel back while the standing leg and torso stay still."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 8,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 13.8,
+            "lower": 57.3
+          },
+          "nearLeg": {
+            "upper": -5,
+            "lower": -10,
+            "end": 85
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 8,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 13.8,
+            "lower": 57.3
+          },
+          "nearLeg": {
+            "upper": -5,
+            "lower": -74,
+            "end": 9
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 72,
+              "y": 56
+            }
+          },
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": 123,
+              "y": 0
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": 123,
+              "y": 12
+            }
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "near_ankle"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Leg long",
+          "finish": "Curl heel back"
+        },
+        "depth": 7,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_half_kneeling_pulldown",
+    "version": 1,
+    "familyId": "band_pulldown",
+    "name": "Half-Kneeling Long-Band Lat Pulldown",
+    "aliases": [],
+    "description": "Two-hand pulldown from a half-kneeling position beneath a rated high anchor.",
+    "patterns": [
+      "vertical_pull"
+    ],
+    "primaryTargets": [
+      "lats"
+    ],
+    "secondaryTargets": [
+      "biceps"
+    ],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "kneeling",
+      "floor_transition",
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_half_kneeling_pulldown",
+    "substitutions": [
+      {
+        "to": "long_band_anchored_lat_pulldown",
+        "why": "Seated option when a chair is available."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Connect an intact band to a rated high anchor. Face it, kneel on one knee, plant the other foot, and take the band in both hands."
+      ],
+      "cues": [
+        "Drive the elbows down while keeping the torso upright.",
+        "Return with control and alternate the kneeling leg on the next set."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Half-kneeling, reaching up to a band secured above head height.",
+        "finish": "Half-kneeling in the same position with elbows pulled alongside the ribs."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 154,
+            "lower": 154
+          },
+          "farArm": {
+            "upper": 154,
+            "lower": 154
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -65
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": -8,
+            "lower": 131
+          },
+          "farArm": {
+            "upper": -8,
+            "lower": 131
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -65
+          }
+        },
+        "props": [
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": 100,
+              "y": 0
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "hands",
+            "anchor": {
+              "x": 100,
+              "y": 218
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Reach high",
+          "finish": "Elbows down"
+        },
+        "depth": 5,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "quadruped_shoulder_tap",
+    "version": 1,
+    "familyId": "shoulder_tap",
+    "name": "Quadruped Shoulder Tap",
+    "aliases": [],
+    "description": "Lift one hand from hands and knees while keeping the ribcage and pelvis steady.",
+    "patterns": [
+      "core_anti_rotation"
+    ],
+    "primaryTargets": [
+      "abs",
+      "obliques"
+    ],
+    "secondaryTargets": [],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "floor_transition",
+      "kneeling",
+      "wrist_extension_load"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "quadruped_shoulder_tap",
+    "substitutions": [
+      {
+        "to": "bird_dog",
+        "why": "Another quadruped trunk-control exercise."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Start on hands and knees, hands under shoulders and knees under hips."
+      ],
+      "cues": [
+        "Lift one hand and touch the opposite shoulder without twisting.",
+        "Put the hand back down slowly and repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Hands and knees supporting a level torso.",
+        "finish": "One hand touches the opposite shoulder while the other hand and both knees remain planted."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 77,
+          "head": 85,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -60
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -60
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 77,
+          "head": 85,
+          "nearArm": {
+            "upper": 17,
+            "lower": 166
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -60
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -60
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 25,
+              "y": 0
+            },
+            "length": 170
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "All fours",
+          "finish": "Touch shoulder"
+        },
+        "depth": 8,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "high_plank_shoulder_tap",
+    "version": 1,
+    "familyId": "shoulder_tap",
+    "name": "High Plank Shoulder Tap",
+    "aliases": [],
+    "description": "Perform alternating shoulder taps from a high plank with feet set wide.",
+    "patterns": [
+      "core_anti_rotation"
+    ],
+    "primaryTargets": [
+      "abs",
+      "obliques"
+    ],
+    "secondaryTargets": [],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "floor_transition",
+      "wrist_extension_load",
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "high_plank_shoulder_tap",
+    "substitutions": [
+      {
+        "to": "quadruped_shoulder_tap",
+        "why": "Knees-down progression with a shorter lever."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Start with hands below shoulders and feet wide enough to keep the hips steady."
+      ],
+      "cues": [
+        "Touch one hand to the opposite shoulder without turning the hips.",
+        "Return the hand to the floor slowly before switching sides."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "High plank with straight arms and a wide foot stance.",
+        "finish": "One hand touches the opposite shoulder while the other hand and both feet remain planted."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearToe",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 71.7,
+          "head": 75.7,
+          "nearArm": {
+            "upper": 8.5,
+            "lower": 10.6,
+            "end": 90
+          },
+          "farArm": {
+            "upper": 8.5,
+            "lower": 10.6,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": -71.7,
+            "lower": -71.7,
+            "end": 43.3
+          },
+          "farLeg": {
+            "upper": -71.7,
+            "lower": -71.7,
+            "end": 43.3
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearToe",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 71.7,
+          "head": 75.7,
+          "nearArm": {
+            "upper": 17,
+            "lower": 166
+          },
+          "farArm": {
+            "upper": 8.5,
+            "lower": 10.6,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": -71.7,
+            "lower": -71.7,
+            "end": 43.3
+          },
+          "farLeg": {
+            "upper": -71.7,
+            "lower": -71.7,
+            "end": 43.3
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 75,
+              "y": 0
+            },
+            "length": 190
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "High plank",
+          "finish": "Touch shoulder"
+        },
+        "depth": 8,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "dumbbell_shrug",
+    "version": 1,
+    "familyId": "shrug",
+    "name": "Dumbbell Shrug",
+    "aliases": [],
+    "description": "Raise and lower the shoulders with the elbows straight.",
+    "patterns": [
+      "scapular"
+    ],
+    "primaryTargets": [
+      "traps"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "dumbbell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "dumbbell_shrug",
+    "substitutions": [],
+    "instructions": {
+      "setup": [
+        "Stand tall and hold a dumbbell in each hand with arms long."
+      ],
+      "cues": [
+        "Lift the shoulders toward the ears without bending the elbows.",
+        "Lower smoothly without rolling the shoulders."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with a dumbbell in each hand and shoulders relaxed.",
+        "finish": "Shoulders lifted with the elbows still straight."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "shoulderLift": 8,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "near_hand"
+          },
+          {
+            "type": "dumbbell",
+            "attach": "far_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Shoulders low",
+          "finish": "Shoulders up"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "seated_unloaded_knee_extension",
+    "version": 1,
+    "familyId": "knee_extension",
+    "name": "Seated Knee Extension (No Added Load)",
+    "aliases": [],
+    "description": "Straighten one knee from a stable chair without a machine, band or weight.",
+    "patterns": [
+      "knee_extension"
+    ],
+    "primaryTargets": [
+      "quads"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "seated_unloaded_knee_extension",
+    "substitutions": [],
+    "instructions": {
+      "setup": [
+        "Sit upright on a stable chair with both feet on the floor."
+      ],
+      "cues": [
+        "Straighten one knee while keeping the thigh on the seat.",
+        "Lower slowly and repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Sitting upright on a chair with both knees bent.",
+        "finish": "One lower leg extends forward while the other foot stays planted."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 83,
+            "end": 145
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 2,
+              "y": 42
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Knee bent",
+          "finish": "Straighten"
+        },
+        "depth": 6,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "band_dead_bug_hold",
+    "version": 1,
+    "familyId": "dead_bug",
+    "name": "Long-Band Dead Bug",
+    "aliases": [],
+    "description": "Hold a light band above the chest while alternating controlled leg reaches.",
+    "patterns": [
+      "core_anti_extension"
+    ],
+    "primaryTargets": [
+      "abs"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "floor_transition",
+      "lying_supine"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "band_dead_bug_hold",
+    "substitutions": [
+      {
+        "to": "dead_bug",
+        "why": "Use the same trunk-control movement without external resistance."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Check a rated low anchor behind your head and a secure two-hand band grip.",
+        "Lie on your back with both knees bent up and hold the resistance above the chest."
+      ],
+      "cues": [
+        "Reach one leg away while keeping the arms still and the ribs and pelvis steady.",
+        "Return before the lower back arches, then alternate legs."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on the back with knees raised and arms steady against a low anchor behind the head.",
+        "finish": "One leg extends while both hands hold the same position above the chest."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "farArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "nearLeg": {
+            "upper": 180,
+            "lower": 90,
+            "end": 170
+          },
+          "farLeg": {
+            "upper": 176,
+            "lower": 86,
+            "end": 166
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "farArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "nearLeg": {
+            "upper": 180,
+            "lower": 90,
+            "end": 170
+          },
+          "farLeg": {
+            "upper": 95,
+            "lower": 95,
+            "end": 165
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 36,
+              "y": 0
+            },
+            "length": 212
+          },
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": -107,
+              "y": 0
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "hands",
+            "anchor": {
+              "x": -107,
+              "y": 10
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Knees up",
+          "finish": "Reach one leg"
+        },
+        "depth": 8,
         "motion": "feet"
       }
     },

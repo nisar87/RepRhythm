@@ -113,6 +113,7 @@ function rawSkeleton(pose: Pose, view: 'side' | 'front'): Skeleton {
   const hd = torsoDir(pose.head ?? pose.torso);
   const shoulder = mul(td, SEGMENT.torso);
   const head = add(shoulder, mul(hd, SEGMENT.neck + SEGMENT.headRadius));
+  const armShoulder = add(shoulder, mul(td, pose.shoulderLift ?? 0));
   if (view === 'side') {
     return {
       view,
@@ -121,8 +122,8 @@ function rawSkeleton(pose: Pose, view: 'side' | 'front'): Skeleton {
       head,
       torsoDir: td,
       headDir: hd,
-      near: sideChain(pelvis, shoulder, pose.nearArm, pose.nearLeg, limbDir, false),
-      far: sideChain(pelvis, shoulder, pose.farArm, pose.farLeg, limbDir, false),
+      near: sideChain(pelvis, armShoulder, pose.nearArm, pose.nearLeg, limbDir, false),
+      far: sideChain(pelvis, armShoulder, pose.farArm, pose.farLeg, limbDir, false),
     };
   }
   // Front view. "near" = viewer's left (−x), "far" = viewer's right (+x).
@@ -138,8 +139,8 @@ function rawSkeleton(pose: Pose, view: 'side' | 'front'): Skeleton {
     head,
     torsoDir: td,
     headDir: hd,
-    near: sideChain(add(pelvis, mul(across, -hipHalf)), add(shoulder, mul(across, -shHalf)), pose.nearArm, pose.nearLeg, leftDir, true),
-    far: sideChain(add(pelvis, mul(across, hipHalf)), add(shoulder, mul(across, shHalf)), pose.farArm, pose.farLeg, rightDir, true),
+    near: sideChain(add(pelvis, mul(across, -hipHalf)), add(armShoulder, mul(across, -shHalf)), pose.nearArm, pose.nearLeg, leftDir, true),
+    far: sideChain(add(pelvis, mul(across, hipHalf)), add(armShoulder, mul(across, shHalf)), pose.farArm, pose.farLeg, rightDir, true),
   };
 }
 

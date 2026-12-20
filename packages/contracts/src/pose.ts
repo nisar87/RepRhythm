@@ -218,6 +218,7 @@ export const PropType = z.enum([
   'chair',
   'rack',
   'mini_loop_band',
+  'ankle_cuff',
   'long_loop_band',
   'cable',
   'machine_seat',
@@ -283,6 +284,8 @@ export const Pose = z.object({
   torso: Angle,
   /** Shoulder → head line, same convention as torso. Default: = torso. */
   head: Angle.optional(),
+  /** Scapular elevation in author units. Head and torso remain fixed. */
+  shoulderLift: z.number().min(0).max(9).optional(),
   nearArm: Limb2,
   farArm: Limb2,
   nearLeg: Limb2,

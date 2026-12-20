@@ -1211,7 +1211,7 @@ export default [
     mis: ['Standing too close so there is no tension.', 'Rotating toward the stack.'],
     a0: 'Standing side-on to a chest-height cable, feet hip-width, both hands holding the handle against the chest.',
     a1: 'Arms pressed straight out in front of the chest, handle centred, torso square and not twisted.',
-    subs: [
+    subs: [s('split_stance_cable_pallof', 'Use staggered feet on the same cable station.'), 
       s('side_plank', 'Floor core anti-lateral work.', {}),
       s('dead_bug', 'Floor core control.', {}),
       s('bird_dog', 'Floor anti-rotation core work.', {}),

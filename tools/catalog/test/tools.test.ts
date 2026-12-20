@@ -92,6 +92,23 @@ describe('coverage', () => {
     const approvedNoPose = ex({ id: 'bridge_two', name: 'Bridge Two', review: { status: 'approved' } });
     expect(evaluateScenario([approvedNoPose], s, { file }).passes).toBe(false);
   });
+  it('requires a selected ankle cuff as well as cable or band resistance', () => {
+    const records = allRecords(loadCatalog());
+    const ids = ['low_cable_standing_leg_curl', 'long_band_standing_leg_curl', 'cable_standing_hip_abduction'];
+    for (const id of ids) {
+      const exercise = records.find((entry) => entry.id === id);
+      expect(exercise, id).toBeDefined();
+      expect(exercise?.equipment, id).toContainEqual(['ankle_cuff']);
+      expect(exercise?.media.pose?.props.some((prop) => prop.type === 'ankle_cuff'), id).toBe(true);
+    }
+    const exercise = records.find((entry) => entry.id === ids[1])!;
+    const s1 = { ...s, role: 'accessory' as const, intent: { patterns: ['knee_flexion' as const] } };
+    const partial: ScenarioFile = { ...file, inventoryPresets: { mini: { description: '', equipment: ['long_loop_band', 'rated_anchor_point', 'chair'] } } };
+    expect(matchesScenario(exercise, s1, { file: partial })).toBe(false);
+    partial.inventoryPresets.mini!.equipment.push('ankle_cuff');
+    expect(matchesScenario(exercise, s1, { file: partial })).toBe(true);
+  });
+
   it('reports gaps below threshold', () => {
     const gaps = findGaps([ex({ id: 'mini_band_glute_bridge', name: 'Mini Band Glute Bridge' })]);
     expect(gaps.find((g) => g.pattern === 'hip_extension' && g.target === 'glutes' && g.equipmentFamily === 'mini_band')?.count).toBe(1);

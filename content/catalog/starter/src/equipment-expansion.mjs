@@ -7,7 +7,7 @@ const lowerLoad = ['deep_knee_flexion', 'deep_hip_flexion'];
 const rows = ['primary', 'secondary'];
 const accessory = ['accessory'];
 
-function movement(id, name, family, pattern, targets, equipment, load, details) {
+export function movement(id, name, family, pattern, targets, equipment, load, details) {
   return E({
     id, name, fam: family, sim: id, pat: [pattern], pt: targets,
     eq: equipment.map((item) => [item]), load, set: both, roles: rows,
@@ -158,7 +158,7 @@ export const equipmentExpansion = [
     cues: ['Keep both feet flat as the knees and hips bend.', 'Stand smoothly without letting the cable pull you forward.'],
     a0: 'Standing facing a low pulley, cable attached to a handle held near the chest.',
     a1: 'In a squat with the same grip and the cable running down to the low pulley.',
-    subs: [s('goblet_squat', 'Free-weight front-loaded squat.', {})],
+    subs: [s('cable_split_squat', 'Use a stationary split stance for a unilateral knee-dominant option.'), s('goblet_squat', 'Free-weight front-loaded squat.', {})],
   }),
   movement('cable_reverse_lunge', 'Low-Cable Reverse Lunge', 'cable_lunge', 'lunge', ['quads', 'glutes'], ['cable_station'], 'cable', {
     d: 'Reverse lunge facing a low cable with a two-hand grip in front of the chest.',
@@ -167,7 +167,7 @@ export const equipmentExpansion = [
     cues: ['Step back while the front foot stays planted.', 'Return to standing without being pulled forward by the cable.'],
     a0: 'Standing facing a low pulley, holding the handle in front of the chest.',
     a1: 'Lowered into a reverse lunge with the handle still at the chest.',
-    subs: [s('dumbbell_reverse_lunge', 'Free-weight reverse lunge.', {})],
+    subs: [s('cable_split_squat', 'Keep the feet still for a stationary variation.'), s('dumbbell_reverse_lunge', 'Free-weight reverse lunge.', {})],
   }),
 ];
 

@@ -1,6 +1,8 @@
 import { E, s } from './lib.mjs';
 import { coverageAdditions } from './coverage-additions.mjs';
 import { equipmentExpansion } from './equipment-expansion.mjs';
+import { remainingGapExercises } from './remaining-gap-exercises.mjs';
+import { cuffExercises } from './cuff-exercises.mjs';
 
 const G = { set: ['gym'] };
 const H = { set: ['home'] };
@@ -9,6 +11,8 @@ const HOME = ['home'];
 const MB = [['mini_loop_band']];
 
 export default [
+  ...cuffExercises.filter((exercise) => exercise.settings.includes('home')),
+  ...remainingGapExercises.filter((exercise) => exercise.settings.includes('home')),
   ...equipmentExpansion.filter((exercise) => exercise.settings.includes('home')),
   ...coverageAdditions.filter((exercise) => exercise.settings.includes('home')),
   // Low-equipment variants with dedicated poses and exact equipment requirements.
@@ -400,7 +404,7 @@ export default [
     mis: ['Letting the band pull the knees inward.', 'Squatting only a few centimetres.'],
     a0: 'Standing tall, feet shoulder-width, mini band above the knees, hands together at the chest.',
     a1: 'Thighs about parallel, knees pressed out over the toes against the band, chest up, heels flat.',
-    subs: [
+    subs: [s('mini_band_chair_squat', 'A stable seat gives the banded squat a clear bottom position.'), 
       s('mini_band_sumo_squat', 'Wide-stance banded squat.', {}),
       s('bodyweight_bulgarian_split_squat', 'Harder single-leg squat at home.', {}),
       s('goblet_squat', 'Loaded gym squat.', G),
@@ -688,7 +692,7 @@ export default [
     mis: ['Pushing off the floor foot.', 'Using a chair that can slide or tip.'],
     a0: 'Standing facing a step, one foot flat on top, the other on the floor, hands free or lightly on a rail.',
     a1: 'Standing fully upright on the step on the working leg, other foot lifted beside it.',
-    subs: [
+    subs: [s('lateral_step_up', 'A sideways step-up using the same stable platform.'), 
       s('bodyweight_reverse_lunge', 'Single-leg work with no step.', {}),
       s('bodyweight_bulgarian_split_squat', 'Harder single-leg work.', {}),
       s('dumbbell_step_up', 'Gym loaded version.', G),

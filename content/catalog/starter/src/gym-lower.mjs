@@ -1,10 +1,14 @@
 import { E, s } from './lib.mjs';
 import { coverageAdditions } from './coverage-additions.mjs';
 import { equipmentExpansion } from './equipment-expansion.mjs';
+import { remainingGapExercises } from './remaining-gap-exercises.mjs';
+import { cuffExercises } from './cuff-exercises.mjs';
 
 const H = { set: ['home'] };
 
 export default [
+  ...cuffExercises.filter((exercise) => !exercise.settings.includes('home')),
+  ...remainingGapExercises.filter((exercise) => !exercise.settings.includes('home')),
   ...equipmentExpansion.filter((exercise) => !exercise.settings.includes('home')),
   ...coverageAdditions.filter((exercise) => !exercise.settings.includes('home')),
   // ───────────────────────── SQUAT ─────────────────────────
@@ -319,7 +323,7 @@ export default [
     ],
     a0: 'Standing facing a knee-high box, one foot flat on top, the other on the floor, a dumbbell in each hand at the sides.',
     a1: 'Standing fully upright on top of the box on the working leg, other foot beside it or knee lifted, dumbbells at the sides.',
-    subs: [
+    subs: [s('dumbbell_lateral_step_up', 'A sideways step-up using the same dumbbells and platform.'), 
       s('dumbbell_reverse_lunge', 'Similar single-leg glute and quad work.', {}),
       s('dumbbell_bulgarian_split_squat', 'Harder single-leg squat option.', {}),
       s('bodyweight_step_up', 'Same movement at home on a sturdy step.', H),
@@ -513,7 +517,7 @@ export default [
     ],
     a0: 'Standing facing away from a low cable, feet wide, hips hinged back, back flat, both hands holding a rope between the legs.',
     a1: 'Standing fully upright, hips locked forward, arms long with the rope in front of the hips, cable running back between the legs.',
-    subs: [
+    subs: [s('low_cable_romanian_deadlift', 'Face the pulley for a straight-arm hinge.'), 
       s('dumbbell_romanian_deadlift', 'Same hinge with free weights.', {}),
       s('back_extension', 'Glute and hamstring hinge with body support.', {}),
       s('machine_hip_thrust', 'Glute-focused hip extension with heavier loading.', {}),
@@ -842,7 +846,7 @@ export default [
     al: ['Cable side leg raise'],
     d: 'Standing side leg raise against a low cable attached at the ankle. Side-glute work, one leg at a time.',
     pat: ['hip_abduction'], pt: ['glute_med'], st: ['glutes'],
-    eq: [['cable_station']], roles: ['accessory'], lvl: 'beginner',
+    eq: [['cable_station'], ['ankle_cuff']], roles: ['accessory'], lvl: 'beginner',
     lat: 'unilateral', ps: true, spr: 2.5, su: 40, load: 'cable',
     tags: ['balance_demanding'],
     setup: [

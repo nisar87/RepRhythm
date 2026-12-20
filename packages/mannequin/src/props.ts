@@ -326,6 +326,13 @@ export function drawProp(c: Canvas, sk: Skeleton, p: Prop, th: Theme) {
       pulley(c, v(at.x, H - 6), th);
       return;
     }
+    case 'ankle_cuff': {
+      c.to('front');
+      const limb = p.attach === 'far_ankle' ? sk.far : sk.near;
+      const across = perpCCW(norm(sub(limb.ankle, limb.knee)));
+      roundedRect(c, attachPoint(sk, p), across, 7, 3.5, { fill: th.equipmentFill, stroke: th.equipment, width: 2 });
+      return;
+    }
     case 'mini_loop_band':
     case 'long_loop_band': {
       const at = attachPoint(sk, p);

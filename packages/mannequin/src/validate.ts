@@ -118,6 +118,7 @@ const SUPPORT_PROPS = new Set<Prop['type']>([
 const ATTACH_OK: Partial<Record<Prop['type'], Prop['attach'][]>> = {
   dumbbell: ['near_hand', 'far_hand', 'hands', 'chest', 'front_shoulders', 'hips', 'fixed'],
   kettlebell: ['hands', 'near_hand', 'far_hand', 'chest', 'front_shoulders', 'fixed'],
+  ankle_cuff: ['near_ankle', 'far_ankle'],
   mini_loop_band: ['knees', 'thighs', 'shins', 'ankles', 'feet', 'hands'],
   flat_bench: ['fixed'],
   incline_bench: ['fixed'],

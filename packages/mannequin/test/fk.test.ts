@@ -53,6 +53,17 @@ describe('forward kinematics', () => {
     close(dist(sk.pelvis, sk.shoulder), SEGMENT.torso);
   });
 
+  it('raises the shoulders and hands during a shrug while the head and feet stay fixed', () => {
+    const raised = { ...STANDING, shoulderLift: 8 };
+    const start = solvePose(STANDING, { view: 'front' });
+    const finish = solvePose(raised, { view: 'front' });
+    close(finish.near.shoulder.y - start.near.shoulder.y, 8);
+    close(finish.far.grip.y - start.far.grip.y, 8);
+    close(finish.head.y, start.head.y);
+    close(finish.near.heel.y, start.near.heel.y);
+    close(interpolatePose(STANDING, raised, 0.5).shoulderLift!, 4);
+  });
+
   it('pins the anchor joint where requested', () => {
     for (const joint of ['pelvis', 'nearGrip', 'farToe', 'shoulder', 'nearKnee'] as const) {
       const sk = solvePose({ ...STANDING, anchor: { joint, x: 12, y: 34 } });

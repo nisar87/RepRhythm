@@ -2960,6 +2960,10 @@
     "similarityGroup": "hinge_cable",
     "substitutions": [
       {
+        "to": "low_cable_romanian_deadlift",
+        "why": "Face the pulley for a straight-arm hinge."
+      },
+      {
         "to": "dumbbell_romanian_deadlift",
         "why": "Same hinge with free weights."
       },
@@ -3133,6 +3137,9 @@
     "equipment": [
       [
         "cable_station"
+      ],
+      [
+        "ankle_cuff"
       ]
     ],
     "settings": [
@@ -3260,6 +3267,10 @@
               "y": 0
             },
             "height": 150
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "near_ankle"
           },
           {
             "type": "cable",
@@ -5090,6 +5101,10 @@
     "demandTagsReviewed": false,
     "similarityGroup": "step_up",
     "substitutions": [
+      {
+        "to": "dumbbell_lateral_step_up",
+        "why": "A sideways step-up using the same dumbbells and platform."
+      },
       {
         "to": "dumbbell_reverse_lunge",
         "why": "Similar single-leg glute and quad work."
@@ -13009,6 +13024,10 @@
     "similarityGroup": "pallof_press",
     "substitutions": [
       {
+        "to": "split_stance_cable_pallof",
+        "why": "Use staggered feet on the same cable station."
+      },
+      {
         "to": "side_plank",
         "why": "Floor core anti-lateral work."
       },
@@ -16856,6 +16875,10 @@
     "similarityGroup": "cable_goblet_squat",
     "substitutions": [
       {
+        "to": "cable_split_squat",
+        "why": "Use a stationary split stance for a unilateral knee-dominant option."
+      },
+      {
         "to": "goblet_squat",
         "why": "Free-weight front-loaded squat."
       }
@@ -17020,6 +17043,10 @@
     "similarityGroup": "cable_reverse_lunge",
     "substitutions": [
       {
+        "to": "cable_split_squat",
+        "why": "Keep the feet still for a stationary variation."
+      },
+      {
         "to": "dumbbell_reverse_lunge",
         "why": "Free-weight reverse lunge."
       }
@@ -17123,6 +17150,2165 @@
           "finish": "Step back"
         },
         "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "cable_split_squat",
+    "version": 1,
+    "familyId": "cable_lunge",
+    "name": "Low-Cable Split Squat",
+    "aliases": [],
+    "description": "Stationary split squat facing a low cable with the handle held near the chest.",
+    "patterns": [
+      "lunge"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion",
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "cable_split_squat",
+    "substitutions": [
+      {
+        "to": "cable_reverse_lunge",
+        "why": "Stepping variation with the same cable."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Face the low pulley and hold the handle in both hands. Take a comfortable split stance."
+      ],
+      "cues": [
+        "Bend both knees while keeping the feet in place.",
+        "Rise through the front foot without the cable pulling you forward."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing in a split stance facing a low pulley.",
+        "finish": "Lowered in the same split stance, with the cable in front."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -8,
+            "y": 82
+          },
+          "torso": 2,
+          "head": 2,
+          "nearArm": {
+            "upper": 10,
+            "lower": 151
+          },
+          "farArm": {
+            "upper": 10,
+            "lower": 151
+          },
+          "nearLeg": {
+            "upper": 41.6,
+            "lower": 11.5,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -3.1,
+            "lower": -64.3,
+            "end": 40
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -10,
+            "y": 52
+          },
+          "torso": 2,
+          "head": 2,
+          "nearArm": {
+            "upper": 10,
+            "lower": 151
+          },
+          "farArm": {
+            "upper": 10,
+            "lower": 151
+          },
+          "nearLeg": {
+            "upper": 87.2,
+            "lower": -5.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 3.4,
+            "lower": -104.4,
+            "end": 20.599999999999994
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 115,
+              "y": 0
+            },
+            "height": 132
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 100,
+              "y": 14
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Split stance",
+          "finish": "Lower"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "low_cable_romanian_deadlift",
+    "version": 1,
+    "familyId": "romanian_deadlift",
+    "name": "Low-Cable Romanian Deadlift",
+    "aliases": [],
+    "description": "Hip hinge facing a low pulley with the handle held in both hands.",
+    "patterns": [
+      "hinge"
+    ],
+    "primaryTargets": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "heavy_bracing",
+      "breath_hold_risk",
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "low_cable_romanian_deadlift",
+    "substitutions": [
+      {
+        "to": "cable_pull_through",
+        "why": "Hinge with the cable behind you."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Face a low cable with a two-hand handle. Step back enough to keep the stack clear."
+      ],
+      "cues": [
+        "Send the hips back as your arms remain long.",
+        "Stand without pulling the handle upward with the arms."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing facing the low pulley, holding the handle in front of the thighs.",
+        "finish": "Hip-hinged position with the handle in front of the shins and the pulley ahead."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 5,
+            "lower": 5
+          },
+          "farArm": {
+            "upper": 5,
+            "lower": 5
+          },
+          "nearLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 82,
+          "head": 66,
+          "nearArm": {
+            "upper": -26.2,
+            "lower": -12
+          },
+          "farArm": {
+            "upper": -26.2,
+            "lower": -12
+          },
+          "nearLeg": {
+            "upper": 30,
+            "lower": -5,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 30,
+            "lower": -5,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 120,
+              "y": 0
+            },
+            "height": 132
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 105,
+              "y": 14
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Hinge"
+        },
+        "depth": 6,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "barbell_reverse_lunge",
+    "version": 1,
+    "familyId": "reverse_lunge",
+    "name": "Barbell Reverse Lunge",
+    "aliases": [],
+    "description": "Reverse lunge with a barbell on the upper back, using a rack for setup.",
+    "patterns": [
+      "lunge"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "barbell"
+      ],
+      [
+        "squat_rack"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "advanced",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion",
+      "balance_demanding",
+      "heavy_bracing",
+      "breath_hold_risk",
+      "grip_intensive",
+      "spinal_axial_loading"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "barbell_reverse_lunge",
+    "substitutions": [
+      {
+        "to": "dumbbell_reverse_lunge",
+        "why": "Use dumbbells at the sides instead."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Unrack a manageable bar with it supported across the upper back. Start with clear space behind you."
+      ],
+      "cues": [
+        "Step back into a controlled lunge.",
+        "Return through the front foot without turning. Re-rack after the set."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with a barbell across the upper back.",
+        "finish": "Back knee lowered in a lunge with the bar still on the upper back."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 1,
+          "nearArm": {
+            "upper": -13,
+            "lower": 174,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -13,
+            "lower": 174,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -28,
+            "y": 52
+          },
+          "torso": 3,
+          "head": 3,
+          "nearArm": {
+            "upper": -15,
+            "lower": 172,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -15,
+            "lower": 172,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 85.6,
+            "lower": -14.3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -9.5,
+            "lower": -103.7,
+            "end": 21.299999999999997
+          }
+        },
+        "props": [
+          {
+            "type": "barbell",
+            "attach": "upper_back"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Step back"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "barbell_forward_step_up",
+    "version": 1,
+    "familyId": "step_up",
+    "name": "Barbell Forward Step-Up",
+    "aliases": [],
+    "description": "Forward step-up with a barbell across the upper back and a rack for setup.",
+    "patterns": [
+      "step_up"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "barbell"
+      ],
+      [
+        "squat_rack"
+      ],
+      [
+        "step_or_box"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "advanced",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "heavy_bracing",
+      "breath_hold_risk",
+      "grip_intensive",
+      "spinal_axial_loading",
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "barbell_forward_step_up",
+    "substitutions": [
+      {
+        "to": "dumbbell_step_up",
+        "why": "Use dumbbells instead of a barbell."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a solid low step. Unrack a manageable bar before placing the whole working foot on the step."
+      ],
+      "cues": [
+        "Stand through the foot on the platform without hopping.",
+        "Step down slowly and re-rack the bar when finished."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "One foot on a low platform with a barbell across the upper back.",
+        "finish": "Standing tall on the platform with the bar in the same position."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -2,
+            "y": 86
+          },
+          "torso": 12,
+          "head": 6,
+          "nearArm": {
+            "upper": -24,
+            "lower": 163,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -24,
+            "lower": 163,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 86.4,
+            "lower": -26.9,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 6.4,
+            "lower": -34.5,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearAnkle",
+            "x": 22,
+            "y": 44
+          },
+          "torso": 2,
+          "nearArm": {
+            "upper": -14,
+            "lower": 173,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -14,
+            "lower": 173,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 32,
+            "lower": -18,
+            "end": 75
+          }
+        },
+        "props": [
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 26,
+              "y": 38
+            },
+            "length": 48
+          },
+          {
+            "type": "barbell",
+            "attach": "upper_back"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Foot up",
+          "finish": "Stand tall"
+        },
+        "depth": 6,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "barbell_bent_over_row",
+    "version": 1,
+    "familyId": "barbell_row",
+    "name": "Barbell Bent-Over Row",
+    "aliases": [],
+    "description": "Row a barbell with both hands from a standing hip hinge.",
+    "patterns": [
+      "horizontal_pull"
+    ],
+    "primaryTargets": [
+      "lats",
+      "upper_back"
+    ],
+    "secondaryTargets": [
+      "biceps"
+    ],
+    "equipment": [
+      [
+        "barbell"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "heavy_bracing",
+      "breath_hold_risk",
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "barbell_bent_over_row",
+    "substitutions": [
+      {
+        "to": "bent_over_dumbbell_row",
+        "why": "Same hinge and row with two dumbbells."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Take an overhand grip on a barbell and hinge so it hangs below the shoulders."
+      ],
+      "cues": [
+        "Pull the bar toward the lower ribs without rising out of the hinge.",
+        "Lower under control before starting the next repetition."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Holding a barbell with straight arms in a standing hip hinge.",
+        "finish": "Barbell near the lower ribs while the torso stays hinged."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 48,
+          "head": 38,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 48,
+          "head": 38,
+          "nearArm": {
+            "upper": -73.8,
+            "lower": 26.5
+          },
+          "farArm": {
+            "upper": -73.8,
+            "lower": 26.5
+          },
+          "nearLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "barbell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms long",
+          "finish": "Row"
+        },
+        "depth": 7,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "split_stance_cable_pallof",
+    "version": 1,
+    "familyId": "pallof_press",
+    "name": "Split-Stance Cable Pallof Press",
+    "aliases": [],
+    "description": "Anti-rotation press from a staggered stance using a cable.",
+    "patterns": [
+      "core_anti_rotation"
+    ],
+    "primaryTargets": [
+      "obliques",
+      "abs"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "split_stance_cable_pallof",
+    "substitutions": [
+      {
+        "to": "pallof_press",
+        "why": "Square-stance variation using the same equipment."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand side-on to the chest-height cable with one foot slightly forward and both feet planted."
+      ],
+      "cues": [
+        "Press the hands forward without letting the torso rotate.",
+        "Return to the chest slowly. Change sides after the set."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing sideways to the cable with feet staggered and hands near the chest.",
+        "finish": "Arms extended forward in the same stance with the torso unchanged."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": -26.3,
+            "lower": 101.7
+          },
+          "farArm": {
+            "upper": -26.3,
+            "lower": 101.7
+          },
+          "nearLeg": {
+            "upper": 20,
+            "lower": -17,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -3.1,
+            "lower": -26.2,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 53.3,
+            "lower": 86.5
+          },
+          "farArm": {
+            "upper": 53.3,
+            "lower": 86.5
+          },
+          "nearLeg": {
+            "upper": 20,
+            "lower": -17,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -3.1,
+            "lower": -26.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -7.123616442242878,
+              "y": 0
+            },
+            "height": 121.5717950246291
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": -7.123616442242878,
+              "y": 115.5717950246291
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stagger feet",
+          "finish": "Press out"
+        },
+        "depth": 8,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "low_cable_standing_hip_adduction",
+    "version": 1,
+    "familyId": "standing_hip_adduction",
+    "name": "Low-Cable Standing Hip Adduction",
+    "aliases": [],
+    "description": "Standing Hip Adduction with a cuff and a low cable pulley.",
+    "patterns": [
+      "hip_adduction"
+    ],
+    "primaryTargets": [
+      "adductors"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ],
+      [
+        "ankle_cuff"
+      ],
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "low_cable_standing_hip_adduction",
+    "substitutions": [],
+    "instructions": {
+      "setup": [
+        "Use a low pulley and a compatible ankle cuff. Check the clip before loading it.",
+        "Stand side-on to the low attachment with the cuff on the nearer leg. Hold a stable chair for balance."
+      ],
+      "cues": [
+        "Draw the cuffed leg toward and slightly across the standing leg.",
+        "Return in control without turning your pelvis."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing side-on holding a chair, with the ankle nearest the anchor cuffed and slightly out.",
+        "finish": "Cuffed leg drawn in front of the standing leg toward the center."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 48,
+            "lower": 18
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 28,
+            "lower": 28
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 48,
+            "lower": 18
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -20,
+            "lower": -20
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": -14,
+              "y": 49
+            }
+          },
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 121,
+              "y": 0
+            },
+            "height": 128
+          },
+          {
+            "type": "cable",
+            "attach": "far_ankle",
+            "anchor": {
+              "x": 107,
+              "y": 11
+            }
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "far_ankle"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Leg out",
+          "finish": "Draw in"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "low_cable_seated_knee_extension",
+    "version": 1,
+    "familyId": "seated_knee_extension",
+    "name": "Low-Cable Seated Knee Extension",
+    "aliases": [],
+    "description": "Seated Knee Extension with a cuff and a low cable pulley.",
+    "patterns": [
+      "knee_extension"
+    ],
+    "primaryTargets": [
+      "quads"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ],
+      [
+        "ankle_cuff"
+      ],
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "deep_knee_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "low_cable_seated_knee_extension",
+    "substitutions": [],
+    "instructions": {
+      "setup": [
+        "Use a low pulley and a compatible ankle cuff. Check the clip before loading it.",
+        "Sit on a stable chair facing away from the low attachment. Keep your thigh supported and connect the cuff above the ankle."
+      ],
+      "cues": [
+        "Straighten the working knee while the thigh remains still.",
+        "Lower slowly and keep the chair from moving."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Sitting with both knees bent and the cuff running to a low anchor behind.",
+        "finish": "Working knee extended in front of the chair with the cuff still connected."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 65
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 83,
+            "end": 145
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 2,
+              "y": 42
+            }
+          },
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -84,
+              "y": 0
+            },
+            "height": 128
+          },
+          {
+            "type": "cable",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": -70,
+              "y": 10
+            }
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "near_ankle"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Knee bent",
+          "finish": "Straighten"
+        },
+        "depth": 6,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "low_cable_standing_leg_curl",
+    "version": 1,
+    "familyId": "standing_leg_curl",
+    "name": "Low-Cable Standing Leg Curl",
+    "aliases": [],
+    "description": "Standing Leg Curl with a cuff and a low cable pulley.",
+    "patterns": [
+      "knee_flexion"
+    ],
+    "primaryTargets": [
+      "hamstrings"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ],
+      [
+        "ankle_cuff"
+      ],
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "low_cable_standing_leg_curl",
+    "substitutions": [
+      {
+        "to": "seated_leg_curl",
+        "settings": [
+          "gym"
+        ],
+        "why": "Use a seated curl machine if available."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a low pulley and a compatible ankle cuff. Check the clip before loading it.",
+        "Face the low attachment with the cuff fitted above one ankle. Hold a stable chair for balance."
+      ],
+      "cues": [
+        "Bend the working knee to bring the heel back without moving the thigh.",
+        "Lower with control and repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing facing the low anchor with the working leg almost straight and one hand supported.",
+        "finish": "Working knee bent and heel back while the standing leg and torso stay still."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 8,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 13.8,
+            "lower": 57.3
+          },
+          "nearLeg": {
+            "upper": -5,
+            "lower": -10,
+            "end": 85
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 8,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 13.8,
+            "lower": 57.3
+          },
+          "nearLeg": {
+            "upper": -5,
+            "lower": -74,
+            "end": 9
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 72,
+              "y": 56
+            }
+          },
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 137,
+              "y": 0
+            },
+            "height": 128
+          },
+          {
+            "type": "cable",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": 123,
+              "y": 12
+            }
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "near_ankle"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Leg long",
+          "finish": "Curl heel back"
+        },
+        "depth": 7,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "machine_assisted_chin_up",
+    "version": 1,
+    "familyId": "pull_up",
+    "name": "Assisted Machine Chin-Up (Underhand)",
+    "aliases": [],
+    "description": "Counterweighted chin-up using an underhand grip on a compatible assistance machine.",
+    "patterns": [
+      "vertical_pull"
+    ],
+    "primaryTargets": [
+      "lats",
+      "biceps"
+    ],
+    "secondaryTargets": [
+      "upper_back"
+    ],
+    "equipment": [
+      [
+        "assisted_pullup_machine"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "assisted_kg",
+      "increment": 5
+    },
+    "demandTags": [
+      "kneeling",
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "machine_assisted_chin_up",
+    "substitutions": [
+      {
+        "to": "machine_assisted_pull_up",
+        "why": "Overhand alternative on the same machine."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a machine with handles that allow an underhand grip. Set enough assistance for a controlled repetition and mount the pad as directed."
+      ],
+      "cues": [
+        "Pull your elbows down until the chin is near handle height.",
+        "Lower in control while keeping the knee pad beneath you."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Kneeling on the assistance pad with arms long and palms facing the body.",
+        "finish": "Chin near handle height, knees still on the assistance pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearGrip",
+            "x": 0,
+            "y": 215
+          },
+          "torso": -4,
+          "nearArm": {
+            "upper": 172,
+            "lower": 176
+          },
+          "farArm": {
+            "upper": 172,
+            "lower": 176
+          },
+          "nearLeg": {
+            "upper": 6,
+            "lower": -88,
+            "end": -66
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -88,
+            "end": -66
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": -11,
+            "y": 211
+          },
+          "torso": -10,
+          "head": 0,
+          "nearArm": {
+            "upper": 12,
+            "lower": 172,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 12,
+            "lower": 172,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 6,
+            "lower": -88,
+            "end": -66
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -88,
+            "end": -66
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -96,
+              "y": 0
+            },
+            "height": 150
+          },
+          {
+            "type": "pullup_bar",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 215
+            }
+          },
+          {
+            "type": "machine_pad",
+            "attach": "shins",
+            "size": 7,
+            "anchor": {
+              "x": -78,
+              "y": 80
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Underhand grip",
+          "finish": "Pull up"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "low_cable_shrug",
+    "version": 1,
+    "familyId": "shrug",
+    "name": "Low-Cable Shrug",
+    "aliases": [],
+    "description": "Raise and lower the shoulders with the elbows straight.",
+    "patterns": [
+      "scapular"
+    ],
+    "primaryTargets": [
+      "traps"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "low_cable_shrug",
+    "substitutions": [],
+    "instructions": {
+      "setup": [
+        "Stand tall and hold a low-cable handle in both hands with arms long."
+      ],
+      "cues": [
+        "Lift the shoulders toward the ears without bending the elbows.",
+        "Lower smoothly without rolling the shoulders."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with a low-cable handle in both hands and shoulders relaxed.",
+        "finish": "Shoulders lifted with the elbows still straight."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "shoulderLift": 8,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 82,
+              "y": 0
+            },
+            "height": 120
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 69,
+              "y": 12
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Shoulders low",
+          "finish": "Shoulders up"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "machine_single_arm_lateral_raise",
+    "version": 1,
+    "familyId": "lateral_raise",
+    "name": "Single-Arm Machine Lateral Raise",
+    "aliases": [],
+    "description": "Raise one arm at a time on an independently moving lateral-raise machine.",
+    "patterns": [
+      "shoulder_raise"
+    ],
+    "primaryTargets": [
+      "side_delts"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "lateral_raise_machine"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 5
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "machine_single_arm_lateral_raise",
+    "substitutions": [
+      {
+        "to": "machine_lateral_raise",
+        "why": "Raise both sides together on a compatible machine."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a machine with independent arms. Set the seat so the shoulder lines up with its pivot."
+      ],
+      "cues": [
+        "Lift one arm against its pad without leaning or shrugging.",
+        "Lower in control and repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Seated at a lateral-raise machine with both arms down.",
+        "finish": "One arm is raised while the other remains alongside the body."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 93
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 6,
+            "lower": 14
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 14
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": 4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 14,
+            "lower": 4,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 93
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 86,
+            "lower": 94
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 14
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": 4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 14,
+            "lower": 4,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 32,
+              "y": 84
+            },
+            "angle": -1,
+            "length": 64
+          },
+          {
+            "type": "machine_handle",
+            "attach": "near_hand",
+            "anchor": {
+              "x": -17,
+              "y": 151
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "far_hand",
+            "anchor": {
+              "x": 17,
+              "y": 151
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms down",
+          "finish": "Raise one arm"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "cable_dead_bug_hold",
+    "version": 1,
+    "familyId": "dead_bug",
+    "name": "Low-Cable Dead Bug",
+    "aliases": [],
+    "description": "Hold a light cable above the chest while alternating controlled leg reaches.",
+    "patterns": [
+      "core_anti_extension"
+    ],
+    "primaryTargets": [
+      "abs"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "floor_transition",
+      "lying_supine"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "cable_dead_bug_hold",
+    "substitutions": [
+      {
+        "to": "dead_bug",
+        "why": "Use the same trunk-control movement without external resistance."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a low pulley behind the head. Keep the handle and cable away from the face.",
+        "Lie on your back with both knees bent up and hold the resistance above the chest."
+      ],
+      "cues": [
+        "Reach one leg away while keeping the arms still and the ribs and pelvis steady.",
+        "Return before the lower back arches, then alternate legs."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on the back with knees raised and arms steady against a low anchor behind the head.",
+        "finish": "One leg extends while both hands hold the same position above the chest."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "farArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "nearLeg": {
+            "upper": 180,
+            "lower": 90,
+            "end": 170
+          },
+          "farLeg": {
+            "upper": 176,
+            "lower": 86,
+            "end": 166
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "farArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "nearLeg": {
+            "upper": 180,
+            "lower": 90,
+            "end": 170
+          },
+          "farLeg": {
+            "upper": 95,
+            "lower": 95,
+            "end": 165
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 36,
+              "y": 0
+            },
+            "length": 212
+          },
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -121,
+              "y": 0
+            },
+            "height": 120
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": -107,
+              "y": 10
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Knees up",
+          "finish": "Reach one leg"
+        },
+        "depth": 8,
         "motion": "feet"
       }
     },
