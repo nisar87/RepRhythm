@@ -58,7 +58,6 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
         name={me.preferredName ?? ''}
         initial={toDraft(data)}
         revision={data.revision}
-        existing={data.restrictions.filter((r) => r.status === 'active' && r.code !== 'pain_injury').map((r) => ({ id: r.id, code: r.code as RestrictionCode, duration: r.duration, clinicianProvided: r.clinicianProvided, note: r.note }))}
         onDone={() => { setEditing(false); void load(); }}
         onCancel={() => setEditing(false)}
       />

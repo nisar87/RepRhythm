@@ -12,7 +12,7 @@ import { historyRecords, loadUserState, planningContext, type DayOverride, type 
 import { recordGaps } from '../gaps.js';
 import { buildForDay, deriveToday, ensureTemplateProgram, getOverride, plannedWorkout, todayFor, workoutFromRow } from '../service.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
-import { itemSeconds, mainTargetsOf, sessionEnergyRange } from '@reprhythm/planning';
+import { isEligible, itemSeconds, mainTargetsOf, sessionEnergyRange } from '@reprhythm/planning';
 
 /** Internal lookups need the day's workout, not the name prompt. */
 const INTERNAL_NAME = '_';
@@ -99,6 +99,31 @@ async function rebuildActive(env: Env, state: UserState, row: WorkoutRow, overri
   }
   const snapshot: Workout = { ...current, setting: b!.setting, minutesCap: override.minutesCap ?? null, items, droppedItems: b!.built.dropped.filter((d) => !logged.has(d.key)), explanation: b!.built.explanation, estimatedMinutes: b!.built.estimatedMinutes, sets: [] };
   await updateSnapshot(env, state.accountId, row.id, snapshot, expectedRevision);
+}
+
+/**
+ * After limits change: an active workout's exercises that haven't been started
+ * and no longer fit the limits are rebuilt (a fitting swap, or left out with a
+ * reason). Exercises with logged sets stay as they were. Returns true if changed.
+ */
+export async function applyLimitsToActive(env: Env, accountId: string): Promise<boolean> {
+  const state = await loadUserState(env, accountId);
+  const row = state.workouts.find((w) => w.status === 'active');
+  if (!row || !state.program || row.slot_index >= state.program.body.slots.length) return false;
+  const catalog = await getCatalog(env);
+  const current = workoutFromRow(row, state);
+  const ctx = planningContext(state, current.setting);
+  if (!ctx) return false;
+  const logged = new Set(current.sets.map((x) => x.itemKey));
+  const unfit = current.items.some((i) => {
+    if (logged.has(i.key)) return false;
+    const e = catalog.view.get(i.exerciseId);
+    return !e || !isEligible(e, ctx);
+  });
+  if (!unfit) return false;
+  const ov = await getOverride(env, accountId, row.local_date);
+  await rebuildActive(env, state, row, ov.data, row.revision);
+  return true;
 }
 
 async function updateSnapshot(env: Env, accountId: string, workoutId: string, snapshot: Workout, expectedRevision: number) {

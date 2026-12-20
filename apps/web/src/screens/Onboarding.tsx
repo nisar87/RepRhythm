@@ -69,9 +69,6 @@ export const restrictionInput = (code: RestrictionCode, i: LimitInfo | undefined
   note: i?.note.trim() ? i.note.trim().slice(0, 280) : null,
   clinicianProvided: !!i?.clinician,
 });
-const sameLimit = (i: LimitInfo, r: { duration?: string; clinicianProvided?: boolean; note?: string | null }) =>
-  (i.temporary ? 'temporary' : 'ongoing') === (r.duration ?? 'ongoing') && i.clinician === !!r.clinicianProvided && (i.note.trim() || null) === (r.note ?? null);
-
 /** Shown under a chosen limit: for now or ongoing; a doctor's limits; a private note. */
 function LimitFollowUp({ code, info, onChange }: { code: RestrictionCode; info: LimitInfo; onChange: (i: LimitInfo) => void }) {
   const [noteOpen, setNoteOpen] = useState(info.note !== '');
@@ -156,7 +153,7 @@ const loadSaved = (): { d: ProfileDraft; step: StepId } | null => {
   }
 };
 
-export function Onboarding({ name, onDone, onCancel, initial, revision = 0, existing = [] }: { name: string; onDone: () => void; onCancel?: () => void; initial?: ProfileDraft; revision?: number; existing?: { id: string; code: RestrictionCode; duration?: string; clinicianProvided?: boolean; note?: string | null }[] }) {
+export function Onboarding({ name, onDone, onCancel, initial, revision = 0 }: { name: string; onDone: () => void; onCancel?: () => void; initial?: ProfileDraft; revision?: number }) {
   const editing = revision > 0;
   const saved = editing ? null : loadSaved();
   const [d, setD] = useState<ProfileDraft>(initial ?? saved?.d ?? emptyDraft());
@@ -190,19 +187,8 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0, exis
     setBusy(true);
     setError(null);
     try {
+      // One request: the server saves the profile, equipment and limits together.
       await api('PUT', '/me/profile', toPayload(d, revision));
-      if (editing) {
-        for (const r of existing) {
-          const info = d.limitInfo[r.code];
-          const changed = d.restrictions.includes(r.code) && info && !sameLimit(info, r);
-          if (!d.restrictions.includes(r.code) || changed) await api('POST', `/me/restrictions/${r.id}/resolve`, {});
-        }
-        for (const code of d.restrictions) {
-          const old = existing.find((r) => r.code === code);
-          const info = d.limitInfo[code];
-          if (!old || (info && !sameLimit(info, old))) await api('POST', '/me/restrictions', restrictionInput(code, info));
-        }
-      }
       localStorage.removeItem(STORE);
       // Personalise in the background; Today already has a starter plan.
       void api('POST', '/me/programs/prepare', { force: false }).catch(() => undefined);

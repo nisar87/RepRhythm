@@ -6,6 +6,7 @@ import type { AppEnv } from '../env.js';
 import { loadUserState, planningContext } from '../state.js';
 import { ensureTemplateProgram, generationStatus, personaliseProgram } from '../service.js';
 import { getCatalog } from '../catalog.js';
+import { applyLimitsToActive } from './workouts.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
 import { numberHash } from '../auth.js';
 import { consume, hourWindow } from '../ratelimit.js';
@@ -64,10 +65,32 @@ profileRoutes.put('/profile', async (c) => {
       rest.push(db.prepare('INSERT INTO restrictions (id, account_id, data, status, updated_at) VALUES (?, ?, ?, ?, ?)').bind(restriction.id, acc.id, JSON.stringify(restriction), 'active', now));
     }
     rest.push(db.prepare('UPDATE accounts SET onboarded_at = COALESCE(onboarded_at, ?), updated_at = ? WHERE id = ?').bind(now, now, acc.id));
+  } else {
+    // Edits: the form's limits replace the active setup limits in the same batch as the
+    // equipment, so a dropped connection can't leave half of them changed. A limit whose
+    // duration, note or doctor flag changed is resolved and started again (history keeps both).
+    // Pain reports and other exercise-specific limits are not part of the form and stay.
+    const active = await db.prepare("SELECT data FROM restrictions WHERE account_id = ? AND status = 'active'").bind(acc.id).all<{ data: string }>();
+    const current = active.results.map((r) => JSON.parse(r.data) as Restriction).filter((r) => r.code !== 'pain_injury' && !r.exerciseId && !r.similarityGroup);
+    const same = (a: Restriction, b: (typeof body.restrictions)[number]) =>
+      a.duration === b.duration && (a.note ?? null) === (b.note?.trim() || null) && a.clinicianProvided === (b.clinicianProvided ?? false);
+    for (const r of current) {
+      const wanted = body.restrictions.find((b) => b.code === r.code);
+      if (wanted && same(r, wanted)) continue;
+      const resolved: Restriction = { ...r, status: 'resolved', resolvedOn: today };
+      rest.push(db.prepare("UPDATE restrictions SET data = ?, status = 'resolved', updated_at = ? WHERE id = ? AND account_id = ?").bind(JSON.stringify(resolved), now, r.id, acc.id));
+    }
+    for (const b of body.restrictions) {
+      const old = current.find((r) => r.code === b.code);
+      if (old && same(old, b)) continue;
+      const restriction: Restriction = { id: newId('rst_'), ...b, note: b.note?.trim() || null, clinicianProvided: b.clinicianProvided ?? false, status: 'active', exerciseId: null, similarityGroup: null, startedOn: today, resolvedOn: null };
+      rest.push(db.prepare('INSERT INTO restrictions (id, account_id, data, status, updated_at) VALUES (?, ?, ?, ?, ?)').bind(restriction.id, acc.id, JSON.stringify(restriction), 'active', now));
+    }
   }
   await db.batch(rest);
   const state = await loadUserState(c.env, acc.id);
   const { program } = await ensureTemplateProgram(c.env, state, await getCatalog(c.env));
+  if (body.expectedRevision > 0) await applyLimitsToActive(c.env, acc.id).catch(() => false);
   // Setup always saves; with no approved exercises for this kit yet, Today shows the coverage gap.
   return c.json({ revision: state.profileRevision, programId: program?.id ?? null, programSource: program?.source ?? null });
 });
@@ -118,6 +141,7 @@ profileRoutes.post('/restrictions', async (c) => {
   if (!state.profile) fail(409, 'invalid_input', 'Finish setup first');
   const r: Restriction = { id: newId('rst_'), ...body, note: body.note ?? null, clinicianProvided: body.clinicianProvided ?? false, status: 'active', exerciseId: null, similarityGroup: null, startedOn: localDateInZone(new Date(), state.profile!.timeZone), resolvedOn: null };
   await c.env.DB.prepare('INSERT INTO restrictions (id, account_id, data, status, updated_at) VALUES (?, ?, ?, ?, ?)').bind(r.id, acc.id, JSON.stringify(r), 'active', nowIso()).run();
+  await applyLimitsToActive(c.env, acc.id).catch(() => false);
   return c.json({ restriction: r });
 });
 
