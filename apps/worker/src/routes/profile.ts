@@ -1,12 +1,14 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { EquipmentSetting, ProfileData, RestrictionInput, Setting, type Restriction } from '@reprhythm/contracts';
+import { EquipmentSetting, normalizeAccountNumber, ProfileData, RestrictionInput, Setting, type Restriction } from '@reprhythm/contracts';
 import { PRIORITY_AREAS, composeFromTemplate, explainPlan, rationaleView, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
 import { loadUserState, planningContext } from '../state.js';
 import { ensureTemplateProgram, generationStatus, personaliseProgram } from '../service.js';
 import { getCatalog } from '../catalog.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
+import { numberHash } from '../auth.js';
+import { consume, hourWindow } from '../ratelimit.js';
 
 export const profileRoutes = new Hono<AppEnv>();
 
@@ -205,10 +207,15 @@ profileRoutes.get('/plan/why', async (c) => {
 
 /** Self-service deletion: disables first, then purges everything owned. */
 profileRoutes.delete('/account', async (c) => {
-  const { confirm } = await parseBody(c, z.object({ confirm: z.literal('DELETE') }));
-  void confirm;
+  const { number } = await parseBody(c, z.object({ confirm: z.literal('DELETE'), number: z.string().max(20) }));
   const id = c.get('account').id;
   const db = c.env.DB;
+  // Re-check the account number, so an unlocked or borrowed phone can't erase the account.
+  // Five wrong tries an hour, then it waits.
+  if (!(await consume(db, `rl:del:${id}`, hourWindow(), 5))) fail(429, 'rate_limited', 'Too many tries. Try again in an hour.');
+  const digits = normalizeAccountNumber(number);
+  const owner = digits ? await db.prepare('SELECT 1 AS ok FROM accounts WHERE id = ? AND number_hash = ?').bind(id, await numberHash(c.env, digits)).first() : null;
+  if (!owner) fail(403, 'invalid_auth', 'That number doesn’t match this account');
   await db.prepare("UPDATE accounts SET status = 'deleting', updated_at = ? WHERE id = ?").bind(nowIso(), id).run();
   const tables = ['body_logs', 'reminder_dispatches', 'push_subscriptions', 'reminder_settings', 'feedback', 'nutrition_snapshots', 'set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions'];
   await db.batch([...tables.map((t) => db.prepare(`DELETE FROM ${t} WHERE account_id = ?`).bind(id)), db.prepare('DELETE FROM accounts WHERE id = ?').bind(id)]);
@@ -221,7 +228,7 @@ profileRoutes.get('/export', async (c) => {
   const id = c.get('account').id;
   const db = c.env.DB;
   const pick = (sql: string) => db.prepare(sql).bind(id);
-  const [acc, prof, eq, rs, hid, progs, ws, sets, nut, fb, rem, body] = await db.batch([
+  const [acc, prof, eq, rs, hid, progs, ws, sets, nut, fb, rem, body, overrides, gens, sessions, pushes] = await db.batch([
     pick('SELECT preferred_name, created_at FROM accounts WHERE id = ?'),
     pick('SELECT data FROM profiles WHERE account_id = ?'),
     pick('SELECT data FROM equipment_settings WHERE account_id = ?'),
@@ -234,9 +241,14 @@ profileRoutes.get('/export', async (c) => {
     pick('SELECT kind, message, screen, contact_ok, created_at FROM feedback WHERE account_id = ?'),
     pick('SELECT daily, missed_prompt, time, updated_at FROM reminder_settings WHERE account_id = ?'),
     pick('SELECT local_date, weight_kg, waist_cm FROM body_logs WHERE account_id = ? ORDER BY local_date'),
+    pick('SELECT local_date, data, updated_at FROM day_overrides WHERE account_id = ? ORDER BY local_date'),
+    pick('SELECT kind, status, outcome, model, created_at FROM generation_requests WHERE account_id = ? ORDER BY created_at'),
+    pick('SELECT created_at, last_seen_at, revoked_at FROM device_sessions WHERE account_id = ? ORDER BY created_at'),
+    pick('SELECT created_at FROM push_subscriptions WHERE account_id = ? ORDER BY created_at'),
   ]);
   return c.json(
-    { exportedAt: nowIso(), account: acc!.results[0], profile: prof!.results, equipment: eq!.results, restrictions: rs!.results, hidden: hid!.results, programs: progs!.results, workouts: ws!.results, sets: sets!.results, nutritionSnapshots: nut!.results, feedback: fb!.results, reminders: rem!.results, bodyLogs: body!.results },
+    { exportedAt: nowIso(), account: acc!.results[0], profile: prof!.results, equipment: eq!.results, restrictions: rs!.results, hidden: hid!.results, programs: progs!.results, workouts: ws!.results, sets: sets!.results, nutritionSnapshots: nut!.results, feedback: fb!.results, reminders: rem!.results, bodyLogs: body!.results,
+      dayChanges: overrides!.results, planDesignAttempts: gens!.results, signedInPhones: sessions!.results, reminderDevices: pushes!.results },
     200,
     { 'content-disposition': 'attachment; filename="reprhythm-export.json"' },
   );
