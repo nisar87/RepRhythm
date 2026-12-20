@@ -200,6 +200,14 @@
       "equipment": [
         "pullup_bar"
       ]
+    },
+    "home_long_band_high_anchor": {
+      "description": "Long loop, rated high anchor and stable chair.",
+      "equipment": [
+        "long_loop_band",
+        "rated_anchor_point",
+        "chair"
+      ]
     }
   },
   "scenarios": [
@@ -400,6 +408,9 @@
       "intent": {
         "patterns": [
           "vertical_push"
+        ],
+        "requiredDemandTags": [
+          "overhead_loading"
         ]
       },
       "role": "primary",
@@ -666,6 +677,9 @@
       "intent": {
         "patterns": [
           "vertical_push"
+        ],
+        "requiredDemandTags": [
+          "overhead_loading"
         ]
       },
       "role": "anchor",
@@ -824,6 +838,9 @@
       "intent": {
         "patterns": [
           "vertical_push"
+        ],
+        "requiredDemandTags": [
+          "overhead_loading"
         ]
       },
       "role": "primary",
@@ -859,7 +876,8 @@
         ]
       },
       "role": "primary",
-      "minAlternatives": 2
+      "minAlternatives": 2,
+      "notes": "Equipment boundary. Report this gap explicitly and offer compatible equipment guidance. Accessory work must not be tagged as an equivalent loaded pull."
     },
     {
       "id": "p1_home_longband_noanchor_hinge",
@@ -1028,7 +1046,8 @@
         ]
       },
       "role": "primary",
-      "minAlternatives": 2
+      "minAlternatives": 2,
+      "notes": "Equipment boundary. Report this gap explicitly and offer compatible equipment guidance. Accessory work must not be tagged as an equivalent loaded pull."
     },
     {
       "id": "p1_home_beginner_nojump_lunge",
@@ -1223,6 +1242,25 @@
       },
       "role": "conditioning",
       "minAlternatives": 3
+    },
+    {
+      "id": "p1_home_longband_high_anchor_vertical_pull",
+      "priority": "P1",
+      "title": "Home long band, rated high anchor and chair: Vertical pull",
+      "setting": "home",
+      "inventoryPreset": "home_long_band_high_anchor",
+      "experience": "beginner",
+      "restrictions": [],
+      "intent": {
+        "patterns": [
+          "vertical_pull"
+        ],
+        "targets": [
+          "lats"
+        ]
+      },
+      "role": "primary",
+      "minAlternatives": 1
     }
   ]
 }

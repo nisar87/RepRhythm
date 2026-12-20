@@ -6,6 +6,7 @@ import { assertCatalogOnly, buildRequestBody, extractJson, jsonSchemaFor, saniti
 import { DraftExercise, acceptDrafts } from '../src/draft-gaps.js';
 import { applyCheck } from '../src/autocheck.js';
 import { validateFiles } from '../src/validate.js';
+import { allRecords, loadCatalog } from '../src/catalog-io.js';
 
 function ex(over: Partial<ExerciseInput> & { id: string; name: string }): Exercise {
   return Exercise.parse({
@@ -60,6 +61,30 @@ describe('coverage', () => {
     expect(matchesScenario(e, s, { file })).toBe(true);
     expect(matchesScenario(e, { ...s, restrictions: ['no_floor_work'] }, { file })).toBe(false);
     expect(matchesScenario(ex({ id: 'x_long', name: 'Long', equipment: [['long_loop_band']] }), s, { file })).toBe(false);
+  });
+  it('keeps dips out of an overhead-only scenario', () => {
+    const intent = { patterns: ['vertical_push' as const], requiredDemandTags: ['overhead_loading' as const] };
+    const press = ex({ id: 'press', name: 'Overhead Press', patterns: ['vertical_push'], demandTags: ['overhead_loading'] });
+    const dip = ex({ id: 'dip', name: 'Dip', patterns: ['vertical_push'], demandTags: [] });
+    expect(matchesScenario(press, { ...s, intent }, { file })).toBe(true);
+    expect(matchesScenario(dip, { ...s, intent }, { file })).toBe(false);
+  });
+  it('requires a high-anchor kit for the new band pulldown and keeps the draft ineligible', () => {
+    const records = allRecords(loadCatalog());
+    const pulldown = records.find((record) => record.id === 'long_band_anchored_lat_pulldown');
+    expect(pulldown).toBeDefined();
+    expect(pulldown?.media.pose?.props.some((prop) => prop.type === 'long_loop_band' && prop.anchor)).toBe(true);
+    const context: ScenarioFile = {
+      ...file,
+      inventoryPresets: {
+        anchored: { description: '', equipment: ['long_loop_band', 'rated_anchor_point', 'chair'] },
+        unanchored: { description: '', equipment: ['long_loop_band', 'chair'] },
+      },
+    };
+    const scenario = { ...s, intent: { patterns: ['vertical_pull' as const] }, inventoryPreset: 'anchored' };
+    expect(matchesScenario(pulldown!, scenario, { file: context })).toBe(true);
+    expect(matchesScenario(pulldown!, { ...scenario, inventoryPreset: 'unanchored' }, { file: context })).toBe(false);
+    expect(evaluateScenario([pulldown!], scenario, { file: context }).passes).toBe(false);
   });
   it('passes only with approved + prescribable records', () => {
     const draft = ex({ id: 'mini_band_glute_bridge', name: 'Mini Band Glute Bridge' });

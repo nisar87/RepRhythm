@@ -4860,7 +4860,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "primary",
@@ -4884,6 +4885,10 @@
     "demandTagsReviewed": false,
     "similarityGroup": "hinge_rdl",
     "substitutions": [
+      {
+        "to": "kickstand_dumbbell_rdl",
+        "why": "Staggered stance with the same dumbbells."
+      },
       {
         "to": "back_extension",
         "why": "Hinge-pattern glute and hamstring work."
@@ -5252,7 +5257,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "secondary",
@@ -6827,7 +6833,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "anchor",
@@ -7603,7 +7610,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "primary",
@@ -7801,7 +7809,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "primary",
@@ -8227,6 +8236,10 @@
     "demandTagsReviewed": false,
     "similarityGroup": "leg_extension",
     "substitutions": [
+      {
+        "to": "single_leg_leg_extension",
+        "why": "Use one leg on a machine that permits unilateral work."
+      },
       {
         "to": "leg_press",
         "roles": [
@@ -8908,6 +8921,10 @@
     "demandTagsReviewed": false,
     "similarityGroup": "leg_curl",
     "substitutions": [
+      {
+        "to": "single_leg_lying_leg_curl",
+        "why": "Use one leg on a machine that permits unilateral work."
+      },
       {
         "to": "seated_leg_curl",
         "why": "Same hamstring curl seated; no lying face down."
@@ -12588,7 +12605,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "primary",
@@ -12612,6 +12630,10 @@
     "demandTagsReviewed": false,
     "similarityGroup": "row_dumbbell",
     "substitutions": [
+      {
+        "to": "bent_over_dumbbell_row",
+        "why": "Two-arm row when no bench is available."
+      },
       {
         "to": "seated_cable_row",
         "why": "Seated cable row."
@@ -13339,7 +13361,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "anchor",
@@ -13363,6 +13386,10 @@
     "demandTagsReviewed": false,
     "similarityGroup": "pull_up",
     "substitutions": [
+      {
+        "to": "chin_up",
+        "why": "Underhand grip on the same bar."
+      },
       {
         "to": "machine_assisted_pull_up",
         "why": "Same movement with assistance."
@@ -14139,7 +14166,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "anchor",
@@ -14358,6 +14386,10 @@
     "similarityGroup": "leg_curl",
     "substitutions": [
       {
+        "to": "single_leg_lying_leg_curl",
+        "why": "Prone unilateral curl when the other machine is available."
+      },
+      {
         "to": "lying_leg_curl",
         "why": "Same curl lying face down."
       },
@@ -14562,9 +14594,11 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
+      "primary",
       "secondary",
       "accessory"
     ],
@@ -16408,6 +16442,367 @@
       "source": "manual",
       "license": "Original (RepRhythm)",
       "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "single_leg_leg_extension",
+    "version": 1,
+    "familyId": "leg_extension",
+    "name": "Single-Leg Machine Leg Extension",
+    "aliases": [],
+    "description": "Straighten one knee at a time on a compatible leg extension machine.",
+    "patterns": [
+      "knee_extension"
+    ],
+    "primaryTargets": [
+      "quads"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "leg_extension"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 5
+    },
+    "demandTags": [
+      "deep_knee_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "leg_extension_machine_unilateral",
+    "substitutions": [
+      {
+        "to": "leg_extension",
+        "why": "Bilateral version on the same machine."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Check that the machine permits unilateral use. Align the working knee with its pivot and position the pad at the lower shin."
+      ],
+      "cues": [
+        "Straighten the working knee without kicking the pad.",
+        "Return with control. Keep the other leg clear of the moving parts."
+      ],
+      "mistakes": [
+        "Using the non-working leg to lift the pad."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Seated at a leg extension machine, working shin behind the pad, both knees bent.",
+        "finish": "Working leg extended with the other leg still bent and clear of the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": -12,
+          "head": -4,
+          "nearArm": {
+            "upper": -0.1,
+            "lower": 37.8
+          },
+          "farArm": {
+            "upper": -0.1,
+            "lower": 37.8
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": -5,
+            "end": 80
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": -5,
+            "end": 80
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": -12,
+          "head": -4,
+          "nearArm": {
+            "upper": -0.1,
+            "lower": 37.8
+          },
+          "farArm": {
+            "upper": -0.1,
+            "lower": 37.8
+          },
+          "nearLeg": {
+            "upper": 92,
+            "lower": 88,
+            "end": 160
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": -5,
+            "end": 80
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -55,
+              "y": 0
+            },
+            "height": 130
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 38,
+              "y": 50
+            },
+            "angle": 12,
+            "length": 46
+          },
+          {
+            "type": "machine_pad",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": 44,
+              "y": 58
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 10,
+              "y": 52
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Knee bent",
+          "finish": "Extend one leg"
+        },
+        "depth": 6,
+        "motion": "auto"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "single_leg_lying_leg_curl",
+    "version": 1,
+    "familyId": "leg_curl",
+    "name": "Single-Leg Lying Leg Curl",
+    "aliases": [],
+    "description": "Curl the pad with one leg at a time on a compatible prone leg curl machine.",
+    "patterns": [
+      "knee_flexion"
+    ],
+    "primaryTargets": [
+      "hamstrings"
+    ],
+    "secondaryTargets": [
+      "calves"
+    ],
+    "equipment": [
+      [
+        "lying_leg_curl"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 5
+    },
+    "demandTags": [
+      "lying_prone"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "prone_machine_curl_unilateral",
+    "substitutions": [
+      {
+        "to": "seated_leg_curl",
+        "why": "Seated machine curl when available."
+      },
+      {
+        "to": "lying_leg_curl",
+        "why": "Bilateral curl on the same machine."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Check that the machine permits unilateral use. Align the working knee with the pivot and position the pad above the heel."
+      ],
+      "cues": [
+        "Curl the working heel toward the hips while staying against the bench.",
+        "Lower in control, keeping the other leg clear of the moving pad."
+      ],
+      "mistakes": [
+        "Lifting the hips or swinging the pad."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Face down on the curl machine with both legs long and the working ankle under the roller.",
+        "finish": "Working knee bends while the other leg stays long and clear of the moving roller."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 57
+          },
+          "torso": 92,
+          "head": 80,
+          "nearArm": {
+            "upper": -24.5,
+            "lower": 107.3
+          },
+          "farArm": {
+            "upper": -24.5,
+            "lower": 107.3
+          },
+          "nearLeg": {
+            "upper": -88,
+            "lower": -88,
+            "end": -45
+          },
+          "farLeg": {
+            "upper": -88,
+            "lower": -88,
+            "end": -45
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 57
+          },
+          "torso": 92,
+          "head": 80,
+          "nearArm": {
+            "upper": -24.5,
+            "lower": 107.3
+          },
+          "farArm": {
+            "upper": -24.5,
+            "lower": 107.3
+          },
+          "nearLeg": {
+            "upper": -86,
+            "lower": -196,
+            "end": -161
+          },
+          "farLeg": {
+            "upper": -88,
+            "lower": -88,
+            "end": -45
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": 18,
+              "y": 46
+            },
+            "length": 112
+          },
+          {
+            "type": "machine_pad",
+            "attach": "near_foot",
+            "at": {
+              "x": 2.5,
+              "y": 0.5
+            },
+            "size": 6.5,
+            "anchor": {
+              "x": -43.973196388840215,
+              "y": 55.464422145089955
+            }
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 72,
+              "y": 38
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs long",
+          "finish": "Curl one leg"
+        },
+        "depth": 7,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
       "promptVersion": "starter-v1"
     },
     "review": {

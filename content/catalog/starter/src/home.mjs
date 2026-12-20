@@ -1,4 +1,5 @@
 import { E, s } from './lib.mjs';
+import { coverageAdditions } from './coverage-additions.mjs';
 
 const G = { set: ['gym'] };
 const H = { set: ['home'] };
@@ -7,6 +8,7 @@ const HOME = ['home'];
 const MB = [['mini_loop_band']];
 
 export default [
+  ...coverageAdditions.filter((exercise) => exercise.settings.includes('home')),
   // Low-equipment variants with dedicated poses and exact equipment requirements.
   E({
     id: 'wall_push_up', fam: 'push_up', sim: 'push_up', name: 'Wall Push-Up',
@@ -26,7 +28,7 @@ export default [
     id: 'chair_sit_to_stand', fam: 'bodyweight_squat', sim: 'squat_free_weight', name: 'Chair Sit-to-Stand',
     d: 'A chair-height squat pattern using a stable seat as the starting position.',
     pat: ['squat'], pt: ['quads', 'glutes'],
-    eq: [['chair']], set: BOTH, roles: ['secondary', 'accessory', 'warmup'], lvl: 'beginner',
+    eq: [['chair']], set: BOTH, roles: ['primary', 'secondary', 'accessory', 'warmup'], lvl: 'beginner',
     spr: 4, su: 10, load: 'bodyweight',
     setup: ['Use a sturdy, non-wheeled chair against a wall. Sit near the front with both feet flat.'],
     cues: ['Lean slightly forward and stand through both feet.', 'Bend knees and hips to sit down under control.'],
@@ -74,6 +76,7 @@ export default [
     a0: 'Lying on the back, knees bent, feet flat hip-width, mini band just above the knees, arms by the sides, hips on the floor.',
     a1: 'Hips lifted so shoulders, hips and knees form a straight line, knees pressed out against the band, feet flat.',
     subs: [
+      s('bodyweight_glute_bridge', 'Same movement without a band.', {}),
       s('mini_band_hip_thrust', 'Bigger range with the shoulders raised on a sofa.', {}),
       s('single_leg_glute_bridge', 'Harder bridge without the band.', {}),
       s('frog_pump', 'Short-range glute pump variation.', {}),
@@ -356,7 +359,7 @@ export default [
     al: ['Air squat'],
     d: 'Squat with no weight. Warm-up, technique practice, or high-rep leg work.',
     pat: ['squat'], pt: ['quads', 'glutes'], st: ['adductors'],
-    eq: [], set: BOTH, roles: ['warmup', 'accessory'], lvl: 'beginner',
+    eq: [], set: BOTH, roles: ['warmup', 'accessory', 'primary'], lvl: 'beginner',
     spr: 2.5, su: 5, load: 'bodyweight',
     tags: ['deep_knee_flexion'],
     setup: ['Stand with feet shoulder-width, toes slightly out, arms forward or hands together at the chest.'],
@@ -908,6 +911,7 @@ export default [
     a0: 'Standing on a band, hips hinged to about 45 degrees, back flat, arms straight down holding the band.',
     a1: 'Band pulled up with hands beside the hips, elbows behind the torso, shoulder blades squeezed, hinge unchanged.',
     subs: [
+      s('long_band_supported_one_arm_row', 'Supported one-arm row with the same band.', {}),
       s('long_band_anchored_row', 'Upright band row (needs an anchor).', {}),
       s('one_arm_dumbbell_row', 'Gym supported row.', G),
       s('seated_cable_row', 'Gym cable row.', G),
@@ -951,6 +955,7 @@ export default [
     a0: 'Standing on a band, arms by the sides holding the ends, elbows softly bent.',
     a1: 'Arms raised out to the sides at shoulder height, band stretched, shoulders relaxed.',
     subs: [
+      s('long_band_single_arm_lateral_raise', 'Single-arm variation with the same band.', {}),
       s('dumbbell_lateral_raise', 'Gym dumbbell raise.', G),
       s('cable_lateral_raise', 'Gym cable raise.', G),
     ],
@@ -969,6 +974,7 @@ export default [
     a0: 'Standing on a band, arms straight down at the sides, palms forward.',
     a1: 'Hands curled up to the shoulders, elbows still at the sides.',
     subs: [
+      s('long_band_hammer_curl', 'Neutral-grip variation with the same band.', {}),
       s('dumbbell_curl', 'Gym dumbbell curl.', G),
       s('cable_curl', 'Gym cable curl.', G),
     ],
