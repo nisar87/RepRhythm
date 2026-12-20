@@ -73,6 +73,16 @@ export async function replaceNumber(env: Env, accountId: string): Promise<string
   return formatAccountNumber(number);
 }
 
+/** A device session ends after this many days without use (sliding; refreshed at most daily). */
+export const SESSION_IDLE_DAYS = 180;
+
+/** Cron: forget sessions that were signed out or expired more than 30 days ago. */
+export async function pruneSessions(db: D1Database, now = Date.now()): Promise<void> {
+  const revokedBefore = new Date(now - 30 * 86_400_000).toISOString();
+  const idleBefore = new Date(now - (SESSION_IDLE_DAYS + 30) * 86_400_000).toISOString();
+  await db.prepare('DELETE FROM device_sessions WHERE (revoked_at IS NOT NULL AND revoked_at < ?) OR last_seen_at < ?').bind(revokedBefore, idleBefore).run();
+}
+
 export const requireAccount: MiddlewareHandler<AppEnv> = async (c, next) => {
   const header = c.req.header('authorization') ?? '';
   const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
@@ -85,7 +95,13 @@ export const requireAccount: MiddlewareHandler<AppEnv> = async (c, next) => {
     .bind(await sha256Hex(token))
     .first<{ id: string; preferred_name: string | null; role: AuthedAccount['role']; onboarded_at: string | null; status: string; last_seen_at: string; token_hash: string }>();
   if (!row || row.status !== 'active') return fail(401, 'invalid_auth', 'Please enter your RepRhythm number');
-  if (Date.now() - Date.parse(row.last_seen_at) > 86_400_000) {
+  const idle = Date.now() - Date.parse(row.last_seen_at);
+  if (idle > SESSION_IDLE_DAYS * 86_400_000) {
+    // A phone unused for half a year signs in again with the number.
+    await c.env.DB.prepare('UPDATE device_sessions SET revoked_at = ? WHERE token_hash = ?').bind(nowIso(), row.token_hash).run();
+    return fail(401, 'invalid_auth', 'Please enter your RepRhythm number');
+  }
+  if (idle > 86_400_000) {
     c.executionCtx.waitUntil(c.env.DB.prepare('UPDATE device_sessions SET last_seen_at = ? WHERE token_hash = ?').bind(nowIso(), row.token_hash).run());
   }
   c.set('account', { id: row.id, preferredName: row.preferred_name, role: row.role, onboardedAt: row.onboarded_at });
@@ -141,6 +157,20 @@ sessionRoutes.post('/sign-out', async (c) => {
   const token = (c.req.header('authorization') ?? '').slice(7).trim();
   await c.env.DB.prepare('UPDATE device_sessions SET revoked_at = ? WHERE token_hash = ?').bind(nowIso(), await sha256Hex(token)).run();
   return c.json({ ok: true });
+});
+
+/** Phones signed in to this account, this one included. */
+sessionRoutes.get('/devices', async (c) => {
+  const n = await c.env.DB.prepare('SELECT COUNT(*) AS n FROM device_sessions WHERE account_id = ? AND revoked_at IS NULL').bind(c.get('account').id).first<{ n: number }>();
+  return c.json({ signedIn: n?.n ?? 1 });
+});
+
+/** Signs out every other phone (a lost phone, a shared one); this one stays signed in. */
+sessionRoutes.post('/sign-out-others', async (c) => {
+  const token = (c.req.header('authorization') ?? '').slice(7).trim();
+  const res = await c.env.DB.prepare('UPDATE device_sessions SET revoked_at = ? WHERE account_id = ? AND revoked_at IS NULL AND token_hash != ?')
+    .bind(nowIso(), c.get('account').id, await sha256Hex(token)).run();
+  return c.json({ ok: true, signedOut: res.meta.changes ?? 0 });
 });
 
 /** First admin. Works only while no admin exists and the secret code matches. */

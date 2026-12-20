@@ -44,8 +44,12 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
   const [privacy, setPrivacy] = useState(false);
   const [feedback, setFeedback] = useState(false);
 
+  const [phones, setPhones] = useState(1);
+  const [othersOut, setOthersOut] = useState(false);
   const load = () => api<ProfileResponse>('GET', '/me/profile').then(setData).catch(setError);
   useEffect(() => void load(), []);
+  useEffect(() => void api<{ signedIn: number }>('GET', '/me/devices').then((d) => setPhones(d.signedIn)).catch(() => undefined), []);
+  const signOutOthers = () => api<{ signedOut: number }>('POST', '/me/sign-out-others').then(() => { setPhones(1); setOthersOut(true); }).catch(setError);
 
   if (editing && data) {
     return (
@@ -150,6 +154,8 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
         {data?.profile && <p className="muted small" style={{ margin: 0 }}>Days follow this phone’s time zone: {data.profile.timeZone.replace(/_/g, ' ')}</p>}
         <button className="full" onClick={() => api('GET', '/me/export').then((d) => download(d)).catch(setError)}>Download my data</button>
         <button className="full" onClick={onSignOut}>Sign out of this phone</button>
+        {phones > 1 && <button className="full" onClick={signOutOthers}>Sign out {phones - 1 === 1 ? 'the other phone' : `${phones - 1} other phones`}</button>}
+        {othersOut && <p className="muted small" style={{ margin: 0 }} role="status">Other phones are signed out. They need your number to sign in again.</p>}
         <button className="danger full" onClick={() => setShowDelete(true)}>Delete my account</button>
       </div>
       <ErrorNote error={error} />

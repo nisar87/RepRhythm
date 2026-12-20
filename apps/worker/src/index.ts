@@ -2,6 +2,7 @@
 import { createApp } from './app.js';
 import { runReminders } from './reminders.js';
 import { pruneCounters } from './ratelimit.js';
+import { pruneSessions } from './auth.js';
 import type { Env } from './env.js';
 import { serveStatic } from './static.js';
 
@@ -17,5 +18,6 @@ export default {
   async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
     ctx.waitUntil(runReminders(env).then((r) => console.log(JSON.stringify({ job: 'reminders', ...r }))));
     ctx.waitUntil(pruneCounters(env.DB).catch((e) => console.error(JSON.stringify({ job: 'prune_counters', error: (e as Error).name }))));
+    ctx.waitUntil(pruneSessions(env.DB).catch((e) => console.error(JSON.stringify({ job: 'prune_sessions', error: (e as Error).name }))));
   },
 } satisfies ExportedHandler<Env>;
