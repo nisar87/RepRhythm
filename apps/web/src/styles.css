@@ -290,6 +290,6 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .why-facts .fact small { opacity: .7; }
 .why-ex { display: flex; gap: 8px; margin-top: 6px; overflow-x: auto; }
 .why-ex-item { display: flex; flex-direction: column; align-items: center; width: 72px; flex: none; text-align: center; }
-.why-ex-item .thumb { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; }
-.why-ex-item .thumb .art, .why-ex-item .thumb svg { width: 100%; height: 100%; }
+.why-ex-item .thumb { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: #EDE6F6; display: flex; align-items: center; justify-content: center; }
+.why-ex-item .thumb .art, .why-ex-item .thumb svg { width: 100%; height: auto; max-height: 100%; display: block; }
 .why-ex-item small { font-size: 10.5px; line-height: 1.2; margin-top: 3px; color: var(--muted, #6b6478); }
