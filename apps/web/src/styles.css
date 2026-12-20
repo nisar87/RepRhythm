@@ -350,3 +350,4 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .wk-actions { margin: 10px 0 12px; }
 .wk-actions label { margin-top: 2px; }
 .wk-actions .skip { display: block; margin-top: 10px; padding-left: 0; color: var(--muted); }
+.edited-note button { white-space: nowrap; flex: none; }
