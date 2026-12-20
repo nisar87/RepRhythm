@@ -285,3 +285,11 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .targets-label { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: .8rem; color: var(--muted, #6b6475); }
 .targets-dot { width: 9px; height: 9px; border-radius: 50%; background: #D7372F; flex: none; }
 .why-line .evidence { display: block; margin-top: 4px; font-style: italic; }
+.why-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+.why-facts .fact { font-size: 12px; background: var(--chip, #F1ECF8); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.why-facts .fact small { opacity: .7; }
+.why-ex { display: flex; gap: 8px; margin-top: 6px; overflow-x: auto; }
+.why-ex-item { display: flex; flex-direction: column; align-items: center; width: 72px; flex: none; text-align: center; }
+.why-ex-item .thumb { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; }
+.why-ex-item .thumb .art, .why-ex-item .thumb svg { width: 100%; height: 100%; }
+.why-ex-item small { font-size: 10.5px; line-height: 1.2; margin-top: 3px; color: var(--muted, #6b6478); }

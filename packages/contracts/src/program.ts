@@ -76,7 +76,7 @@ export const ProgramBody = z.object({
   /** One-sentence plain-language rationale shown to the user. */
   summary: z.string().max(240),
   /** Claude-designed blocks only: meaningful differences from the reviewed template, each tied to guidance rule ids. */
-  rationale: z.array(z.object({ change: z.string().max(240), why: z.string().max(360), evidence: z.array(z.string()).max(4) })).max(8).optional(),
+  rationale: z.array(z.object({ change: z.string().max(240), why: z.string().max(360), evidence: z.array(z.string()).max(4), targets: z.array(Target).max(3).optional(), exerciseIds: z.array(z.string().max(80)).max(3).optional() })).max(8).optional(),
   /** Version of the reviewed training guidance the block was designed with. */
   guidanceVersion: z.string().optional(),
 });

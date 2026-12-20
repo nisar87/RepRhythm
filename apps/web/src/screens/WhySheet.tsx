@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
-import type { Workout } from '@reprhythm/contracts';
+import type { PoseSet, Target, Workout } from '@reprhythm/contracts';
 import { api } from '../api.js';
+import { ExerciseArt, TILE } from '../Art.js';
 import { TRAINING_GUIDANCE } from '@reprhythm/planning';
 import { ErrorNote, Sheet } from '../ui.js';
 
 interface Line { kind: string; title: string; detail: string }
 interface Cov { key: string; label: string; sets: number; balanced: number; sessions: number; priority: boolean; helper?: number; parts?: { key: string; label: string; sets: number; balanced: number }[] }
-interface Why { source?: string; rationale?: { change: string; why: string; evidence: string[] }[]; guidanceVersion?: string | null; venue: 'gym' | 'home'; profileRevision: number; firstChoices: { key: string; label: string }[]; program: { id: string; revision: number }; lines: Line[]; coverage: Cov[]; minutes: { min: number; max: number; cap: number }; sessions: { title: string; minutes: number; exercises: number; sets: number }[] }
+interface Fact { key: string; label: string; sets: number; sessions: number; starterSets: number; starterSessions: number }
+interface Reason { change: string; why: string; evidence: string[]; facts: Fact[]; exercises: { id: string; name: string; pose: PoseSet | null; mainTargets: Target[] }[] }
+interface Why { source?: string; rationale?: Reason[]; guidanceVersion?: string | null; venue: 'gym' | 'home'; profileRevision: number; firstChoices: { key: string; label: string }[]; program: { id: string; revision: number }; lines: Line[]; coverage: Cov[]; minutes: { min: number; max: number; cap: number }; sessions: { title: string; minutes: number; exercises: number; sets: number }[] }
 
 /** Short citations ("Refalo 2023 · Singer 2024") for guidance rule ids. */
 const cite = (ids: string[]) => [...new Set(ids.map((id) => TRAINING_GUIDANCE.find((g) => g.id === id)?.cite ?? id))].join(' · ');
@@ -100,7 +103,28 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
                 <div key={k} className="why-line personal">
                   <Icon kind="goal" />
                   <div>
-                    <b>{r.change}</b><span className="muted small">{r.why}</span>
+                    <b>{r.change}</b>
+                    {r.facts.length > 0 && (
+                      <span className="why-facts">
+                        {r.facts.map((f) => (
+                          <span key={f.key} className="fact" aria-label={`${f.label}: ${f.sets} sets a week on ${f.sessions} days; starter week ${f.starterSets} on ${f.starterSessions}`}>
+                            {f.label} <b>{f.sets}</b> sets · {f.sessions} {f.sessions === 1 ? 'day' : 'days'}
+                            {(f.sets !== f.starterSets || f.sessions !== f.starterSessions) && <small> (starter {f.starterSets} · {f.starterSessions})</small>}
+                          </span>
+                        ))}
+                      </span>
+                    )}
+                    {r.why && <span className="muted small">{r.why}</span>}
+                    {r.exercises.length > 0 && (
+                      <span className="why-ex">
+                        {r.exercises.map((x) => (
+                          <span key={x.id} className="why-ex-item">
+                            <span className="thumb"><ExerciseArt pose={x.pose} targets={x.mainTargets} bg={TILE.lilac} frame="finish" labels={false} title={x.name} /></span>
+                            <small>{x.name}</small>
+                          </span>
+                        ))}
+                      </span>
+                    )}
                     {r.evidence.length > 0 && <span className="muted small evidence">Evidence: {cite(r.evidence)}</span>}
                   </div>
                 </div>

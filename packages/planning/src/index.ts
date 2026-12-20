@@ -13,3 +13,4 @@ export * from './priority.js';
 export * from './explain.js';
 export * from './gaps.js';
 export * from './guidance.js';
+export * from './rationale.js';

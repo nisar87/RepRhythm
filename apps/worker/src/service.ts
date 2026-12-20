@@ -1,5 +1,5 @@
 /** Planning service: program lifecycle, Today derivation and workout building. */
-import { ProgramBody, isPrescribable } from '@reprhythm/contracts';
+import { ProgramBody, TARGETS, isPrescribable } from '@reprhythm/contracts';
 import type { Program, Setting, TodayView, Workout } from '@reprhythm/contracts';
 import { repairProgram,
   GUIDANCE_VERSION,
@@ -20,6 +20,7 @@ import { repairProgram,
   validateProgram,
   type BuiltWorkout,
   type CatalogView,
+  cleanRationale,
 } from '@reprhythm/planning';
 import type { Env } from './env.js';
 import { getCatalog } from './catalog.js';
@@ -115,10 +116,12 @@ function tidyRationale(raw: unknown): unknown {
   const cut = (x: unknown, n: number) => (typeof x === 'string' ? (x.length > n ? `${x.slice(0, n - 1)}…` : x) : '');
   return {
     ...r,
-    rationale: r.rationale.slice(0, 8).map((e: { change?: unknown; why?: unknown; evidence?: unknown }) => ({
+    rationale: r.rationale.slice(0, 8).map((e: { change?: unknown; why?: unknown; evidence?: unknown; targets?: unknown; exerciseIds?: unknown }) => ({
       change: cut(e?.change, 240),
       why: cut(e?.why, 360),
       evidence: Array.isArray(e?.evidence) ? e.evidence.filter((x): x is string => typeof x === 'string').slice(0, 4) : [],
+      targets: Array.isArray(e?.targets) ? e.targets.filter((x): x is string => typeof x === 'string' && (TARGETS as readonly string[]).includes(x)).slice(0, 3) : [],
+      exerciseIds: Array.isArray(e?.exerciseIds) ? e.exerciseIds.filter((x): x is string => typeof x === 'string').map((x) => x.slice(0, 80)).slice(0, 3) : [],
     })),
   };
 }
@@ -243,7 +246,9 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
     const checked = validateProgram(repairProgram(parsed.data).body, { catalog: catalog.view, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist });
     if (!checked.ok) return { body: null, problems: checked.issues.slice(0, 8).map((i) => `${i.path}: ${i.message}`), codes: checked.issues.slice(0, 6).map((i) => `${i.code}@${i.path}`) };
     const report = planQualityReport(checked.body, balanced, catalog.view, venue, p.focusAreas);
-    return { body: report.length ? null : checked.body, problems: report.map((r) => r.detail), codes: report.length ? [`quality:${report.map((r) => r.code).join(',')}`] : [] };
+    // Store the explanation without number claims; the app shows numbers from the plan itself.
+    const body = checked.body.rationale ? { ...checked.body, rationale: cleanRationale(checked.body.rationale, checked.body) } : checked.body;
+    return { body: report.length ? null : body, problems: report.map((r) => r.detail), codes: report.length ? [`quality:${report.map((r) => r.code).join(',')}`] : [] };
   };
   try {
     let allow = new Set<string>();

@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { EquipmentSetting, ProfileData, RestrictionInput, Setting, type Restriction } from '@reprhythm/contracts';
-import { PRIORITY_AREAS, explainPlan, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
+import { PRIORITY_AREAS, composeFromTemplate, explainPlan, rationaleView, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
 import { loadUserState, planningContext } from '../state.js';
 import { ensureTemplateProgram, generationStatus, personaliseProgram } from '../service.js';
@@ -190,9 +190,14 @@ profileRoutes.get('/plan/why', async (c) => {
     program: program!.body, catalog: catalog.view, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
     daysPerWeek: p.weekdays.length, sessionMinutes: p.sessionMinutes, venue, gymCtx, homeCtx,
   });
+  // "Designed for you": Claude's reasons, with numbers and pictures taken from the saved plan.
+  const starter = program!.source === 'claude'
+    ? composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes })
+    : null;
+  const rationale = rationaleView(program!.body.rationale ?? [], program!.body, starter, catalog.view, venue);
   const sessions = program!.body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));
   // The plan revision lets the app check that Today shows the same plan.
-  return c.json({ venue, profileRevision: state.profileRevision, source: program!.source, model: program!.model, rationale: program!.body.rationale ?? [], guidanceVersion: program!.body.guidanceVersion ?? null, program: { id: program!.id, revision: program!.revision }, ...why, sessions });
+  return c.json({ venue, profileRevision: state.profileRevision, source: program!.source, model: program!.model, rationale, guidanceVersion: program!.body.guidanceVersion ?? null, program: { id: program!.id, revision: program!.revision }, ...why, sessions });
 });
 
 /** Self-service deletion: disables first, then purges everything owned. */
