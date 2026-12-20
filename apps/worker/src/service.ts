@@ -52,22 +52,69 @@ function contexts(env: Env, state: UserState) {
   return { gymCtx: planningContext(state, 'gym'), homeCtx: planningContext(state, 'home') };
 }
 
-async function storeProgram(env: Env, state: UserState, body: ProgramBody, meta: { source: Program['source']; templateId: string | null; model: string | null; signature: string; release: string; startDate: string }): Promise<Program> {
+interface ProgramRow {
+  id: string;
+  revision: number;
+  status: 'active' | 'superseded';
+  source: Program['source'];
+  template_id: string | null;
+  model: string | null;
+  prompt_version: string | null;
+  catalog_release: string;
+  policy_version: string;
+  input_signature: string;
+  start_date: string;
+  body: string;
+  created_at: string;
+}
+
+function programFromRow(r: ProgramRow): Program {
+  return { id: r.id, revision: r.revision, status: r.status, source: r.source, templateId: r.template_id, model: r.model, promptVersion: r.prompt_version, catalogRelease: r.catalog_release, policyVersion: r.policy_version, inputSignature: r.input_signature, startDate: r.start_date, body: JSON.parse(r.body) as ProgramBody, createdAt: r.created_at };
+}
+
+async function activeProgram(env: Env, accountId: string): Promise<Program | null> {
+  const row = await env.DB.prepare("SELECT * FROM programs WHERE account_id = ? AND status = 'active'").bind(accountId).first<ProgramRow>();
+  return row ? programFromRow(row) : null;
+}
+
+/**
+ * Replaces the program this request read (`state.program`) with a new active
+ * one, atomically. If another request (a second device opening Today at the
+ * same moment) already replaced it, nothing is written and the program that
+ * request activated is returned with `stored: false`. Never fails on the
+ * one-active-program index.
+ */
+export async function storeProgram(env: Env, state: UserState, body: ProgramBody, meta: { source: Program['source']; templateId: string | null; model: string | null; signature: string; release: string; startDate: string }): Promise<{ program: Program; stored: boolean }> {
   const id = newId('prg_');
   const now = nowIso();
   const revision = (state.program?.revision ?? 0) + 1;
   const stmts = [];
+  // Supersede only the program this request read; the insert below then runs only if no program is active.
   if (state.program) stmts.push(env.DB.prepare("UPDATE programs SET status = 'superseded' WHERE id = ? AND status = 'active'").bind(state.program.id));
   stmts.push(
     env.DB.prepare(
       `INSERT INTO programs (id, account_id, revision, status, source, template_id, model, prompt_version, catalog_release, policy_version, input_signature, start_date, body, created_at)
-       VALUES (?, ?, ?, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    ).bind(id, state.accountId, revision, meta.source, meta.templateId, meta.model, meta.model ? PROMPT_VERSION : null, meta.release, POLICY_VERSION, meta.signature, meta.startDate, JSON.stringify(body), now),
+       SELECT ?, ?, ?, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        WHERE NOT EXISTS (SELECT 1 FROM programs WHERE account_id = ? AND status = 'active')`,
+    ).bind(id, state.accountId, revision, meta.source, meta.templateId, meta.model, meta.model ? PROMPT_VERSION : null, meta.release, POLICY_VERSION, meta.signature, meta.startDate, JSON.stringify(body), now, state.accountId),
   );
-  await env.DB.batch(stmts);
+  let inserted = false;
+  try {
+    const res = await env.DB.batch(stmts);
+    inserted = (res[res.length - 1]?.meta.changes ?? 0) > 0;
+  } catch (e) {
+    // Belt and braces: a concurrent writer can still trip the unique index; the batch is rolled back.
+    if (!/UNIQUE|constraint/i.test(String(e))) throw e;
+  }
+  if (!inserted) {
+    const current = await activeProgram(env, state.accountId);
+    if (!current) throw new Error('program_activation_failed');
+    state.program = current;
+    return { program: current, stored: false };
+  }
   const program: Program = { id, revision, status: 'active', source: meta.source, templateId: meta.templateId, model: meta.model, promptVersion: meta.model ? PROMPT_VERSION : null, catalogRelease: meta.release, policyVersion: POLICY_VERSION, inputSignature: meta.signature, startDate: meta.startDate, body, createdAt: now };
   state.program = program;
-  return program;
+  return { program, stored: true };
 }
 
 export function todayFor(state: UserState, tzOverride?: string | null): { date: string; tz: string } {
@@ -100,8 +147,8 @@ export async function ensureTemplateProgram(env: Env, state: UserState, catalog:
   const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes });
   if (body.slots.length === 0 || body.slots.every((s) => s.items.length === 0)) return { program: null, created: false };
   const { date } = todayFor(state);
-  const program = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience), model: null, signature, release: catalog.release, startDate: state.program && state.program.body.slots.length === body.slots.length ? state.program.startDate : date });
-  return { program, created: true };
+  const { program, stored } = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience), model: null, signature, release: catalog.release, startDate: state.program && state.program.body.slots.length === body.slots.length ? state.program.startDate : date });
+  return { program, created: stored };
 }
 
 export type PrepareOutcome =
@@ -151,12 +198,13 @@ export interface GenerationStatus {
 }
 
 const FAIL_MESSAGE: Array<[RegExp, string]> = [
+  [/^stale_running/, 'Designing your personal plan didn’t finish, so your starter plan stays.'],
   [/^quality:.*priority_/, 'The personal plan didn’t give your priorities enough extra work, so your starter plan stays.'],
   [/^quality:.*coverage_/, 'The personal plan trained a muscle less than twice a week, so your starter plan stays.'],
   [/^quality:.*overdose_/, 'The personal plan gave a muscle too many sets, so your starter plan stays.'],
   [/^stale_inputs/, 'Your settings changed while it was being designed.'],
   [/time|minutes|too_long/i, 'The personal plan didn’t fit your session time, so your starter plan stays.'],
-  [/timeout|ECONN|aborted|network/i, 'Couldn’t reach the plan designer, so your starter plan stays.'],
+  [/timeout|timed out|ECONN|aborted|network|connection/i, 'Couldn’t reach the plan designer, so your starter plan stays.'],
   [/refusal|truncated|no_text|bad_json/, 'The plan designer didn’t return a usable plan, so your starter plan stays.'],
 ];
 
@@ -170,15 +218,11 @@ export async function generationStatus(env: Env, state: UserState): Promise<Gene
   const signature = await programSignature(state);
   if (program && program.source !== 'template' && program.inputSignature === signature) return { ...base, state: 'personal', message: 'Personal plan', model: program.model };
   if (!env.ANTHROPIC_API_KEY) return { ...base, state: 'off', reason: 'claude_unconfigured', message: 'Starter plan' };
-  const cap = Number(env.GENERATION_CAP_PER_MONTH ?? '10');
-  const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM generation_requests WHERE account_id = ? AND created_at >= ? AND status IN ('succeeded','rejected','uncertain','failed')")
-    .bind(state.accountId, monthStart())
-    .first<{ n: number }>();
-  const budgetLeft = (used?.n ?? 0) < cap;
+  const budgetLeft = (await generationBudget(env, state.accountId)).left;
   const last = await env.DB.prepare('SELECT status, outcome, model, created_at FROM generation_requests WHERE account_id = ? AND input_signature = ? ORDER BY created_at DESC LIMIT 1')
     .bind(state.accountId, signature)
     .first<{ status: string; outcome: string | null; model: string | null; created_at: string }>();
-  if (last?.status === 'running' && Date.parse(last.created_at) > Date.now() - 10 * 60_000) {
+  if (last?.status === 'running' && Date.parse(last.created_at) > Date.now() - STALE_RUNNING_MS) {
     return { ...base, state: 'running', message: 'Starter plan · designing your personal plan', lastAttemptAt: last.created_at };
   }
   if (last && ['rejected', 'failed', 'uncertain'].includes(last.status)) {
@@ -191,9 +235,84 @@ export async function generationStatus(env: Env, state: UserState): Promise<Gene
   return { ...base, state: 'not_started', message: 'Starter plan', lastAttemptAt: last?.created_at ?? null };
 }
 
-function monthStart(): string {
-  const d = new Date();
-  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString();
+function monthStart(now = new Date()): string {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
+}
+
+const capFrom = (raw: string | undefined, fallback: number) => {
+  const n = Number(raw ?? fallback);
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : fallback;
+};
+
+/**
+ * Paid-call budget for this calendar month (UTC). Every call counts, whatever
+ * its outcome: running, succeeded, rejected, failed and uncertain rows alike,
+ * and a repair turn adds one more call to its row (`calls`).
+ */
+export function generationCaps(env: Env): { perAccount: number; global: number } {
+  return { perAccount: capFrom(env.GENERATION_CAP_PER_MONTH, 10), global: capFrom(env.GENERATION_CAP_GLOBAL, 200) };
+}
+
+export async function generationBudget(env: Env, accountId: string): Promise<{ accountUsed: number; globalUsed: number; left: boolean }> {
+  const caps = generationCaps(env);
+  const since = monthStart();
+  const row = await env.DB.prepare(
+    `SELECT (SELECT COALESCE(SUM(calls), 0) FROM generation_requests WHERE account_id = ? AND created_at >= ?) AS mine,
+            (SELECT COALESCE(SUM(calls), 0) FROM generation_requests WHERE created_at >= ?) AS everyone`,
+  ).bind(accountId, since, since).first<{ mine: number; everyone: number }>();
+  const accountUsed = row?.mine ?? 0;
+  const globalUsed = row?.everyone ?? 0;
+  return { accountUsed, globalUsed, left: accountUsed < caps.perAccount && globalUsed < caps.global };
+}
+
+/** SQL condition (and its binds) that holds while one more call fits both caps. */
+function budgetCondition(env: Env, accountId: string): { sql: string; binds: (string | number)[] } {
+  const caps = generationCaps(env);
+  const since = monthStart();
+  return {
+    sql: `(SELECT COALESCE(SUM(calls), 0) FROM generation_requests WHERE account_id = ? AND created_at >= ?) < ?
+      AND (SELECT COALESCE(SUM(calls), 0) FROM generation_requests WHERE created_at >= ?) < ?`,
+    binds: [accountId, since, caps.perAccount, since, caps.global],
+  };
+}
+
+/** Rows still "running" after this long lost their worker; they become `uncertain` (still counted). */
+export const STALE_RUNNING_MS = 10 * 60_000;
+
+/** Marks this account's abandoned running rows as uncertain. They may have been billed, so they are kept and counted. */
+export async function retireStaleRuns(env: Env, accountId: string, now = Date.now()): Promise<void> {
+  await env.DB.prepare("UPDATE generation_requests SET status = 'uncertain', outcome = 'stale_running', updated_at = ? WHERE account_id = ? AND status = 'running' AND created_at < ?")
+    .bind(new Date(now).toISOString(), accountId, new Date(now - STALE_RUNNING_MS).toISOString())
+    .run();
+}
+
+/**
+ * Takes the first call of a new generation: one statement that inserts the
+ * running row only while both monthly caps allow one more call. The unique
+ * running index refuses a second concurrent generation for the account.
+ */
+export async function claimGeneration(env: Env, accountId: string, signature: string, reqId = newId('gen_')): Promise<{ status: 'claimed'; id: string } | { status: 'already_running' | 'budget_exhausted' }> {
+  const now = nowIso();
+  const cond = budgetCondition(env, accountId);
+  try {
+    const res = await env.DB.prepare(
+      `INSERT INTO generation_requests (id, account_id, kind, input_signature, status, calls, created_at, updated_at)
+       SELECT ?, ?, 'program', ?, 'running', 1, ?, ? WHERE ${cond.sql}`,
+    ).bind(reqId, accountId, signature, now, now, ...cond.binds).run();
+    return res.meta.changes ? { status: 'claimed', id: reqId } : { status: 'budget_exhausted' };
+  } catch (e) {
+    if (/UNIQUE|constraint/i.test(String(e))) return { status: 'already_running' };
+    throw e;
+  }
+}
+
+/** Takes one more call (a repair turn) for a running generation, if both caps allow it. */
+export async function claimRepairCall(env: Env, accountId: string, reqId: string): Promise<boolean> {
+  const cond = budgetCondition(env, accountId);
+  const res = await env.DB.prepare(`UPDATE generation_requests SET calls = calls + 1, updated_at = ? WHERE id = ? AND status = 'running' AND ${cond.sql}`)
+    .bind(nowIso(), reqId, ...cond.binds)
+    .run();
+  return !!res.meta.changes;
 }
 
 /**
@@ -215,29 +334,21 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
   if (!opts.force && program.source !== 'template' && program.inputSignature === signature) return { status: 'reused', program };
   if (!env.ANTHROPIC_API_KEY) return { status: 'template', program, reason: 'claude_unconfigured' };
 
-  const cap = Number(env.GENERATION_CAP_PER_MONTH ?? '10');
-  const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM generation_requests WHERE account_id = ? AND created_at >= ? AND status IN ('succeeded','rejected','uncertain','failed')")
-    .bind(state.accountId, monthStart())
-    .first<{ n: number }>();
-  if ((used?.n ?? 0) >= cap) return { status: 'template', program, reason: 'budget_exhausted' };
+  await retireStaleRuns(env, state.accountId);
+  if (!(await generationBudget(env, state.accountId)).left) return { status: 'template', program, reason: 'budget_exhausted' };
 
-  // Same inputs already failed recently: keep the template plan instead of paying for the same answer again.
+  // Same inputs already failed (or ended uncertain) recently: keep the template plan instead of paying for the same answer again.
   if (!opts.force) {
-    const recent = await env.DB.prepare("SELECT 1 AS x FROM generation_requests WHERE account_id = ? AND input_signature = ? AND status IN ('rejected','failed') AND created_at >= ? LIMIT 1")
+    const recent = await env.DB.prepare("SELECT 1 AS x FROM generation_requests WHERE account_id = ? AND input_signature = ? AND status IN ('rejected','failed','uncertain') AND created_at >= ? LIMIT 1")
       .bind(state.accountId, signature, new Date(Date.now() - 24 * 3600_000).toISOString())
       .first();
     if (recent) return { status: 'template', program, reason: 'recently_failed' };
   }
 
-  const reqId = newId('gen_');
-  const now = nowIso();
-  // Unique index on (account_id) WHERE status='running' dedupes devices/taps.
-  await env.DB.prepare("DELETE FROM generation_requests WHERE account_id = ? AND status = 'running' AND created_at < ?").bind(state.accountId, new Date(Date.now() - 10 * 60_000).toISOString()).run();
-  try {
-    await env.DB.prepare("INSERT INTO generation_requests (id, account_id, kind, input_signature, status, created_at, updated_at) VALUES (?, ?, 'program', ?, 'running', ?, ?)").bind(reqId, state.accountId, signature, now, now).run();
-  } catch {
-    return { status: 'template', program, reason: 'already_running' };
-  }
+  // Unique index on (account_id) WHERE status='running' dedupes devices/taps; the insert itself checks both caps.
+  const claim = await claimGeneration(env, state.accountId, signature);
+  if (claim.status !== 'claimed') return { status: 'template', program, reason: claim.status };
+  const reqId = claim.id;
   const finish = (status: string, outcome: string, extra: { model?: string; inTok?: number; outTok?: number } = {}) =>
     env.DB.prepare('UPDATE generation_requests SET status = ?, outcome = ?, model = ?, input_tokens = ?, output_tokens = ?, updated_at = ? WHERE id = ?')
       .bind(status, outcome, extra.model ?? null, extra.inTok ?? null, extra.outTok ?? null, nowIso(), reqId)
@@ -288,7 +399,7 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
       gymCtx,
       homeCtx,
       catalog: catalog.view,
-    }, (raw) => examine(raw, allow).problems, (ids) => { allow = ids; });
+    }, (raw) => examine(raw, allow).problems, (ids) => { allow = ids; }, async (call) => call === 1 || claimRepairCall(env, state.accountId, reqId));
     const final = examine(result.raw, result.allowlist);
     const repairedNote = result.attempts > 1 ? `;repair:${result.firstIssues.length}` : '';
     if (!final.body) {
@@ -302,12 +413,19 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
       await finish('rejected', 'stale_inputs', { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
       return { status: 'template', program, reason: 'stale_inputs' };
     }
-    const stored = await storeProgram(env, state, { ...checked.body, guidanceVersion: GUIDANCE_VERSION }, { source: 'claude', templateId: null, model: result.model, signature, release: catalog.release, startDate: program.startDate });
+    const saved = await storeProgram(env, state, { ...checked.body, guidanceVersion: GUIDANCE_VERSION }, { source: 'claude', templateId: null, model: result.model, signature, release: catalog.release, startDate: program.startDate });
+    if (!saved.stored) {
+      // Another request replaced the plan while this one was being designed.
+      await finish('rejected', 'stale_inputs:program', { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
+      return { status: 'template', program: saved.program, reason: 'stale_inputs' };
+    }
+    const stored = saved.program;
     await finish('succeeded', `ok${repairedNote}`, { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
     return { status: 'generated', program: stored, model: result.model };
   } catch (e) {
     const code = e instanceof Error ? e.message : 'error';
-    const uncertain = /timeout|ECONN|aborted|network/i.test(code);
+    // Timeouts and dropped connections may still have been billed: recorded as uncertain (counted, not retried).
+    const uncertain = /timeout|timed out|ECONN|aborted|network|connection/i.test(`${e instanceof Error ? e.name : ''} ${code}`);
     await finish(uncertain ? 'uncertain' : 'failed', code.slice(0, 60));
     return { status: 'template', program, reason: 'provider_error' };
   }

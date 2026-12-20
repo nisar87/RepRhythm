@@ -4,7 +4,7 @@
  */
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { EquipmentId, LocalDate, Setting, type Restriction, type Workout, type WorkoutItem } from '@reprhythm/contracts';
+import { EquipmentId, LocalDate, Setting, TimeZone, type Restriction, type Workout, type WorkoutItem } from '@reprhythm/contracts';
 import { CORRECTION_WINDOW_DAYS, addDays, blockPosition, daysBetween, findSubstitutes, nextSlotIndex, resolveDay, type PlanningContext } from '@reprhythm/planning';
 import type { AppEnv, Env } from '../env.js';
 import { getCatalog } from '../catalog.js';
@@ -26,9 +26,22 @@ async function today(env: Env, accountId: string, tz: string | null) {
   return deriveToday(env, state, acc?.preferred_name ?? null, acc?.role === 'admin' || acc?.role === 'reviewer', tz);
 }
 
+/** Parses a route's query string with zod; a bad value is a 400, never a 500. */
+function parseQuery<T>(c: { req: { query(): Record<string, string> } }, schema: z.ZodType<T>): T {
+  const r = schema.safeParse(c.req.query());
+  if (!r.success) {
+    const first = r.error.issues[0];
+    return fail(400, 'invalid_input', first ? `${first.path.map(String).join('.') || 'query'}: ${first.message}` : 'Invalid query');
+  }
+  return r.data;
+}
+
+/** `?tz=` must be an IANA zone the runtime knows (an unknown one would throw a RangeError later). */
+const TodayQuery = z.object({ tz: z.union([TimeZone, z.literal('')]).optional() });
+
 workoutRoutes.get('/today', async (c) => {
-  const tz = c.req.query('tz') ?? null;
-  return c.json(await today(c.env, c.get('account').id, tz && tz.length < 64 ? tz : null));
+  const { tz } = parseQuery(c, TodayQuery);
+  return c.json(await today(c.env, c.get('account').id, tz || null));
 });
 
 function assertDate(date: string, state: UserState, allowPastDays = 0): void {
@@ -138,9 +151,12 @@ function exercisePreview(e: import('@reprhythm/contracts').Exercise) {
   return { id: e.id, name: e.name, level: e.level, setup: e.instructions.setup, cues: e.instructions.cues, pose: e.media.pose ?? null, alt: e.media.alt ?? null, status: e.review.status, equipment: e.equipment };
 }
 
+const ItemKeyParam = z.string().min(1).max(40);
+const SwapOptionsQuery = z.object({ itemKey: ItemKeyParam, missing: z.string().max(400).optional() });
+
 workoutRoutes.get('/days/:date/swap-options', async (c) => {
   const date = c.req.param('date');
-  const itemKey = c.req.query('itemKey') ?? '';
+  const { itemKey, missing: missingRaw } = parseQuery(c, SwapOptionsQuery);
   const acc = c.get('account');
   const state = await loadUserState(c.env, acc.id);
   const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
@@ -153,7 +169,7 @@ workoutRoutes.get('/days/:date/swap-options', async (c) => {
   if (!from) fail(404, 'not_found', 'Exercise not found');
   const ctx = await contextFor(c.env, state, w.setting);
   const uses = usedEquipment(from!, ctx.inventory);
-  const missing = new Set((c.req.query('missing') ?? '').split(',').filter((x) => uses.includes(x as EquipmentId)));
+  const missing = new Set((missingRaw ?? '').split(',').filter((x) => uses.includes(x as EquipmentId)));
   const inventory = missing.size ? new Set([...ctx.inventory].filter((x) => !missing.has(x))) : ctx.inventory;
   const swappedAway = new Set([item!.exerciseId, ...w.items.map((i) => i.exerciseId)]);
   const options = findSubstitutes({ from: from!, role: item!.role, ctx: { ...ctx, inventory, exclude: swappedAway }, catalog: catalog.view, limit: 4 });
@@ -289,7 +305,7 @@ workoutRoutes.post('/days/:date/pain', async (c) => {
 workoutRoutes.get('/days/:date/pain-options', async (c) => {
   // Compatible replacements once the painful exercise's group is blocked (preview before confirming).
   const date = c.req.param('date');
-  const itemKey = c.req.query('itemKey') ?? '';
+  const { itemKey } = parseQuery(c, z.object({ itemKey: ItemKeyParam }));
   const acc = c.get('account');
   const state = await loadUserState(c.env, acc.id);
   const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
@@ -362,17 +378,78 @@ async function ownedWorkout(env: Env, accountId: string, id: string) {
   return row!;
 }
 
-/** Append-only and idempotent: the client-generated set id is the operation key. */
+type SetInput = z.infer<typeof SetBody>;
+interface SetLogRow { account_id: string; workout_id: string; item_key: string; exercise_id: string; set_index: number; reps: number | null; load_kg: number | null; band_level: string | null; duration_s: number | null; rir: number | null }
+
+/**
+ * Same operation as already stored? The set id is the idempotency key, so a
+ * retry must carry the same account, workout and values. `loggedAt` is a
+ * client timestamp and is not compared.
+ */
+export function sameSet(row: SetLogRow, accountId: string, workoutId: string, b: SetInput): boolean {
+  return (
+    row.account_id === accountId &&
+    row.workout_id === workoutId &&
+    row.item_key === b.itemKey &&
+    row.exercise_id === b.exerciseId &&
+    row.set_index === b.setIndex &&
+    row.reps === b.reps &&
+    row.load_kg === b.loadKg &&
+    row.band_level === b.bandLevel &&
+    row.duration_s === b.durationSeconds &&
+    row.rir === b.rir
+  );
+}
+
+async function replayOutcome(env: Env, accountId: string, workoutId: string, b: SetInput): Promise<'none' | 'replay' | 'conflict'> {
+  const row = await env.DB.prepare('SELECT account_id, workout_id, item_key, exercise_id, set_index, reps, load_kg, band_level, duration_s, rir FROM set_logs WHERE id = ?').bind(b.id).first<SetLogRow>();
+  if (!row) return 'none';
+  return sameSet(row, accountId, workoutId, b) ? 'replay' : 'conflict';
+}
+
+/**
+ * Does the set's exercise belong to its item? The current exercise, or the one
+ * it replaced (a swap made on another device) fit. A dropped item keeps only
+ * its key and name, so its set must at least name a catalog exercise.
+ */
+async function exerciseFits(env: Env, snap: Workout, b: SetInput): Promise<boolean> {
+  const item = snap.items.find((i) => i.key === b.itemKey);
+  if (item) return item.exerciseId === b.exerciseId || item.substitutedFrom === b.exerciseId;
+  if (!snap.droppedItems.some((d) => d.key === b.itemKey)) return false;
+  return !!(await getCatalog(env)).view.get(b.exerciseId);
+}
+
+/**
+ * Append-only and idempotent: the client-generated set id is the operation key.
+ * - exact replay (same id, account, workout and values) → ok, whatever the workout's status now
+ * - same id with other values, or another account's/workout's id → 409
+ * - new set on a finished or skipped workout → 400 (only active workouts take new sets)
+ * - the exercise must be the one the workout has for that item
+ */
 workoutRoutes.post('/workouts/:id/sets', async (c) => {
   const body = await parseBody(c, SetBody);
   const acc = c.get('account');
   const w = await ownedWorkout(c.env, acc.id, c.req.param('id'));
+  const prior = await replayOutcome(c.env, acc.id, w.id, body);
+  if (prior === 'replay') return c.json({ ok: true, id: body.id });
+  if (prior === 'conflict') fail(409, 'revision_conflict', 'That set id is already used for a different set');
+  if (w.status !== 'active') fail(400, 'invalid_input', 'This workout is already finished');
   const snap = JSON.parse(w.snapshot) as Workout;
   if (!snap.items.some((i) => i.key === body.itemKey) && !snap.droppedItems.some((d) => d.key === body.itemKey)) fail(400, 'invalid_input', 'Unknown exercise for this workout');
-  await c.env.DB.prepare(
+  if (!(await exerciseFits(c.env, snap, body))) fail(400, 'invalid_input', 'That exercise isn’t part of this item');
+  const res = await c.env.DB.prepare(
     `INSERT INTO set_logs (id, account_id, workout_id, item_key, exercise_id, set_index, reps, load_kg, band_level, duration_s, rir, logged_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`,
-  ).bind(body.id, acc.id, w.id, body.itemKey, body.exerciseId, body.setIndex, body.reps, body.loadKg, body.bandLevel, body.durationSeconds, body.rir, body.loggedAt).run();
+     SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+      WHERE EXISTS (SELECT 1 FROM workouts WHERE id = ? AND account_id = ? AND status = 'active')
+     ON CONFLICT(id) DO NOTHING`,
+  ).bind(body.id, acc.id, w.id, body.itemKey, body.exerciseId, body.setIndex, body.reps, body.loadKg, body.bandLevel, body.durationSeconds, body.rir, body.loggedAt, w.id, acc.id).run();
+  if (!res.meta.changes) {
+    // Lost a race: the same id arrived at once from elsewhere, or the workout was just finished.
+    const again = await replayOutcome(c.env, acc.id, w.id, body);
+    if (again === 'replay') return c.json({ ok: true, id: body.id });
+    if (again === 'conflict') fail(409, 'revision_conflict', 'That set id is already used for a different set');
+    fail(400, 'invalid_input', 'This workout is already finished');
+  }
   return c.json({ ok: true, id: body.id });
 });
 
@@ -402,28 +479,69 @@ workoutRoutes.post('/workouts/:id/effort', async (c) => {
   return c.json({ ok: true });
 });
 
-const RecordDayBody = z.object({ status: z.enum(['completed', 'partial', 'skipped']) });
+const RecordDayBody = z.object({
+  status: z.enum(['completed', 'partial', 'skipped']),
+  /**
+   * The workout revision the client last saw (0 = no workout yet). Optional for
+   * older clients; when given, a mismatch is a 409 instead of overwriting a
+   * change made on another device.
+   */
+  expectedRevision: z.number().int().min(0).optional(),
+});
+
+type DayStatus = z.infer<typeof RecordDayBody>['status'];
+export type RecordPlan =
+  | { kind: 'insert'; status: DayStatus }
+  | { kind: 'noop' }
+  | { kind: 'update'; status: 'completed' | 'partial' | 'skipped'; oneTap: 'keep' | 'clear' | 'set'; finish: boolean }
+  | { kind: 'reject'; status: 409 | 400; message: string };
+
+/**
+ * Status transitions for /days/:date/record, explicit:
+ * - no workout          → completed | partial (one-tap) or skipped
+ * - active              → completed | partial; "skipped" on a started workout records it as partial
+ * - completed | partial → any other status (correction); "skipped" only while no set is recorded
+ * - skipped             → completed | partial (correction, counted as one-tap)
+ * - same status again   → no change (a retried tap)
+ * A stale expectedRevision is refused before any of these.
+ */
+export function planRecord(existing: { status: WorkoutRow['status']; revision: number; one_tap: number } | undefined, status: DayStatus, setCount: number, expectedRevision?: number): RecordPlan {
+  const current = existing?.revision ?? 0;
+  if (expectedRevision !== undefined && expectedRevision !== current) return { kind: 'reject', status: 409, message: 'This day changed on another device. Reloading…' };
+  if (!existing) return { kind: 'insert', status };
+  if (existing.status === 'active') return { kind: 'update', status: status === 'skipped' ? 'partial' : status, oneTap: 'keep', finish: true };
+  if (existing.status === status) return { kind: 'noop' };
+  if (status === 'skipped' && setCount > 0) return { kind: 'reject', status: 409, message: 'This workout has recorded sets, so it can’t be marked as skipped' };
+  // Skipped → done: nothing was logged, so it counts as a one-tap record.
+  return { kind: 'update', status, oneTap: status === 'skipped' ? 'clear' : existing.status === 'skipped' ? 'set' : 'keep', finish: false };
+}
 
 /**
  * One-tap completion, explicit skip, or a late correction for an unlogged day
  * within the correction window. One-tap counts for consistency only.
  */
 workoutRoutes.post('/days/:date/record', async (c) => {
-  const { status } = await parseBody(c, RecordDayBody);
+  const { status, expectedRevision } = await parseBody(c, RecordDayBody);
   const date = c.req.param('date');
   const acc = c.get('account');
   const state = await loadUserState(c.env, acc.id);
   assertDate(date, state, CORRECTION_WINDOW_DAYS);
   if (!state.program || !state.profile) fail(409, 'invalid_input', 'Finish setup first');
   const existing = state.workouts.find((w) => w.local_date === date);
+  const setCount = existing ? state.sets.filter((s) => s.workoutId === existing.id).length : 0;
+  const plan = planRecord(existing, status, setCount, expectedRevision);
   const now = nowIso();
-  if (existing) {
-    if (existing.status === 'active') {
-      await c.env.DB.prepare('UPDATE workouts SET status = ?, finished_at = ?, revision = revision + 1, updated_at = ? WHERE id = ?').bind(status === 'skipped' ? 'partial' : status, now, now, existing.id).run();
-      return c.json(await today(c.env, acc.id, null));
-    }
-    // Correction of a recorded day keeps the record; only the status changes.
-    await c.env.DB.prepare('UPDATE workouts SET status = ?, one_tap = CASE WHEN ? = 1 THEN one_tap ELSE 0 END, revision = revision + 1, updated_at = ? WHERE id = ?').bind(status, status === 'skipped' ? 0 : 1, now, existing.id).run();
+  if (plan.kind === 'reject') fail(plan.status, plan.status === 409 ? 'revision_conflict' : 'invalid_input', plan.message);
+  if (plan.kind === 'noop') return c.json(await today(c.env, acc.id, null));
+  if (plan.kind === 'update') {
+    const row = existing!;
+    // Conditional on the revision and status this request read: a concurrent change makes it a 409, never a silent overwrite.
+    const res = plan.finish
+      ? await c.env.DB.prepare("UPDATE workouts SET status = ?, finished_at = ?, revision = revision + 1, updated_at = ? WHERE id = ? AND account_id = ? AND revision = ? AND status = 'active'")
+          .bind(plan.status, now, now, row.id, acc.id, row.revision).run()
+      : await c.env.DB.prepare("UPDATE workouts SET status = ?, one_tap = CASE ? WHEN 'clear' THEN 0 WHEN 'set' THEN 1 ELSE one_tap END, revision = revision + 1, updated_at = ? WHERE id = ? AND account_id = ? AND revision = ? AND status = ?")
+          .bind(plan.status, plan.oneTap, now, row.id, acc.id, row.revision, row.status).run();
+    if (!res.meta.changes) fail(409, 'revision_conflict', 'This day changed on another device. Reloading…');
     return c.json(await today(c.env, acc.id, null));
   }
   const program = state.program!;
@@ -438,17 +556,17 @@ workoutRoutes.post('/days/:date/record', async (c) => {
   const id = newId('wkt_');
   const { sets: _s, ...snap } = { ...planned, id, status };
   void _s;
-  await c.env.DB.prepare(
+  const inserted = await c.env.DB.prepare(
     `INSERT INTO workouts (id, account_id, program_id, local_date, time_zone, slot_index, status, revision, snapshot, one_tap, started_at, finished_at, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, NULL, ?, ?, ?) ON CONFLICT(account_id, local_date) DO NOTHING`,
   ).bind(id, acc.id, program.id, date, tz, slotIndex, status, JSON.stringify(snap), status === 'skipped' ? 0 : 1, status === 'skipped' ? null : now, now, now).run();
+  if (!inserted.meta.changes) fail(409, 'revision_conflict', 'This day changed on another device. Reloading…');
   return c.json(await today(c.env, acc.id, null));
 });
 
 workoutRoutes.get('/history', async (c) => {
   const acc = c.get('account');
-  const before = c.req.query('before');
-  const limit = Math.min(30, Number(c.req.query('limit') ?? '20') || 20);
+  const { before, limit } = parseQuery(c, z.object({ before: LocalDate.optional(), limit: z.coerce.number().int().min(1).max(30).default(20) }));
   const rows = await c.env.DB.prepare(
     `SELECT w.id, w.local_date, w.status, w.one_tap, w.effort_feedback, w.snapshot, w.started_at, w.finished_at,
             (SELECT COUNT(*) FROM set_logs s WHERE s.workout_id = w.id AND s.deleted_at IS NULL) AS set_count,
@@ -474,6 +592,7 @@ workoutRoutes.get('/history', async (c) => {
 /** Per-exercise progress from recorded sets only. */
 workoutRoutes.get('/progress/:exerciseId', async (c) => {
   const acc = c.get('account');
+  if (!z.string().min(1).max(80).safeParse(c.req.param('exerciseId')).success) fail(400, 'invalid_input', 'Bad exercise id');
   const rows = await c.env.DB.prepare(
     `SELECT w.local_date, s.set_index, s.reps, s.load_kg, s.band_level FROM set_logs s JOIN workouts w ON w.id = s.workout_id
       WHERE s.account_id = ? AND s.exercise_id = ? AND s.deleted_at IS NULL ORDER BY w.local_date DESC, s.set_index LIMIT 300`,

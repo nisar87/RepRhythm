@@ -50,6 +50,8 @@ bodyRoutes.put('/body-logs/:date', async (c) => {
 });
 
 bodyRoutes.delete('/body-logs/:date', async (c) => {
-  await c.env.DB.prepare('DELETE FROM body_logs WHERE account_id = ? AND local_date = ?').bind(c.get('account').id, c.req.param('date')).run();
+  const date = DateParam.safeParse(c.req.param('date'));
+  if (!date.success) fail(400, 'invalid_input', 'Unknown date');
+  await c.env.DB.prepare('DELETE FROM body_logs WHERE account_id = ? AND local_date = ?').bind(c.get('account').id, date.data).run();
   return c.json({ ok: true });
 });

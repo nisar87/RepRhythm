@@ -11,8 +11,12 @@ export interface Env {
   /** Staging only: allow unreviewed drafts in workouts (flagged in UI). */
   /** Staging only: key for the dev Claude proxy used by catalog tooling. */
   DEV_TOOLS_KEY?: string;
-  /** Monthly per-account cap on paid program generations. */
+  /** Monthly per-account cap on paid program-generation calls (a repair turn counts as a call). Default 10. */
   GENERATION_CAP_PER_MONTH?: string;
+  /** Monthly cap on paid program-generation calls across all accounts. Default 200. */
+  GENERATION_CAP_GLOBAL?: string;
+  /** Staging only: daily cap on calls through the dev Claude proxy. Default 30. */
+  DEV_CLAUDE_DAILY_CAP?: string;
   /** Background Claude program generation (Durable Object). */
   PROGRAM_RUNNER: DurableObjectNamespace;
   /** VAPID signing key for Web Push, as a private JWK. Secret. Absent ⇒ reminders can't send. */
