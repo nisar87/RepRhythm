@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
+/** Sheets currently open, oldest first. */
+const openSheets: HTMLElement[] = [];
+
 /**
  * Bottom sheet. Always dismissible three ways: the × button, Escape, and a tap
- * outside. Focus moves into the sheet when it opens and returns to whatever
- * opened it (e.g. “+ Log”) when it closes.
+ * outside. Focus moves into the sheet when it opens, Tab stays inside it while
+ * open, and focus returns to whatever opened it (e.g. “+ Log”) when it closes.
  */
 export function Sheet({ children, onClose, label }: { children: ReactNode; onClose: () => void; label?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -13,15 +16,51 @@ export function Sheet({ children, onClose, label }: { children: ReactNode; onClo
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     // Focus the sheet itself (not a field) so phones don't pop the keyboard up.
     ref.current?.focus({ preventScroll: true });
+    const self = ref.current;
+    if (self) openSheets.push(self);
+    // Only the topmost sheet reacts when one sheet opens another.
+    const onTop = () => openSheets[openSheets.length - 1] === self;
     const onKey = (e: KeyboardEvent) => {
+      if (!onTop()) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         close.current();
+        return;
+      }
+      // Keep Tab inside the sheet while it is open.
+      const sheet = ref.current;
+      if (e.key !== 'Tab' || !sheet) return;
+      const items = focusables(sheet);
+      if (!items.length) {
+        e.preventDefault();
+        sheet.focus();
+        return;
+      }
+      const first = items[0]!;
+      const last = items[items.length - 1]!;
+      const active = document.activeElement;
+      const inside = active instanceof Node && sheet.contains(active);
+      if (e.shiftKey && (!inside || active === first || active === sheet)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (!inside || active === last)) {
+        e.preventDefault();
+        first.focus();
       }
     };
+    // Focus that escapes some other way (e.g. a click on the page behind) is pulled back.
+    const onFocusIn = (e: FocusEvent) => {
+      if (!onTop()) return;
+      const sheet = ref.current;
+      if (sheet && e.target instanceof Node && !sheet.contains(e.target)) sheet.focus({ preventScroll: true });
+    };
     document.addEventListener('keydown', onKey);
+    document.addEventListener('focusin', onFocusIn);
     return () => {
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('focusin', onFocusIn);
+      const at = self ? openSheets.lastIndexOf(self) : -1;
+      if (at >= 0) openSheets.splice(at, 1);
       if (opener && opener.isConnected) opener.focus({ preventScroll: true });
     };
   }, []);
@@ -36,6 +75,10 @@ export function Sheet({ children, onClose, label }: { children: ReactNode; onClo
     </div>
   );
 }
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+export const focusables = (root: HTMLElement) =>
+  [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => !el.closest('[hidden], [inert]') && el.getAttribute('aria-hidden') !== 'true');
 
 export function Chips<T extends string | number>({ options, value, onChange, label, disabled }: { options: { value: T; label: string }[]; value: T | null; onChange: (v: T) => void; label?: string; disabled?: boolean }) {
   return (

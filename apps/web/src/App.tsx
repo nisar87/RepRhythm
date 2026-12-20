@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { api, clearDevice, getToken, setSignedOutHandler, setToken } from './api.js';
+import { api, clearDevice, getToken, setSession, setSignedOutHandler } from './api.js';
+import { accountTag } from './local.js';
 import { unsubscribeThisDevice } from './push.js';
 import { EnterNumber, NameStep } from './screens/Enter.js';
 import { Onboarding } from './screens/Onboarding.js';
@@ -49,8 +50,8 @@ export function App() {
   if (!me) {
     return (
       <EnterNumber
-        onEntered={async (token) => {
-          setToken(token);
+        onEntered={async (token, number) => {
+          setSession(token, await accountTag(number));
           setLoading(true);
           await loadMe();
         }}
@@ -75,11 +76,11 @@ export function App() {
       {tab === 'review' && <ReviewScreen onBack={() => setTab('settings')} />}
       {tab === 'settings' && <SettingsScreen me={me} onSignOut={signOut} onOpenReview={me.role !== 'user' ? () => setTab('review') : undefined} />}
       {!inWorkout && (
-        <nav className="tabs">
-          <button className={tab === 'today' ? 'on' : ''} onClick={() => setTab('today')}>Today</button>
-          <button className={tab === 'history' ? 'on' : ''} onClick={() => setTab('history')}>History</button>
-          <button className={tab === 'nutrition' ? 'on' : ''} onClick={() => setTab('nutrition')}>Nutrition</button>
-          <button className={tab === 'settings' || tab === 'review' ? 'on' : ''} onClick={() => setTab('settings')}>Settings</button>
+        <nav className="tabs" aria-label="Main">
+          <button className={tab === 'today' ? 'on' : ''} aria-current={tab === 'today' ? 'page' : undefined} onClick={() => setTab('today')}>Today</button>
+          <button className={tab === 'history' ? 'on' : ''} aria-current={tab === 'history' ? 'page' : undefined} onClick={() => setTab('history')}>History</button>
+          <button className={tab === 'nutrition' ? 'on' : ''} aria-current={tab === 'nutrition' ? 'page' : undefined} onClick={() => setTab('nutrition')}>Nutrition</button>
+          <button className={tab === 'settings' || tab === 'review' ? 'on' : ''} aria-current={tab === 'settings' || tab === 'review' ? 'page' : undefined} onClick={() => setTab('settings')}>Settings</button>
         </nav>
       )}
     </>
