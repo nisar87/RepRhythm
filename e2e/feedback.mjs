@@ -32,3 +32,4 @@ await o.waitForTimeout(800);
 check(!(await o.locator('li', { hasText: msg }).isVisible()), 'Done clears it from the inbox');
 await b.close();
 console.log(fails ? `${fails} FAILED` : 'ALL PASSED');
+process.exit(fails ? 1 : 0);
