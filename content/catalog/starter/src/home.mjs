@@ -1,5 +1,6 @@
 import { E, s } from './lib.mjs';
 import { coverageAdditions } from './coverage-additions.mjs';
+import { equipmentExpansion } from './equipment-expansion.mjs';
 
 const G = { set: ['gym'] };
 const H = { set: ['home'] };
@@ -8,6 +9,7 @@ const HOME = ['home'];
 const MB = [['mini_loop_band']];
 
 export default [
+  ...equipmentExpansion.filter((exercise) => exercise.settings.includes('home')),
   ...coverageAdditions.filter((exercise) => exercise.settings.includes('home')),
   // Low-equipment variants with dedicated poses and exact equipment requirements.
   E({

@@ -10679,5 +10679,3286 @@
     "review": {
       "status": "draft"
     }
+  },
+  {
+    "id": "kettlebell_goblet_squat",
+    "version": 1,
+    "familyId": "goblet_squat",
+    "name": "Kettlebell Goblet Squat",
+    "aliases": [],
+    "description": "Squat with a single kettlebell held in front of the chest.",
+    "patterns": [
+      "squat"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_goblet_squat",
+    "substitutions": [
+      {
+        "to": "bodyweight_squat",
+        "why": "Unloaded squat from the same stance."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Hold one kettlebell by the sides of its handle close to your chest."
+      ],
+      "cues": [
+        "Bend knees and hips with both feet planted.",
+        "Stand up smoothly while keeping the bell close."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall with a kettlebell held near the chest.",
+        "finish": "In a squat with both heels down and the bell still at the chest."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 2,
+          "head": 0,
+          "nearArm": {
+            "upper": -14.9,
+            "lower": 128.8
+          },
+          "farArm": {
+            "upper": -14.9,
+            "lower": 128.8
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 30,
+          "head": 12,
+          "nearArm": {
+            "upper": -42.9,
+            "lower": 100.8
+          },
+          "farArm": {
+            "upper": -42.9,
+            "lower": 100.8
+          },
+          "nearLeg": {
+            "upper": 95,
+            "lower": -38,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 95,
+            "lower": -38,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "kettlebell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Squat"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "double_kettlebell_front_squat",
+    "version": 1,
+    "familyId": "front_squat",
+    "name": "Double-Kettlebell Front Squat",
+    "aliases": [],
+    "description": "Squat with a kettlebell in each front-rack position.",
+    "patterns": [
+      "squat"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion",
+      "grip_intensive",
+      "heavy_bracing",
+      "breath_hold_risk"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "double_kettlebell_front_squat",
+    "substitutions": [
+      {
+        "to": "kettlebell_goblet_squat",
+        "why": "Single-bell front-loaded squat."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use two kettlebells you can comfortably bring to front rack. Support each bell against its forearm."
+      ],
+      "cues": [
+        "Lower between your feet without letting your heels lift.",
+        "Stand tall with both bells held close."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with a kettlebell supported beside each shoulder.",
+        "finish": "Squatting with the kettlebells still supported beside the shoulders."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 2,
+          "head": 0,
+          "nearArm": {
+            "upper": -14.9,
+            "lower": 128.8
+          },
+          "farArm": {
+            "upper": -14.9,
+            "lower": 128.8
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 30,
+          "head": 12,
+          "nearArm": {
+            "upper": -42.9,
+            "lower": 100.8
+          },
+          "farArm": {
+            "upper": -42.9,
+            "lower": 100.8
+          },
+          "nearLeg": {
+            "upper": 95,
+            "lower": -38,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 95,
+            "lower": -38,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "kettlebell",
+            "attach": "far_hand",
+            "size": 9
+          },
+          {
+            "type": "kettlebell",
+            "attach": "near_hand",
+            "size": 9
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Squat"
+        },
+        "depth": 13,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_romanian_deadlift",
+    "version": 1,
+    "familyId": "romanian_deadlift",
+    "name": "Double-Kettlebell Romanian Deadlift",
+    "aliases": [],
+    "description": "Hip hinge with a kettlebell in each hand and soft knees.",
+    "patterns": [
+      "hinge"
+    ],
+    "primaryTargets": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "grip_intensive",
+      "heavy_bracing",
+      "breath_hold_risk"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_romanian_deadlift",
+    "substitutions": [
+      {
+        "to": "kettlebell_single_leg_rdl",
+        "why": "Single-leg hinge with one kettlebell."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand with two kettlebells in front of the thighs and soften the knees."
+      ],
+      "cues": [
+        "Send the hips back and let the bells travel close to your legs.",
+        "Return to standing without leaning backward."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with a kettlebell in each hand.",
+        "finish": "Hip-hinged position with both bells in front of the lower legs."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 5,
+            "lower": 5
+          },
+          "farArm": {
+            "upper": 5,
+            "lower": 5
+          },
+          "nearLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 82,
+          "head": 66,
+          "nearArm": {
+            "upper": -26.2,
+            "lower": -12
+          },
+          "farArm": {
+            "upper": -26.2,
+            "lower": -12
+          },
+          "nearLeg": {
+            "upper": 30,
+            "lower": -5,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 30,
+            "lower": -5,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "kettlebell",
+            "attach": "far_hand",
+            "size": 9
+          },
+          {
+            "type": "kettlebell",
+            "attach": "near_hand",
+            "size": 9
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Hinge"
+        },
+        "depth": 13,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_single_leg_rdl",
+    "version": 1,
+    "familyId": "single_leg_rdl",
+    "name": "Single-Leg Kettlebell Romanian Deadlift",
+    "aliases": [],
+    "description": "One-leg hinge holding one kettlebell opposite the standing leg.",
+    "patterns": [
+      "hinge"
+    ],
+    "primaryTargets": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "grip_intensive",
+      "heavy_bracing",
+      "breath_hold_risk",
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_single_leg_rdl",
+    "substitutions": [
+      {
+        "to": "kettlebell_romanian_deadlift",
+        "why": "Bilateral hinge with two kettlebells."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Hold one kettlebell opposite the working leg. Slightly bend the standing knee."
+      ],
+      "cues": [
+        "Reach the free leg back while the bell lowers.",
+        "Return to standing without twisting and repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing on one leg with a kettlebell in the opposite hand.",
+        "finish": "Hinged over the standing leg with the free leg reaching back."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 4,
+            "lower": 4
+          },
+          "farArm": {
+            "upper": 4,
+            "lower": 4
+          },
+          "nearLeg": {
+            "upper": -4,
+            "lower": -28,
+            "end": 75
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 80,
+          "head": 68,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 8
+          },
+          "nearLeg": {
+            "upper": -80,
+            "lower": -82,
+            "end": 10
+          },
+          "farLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "kettlebell",
+            "attach": "near_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Hinge"
+        },
+        "depth": 6,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_goblet_reverse_lunge",
+    "version": 1,
+    "familyId": "reverse_lunge",
+    "name": "Kettlebell Goblet Reverse Lunge",
+    "aliases": [],
+    "description": "Reverse lunge with a single kettlebell held in front of the chest.",
+    "patterns": [
+      "lunge"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion",
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_goblet_reverse_lunge",
+    "substitutions": [
+      {
+        "to": "bodyweight_reverse_lunge",
+        "why": "Unloaded reverse lunge."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Hold one kettlebell close to the chest."
+      ],
+      "cues": [
+        "Step backward into a controlled lunge.",
+        "Push through the front foot to return and repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with a kettlebell held at the chest.",
+        "finish": "One foot stepped back, with the kettlebell held at the chest."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "farArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 4,
+          "head": 0,
+          "nearArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "farArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "nearLeg": {
+            "upper": 88,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 16.6,
+            "lower": -104.1,
+            "end": 13.900000000000006
+          }
+        },
+        "props": [
+          {
+            "type": "kettlebell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Step back"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_suitcase_reverse_lunge",
+    "version": 1,
+    "familyId": "reverse_lunge",
+    "name": "Kettlebell Suitcase Reverse Lunge",
+    "aliases": [],
+    "description": "Reverse lunge with an offset kettlebell held at one side.",
+    "patterns": [
+      "lunge"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion",
+      "balance_demanding",
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_suitcase_reverse_lunge",
+    "substitutions": [
+      {
+        "to": "kettlebell_goblet_reverse_lunge",
+        "why": "Centered load in front of the chest."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Hold one kettlebell beside the working front leg."
+      ],
+      "cues": [
+        "Step the other leg back while staying upright.",
+        "Return through the front foot. Switch the bell and working leg together."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with one kettlebell at the side.",
+        "finish": "Back knee lowered in a lunge with one bell hanging beside the front leg."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 4,
+          "head": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 88,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 16.6,
+            "lower": -104.1,
+            "end": 13.900000000000006
+          }
+        },
+        "props": [
+          {
+            "type": "kettlebell",
+            "attach": "near_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Step back"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_goblet_step_up",
+    "version": 1,
+    "familyId": "step_up",
+    "name": "Kettlebell Goblet Step-Up",
+    "aliases": [],
+    "description": "Step onto a stable low platform with a kettlebell held at the chest.",
+    "patterns": [
+      "step_up"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ],
+      [
+        "step_or_box"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_goblet_step_up",
+    "substitutions": [
+      {
+        "to": "bodyweight_step_up",
+        "why": "Use the same stable platform without the bell."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Check that the platform is stable. Hold one bell close to the chest and plant the whole working foot."
+      ],
+      "cues": [
+        "Rise through the foot on the platform.",
+        "Step back down slowly and repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "One foot flat on a platform, the other on the floor, bell at the chest.",
+        "finish": "Standing on the platform with the bell at the chest."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 45
+          },
+          "torso": 18,
+          "head": 8,
+          "nearArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "farArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "nearLeg": {
+            "upper": 88,
+            "lower": -18,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 18,
+            "lower": -24.5,
+            "end": 70
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 45
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "farArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 18,
+              "y": 45
+            },
+            "length": 44
+          },
+          {
+            "type": "kettlebell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Foot on box",
+          "finish": "Step up"
+        },
+        "depth": 6,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_suitcase_step_up",
+    "version": 1,
+    "familyId": "step_up",
+    "name": "Kettlebell Suitcase Step-Up",
+    "aliases": [],
+    "description": "Step-up with a single kettlebell carried beside the working leg.",
+    "patterns": [
+      "step_up"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ],
+      [
+        "step_or_box"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "balance_demanding",
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_suitcase_step_up",
+    "substitutions": [
+      {
+        "to": "kettlebell_goblet_step_up",
+        "why": "Center the bell at the chest."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a stable low platform. Hold one kettlebell on the side of the stepping leg."
+      ],
+      "cues": [
+        "Step up through the planted foot without leaning toward the bell.",
+        "Step down under control, then switch the leg and bell."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "One foot on a platform and one on the floor, with one kettlebell hanging at the side.",
+        "finish": "Standing on the platform with one kettlebell still at the side."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 45
+          },
+          "torso": 18,
+          "head": 8,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 88,
+            "lower": -18,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 18,
+            "lower": -24.5,
+            "end": 70
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 45
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 18,
+              "y": 45
+            },
+            "length": 44
+          },
+          {
+            "type": "kettlebell",
+            "attach": "near_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Foot on box",
+          "finish": "Step up"
+        },
+        "depth": 6,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_bent_over_row",
+    "version": 1,
+    "familyId": "kettlebell_row",
+    "name": "Double-Kettlebell Bent-Over Row",
+    "aliases": [],
+    "description": "Two-bell row from a standing hip hinge.",
+    "patterns": [
+      "horizontal_pull"
+    ],
+    "primaryTargets": [
+      "lats",
+      "upper_back"
+    ],
+    "secondaryTargets": [
+      "biceps"
+    ],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "grip_intensive",
+      "heavy_bracing",
+      "breath_hold_risk"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_bent_over_row",
+    "substitutions": [
+      {
+        "to": "kettlebell_supported_row",
+        "why": "Use a bench for support and work one side at a time."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Hold one bell in each hand and hinge with both feet planted."
+      ],
+      "cues": [
+        "Row both elbows back while keeping the torso still.",
+        "Lower the bells in control."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Hip hinge with two kettlebells hanging beneath the shoulders.",
+        "finish": "Both kettlebells drawn toward the lower ribs in the same hinge."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 48,
+          "head": 38,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 48,
+          "head": 38,
+          "nearArm": {
+            "upper": -73.8,
+            "lower": 26.5
+          },
+          "farArm": {
+            "upper": -73.8,
+            "lower": 26.5
+          },
+          "nearLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "kettlebell",
+            "attach": "far_hand",
+            "size": 9
+          },
+          {
+            "type": "kettlebell",
+            "attach": "near_hand",
+            "size": 9
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms long",
+          "finish": "Row"
+        },
+        "depth": 13,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_supported_row",
+    "version": 1,
+    "familyId": "one_arm_row",
+    "name": "Bench-Supported Kettlebell Row",
+    "aliases": [],
+    "description": "Single-arm kettlebell row with one hand and knee supported on a bench.",
+    "patterns": [
+      "horizontal_pull"
+    ],
+    "primaryTargets": [
+      "lats",
+      "upper_back"
+    ],
+    "secondaryTargets": [
+      "biceps"
+    ],
+    "equipment": [
+      [
+        "kettlebell"
+      ],
+      [
+        "flat_bench"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "kneeling",
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_supported_row",
+    "substitutions": [
+      {
+        "to": "kettlebell_bent_over_row",
+        "why": "Two-bell option without a bench."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a stable bench. Support one hand and knee on it and hold one kettlebell in the other hand."
+      ],
+      "cues": [
+        "Draw the working elbow back without rotating your torso.",
+        "Lower the weight and repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "One hand and knee on a bench, kettlebell hanging below the other shoulder.",
+        "finish": "Kettlebell beside the ribs while the supported arm and knee stay on the bench."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farKnee",
+            "x": 0,
+            "y": 48
+          },
+          "torso": 80,
+          "head": 72,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": -11,
+            "lower": 22,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": 16.9,
+            "lower": -3.7,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -75
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farKnee",
+            "x": 0,
+            "y": 48
+          },
+          "torso": 80,
+          "head": 72,
+          "nearArm": {
+            "upper": -120,
+            "lower": -10
+          },
+          "farArm": {
+            "upper": -11,
+            "lower": 22,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": 16.9,
+            "lower": -3.7,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -75
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": 8,
+              "y": 42
+            },
+            "length": 112
+          },
+          {
+            "type": "kettlebell",
+            "attach": "near_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arm long",
+          "finish": "Row"
+        },
+        "depth": 6,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_farmers_carry",
+    "version": 1,
+    "familyId": "loaded_carry",
+    "name": "Kettlebell Farmer Carry",
+    "aliases": [],
+    "description": "Hold one bell in each hand at your sides.",
+    "patterns": [
+      "carry"
+    ],
+    "primaryTargets": [
+      "forearms",
+      "traps",
+      "full_body"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "timed",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "grip_intensive",
+      "heavy_bracing",
+      "breath_hold_risk"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_farmers_carry",
+    "substitutions": [],
+    "instructions": {
+      "setup": [
+        "Hold one bell in each hand at your sides.",
+        "Use a clear, level path."
+      ],
+      "cues": [
+        "Walk with controlled steps and keep the torso upright.",
+        "Set the weight down under control."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Two kettlebells held at the sides.",
+        "finish": "Walking with a bell in each hand."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "auto",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 2,
+          "nearArm": {
+            "upper": -4,
+            "lower": -2
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 8
+          },
+          "nearLeg": {
+            "upper": 20,
+            "lower": 8,
+            "end": 105
+          },
+          "farLeg": {
+            "upper": -14,
+            "lower": -30,
+            "end": 55
+          }
+        },
+        "props": [
+          {
+            "type": "kettlebell",
+            "attach": "far_hand",
+            "size": 9
+          },
+          {
+            "type": "kettlebell",
+            "attach": "near_hand",
+            "size": 9
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand tall",
+          "finish": "Walk"
+        },
+        "depth": 13,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_suitcase_carry",
+    "version": 1,
+    "familyId": "loaded_carry",
+    "name": "Single-Kettlebell Suitcase Carry",
+    "aliases": [],
+    "description": "Hold one bell in one hand. Leave the other hand free.",
+    "patterns": [
+      "carry"
+    ],
+    "primaryTargets": [
+      "forearms",
+      "traps",
+      "full_body"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "timed",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "grip_intensive",
+      "heavy_bracing",
+      "breath_hold_risk"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_suitcase_carry",
+    "substitutions": [],
+    "instructions": {
+      "setup": [
+        "Hold one bell in one hand. Leave the other hand free.",
+        "Use a clear, level path."
+      ],
+      "cues": [
+        "Walk with controlled steps and keep the torso upright.",
+        "Set the weight down under control."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "One kettlebell held beside the body.",
+        "finish": "Walking upright with one bell at the side."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "auto",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 2,
+          "nearArm": {
+            "upper": -4,
+            "lower": -2
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 8
+          },
+          "nearLeg": {
+            "upper": 20,
+            "lower": 8,
+            "end": 105
+          },
+          "farLeg": {
+            "upper": -14,
+            "lower": -30,
+            "end": 55
+          }
+        },
+        "props": [
+          {
+            "type": "kettlebell",
+            "attach": "near_hand"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand tall",
+          "finish": "Walk"
+        },
+        "depth": 6,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "unloaded_side_lying_hip_abduction",
+    "version": 1,
+    "familyId": "side_lying_hip_abduction",
+    "name": "Side-Lying Hip Abduction",
+    "aliases": [],
+    "description": "Raise the top leg while lying on one side without a band.",
+    "patterns": [
+      "hip_abduction"
+    ],
+    "primaryTargets": [
+      "glute_med"
+    ],
+    "secondaryTargets": [],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "unloaded_side_lying_hip_abduction",
+    "substitutions": [
+      {
+        "to": "mini_band_side_lying_hip_abduction",
+        "settings": [
+          "home"
+        ],
+        "why": "Same movement with a mini loop."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie on your side with legs stacked and support your head."
+      ],
+      "cues": [
+        "Lift the top leg without rolling the pelvis backward.",
+        "Lower it slowly and repeat on the other side."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on the side with both legs stacked and no band.",
+        "finish": "Top leg lifted while the bottom leg and torso stay still."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 17
+          },
+          "torso": -84,
+          "head": -92,
+          "nearArm": {
+            "upper": 91,
+            "lower": 91
+          },
+          "farArm": {
+            "upper": 88,
+            "lower": 66
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farLeg": {
+            "upper": 92,
+            "lower": 92
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 17
+          },
+          "torso": -84,
+          "head": -92,
+          "nearArm": {
+            "upper": 91,
+            "lower": 91
+          },
+          "farArm": {
+            "upper": 88,
+            "lower": 66
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farLeg": {
+            "upper": 124,
+            "lower": 124
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 0
+            },
+            "length": 200
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs stacked",
+          "finish": "Lift top leg"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_pallof_press",
+    "version": 1,
+    "familyId": "pallof_press",
+    "name": "Long-Band Pallof Press",
+    "aliases": [],
+    "description": "Press a long band away from the chest while resisting a sideways pull.",
+    "patterns": [
+      "core_anti_rotation"
+    ],
+    "primaryTargets": [
+      "obliques",
+      "abs"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_pallof_press",
+    "substitutions": [
+      {
+        "to": "pallof_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Cable version when a station is available."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a rated chest-height anchor. Stand side-on with the band held in both hands at the chest."
+      ],
+      "cues": [
+        "Press the hands out without twisting toward the band.",
+        "Return slowly and change sides."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing sideways to the anchor with hands close to the chest.",
+        "finish": "Arms extended forward with the torso facing the same direction."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": -26.3,
+            "lower": 101.7
+          },
+          "farArm": {
+            "upper": -26.3,
+            "lower": 101.7
+          },
+          "nearLeg": {
+            "upper": 8,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 8,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 53.3,
+            "lower": 86.5
+          },
+          "farArm": {
+            "upper": 53.3,
+            "lower": 86.5
+          },
+          "nearLeg": {
+            "upper": 8,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 8,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": -24,
+              "y": 0
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "hands",
+            "anchor": {
+              "x": -24,
+              "y": 112
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hold",
+          "finish": "Press out"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "mini_band_reverse_lunge",
+    "version": 1,
+    "familyId": "reverse_lunge",
+    "name": "Mini-Band Reverse Lunge",
+    "aliases": [],
+    "description": "Reverse lunge with a mini loop just above the knees.",
+    "patterns": [
+      "lunge"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion",
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "mini_band_reverse_lunge",
+    "substitutions": [
+      {
+        "to": "bodyweight_reverse_lunge",
+        "why": "Same movement without a loop."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Place a light mini loop above the knees and start with feet hip-width."
+      ],
+      "cues": [
+        "Step back only as far as you can control without the band pulling the knees inward.",
+        "Return through the front foot and repeat on both sides."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with a mini loop above both knees.",
+        "finish": "One foot stepped back in a lunge with the loop still above both knees."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 4,
+          "head": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 88,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 16.6,
+            "lower": -104.1,
+            "end": 13.900000000000006
+          }
+        },
+        "props": [
+          {
+            "type": "mini_loop_band",
+            "attach": "knees"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Step back"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_reverse_lunge",
+    "version": 1,
+    "familyId": "reverse_lunge",
+    "name": "Long-Band Reverse Lunge",
+    "aliases": [],
+    "description": "Reverse lunge with a long loop secured under the front foot.",
+    "patterns": [
+      "lunge"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion",
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_reverse_lunge",
+    "substitutions": [
+      {
+        "to": "bodyweight_reverse_lunge",
+        "why": "Same movement without a band."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Pin the middle of the band under the front foot and hold both sides near the shoulders."
+      ],
+      "cues": [
+        "Step back with the free foot and keep the front foot planted.",
+        "Return without altering the band anchor. Switch sides."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with the band under the front foot and both hands at shoulder height.",
+        "finish": "Rear leg lowered in a lunge while the front foot holds the band in place."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "farArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 4,
+          "head": 0,
+          "nearArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "farArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "nearLeg": {
+            "upper": 88,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 16.6,
+            "lower": -104.1,
+            "end": 13.900000000000006
+          }
+        },
+        "props": [
+          {
+            "type": "long_loop_band",
+            "attach": "hands",
+            "anchor": {
+              "x": 10,
+              "y": 0
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Step back"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "mini_band_split_squat",
+    "version": 1,
+    "familyId": "split_squat",
+    "name": "Mini-Band Split Squat",
+    "aliases": [],
+    "description": "Stationary split squat with a light mini loop above the knees.",
+    "patterns": [
+      "lunge"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion",
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "mini_band_split_squat",
+    "substitutions": [
+      {
+        "to": "bodyweight_split_squat",
+        "why": "Stationary split squat without a band."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Place a light loop above both knees and hold a comfortable split stance."
+      ],
+      "cues": [
+        "Lower straight down with both feet staying in place.",
+        "Rise through the front foot without the loop pulling the knee inward."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing in a split stance with a mini loop above the knees.",
+        "finish": "Both knees bent in a split squat with the same foot positions."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -8,
+            "y": 82
+          },
+          "torso": 2,
+          "head": 2,
+          "nearArm": {
+            "upper": -48.9,
+            "lower": 46.8
+          },
+          "farArm": {
+            "upper": -48.9,
+            "lower": 46.8
+          },
+          "nearLeg": {
+            "upper": 41.6,
+            "lower": 11.5,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -3.1,
+            "lower": -64.3,
+            "end": 40
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -10,
+            "y": 52
+          },
+          "torso": 2,
+          "head": 2,
+          "nearArm": {
+            "upper": -48.9,
+            "lower": 46.8
+          },
+          "farArm": {
+            "upper": -48.9,
+            "lower": 46.8
+          },
+          "nearLeg": {
+            "upper": 87.2,
+            "lower": -5.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 3.4,
+            "lower": -104.4,
+            "end": 20.599999999999994
+          }
+        },
+        "props": [
+          {
+            "type": "mini_loop_band",
+            "attach": "knees"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Split stance",
+          "finish": "Lower"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_split_squat",
+    "version": 1,
+    "familyId": "split_squat",
+    "name": "Long-Band Split Squat",
+    "aliases": [],
+    "description": "Stationary split squat with a long band secured under the front foot.",
+    "patterns": [
+      "lunge"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion",
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_split_squat",
+    "substitutions": [
+      {
+        "to": "long_band_reverse_lunge",
+        "why": "Stepping variation with the same band setup."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Trap the band under the front foot, then take a stable split stance and hold the band at the shoulders."
+      ],
+      "cues": [
+        "Bend both knees while the feet stay in place.",
+        "Rise through the front foot and change sides after the set."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Split stance with a long loop secured under the front foot and held at the shoulders.",
+        "finish": "Lowered in the same split stance, with the band still held at the shoulders."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -8,
+            "y": 82
+          },
+          "torso": 2,
+          "head": 2,
+          "nearArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "farArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "nearLeg": {
+            "upper": 41.6,
+            "lower": 11.5,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -3.1,
+            "lower": -64.3,
+            "end": 40
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": -10,
+            "y": 52
+          },
+          "torso": 2,
+          "head": 2,
+          "nearArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "farArm": {
+            "upper": 14,
+            "lower": 159
+          },
+          "nearLeg": {
+            "upper": 87.2,
+            "lower": -5.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 3.4,
+            "lower": -104.4,
+            "end": 20.599999999999994
+          }
+        },
+        "props": [
+          {
+            "type": "long_loop_band",
+            "attach": "hands",
+            "anchor": {
+              "x": 9,
+              "y": 0
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Split stance",
+          "finish": "Lower"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_good_morning",
+    "version": 1,
+    "familyId": "good_morning",
+    "name": "Long-Band Good Morning",
+    "aliases": [],
+    "description": "Foot-anchored hip hinge with the band supported across the upper back.",
+    "patterns": [
+      "hinge"
+    ],
+    "primaryTargets": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "heavy_bracing",
+      "breath_hold_risk"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_good_morning",
+    "substitutions": [
+      {
+        "to": "long_band_romanian_deadlift",
+        "why": "Hold the band in the hands for the hinge instead."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use an intact long loop pinned beneath both feet. Hold it across the upper back below the neck."
+      ],
+      "cues": [
+        "Send the hips back with soft knees and the spine steady.",
+        "Stand up in control while keeping the band on the upper back."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing on a long loop that runs up to the upper back below the neck.",
+        "finish": "Hip-hinged position with the long band still secured under both feet."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 26,
+            "lower": 164
+          },
+          "farArm": {
+            "upper": 26,
+            "lower": 164
+          },
+          "nearLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 6,
+            "lower": -3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 64,
+          "head": 56,
+          "nearArm": {
+            "upper": 26,
+            "lower": 164
+          },
+          "farArm": {
+            "upper": 26,
+            "lower": 164
+          },
+          "nearLeg": {
+            "upper": 30,
+            "lower": -5,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 30,
+            "lower": -5,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "long_loop_band",
+            "attach": "upper_back",
+            "anchor": {
+              "x": 9,
+              "y": 0
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Hinge"
+        },
+        "depth": 6,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "dumbbell_floor_glute_bridge",
+    "version": 1,
+    "familyId": "glute_bridge",
+    "name": "Dumbbell Floor Glute Bridge",
+    "aliases": [],
+    "description": "Bilateral floor bridge with one weight steadied on the hips.",
+    "patterns": [
+      "hip_extension"
+    ],
+    "primaryTargets": [
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "hamstrings"
+    ],
+    "equipment": [
+      [
+        "dumbbell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "floor_transition",
+      "lying_supine"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "dumbbell_floor_glute_bridge",
+    "substitutions": [
+      {
+        "to": "bodyweight_glute_bridge",
+        "why": "Same floor bridge without the weight."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie on your back with feet flat and steady a light weight on the hips with both hands."
+      ],
+      "cues": [
+        "Drive through both feet and lift the hips under control.",
+        "Lower slowly while keeping the weight steady."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Lying with knees bent and a weight supported on the hips.",
+        "finish": "Hips raised with both hands still steadying the weight."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 144.2,
+            "lower": 79.3,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 144.2,
+            "lower": 79.3,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 143.9,
+            "lower": 22.8,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 143.9,
+            "lower": 22.8,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -114,
+          "head": -86,
+          "nearArm": {
+            "upper": 167.3,
+            "lower": 103.6,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 167.3,
+            "lower": 103.6,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 113.1,
+            "lower": 9.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 113.1,
+            "lower": 9.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 45,
+              "y": 0
+            },
+            "length": 190
+          },
+          {
+            "type": "dumbbell",
+            "attach": "near_hand",
+            "angle": 90,
+            "size": 8
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hips down",
+          "finish": "Hips up"
+        },
+        "depth": 7,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "dumbbell_suitcase_carry",
+    "version": 1,
+    "familyId": "loaded_carry",
+    "name": "Single-Dumbbell Suitcase Carry",
+    "aliases": [],
+    "description": "Walk with one dumbbell held at one side.",
+    "patterns": [
+      "carry"
+    ],
+    "primaryTargets": [
+      "forearms",
+      "traps",
+      "full_body"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "dumbbell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "timed",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "grip_intensive",
+      "heavy_bracing",
+      "breath_hold_risk"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "dumbbell_suitcase_carry",
+    "substitutions": [
+      {
+        "to": "farmers_carry",
+        "settings": [
+          "gym"
+        ],
+        "why": "Two-dumbbell carry."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Hold a dumbbell beside one hip and use a clear, level path."
+      ],
+      "cues": [
+        "Walk without leaning toward or away from the weight.",
+        "Repeat with the other hand."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Holding one dumbbell at the side.",
+        "finish": "Walking upright with the weight still on one side."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "auto",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 2,
+          "nearArm": {
+            "upper": -4,
+            "lower": -2
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 8
+          },
+          "nearLeg": {
+            "upper": 20,
+            "lower": 8,
+            "end": 105
+          },
+          "farLeg": {
+            "upper": -14,
+            "lower": -30,
+            "end": 55
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "near_hand",
+            "angle": 90,
+            "size": 13
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand tall",
+          "finish": "Walk"
+        },
+        "depth": 6,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
   }
 ]

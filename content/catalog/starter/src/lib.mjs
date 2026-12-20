@@ -18,6 +18,7 @@ export function s(to, why, opts = {}) {
 const LOADS = {
   barbell: ['external_kg', 2.5],
   dumbbell: ['external_kg', 2],
+  kettlebell: ['external_kg', 2],
   machine: ['machine_kg', 5],
   cable: ['machine_kg', 2.5],
   assisted: ['assisted_kg', 5],

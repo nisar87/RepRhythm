@@ -1,9 +1,9 @@
 {
   "records": {
-    "total": 1030,
+    "total": 1053,
     "byStatus": {
       "imported": 887,
-      "draft": 90,
+      "draft": 113,
       "checked": 53
     },
     "prescribable": 0
@@ -36,12 +36,12 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 15,
-        "draft": 3,
+        "draft": 5,
         "checked": 2,
         "approved": 0
       },
-      "matchingAnyStatus": 20,
-      "distinctSimilarityGroups": 13,
+      "matchingAnyStatus": 22,
+      "distinctSimilarityGroups": 14,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
       "diagnosis": "needs_review",
@@ -90,12 +90,12 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 9,
-        "draft": 6,
+        "draft": 11,
         "checked": 2,
         "approved": 0
       },
-      "matchingAnyStatus": 17,
-      "distinctSimilarityGroups": 9,
+      "matchingAnyStatus": 22,
+      "distinctSimilarityGroups": 14,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
       "diagnosis": "needs_review",
@@ -117,12 +117,12 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 9,
-        "draft": 2,
+        "draft": 3,
         "checked": 3,
         "approved": 0
       },
-      "matchingAnyStatus": 14,
-      "distinctSimilarityGroups": 11,
+      "matchingAnyStatus": 15,
+      "distinctSimilarityGroups": 12,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
       "diagnosis": "needs_review",
@@ -275,12 +275,12 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 18,
-        "draft": 1,
+        "draft": 2,
         "checked": 3,
         "approved": 0
       },
-      "matchingAnyStatus": 22,
-      "distinctSimilarityGroups": 13,
+      "matchingAnyStatus": 23,
+      "distinctSimilarityGroups": 14,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
       "diagnosis": "needs_review",
@@ -650,12 +650,12 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 1,
-        "draft": 5,
+        "draft": 6,
         "checked": 5,
         "approved": 0
       },
-      "matchingAnyStatus": 11,
-      "distinctSimilarityGroups": 7,
+      "matchingAnyStatus": 12,
+      "distinctSimilarityGroups": 8,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
       "diagnosis": "needs_review",
@@ -701,19 +701,21 @@
       "minAlternatives": 2,
       "matchingByStatus": {
         "imported": 1,
-        "draft": 2,
+        "draft": 4,
         "checked": 0,
         "approved": 0
       },
-      "matchingAnyStatus": 3,
-      "distinctSimilarityGroups": 2,
+      "matchingAnyStatus": 5,
+      "distinctSimilarityGroups": 4,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
       "diagnosis": "needs_review",
       "sampleIds": [
         "fedb_bodyweight_walking_lunge",
         "bodyweight_reverse_lunge",
-        "bodyweight_split_squat"
+        "bodyweight_split_squat",
+        "mini_band_reverse_lunge",
+        "mini_band_split_squat"
       ]
     },
     {
@@ -723,12 +725,12 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 6,
-        "draft": 4,
+        "draft": 5,
         "checked": 2,
         "approved": 0
       },
-      "matchingAnyStatus": 12,
-      "distinctSimilarityGroups": 8,
+      "matchingAnyStatus": 13,
+      "distinctSimilarityGroups": 9,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
       "diagnosis": "needs_review",
@@ -750,12 +752,12 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 2,
-        "draft": 2,
+        "draft": 3,
         "checked": 2,
         "approved": 0
       },
-      "matchingAnyStatus": 6,
-      "distinctSimilarityGroups": 5,
+      "matchingAnyStatus": 7,
+      "distinctSimilarityGroups": 6,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
       "diagnosis": "needs_review",
@@ -765,7 +767,8 @@
         "cable_standing_hip_abduction",
         "machine_hip_abduction",
         "mini_band_lateral_walk",
-        "mini_band_monster_walk"
+        "mini_band_monster_walk",
+        "unloaded_side_lying_hip_abduction"
       ]
     },
     {
@@ -862,18 +865,19 @@
       "minAlternatives": 2,
       "matchingByStatus": {
         "imported": 1,
-        "draft": 1,
+        "draft": 2,
         "checked": 0,
         "approved": 0
       },
-      "matchingAnyStatus": 2,
-      "distinctSimilarityGroups": 2,
+      "matchingAnyStatus": 3,
+      "distinctSimilarityGroups": 3,
       "eligibleApprovedPrescribable": 0,
       "passes": false,
       "diagnosis": "needs_review",
       "sampleIds": [
         "fedb_band_good_morning",
-        "long_band_romanian_deadlift"
+        "long_band_romanian_deadlift",
+        "long_band_good_morning"
       ]
     },
     {
@@ -1408,8 +1412,8 @@
       "trap_bar": 0,
       "ez_bar": 0,
       "smith": 0,
-      "dumbbell": 2,
-      "kettlebell": 0,
+      "dumbbell": 3,
+      "kettlebell": 2,
       "machine": 0,
       "cable": 0,
       "mini_band": 0,
@@ -1461,7 +1465,7 @@
       "machine": 0,
       "cable": 3,
       "mini_band": 0,
-      "long_band": 0,
+      "long_band": 1,
       "suspension": 0,
       "cardio_machine": 0,
       "other_implement": 0,
@@ -1553,11 +1557,11 @@
       "ez_bar": 0,
       "smith": 2,
       "dumbbell": 6,
-      "kettlebell": 16,
+      "kettlebell": 18,
       "machine": 0,
       "cable": 4,
       "mini_band": 0,
-      "long_band": 3,
+      "long_band": 4,
       "suspension": 0,
       "cardio_machine": 0,
       "other_implement": 0,
@@ -1577,7 +1581,7 @@
       "suspension": 0,
       "cardio_machine": 0,
       "other_implement": 0,
-      "bodyweight": 0
+      "bodyweight": 1
     },
     "hip_adduction": {
       "barbell": 0,
@@ -1600,7 +1604,7 @@
       "trap_bar": 0,
       "ez_bar": 0,
       "smith": 1,
-      "dumbbell": 0,
+      "dumbbell": 1,
       "kettlebell": 0,
       "machine": 2,
       "cable": 4,
@@ -1617,7 +1621,7 @@
       "ez_bar": 0,
       "smith": 1,
       "dumbbell": 7,
-      "kettlebell": 4,
+      "kettlebell": 6,
       "machine": 4,
       "cable": 8,
       "mini_band": 0,
@@ -1681,11 +1685,11 @@
       "ez_bar": 0,
       "smith": 2,
       "dumbbell": 6,
-      "kettlebell": 2,
+      "kettlebell": 4,
       "machine": 0,
-      "cable": 0,
-      "mini_band": 0,
-      "long_band": 0,
+      "cable": 1,
+      "mini_band": 2,
+      "long_band": 2,
       "suspension": 1,
       "cardio_machine": 0,
       "other_implement": 0,
@@ -1777,9 +1781,9 @@
       "ez_bar": 0,
       "smith": 4,
       "dumbbell": 7,
-      "kettlebell": 6,
+      "kettlebell": 8,
       "machine": 8,
-      "cable": 0,
+      "cable": 1,
       "mini_band": 2,
       "long_band": 2,
       "suspension": 0,
@@ -1793,7 +1797,7 @@
       "ez_bar": 0,
       "smith": 0,
       "dumbbell": 2,
-      "kettlebell": 0,
+      "kettlebell": 2,
       "machine": 0,
       "cable": 0,
       "mini_band": 0,
@@ -1838,12 +1842,13 @@
   },
   "loopBands": {
     "miniLoopBand": {
-      "total": 15,
+      "total": 17,
       "byPattern": {
         "hip_abduction": 13,
         "hip_extension": 6,
         "conditioning": 1,
-        "squat": 2
+        "squat": 2,
+        "lunge": 2
       },
       "ids": [
         "fedb_monster_walk",
@@ -1860,14 +1865,16 @@
         "mini_band_side_lying_hip_abduction",
         "mini_band_squat",
         "mini_band_standing_kickback",
-        "mini_band_sumo_squat"
+        "mini_band_sumo_squat",
+        "mini_band_reverse_lunge",
+        "mini_band_split_squat"
       ]
     },
     "longLoopBand": {
-      "total": 34,
+      "total": 38,
       "byPattern": {
         "rear_delt": 3,
-        "hinge": 3,
+        "hinge": 4,
         "hip_adduction": 1,
         "elbow_extension": 3,
         "calf_raise": 1,
@@ -1882,7 +1889,9 @@
         "scapular": 1,
         "horizontal_pull": 3,
         "elbow_flexion": 2,
-        "vertical_pull": 1
+        "vertical_pull": 1,
+        "core_anti_rotation": 1,
+        "lunge": 2
       },
       "ids": [
         "fedb_back_flyes_with_bands",
@@ -1918,13 +1927,17 @@
         "long_band_hammer_curl",
         "long_band_single_arm_lateral_raise",
         "long_band_anchored_lat_pulldown",
-        "long_band_squat"
+        "long_band_squat",
+        "long_band_pallof_press",
+        "long_band_reverse_lunge",
+        "long_band_split_squat",
+        "long_band_good_morning"
       ]
     },
     "longBandWithoutAnchorOrOtherEquipment": {
-      "total": 17,
+      "total": 20,
       "byPattern": {
-        "hinge": 2,
+        "hinge": 3,
         "rear_delt": 2,
         "calf_raise": 1,
         "vertical_push": 2,
@@ -1934,7 +1947,8 @@
         "elbow_flexion": 2,
         "shoulder_raise": 2,
         "elbow_extension": 1,
-        "horizontal_push": 1
+        "horizontal_push": 1,
+        "lunge": 2
       },
       "ids": [
         "fedb_band_good_morning",
@@ -1953,14 +1967,17 @@
         "long_band_supported_one_arm_row",
         "long_band_hammer_curl",
         "long_band_single_arm_lateral_raise",
-        "long_band_squat"
+        "long_band_squat",
+        "long_band_reverse_lunge",
+        "long_band_split_squat",
+        "long_band_good_morning"
       ]
     }
   },
   "gaps": {
     "threshold": 2,
     "note": "pattern × primary target × equipment family combos (plausible ones only) with fewer than 2 records of any status.",
-    "total": 83,
+    "total": 66,
     "loopBandGaps": [
       {
         "pattern": "squat",
@@ -1974,41 +1991,6 @@
         "target": "glutes",
         "equipmentFamily": "long_band",
         "count": 1,
-        "approved": 0
-      },
-      {
-        "pattern": "hinge",
-        "target": "glutes",
-        "equipmentFamily": "long_band",
-        "count": 1,
-        "approved": 0
-      },
-      {
-        "pattern": "lunge",
-        "target": "quads",
-        "equipmentFamily": "mini_band",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "lunge",
-        "target": "glutes",
-        "equipmentFamily": "mini_band",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "lunge",
-        "target": "quads",
-        "equipmentFamily": "long_band",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "lunge",
-        "target": "glutes",
-        "equipmentFamily": "long_band",
-        "count": 0,
         "approved": 0
       },
       {
@@ -2141,44 +2123,30 @@
         "pattern": "core_anti_rotation",
         "target": "obliques",
         "equipmentFamily": "long_band",
-        "count": 0,
+        "count": 1,
         "approved": 0
       },
       {
         "pattern": "core_anti_rotation",
         "target": "abs",
         "equipmentFamily": "long_band",
-        "count": 0,
+        "count": 1,
         "approved": 0
       }
     ],
     "otherGaps": [
       {
         "pattern": "squat",
-        "target": "glutes",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "squat",
         "target": "quads",
         "equipmentFamily": "cable",
-        "count": 0,
+        "count": 1,
         "approved": 0
       },
       {
         "pattern": "squat",
         "target": "glutes",
         "equipmentFamily": "cable",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hinge",
-        "target": "glutes",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
+        "count": 1,
         "approved": 0
       },
       {
@@ -2205,29 +2173,15 @@
       {
         "pattern": "lunge",
         "target": "quads",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "lunge",
-        "target": "glutes",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "lunge",
-        "target": "quads",
         "equipmentFamily": "cable",
-        "count": 0,
+        "count": 1,
         "approved": 0
       },
       {
         "pattern": "lunge",
         "target": "glutes",
         "equipmentFamily": "cable",
-        "count": 0,
+        "count": 1,
         "approved": 0
       },
       {
@@ -2249,20 +2203,6 @@
         "target": "glutes",
         "equipmentFamily": "dumbbell",
         "count": 1,
-        "approved": 0
-      },
-      {
-        "pattern": "step_up",
-        "target": "quads",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "step_up",
-        "target": "glutes",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
         "approved": 0
       },
       {
@@ -2290,7 +2230,7 @@
         "pattern": "hip_extension",
         "target": "glutes",
         "equipmentFamily": "dumbbell",
-        "count": 0,
+        "count": 1,
         "approved": 0
       },
       {
@@ -2367,7 +2307,7 @@
         "pattern": "hip_abduction",
         "target": "glute_med",
         "equipmentFamily": "bodyweight",
-        "count": 0,
+        "count": 1,
         "approved": 0
       },
       {
@@ -2417,13 +2357,6 @@
         "target": "lats",
         "equipmentFamily": "barbell",
         "count": 1,
-        "approved": 0
-      },
-      {
-        "pattern": "horizontal_pull",
-        "target": "lats",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
         "approved": 0
       },
       {
@@ -2508,41 +2441,6 @@
         "target": "obliques",
         "equipmentFamily": "dumbbell",
         "count": 1,
-        "approved": 0
-      },
-      {
-        "pattern": "carry",
-        "target": "traps",
-        "equipmentFamily": "dumbbell",
-        "count": 1,
-        "approved": 0
-      },
-      {
-        "pattern": "carry",
-        "target": "full_body",
-        "equipmentFamily": "dumbbell",
-        "count": 1,
-        "approved": 0
-      },
-      {
-        "pattern": "carry",
-        "target": "forearms",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "carry",
-        "target": "traps",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "carry",
-        "target": "full_body",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
         "approved": 0
       }
     ]

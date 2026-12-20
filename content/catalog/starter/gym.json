@@ -16808,5 +16808,332 @@
     "review": {
       "status": "draft"
     }
+  },
+  {
+    "id": "cable_goblet_squat",
+    "version": 1,
+    "familyId": "cable_squat",
+    "name": "Low-Cable Squat",
+    "aliases": [],
+    "description": "Squat facing a low cable while holding the handle close to the chest.",
+    "patterns": [
+      "squat"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "cable_goblet_squat",
+    "substitutions": [
+      {
+        "to": "goblet_squat",
+        "why": "Free-weight front-loaded squat."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Face a low cable and take a secure two-hand grip. Stand far enough away for tension."
+      ],
+      "cues": [
+        "Keep both feet flat as the knees and hips bend.",
+        "Stand smoothly without letting the cable pull you forward."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing facing a low pulley, cable attached to a handle held near the chest.",
+        "finish": "In a squat with the same grip and the cable running down to the low pulley."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 2,
+          "head": 0,
+          "nearArm": {
+            "upper": -14.9,
+            "lower": 128.8
+          },
+          "farArm": {
+            "upper": -14.9,
+            "lower": 128.8
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 30,
+          "head": 12,
+          "nearArm": {
+            "upper": -42.9,
+            "lower": 100.8
+          },
+          "farArm": {
+            "upper": -42.9,
+            "lower": 100.8
+          },
+          "nearLeg": {
+            "upper": 95,
+            "lower": -38,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 95,
+            "lower": -38,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 112,
+              "y": 0
+            },
+            "height": 132
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 98,
+              "y": 14
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Squat"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "cable_reverse_lunge",
+    "version": 1,
+    "familyId": "cable_lunge",
+    "name": "Low-Cable Reverse Lunge",
+    "aliases": [],
+    "description": "Reverse lunge facing a low cable with a two-hand grip in front of the chest.",
+    "patterns": [
+      "lunge"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion",
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "cable_reverse_lunge",
+    "substitutions": [
+      {
+        "to": "dumbbell_reverse_lunge",
+        "why": "Free-weight reverse lunge."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Face the low pulley and hold the handle in both hands. Leave clear space behind you."
+      ],
+      "cues": [
+        "Step back while the front foot stays planted.",
+        "Return to standing without being pulled forward by the cable."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing facing a low pulley, holding the handle in front of the chest.",
+        "finish": "Lowered into a reverse lunge with the handle still at the chest."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "farArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 4,
+          "head": 0,
+          "nearArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "farArm": {
+            "upper": 10,
+            "lower": 152
+          },
+          "nearLeg": {
+            "upper": 88,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 16.6,
+            "lower": -104.1,
+            "end": 13.900000000000006
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 112,
+              "y": 0
+            },
+            "height": 132
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 98,
+              "y": 14
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Step back"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
   }
 ]
