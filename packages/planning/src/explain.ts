@@ -7,6 +7,7 @@ import { isEligible, type CatalogView, type PlanningContext } from './eligibilit
 import { RESTRICTION_RULES } from './policy.js';
 import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, type PriorityArea } from './priority.js';
 import { chooseTemplate, composeFromTemplate, slotSeconds } from './templates.js';
+import { cardioDose, restDayWalks, type StartingPointChoice } from './cardio.js';
 
 export interface WhyLine {
   /** Stable id for an icon: schedule, goal, priority, room, coverage, consistency, equipment, restriction, time, cardio. */
@@ -28,6 +29,8 @@ export interface WhyInput {
   venue: 'gym' | 'home';
   gymCtx: PlanningContext | null;
   homeCtx: PlanningContext | null;
+  /** Self-described starting point: with a fat-loss goal it sets the cardio dose. */
+  startingPoint?: StartingPointChoice;
 }
 
 /**
@@ -88,7 +91,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
   const lines: WhyLine[] = [];
   const ctx = x.venue === 'gym' ? x.gymCtx : x.homeCtx;
   const cov = weeklyCoverage(x.program, x.catalog, x.venue);
-  const base = { daysPerWeek: x.daysPerWeek, experience: x.experience, primaryGoal: x.primaryGoal, goals: x.goals, gymCtx: x.gymCtx, homeCtx: x.homeCtx, catalog: x.catalog, sessionMinutes: x.sessionMinutes };
+  const base = { daysPerWeek: x.daysPerWeek, experience: x.experience, primaryGoal: x.primaryGoal, goals: x.goals, gymCtx: x.gymCtx, homeCtx: x.homeCtx, catalog: x.catalog, sessionMinutes: x.sessionMinutes, startingPoint: x.startingPoint };
   const balanced = composeFromTemplate({ ...base, focusAreas: [] });
   const balCov = weeklyCoverage(balanced, x.catalog, x.venue);
 
@@ -110,7 +113,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
   lines.push({
     kind: 'goal',
     title: `${GOAL[x.primaryGoal]}, ${EXPERIENCE[x.experience]}`,
-    detail: `Main lifts use ${lo}–${hi} reps, stopping about ${rir} rep${rir === 1 ? '' : 's'} before failure.${x.goals.includes('fat_loss') ? ' Each session ends with 10 min of steady cardio.' : ''}`,
+    detail: `Main lifts use ${lo}–${hi} reps, stopping about ${rir} rep${rir === 1 ? '' : 's'} before failure.${cardioSentence(x)}`,
   });
 
   // Priority areas: the same ones the plan builder used (at most three).
@@ -260,3 +263,23 @@ export function explainPlan(x: WhyInput): WhyPlan {
 }
 
 
+
+/** The cardio part of the goal line, from the saved plan's own cardio minutes (D-35). */
+function cardioSentence(x: WhyInput): string {
+  const dose = cardioDose(x.goals, x.startingPoint);
+  if (!dose) return '';
+  const per = x.program.slots.map((s) => Math.round(s.items.filter((i) => i.role === 'conditioning').reduce((n, i) => n + (i.durationSeconds ?? 0) * i.sets, 0) / 60));
+  const weekly = per.reduce((a, b) => a + b, 0);
+  const withCardio = per.filter((m) => m > 0);
+  const lo = Math.min(...withCardio);
+  const hi = Math.max(...withCardio);
+  const amount = lo === hi ? `${lo} min` : `${lo}–${hi} min`;
+  let text = !withCardio.length
+    ? ' Your session time is full with lifting, so cardio moves to rest days.'
+    : withCardio.length === per.length
+      ? ` Each session ends with ${amount} of steady${dose.lowImpactOnly ? ', low-impact' : ''} cardio.`
+      : ` ${withCardio.length} of ${per.length} sessions end with ${amount} of steady${dose.lowImpactOnly ? ', low-impact' : ''} cardio.`;
+  const walks = restDayWalks(dose, weekly, x.daysPerWeek);
+  if (walks) text += ` Add a brisk ${walks.minutes}-min walk on ${walks.count === 1 ? 'one rest day' : `${walks.count} rest days`} to reach about ${dose.weeklyTargetMinutes} min a week.`;
+  return text;
+}

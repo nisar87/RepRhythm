@@ -233,11 +233,11 @@ profileRoutes.get('/plan/why', async (c) => {
   const venue = asked.success && (asked.data === 'gym' ? gymCtx : homeCtx) ? asked.data : p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
   const why = explainPlan({
     program: program!.body, catalog: catalog.view, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
-    daysPerWeek: p.weekdays.length, sessionMinutes: p.sessionMinutes, venue, gymCtx, homeCtx,
+    daysPerWeek: p.weekdays.length, sessionMinutes: p.sessionMinutes, venue, gymCtx, homeCtx, startingPoint: p.startingPoint,
   });
   // "Designed for you": Claude's reasons, with numbers and pictures taken from the saved plan.
   const starter = program!.source === 'claude'
-    ? composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes })
+    ? composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint })
     : null;
   const rationale = rationaleView(program!.body.rationale ?? [], program!.body, starter, catalog.view, venue);
   const sessions = program!.body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));

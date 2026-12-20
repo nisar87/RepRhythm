@@ -7,7 +7,7 @@
  * Restrictions are not here: they are enforced by policy before Claude sees
  * the exercise shortlist, and Claude must not add medical advice.
  */
-export const GUIDANCE_VERSION = 'guidance-2026-12-20b';
+export const GUIDANCE_VERSION = 'guidance-2026-12-21';
 
 export interface GuidanceRule {
   id: string;
@@ -92,9 +92,9 @@ export const TRAINING_GUIDANCE: readonly GuidanceRule[] = [
   },
   {
     id: 'G-FATLOSS',
-    cite: 'ACSM 2026 (fat loss)',
-    rule: 'When fat loss is a goal, keep the strength work and add conditioning rather than replacing lifting.',
-    source: 'ACSM 2026',
+    cite: 'ACSM 2026 (fat loss); Donnelly et al. 2009',
+    rule: 'When fat loss is a goal, keep the strength work and add conditioning rather than replacing lifting. Scale the aerobic dose to how much fat there is to lose: about 150–250 min a week of moderate activity for modest loss, reached with session cardio plus walks; low-impact options for people carrying extra weight.',
+    source: 'ACSM 2026; Donnelly JE et al. 2009, ACSM position stand on weight loss, Med Sci Sports Exerc 41:459–471',
   },
 ];
 

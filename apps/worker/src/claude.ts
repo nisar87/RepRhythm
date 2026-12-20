@@ -11,7 +11,7 @@ import { MOVEMENT_PATTERNS, ROLES, TARGETS, PROGRESSION_RULES, EFFORT_CODES, REA
 import { GUIDANCE_IDS, GUIDANCE_VERSION, TRAINING_GUIDANCE, isEligible, mainTargetsOf, type CatalogView, type PlanningContext } from '@reprhythm/planning';
 import type { Env } from './env.js';
 
-export const PROMPT_VERSION = 'program-v4';
+export const PROMPT_VERSION = 'program-v5';
 export const DEFAULT_MODEL = 'claude-opus-5-5';
 
 export interface ComposeInput {
@@ -24,6 +24,8 @@ export interface ComposeInput {
   sessionMinutes: number;
   defaultSetting: 'gym' | 'home';
   restrictionCodes: string[];
+  /** Fat-loss cardio dose (minutes, impact); null when fat loss is not a goal. */
+  cardio: { minutesPerSession: number; minMinutesPerSession: number; lowImpactOnly: boolean } | null;
   reasonCode: ProgramBody['reasonCode'];
   /** Compact evidence: per anchor exercise name → recent top sets; adherence. */
   trainingSummary: Record<string, unknown> | null;
@@ -144,7 +146,7 @@ Rules:
 - Focus areas are priorities (only the first three count). doseTargets gives, per priority area, the minimum direct weekly sets and per muscle the minimum sessions, computed with the app's counting rule: a set counts as direct for a muscle (and its area) only when the muscle is in the exercise's countsFor list. Meet every minimum, spread priority work over 2+ sessions, and stay within the session time; the reviewed template already meets them, so when unsure keep its dose.
 - Dose: train each major muscle group (chest, back, quads, hamstrings, glutes, shoulders, arms) at least twice a week when the schedule allows; about 10+ hard sets per muscle per week for muscle gain, counting a set fully only for its prime mover and half for assisting muscles; keep every muscle under ~22 weekly sets.
 - Main lifts: 6–10 reps (5–8 for strength), 2–3 min rest. Accessories: 10–15 reps, 60–90 s rest. rirTarget 1–3 (beginners 2–3); training to failure is not needed.
-- When the person's goals include fat loss, keep the strength work and add conditioning rather than replacing lifting.
+- When the person's goals include fat loss, keep the strength work and add conditioning rather than replacing lifting. person.cardio gives the dose: end each slot with one timed conditioning item (role and pattern "conditioning", sets 1) of minutesPerSession minutes (durationSeconds = minutes × 60). If the session time is short, shorten it to no less than minMinutesPerSession before cutting lifting; drop it only if even that does not fit. When lowImpactOnly is true, use only walking, bike or elliptical options.
 - At home, a band row may fill a vertical pull and a primary-level exercise may fill an anchor slot when nothing heavier fits the kit.
 - blockWeeks 4–6 with lighterWeek = the last week (or null when not needed).
 - Do not give medical advice or diagnoses. Restriction codes are already enforced by the shortlist; do not add intensity rules for them.
@@ -186,6 +188,7 @@ export async function composeWithClaude(env: Env, input: ComposeInput, review?: 
       sessionMinutes: input.sessionMinutes,
       usualSetting: input.defaultSetting,
       restrictionCodes: input.restrictionCodes,
+      cardio: input.cardio,
     },
     equipment: { gym: input.gymCtx ? [...input.gymCtx.inventory].sort() : null, home: input.homeCtx ? [...input.homeCtx.inventory].sort() : null },
     trainingGuidance: { version: GUIDANCE_VERSION, rules: TRAINING_GUIDANCE },

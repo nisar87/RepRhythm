@@ -20,6 +20,8 @@ import { repairProgram,
   resolveDay,
   templateIdFor,
   validateProgram,
+  cardioDose,
+  impactfulCardio,
   type BuiltWorkout,
   type CatalogView,
   cleanRationale,
@@ -29,6 +31,18 @@ import { getCatalog } from './catalog.js';
 import { composeWithClaude, PROMPT_VERSION } from './claude.js';
 import { historyLookup, historyRecords, planningContext, type DayOverride, type UserState, type WorkoutRow } from './state.js';
 import { canonical, fail, newId, nowIso, sha256Hex } from './util.js';
+
+type Profile = NonNullable<UserState['profile']>;
+/** The cardio dose level when it is above the earlier default; null otherwise (D-35). */
+function cardioLevel(p: Profile): 'moderate' | 'high' | null {
+  const level = cardioDose(p.goals, p.startingPoint)?.level;
+  return level === 'moderate' || level === 'high' ? level : null;
+}
+/** What Claude gets about cardio: minutes and impact only, never the body-shape choice. */
+function cardioFor(p: Profile): { minutesPerSession: number; minMinutesPerSession: number; lowImpactOnly: boolean } | null {
+  const d = cardioDose(p.goals, p.startingPoint);
+  return d ? { minutesPerSession: d.minutesPerSession, minMinutesPerSession: d.minMinutesPerSession, lowImpactOnly: d.lowImpactOnly } : null;
+}
 
 /** Inputs whose change makes the program itself stale (D2). Equipment and weekday moves are handled by the builder. */
 export async function programSignature(state: UserState): Promise<string> {
@@ -45,6 +59,8 @@ export async function programSignature(state: UserState): Promise<string> {
       days: p.weekdays.length,
       minutes: Math.round(p.sessionMinutes / 15) * 15,
       settings: [state.equipment.gym ? 'gym' : null, state.equipment.home ? 'home' : null],
+      // Only a cardio dose above the earlier default is an input, so existing plans keep their signature (D-35).
+      ...(cardioLevel(p) !== null ? { cardio: cardioLevel(p) } : {}),
     }),
   );
 }
@@ -145,7 +161,7 @@ export async function ensureTemplateProgram(env: Env, state: UserState, catalog:
   if (current && current.inputSignature === signature && !outdatedTemplate && unpublishedIds(current, catalog.view).length === 0) return { program: current, created: false };
   const p = state.profile!;
   const { gymCtx, homeCtx } = contexts(env, state);
-  const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes });
+  const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint });
   if (body.slots.length === 0 || body.slots.every((s) => s.items.length === 0)) return { program: null, created: false };
   const { date } = todayFor(state);
   const { program, stored } = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience), model: null, signature, release: catalog.release, startDate: state.program && state.program.body.slots.length === body.slots.length ? state.program.startDate : date });
@@ -362,7 +378,7 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
   const stampBefore = await restrictionStamp();
   // Same bar as the template: priorities get real extra work and nothing loses coverage.
   const venue = p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
-  const balanced = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: [], gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes });
+  const balanced = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: [], gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint });
   const areas = priorityAreas(p.focusAreas);
   const bc = weeklyCoverage(balanced, catalog.view, venue);
   const doseTargets = {
@@ -376,6 +392,9 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
     const checked = validateProgram(repairProgram(parsed.data).body, { catalog: catalog.view, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist });
     if (!checked.ok) return { body: null, problems: checked.issues.slice(0, 8).map((i) => `${i.path}: ${i.message}`), codes: checked.issues.slice(0, 6).map((i) => `${i.code}@${i.path}`) };
     const report = planQualityReport(checked.body, balanced, catalog.view, venue, p.focusAreas);
+    // Fat-loss cardio for extra weight must be low-impact (D-35).
+    const impact = cardioDose(p.goals, p.startingPoint)?.lowImpactOnly ? impactfulCardio(checked.body, catalog.view) : [];
+    if (impact.length) report.push({ code: 'cardio_impact', detail: `conditioning must be low-impact (walking, bike or elliptical); replace ${impact.join(', ')}` } as (typeof report)[number]);
     // Store the explanation without number claims; the app shows numbers from the plan itself.
     const body = checked.body.rationale ? { ...checked.body, rationale: cleanRationale(checked.body.rationale, checked.body) } : checked.body;
     return { body: report.length ? null : body, problems: report.map((r) => r.detail), codes: report.length ? [`quality:${report.map((r) => r.code).join(',')}`] : [] };
@@ -394,6 +413,7 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
       sessionMinutes: p.sessionMinutes,
       defaultSetting: p.defaultSetting,
       restrictionCodes: state.restrictions.filter((r) => r.status === 'active').map((r) => r.code),
+      cardio: cardioFor(p),
       reasonCode: state.program && state.program.source !== 'template' ? 'user_request' : 'initial_block',
       trainingSummary: trainingSummary(state),
       templateSuggestion: program.body,

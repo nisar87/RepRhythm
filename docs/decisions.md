@@ -204,3 +204,6 @@ Settings saves profile, equipment and limits in one request. A new limit rebuild
 
 ## D-34 · Starting without signal
 Start works offline from the cached plan with a phone-made workout id. The start is sent before its sets; if another phone started the day first, queued sets move to that workout.
+
+## D-35 · Cardio follows the starting point
+With a fat-loss goal, the cardio dose follows the person's own starting-point choice. Lean, slim, unsure or unanswered: 10 min per session and an hour a week (as before). Muscle + some fat or average: 20 min per session and about 90 min a week. Some extra weight: 25 min per session, low-impact only (the "No jumping" filter), and about 150 min a week (ACSM: 150–250 min a week for modest loss; Donnelly et al. 2009). When a session runs over its time, cardio shrinks 5 min at a time down to 10 min before anything else is cut, and it never takes sets from lifting. Rest-day walks (30 min, one per rest day) cover what is left, and Why says so from the saved plan. Claude receives the minutes and whether cardio must be low-impact, never the body-shape choice; a plan with high-impact cardio for that dose fails the quality check. Only a dose above the old default is a plan input, so existing plans are not rebuilt.

@@ -19,15 +19,18 @@ import type {
 } from '@reprhythm/contracts';
 import { isEligible, lighterStandIn, type CatalogView, type PlanningContext } from './eligibility.js';
 import { GENERIC_WARMUP_SECONDS, itemSeconds } from './duration.js';
+import { cardioDose, lowImpactContext, type StartingPointChoice } from './cardio.js';
 import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
 
-export const TEMPLATE_VERSION = 'templates-v4';
+export const TEMPLATE_VERSION = 'templates-v5';
 
 interface TemplateItem {
   role: Role;
   pattern: MovementPattern;
   targets: Target[];
   prefer?: { gym?: string[]; home?: string[] };
+  /** Only exercises the "No jumping" filter allows (fat-loss cardio for extra weight). */
+  lowImpact?: boolean;
 }
 interface TemplateSlot {
   slotCode: string;
@@ -278,6 +281,8 @@ export interface TemplateInput {
   catalog: CatalogView;
   /** Session length the week must fit, in minutes. */
   sessionMinutes?: number;
+  /** The person's own starting-point choice; with a fat-loss goal it sets the cardio dose (D-35). */
+  startingPoint?: StartingPointChoice;
 }
 
 function progressionRule(e: Exercise | null): ProgressionRuleId {
@@ -306,7 +311,8 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   const plan = new Map<string, { add: AreaAddon[]; extraSet: AreaAddon[] }>();
   // Per-session room: the program schema allows 10 exercises, the validator 28
   // sets; keep two sets spare for "one more set" boosts.
-  const fatLoss = input.goals.includes('fat_loss');
+  const cardio = cardioDose(input.goals, input.startingPoint);
+  const fatLoss = cardio !== null;
   const venueCtx = venue === 'gym' ? input.gymCtx : input.homeCtx;
   const kitHas = (pattern: MovementPattern) => !venueCtx || input.catalog.all().some((e) => e.patterns.includes(pattern) && isEligible(e, venueCtx));
   // Count only what this kit can do: at home many template movements drop out.
@@ -438,8 +444,11 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
         priorityDefs.add(defs.length - 1);
       }
     }
-    if (input.goals.includes('fat_loss')) {
-      defs.push(T('conditioning', 'conditioning', ['cardio'], ['treadmill_incline_walk', 'stationary_bike_steady', 'rower_intervals'], ['low_impact_cardio_circuit', 'low_impact_cardio_circuit']));
+    if (cardio) {
+      // Steady, low-impact options first; carrying extra weight means low-impact only.
+      defs.push(cardio.lowImpactOnly
+        ? { ...T('conditioning', 'conditioning', ['cardio'], ['treadmill_incline_walk', 'stationary_bike_steady', 'elliptical_steady'], ['low_impact_cardio_circuit', 'low_impact_cardio_circuit']), lowImpact: true }
+        : T('conditioning', 'conditioning', ['cardio'], ['treadmill_incline_walk', 'stationary_bike_steady', 'elliptical_steady', 'rower_intervals'], ['low_impact_cardio_circuit', 'low_impact_cardio_circuit']));
     }
     const usedGym = new Set<string>();
     const usedHome = new Set<string>();
@@ -447,8 +456,8 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     defs.forEach((d0, i) => {
       let d = d0;
       const pick = (t: TemplateItem) => ({
-        gym: input.gymCtx ? pickExercise(t, 'gym', input.gymCtx, input.catalog, input.experience, usedGym) : null,
-        home: input.homeCtx ? pickExercise(t, 'home', input.homeCtx, input.catalog, input.experience, usedHome) : null,
+        gym: input.gymCtx ? pickExercise(t, 'gym', t.lowImpact ? lowImpactContext(input.gymCtx) : input.gymCtx, input.catalog, input.experience, usedGym) : null,
+        home: input.homeCtx ? pickExercise(t, 'home', t.lowImpact ? lowImpactContext(input.homeCtx) : input.homeCtx, input.catalog, input.experience, usedHome) : null,
       });
       let { gym, home } = pick(d);
       // Priority work is extra volume: an accessory variation of the same movement
@@ -512,7 +521,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
         sets: d.role === 'conditioning' ? 1 : Math.min(5, s.sets + (boost.get(i) ?? 0)),
         repsMin: timed ? null : s.repsMin,
         repsMax: timed ? null : s.repsMax,
-        durationSeconds: timed ? (d.role === 'conditioning' ? 600 : 45) : null,
+        durationSeconds: timed ? (d.role === 'conditioning' ? (cardio?.minutesPerSession ?? 10) * 60 : 45) : null,
         effort: s.effort,
         rirTarget: timed ? null : s.rir,
         restSeconds: d.role === 'conditioning' ? 60 : s.rest,
@@ -521,7 +530,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     });
     return { slotCode: code, title: def.title, focus: def.focus, items };
   });
-  if (input.sessionMinutes) fitWeek(slots, input, protectedKeys, extraKeys, baseCov, venue, areas);
+  if (input.sessionMinutes) fitWeek(slots, input, protectedKeys, extraKeys, baseCov, venue, areas, (cardio?.minMinutesPerSession ?? 10) * 60);
 
   return {
     schemaVersion: 2,
@@ -551,7 +560,7 @@ export function slotSeconds(slot: ProgramSlot, catalog: CatalogView): number {
  * non-priority accessories whose movement is trained elsewhere in the week,
  * then trim non-priority sets (never below 2). Priority work is cut last.
  */
-function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: ReadonlySet<string>, extraKeys: ReadonlySet<string>, baseCov: Record<string, MuscleDose> | null, venue: 'gym' | 'home', areas: readonly PriorityArea[]) {
+function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: ReadonlySet<string>, extraKeys: ReadonlySet<string>, baseCov: Record<string, MuscleDose> | null, venue: 'gym' | 'home', areas: readonly PriorityArea[], minCardioSeconds: number) {
   const cap = input.sessionMinutes! * 60;
   const exercise = (id: string | null) => (id ? input.catalog.get(id) : undefined);
   const majorsOf = (it: ProgramItem) => (exercise(it.gymExerciseId) ?? exercise(it.homeExerciseId))?.primaryTargets.filter((t) => MAJOR_MUSCLES.includes(t)) ?? [];
@@ -564,6 +573,13 @@ function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: Read
     let guard = 40;
     const over = () => slotSeconds(slot, input.catalog) > cap || slot.items.reduce((n, i) => n + i.sets, 0) > 28;
     while (over() && guard-- > 0) {
+      // Longer fat-loss cardio gives way first, 5 minutes at a time down to its shortest useful length.
+      const longCardio = slot.items.find((it) => it.role === 'conditioning' && (it.durationSeconds ?? 0) > minCardioSeconds);
+      if (longCardio) {
+        longCardio.durationSeconds = Math.max(minCardioSeconds, longCardio.durationSeconds! - 300);
+        guard++;
+        continue;
+      }
       const cov = weeklyCoverage({ slots } as ProgramBody, input.catalog, venue);
       // Never cut another major muscle, or a chosen area, below its balanced weekly dose.
       const keys = (it: ProgramItem) => [...majorsOf(it), ...areasOf(it).map(areaKey)];
