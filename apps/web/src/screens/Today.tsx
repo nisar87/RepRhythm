@@ -10,7 +10,7 @@ import { EquipmentPicker, HOME_BASE, kitPayload, type PlaceKit } from '../Equipm
 import { Player } from './Player.js';
 import { fmtLoad, loadUnit, setUnits, toShown } from '../units.js';
 
-export function TodayScreen({ onWorkoutChange, onOpenReview }: { onWorkoutChange: (inWorkout: boolean) => void; onOpenReview?: () => void }) {
+export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: { onWorkoutChange: (inWorkout: boolean) => void; onOpenReview?: () => void; onOpenReminders?: () => void }) {
   const [view, setView] = useState<TodayView | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [blockDismissed, setBlockSeen] = useState(false);
@@ -143,6 +143,8 @@ export function TodayScreen({ onWorkoutChange, onOpenReview }: { onWorkoutChange
           <button className="ghost" onClick={() => { localStorage.setItem(blockKey, '1'); setBlockSeen(true); }}>Got it</button>
         </section>
       )}
+
+      {onOpenReminders && view.program && !view.program.lastBlock && <ReminderOffer onOpen={onOpenReminders} />}
 
       {view.state === 'preparing_program' && <p>Preparing your plan…</p>}
       {view.state === 'no_coverage' && (
@@ -418,5 +420,35 @@ function PlanStatus({ programId, source, onChanged }: { programId: string; sourc
       {st.state === 'not_started' ? 'Starter plan' : st.message}
       {st.state === 'failed' && st.canRetry && <> · <button className="link" onClick={() => void begin(true)}>Try again</button></>}
     </span>
+  );
+}
+
+const OFFER_KEY = 'rr.pref.reminderOffer';
+
+/** REM-01: reminders are offered once, after setup; off unless the person turns them on. */
+function ReminderOffer({ onOpen }: { onOpen: () => void }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    if (localStorage.getItem(OFFER_KEY)) return;
+    let live = true;
+    api<{ daily: boolean; missedPrompt: boolean }>('GET', '/me/reminders')
+      .then((r) => {
+        if (!live) return;
+        if (r.daily || r.missedPrompt) localStorage.setItem(OFFER_KEY, 'done');
+        else setShow(true);
+      })
+      .catch(() => undefined);
+    return () => { live = false; };
+  }, []);
+  if (!show) return null;
+  const done = () => { localStorage.setItem(OFFER_KEY, 'done'); setShow(false); };
+  return (
+    <section className="tile white reminder-offer" aria-label="Reminders">
+      <span><b>A nudge on training days?</b><span className="muted small">Off unless you turn it on. You pick the time.</span></span>
+      <span className="row">
+        <button className="ghost" onClick={done}>Not now</button>
+        <button className="primary" onClick={() => { done(); onOpen(); }}>Set up</button>
+      </span>
+    </section>
   );
 }

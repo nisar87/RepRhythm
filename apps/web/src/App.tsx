@@ -70,7 +70,7 @@ export function App() {
 
   return (
     <>
-      {tab === 'today' && <TodayScreen onWorkoutChange={setInWorkout} onOpenReview={me.role !== 'user' ? () => setTab('review') : undefined} />}
+      {tab === 'today' && <TodayScreen onWorkoutChange={setInWorkout} onOpenReview={me.role !== 'user' ? () => setTab('review') : undefined} onOpenReminders={() => { location.hash = 'reminders'; setTab('settings'); }} />}
       {tab === 'history' && <HistoryScreen />}
       {tab === 'nutrition' && <NutritionScreen />}
       {tab === 'review' && <ReviewScreen onBack={() => setTab('settings')} />}

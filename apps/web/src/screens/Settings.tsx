@@ -388,7 +388,7 @@ function Reminders() {
   const anyOn = r.daily || r.missedPrompt;
 
   return (
-    <div className="card">
+    <div className="card" id="reminders" ref={(el) => { if (el && location.hash === '#reminders') { el.scrollIntoView({ block: 'start' }); history.replaceState(null, '', location.pathname + location.search); } }}>
       <b>Reminders</b>
       <p className="muted small" style={{ margin: '2px 0 8px' }}>Off unless you turn them on. Only on training days, at the time you choose. The message never mentions goals, health or body details.</p>
       <div className="check"><input type="checkbox" id="rmd" disabled={busy} checked={r.daily} onChange={(e) => void save({ daily: e.target.checked, missedPrompt: r.missedPrompt, time: r.time })} /><label htmlFor="rmd" style={{ margin: 0, color: 'inherit' }}>Remind me on training days</label></div>

@@ -64,6 +64,10 @@ export async function runReminders(env: Env, now = new Date()): Promise<{ checke
   return { checked: due.results.length, sent };
 }
 
+/** Quiet period: nothing is sent between 22:00 and 05:00 local time. */
+export const QUIET = { from: '22:00', until: '05:00' } as const;
+export const inQuietPeriod = (time: string) => time > QUIET.from || time < QUIET.until;
+
 async function handleDue(env: Env, r: DueRow, now: Date): Promise<number> {
   const state = await loadUserState(env, r.account_id);
   const tz = state.profile?.timeZone ?? 'UTC';
@@ -74,6 +78,7 @@ async function handleDue(env: Env, r: DueRow, now: Date): Promise<number> {
   const dueAt = new Date(r.next_due_at);
   if (now.getTime() - dueAt.getTime() > STALE_MS) return 0;
   if (!state.profile || !state.program) return 0;
+  if (inQuietPeriod(r.time)) return 0;
 
   const localDate = localDateInZone(dueAt, tz);
   const slot = await env.DB.prepare("INSERT INTO reminder_dispatches (slot_key, account_id, status, created_at) VALUES (?, ?, 'claimed', ?) ON CONFLICT(slot_key) DO NOTHING")

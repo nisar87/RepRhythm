@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { nextDueUtc } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
 import { isPushEndpoint, vapidPublicKey } from '../push.js';
-import { pushToAccount, vapidConfig } from '../reminders.js';
+import { inQuietPeriod, pushToAccount, vapidConfig } from '../reminders.js';
 import { loadUserState } from '../state.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
 
@@ -11,6 +11,7 @@ import { fail, newId, nowIso, parseBody } from '../util.js';
 export const reminderRoutes = new Hono<AppEnv>();
 
 const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+const ReminderTime = Time.refine((t) => !inQuietPeriod(t), { message: 'Pick a time between 5:00 am and 10:00 pm' });
 
 reminderRoutes.get('/reminders', async (c) => {
   const acc = c.get('account');
@@ -24,7 +25,7 @@ reminderRoutes.get('/reminders', async (c) => {
 });
 
 reminderRoutes.put('/reminders', async (c) => {
-  const body = await parseBody(c, z.object({ daily: z.boolean(), missedPrompt: z.boolean(), time: Time }));
+  const body = await parseBody(c, z.object({ daily: z.boolean(), missedPrompt: z.boolean(), time: ReminderTime }));
   const acc = c.get('account');
   const s = await loadUserState(c.env, acc.id);
   if (!s.profile) fail(409, 'invalid_input', 'Finish setup first');

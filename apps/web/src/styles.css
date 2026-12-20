@@ -312,3 +312,8 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 }
 .privacy-list { padding-left: 1.1rem; margin: 0 0 12px; display: grid; gap: 10px; }
 .privacy-list li { line-height: 1.4; }
+
+/* One-time reminder offer on Today */
+.reminder-offer { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.reminder-offer > span:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.reminder-offer .row button { min-height: 44px; }
