@@ -73,7 +73,7 @@ await p.locator('.place-opt').filter({ hasText: 'Gym' }).click();
 await p.getByRole('button', { name: /Training at gym\. Change place/ }).waitFor({ timeout: 15000 });
 await p.getByRole('button', { name: 'View workout' }).click();
 check(await p.locator('.sheet .preview li, .sheet li').count() > 2, 'View workout lists the exercises');
-await p.locator('.sheet').getByRole('button', { name: 'Close' }).click();
+await p.locator('.sheet').getByRole('button', { name: 'Close' }).first().click();
 
 await startBtn.click();
 const logBtn = p.getByRole('button', { name: /^Log (extra )?set/ });

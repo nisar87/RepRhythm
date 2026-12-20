@@ -20,6 +20,8 @@ jobs:
         run: pnpm --filter @reprhythm/web build
       - name: Typecheck
         run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
       - name: Unit tests (planning, contracts, catalog tools, mannequin, worker)
         run: pnpm test
       - name: Catalog schema, duplicates and rights
@@ -30,3 +32,20 @@ jobs:
         run: pnpm --filter @reprhythm/catalog-tools exec sh -c 'for f in ../../content/releases/catalog-r*.json; do tsx src/release.ts check "$f"; done'
       - name: Coverage gate (every P0 scenario passes on the latest release)
         run: pnpm catalog:coverage -- --gate
+  # Browser and API acceptance tests against a local Worker: wrangler dev with a local D1,
+  # migrations applied and the latest catalog release seeded. No Claude key, no push service.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Chromium for Playwright
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Build, start a local Worker and run the e2e scripts
+        run: pnpm e2e

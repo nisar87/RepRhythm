@@ -33,11 +33,11 @@ check(/7–9 h/.test(txt), 'shows age-based sleep guidance');
 check(/general estimate/i.test(txt), 'drinks are labelled as a general estimate');
 await p.getByRole('button', { name: 'Details', exact: true }).click();
 check(await p.getByText(/Mifflin-St Jeor/).isVisible(), 'explains the method behind Details');
-await p.getByRole('button', { name: 'Close' }).click();
+await p.getByRole('button', { name: 'Close' }).first().click();
 await p.getByRole('button', { name: 'Sleep and drinks details' }).click();
 check(await p.getByText(/0\.5 L per hour/).isVisible(), 'training and heat advice sits behind a details tap');
 if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/nut-4-recovery-details.png` });
-await p.getByRole('button', { name: 'Close' }).click();
+await p.getByRole('button', { name: 'Close' }).first().click();
 // Imperial round trip keeps the same numbers
 await p.getByRole('button', { name: 'Update my details' }).click();
 await p.getByRole('radio', { name: 'ft / lb' }).click();
@@ -45,3 +45,4 @@ check((await p.getByLabel('Height feet').inputValue()) === '5' && (await p.getBy
 await p.getByRole('button', { name: 'Cancel' }).click();
 await b.close();
 console.log(fails ? `${fails} FAILED` : 'ALL PASSED');
+process.exit(fails ? 1 : 0);

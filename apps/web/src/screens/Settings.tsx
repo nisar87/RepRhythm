@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { EquipmentSetting, ProfileData, Restriction, RestrictionCode } from '@reprhythm/contracts';
+import type { EquipmentSetting, ProfileData, Restriction } from '@reprhythm/contracts';
 import { api, prefs } from '../api.js';
 import type { Me } from '../App.js';
 import { Chips, ErrorNote, Sheet, humanize } from '../ui.js';
