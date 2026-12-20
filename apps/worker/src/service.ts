@@ -3,11 +3,17 @@ import { ProgramBody, isPrescribable } from '@reprhythm/contracts';
 import type { Program, Setting, TodayView, Workout } from '@reprhythm/contracts';
 import { repairProgram,
   GUIDANCE_VERSION,
+  MAJOR_MUSCLES,
+  PRIORITY_AREAS,
+  areaForTarget,
+  areaKey,
+  planQualityReport,
+  priorityAreas,
+  weeklyCoverage,
   POLICY_VERSION,
   TEMPLATE_VERSION,
   buildWorkout,
   composeFromTemplate,
-  planQualityIssues,
   localDateInZone,
   resolveDay,
   templateIdFor,
@@ -221,11 +227,32 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
   const restrictionStamp = () =>
     env.DB.prepare('SELECT COUNT(*) AS n, MAX(updated_at) AS t FROM restrictions WHERE account_id = ?').bind(state.accountId).first<{ n: number; t: string | null }>().then((r) => `${r?.n ?? 0}:${r?.t ?? ''}`);
   const stampBefore = await restrictionStamp();
+  // Same bar as the template: priorities get real extra work and nothing loses coverage.
+  const venue = p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
+  const balanced = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: [], gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes });
+  const areas = priorityAreas(p.focusAreas);
+  const bc = weeklyCoverage(balanced, catalog.view, venue);
+  const doseTargets = {
+    venue,
+    priorityAreas: areas.map((a) => ({ area: a, muscles: PRIORITY_AREAS[a].targets, balancedDirect: bc[areaKey(a)]?.direct ?? 0, minimumDirect: Math.ceil((bc[areaKey(a)]?.direct ?? 0) * 1.3), minimumSessions: 2 })),
+    muscles: Object.fromEntries(MAJOR_MUSCLES.map((m) => [m, { balancedDirect: bc[m]?.direct ?? 0, minimumSessions: Math.min(2, bc[m]?.sessions ?? 0), maximumWeighted: Math.floor(Math.max(24, ((bc[m]?.direct ?? 0) + (bc[m]?.indirect ?? 0)) * 1.6)) }])),
+  };
+  const examine = (raw: unknown, allowlist: Set<string>) => {
+    const parsed = ProgramBody.safeParse(tidyRationale(raw));
+    if (!parsed.success) return { body: null, problems: parsed.error.issues.slice(0, 6).map((i) => `schema: ${i.path.join('.')} ${i.message}`), codes: ['schema'] };
+    const checked = validateProgram(repairProgram(parsed.data).body, { catalog: catalog.view, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist });
+    if (!checked.ok) return { body: null, problems: checked.issues.slice(0, 8).map((i) => `${i.path}: ${i.message}`), codes: checked.issues.slice(0, 6).map((i) => `${i.code}@${i.path}`) };
+    const report = planQualityReport(checked.body, balanced, catalog.view, venue, p.focusAreas);
+    return { body: report.length ? null : checked.body, problems: report.map((r) => r.detail), codes: report.length ? [`quality:${report.map((r) => r.code).join(',')}`] : [] };
+  };
   try {
+    let allow = new Set<string>();
     const result = await composeWithClaude(env, {
+      doseTargets,
       goals: p.goals,
       primaryGoal: p.primaryGoal,
-      focusAreas: p.focusAreas,
+      // Only the first three priority areas count, as in the template and Why.
+      focusAreas: p.focusAreas.filter((t) => { const a = areaForTarget(t); return a !== null && areas.includes(a); }),
       experience: p.experience,
       yearsTrained: p.yearsTrained,
       daysPerWeek: p.weekdays.length,
@@ -238,22 +265,14 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
       gymCtx,
       homeCtx,
       catalog: catalog.view,
-    });
-    const parsed = ProgramBody.safeParse(tidyRationale(result.raw));
-    const repaired = parsed.success ? repairProgram(parsed.data).body : result.raw;
-    const checked = validateProgram(repaired, { catalog: catalog.view, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist: result.allowlist });
-    if (!checked.ok) {
-      await finish('rejected', checked.issues.slice(0, 6).map((i) => `${i.code}@${i.path}`).join(',').slice(0, 480), { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
+    }, (raw) => examine(raw, allow).problems, (ids) => { allow = ids; });
+    const final = examine(result.raw, result.allowlist);
+    const repairedNote = result.attempts > 1 ? `;repair:${result.firstIssues.length}` : '';
+    if (!final.body) {
+      await finish('rejected', `${final.codes.join(',')}${repairedNote}`.slice(0, 480), { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
       return { status: 'template', program, reason: 'validation_failed' };
     }
-    // Same bar as the template: priorities get real extra work and nothing loses coverage.
-    const venue = p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
-    const balanced = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: [], gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes });
-    const quality = planQualityIssues(checked.body, balanced, catalog.view, venue, p.focusAreas);
-    if (quality.length) {
-      await finish('rejected', `quality:${quality.slice(0, 6).join(',')}`.slice(0, 480), { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
-      return { status: 'template', program, reason: 'validation_failed' };
-    }
+    const checked = { body: final.body };
     // Commit only if inputs did not change while generating (stale output is discarded).
     const fresh = await env.DB.prepare('SELECT revision FROM profiles WHERE account_id = ?').bind(state.accountId).first<{ revision: number }>();
     if ((fresh?.revision ?? 0) !== state.profileRevision || (await restrictionStamp()) !== stampBefore) {
@@ -261,7 +280,7 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
       return { status: 'template', program, reason: 'stale_inputs' };
     }
     const stored = await storeProgram(env, state, { ...checked.body, guidanceVersion: GUIDANCE_VERSION }, { source: 'claude', templateId: null, model: result.model, signature, release: catalog.release, startDate: program.startDate });
-    await finish('succeeded', 'ok', { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
+    await finish('succeeded', `ok${repairedNote}`, { model: result.model, inTok: result.inputTokens, outTok: result.outputTokens });
     return { status: 'generated', program: stored, model: result.model };
   } catch (e) {
     const code = e instanceof Error ? e.message : 'error';

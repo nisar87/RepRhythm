@@ -8,7 +8,7 @@
  */
 import Anthropic from '@anthropic-ai/sdk';
 import { MOVEMENT_PATTERNS, ROLES, TARGETS, PROGRESSION_RULES, EFFORT_CODES, REASON_CODES, type Exercise, type ProgramBody } from '@reprhythm/contracts';
-import { GUIDANCE_IDS, GUIDANCE_VERSION, TRAINING_GUIDANCE, isEligible, type CatalogView, type PlanningContext } from '@reprhythm/planning';
+import { GUIDANCE_IDS, GUIDANCE_VERSION, TRAINING_GUIDANCE, isEligible, mainTargetsOf, type CatalogView, type PlanningContext } from '@reprhythm/planning';
 import type { Env } from './env.js';
 
 export const PROMPT_VERSION = 'program-v4';
@@ -32,7 +32,12 @@ export interface ComposeInput {
   gymCtx: PlanningContext | null;
   homeCtx: PlanningContext | null;
   catalog: CatalogView;
+  /** Weekly set targets computed with the app's own counting rule (the gate checks exactly these). */
+  doseTargets: unknown;
 }
+
+/** Checks a returned block the way the app will; plain-language problems, empty when it passes. */
+export type Review = (raw: unknown) => string[];
 
 interface ShortItem {
   id: string;
@@ -44,6 +49,8 @@ interface ShortItem {
   mode: string;
   load: string;
   equipment: string[][];
+  /** Muscles a set of this exercise counts fully for (prime movers); other targets count half. */
+  countsFor: string[];
 }
 
 function shortlist(catalog: CatalogView, ctx: PlanningContext | null): ShortItem[] {
@@ -51,7 +58,7 @@ function shortlist(catalog: CatalogView, ctx: PlanningContext | null): ShortItem
   return catalog
     .all()
     .filter((e: Exercise) => isEligible(e, ctx))
-    .map((e) => ({ id: e.id, name: e.name, patterns: e.patterns, targets: e.primaryTargets, roles: e.roles, level: e.level, mode: e.execution.mode, load: e.load.type, equipment: e.equipment }));
+    .map((e) => ({ id: e.id, name: e.name, patterns: e.patterns, targets: e.primaryTargets, roles: e.roles, level: e.level, mode: e.execution.mode, load: e.load.type, equipment: e.equipment, countsFor: mainTargetsOf(e) }));
 }
 
 const nullableEnum = (values: string[]) => (values.length ? { anyOf: [{ type: 'string', enum: values }, { type: 'null' }] } : { type: 'null' });
@@ -132,7 +139,7 @@ Rules:
 - Fit each slot in the session time including warm-up and rest (~45 s transitions).
 - Rep items: integer repsMin ≤ repsMax and durationSeconds null. Timed items: durationSeconds set and reps null.
 - Respect the reviewed template's set/rep/rest style for this experience level; adapt structure and exercise choice to the goals, focus areas and training history.
-- Focus areas are priorities: give each about 50% more direct weekly sets than a balanced week, spread over at least 2 sessions. Every other major muscle keeps at least its balanced weekly sets and twice-weekly frequency. The template suggestion already does this; keep its dose unless history says otherwise.
+- Focus areas are priorities (only the first three count). doseTargets gives, per priority area, the minimum direct weekly sets and per muscle the minimum sessions, computed with the app's counting rule: a set counts as direct for a muscle (and its area) only when the muscle is in the exercise's countsFor list. Meet every minimum, spread priority work over 2+ sessions, and stay within the session time; the reviewed template already meets them, so when unsure keep its dose.
 - Dose: train each major muscle group (chest, back, quads, hamstrings, glutes, shoulders, arms) at least twice a week when the schedule allows; about 10+ hard sets per muscle per week for muscle gain, counting a set fully only for its prime mover and half for assisting muscles; keep every muscle under ~22 weekly sets.
 - Main lifts: 6–10 reps (5–8 for strength), 2–3 min rest. Accessories: 10–15 reps, 60–90 s rest. rirTarget 1–3 (beginners 2–3); training to failure is not needed.
 - When the person's goals include fat loss, keep the strength work and add conditioning rather than replacing lifting.
@@ -152,11 +159,11 @@ export interface ComposeResult {
   allowlist: Set<string>;
 }
 
-export async function composeWithClaude(env: Env, input: ComposeInput): Promise<ComposeResult> {
+export async function composeWithClaude(env: Env, input: ComposeInput, review?: Review, onAllowlist?: (ids: Set<string>) => void): Promise<ComposeResult & { attempts: number; firstIssues: string[] }> {
   if (!env.ANTHROPIC_API_KEY) throw new Error('claude_unconfigured');
   const gym = shortlist(input.catalog, input.gymCtx);
   const home = shortlist(input.catalog, input.homeCtx);
-  const model = env.CLAUDE_MODEL || DEFAULT_MODEL;
+  const modelId = env.CLAUDE_MODEL || DEFAULT_MODEL;
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 170_000 });
   const request = {
     person: {
@@ -175,37 +182,57 @@ export async function composeWithClaude(env: Env, input: ComposeInput): Promise<
     reason: input.reasonCode,
     trainingSummary: input.trainingSummary,
     reviewedTemplate: input.templateSuggestion,
+    doseTargets: input.doseTargets,
     gymShortlist: gym,
     homeShortlist: home,
   };
-  const stream = client.beta.messages.stream({
-    model,
-    max_tokens: 32000,
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
-    output_config: {
-      effort: 'high',
-      format: { type: 'json_schema', schema: programSchema(gym.map((g) => g.id), home.map((h) => h.id)) },
-    },
-    system: SYSTEM,
-    messages: [{ role: 'user', content: JSON.stringify(request) }],
-  });
-  const message = await stream.finalMessage();
-  if (message.stop_reason === 'refusal') throw new Error('claude_refusal');
-  if (message.stop_reason === 'max_tokens') throw new Error('claude_truncated');
-  const text = message.content.find((b) => b.type === 'text');
-  if (!text || text.type !== 'text') throw new Error('claude_no_text');
-  let raw: unknown;
-  try {
-    raw = JSON.parse(text.text);
-  } catch {
-    throw new Error('claude_bad_json');
+  onAllowlist?.(new Set([...gym, ...home].map((x) => x.id)));
+  const schema = programSchema(gym.map((g) => g.id), home.map((h) => h.id));
+  const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [{ role: 'user', content: JSON.stringify(request) }];
+  let raw: unknown = null;
+  let model = '';
+  let inTok = 0;
+  let outTok = 0;
+  let firstIssues: string[] = [];
+  let attempts = 0;
+  // One design, plus at most one repair turn when the app's checks find problems.
+  for (attempts = 1; attempts <= 2; attempts++) {
+    const message = await client.beta.messages
+      .stream({
+        model: modelId,
+        max_tokens: 32000,
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+        output_config: { effort: 'high', format: { type: 'json_schema', schema } },
+        system: SYSTEM,
+        messages,
+      })
+      .finalMessage();
+    model = message.model;
+    inTok += message.usage.input_tokens;
+    outTok += message.usage.output_tokens;
+    if (message.stop_reason === 'refusal') throw new Error('claude_refusal');
+    if (message.stop_reason === 'max_tokens') throw new Error('claude_truncated');
+    const text = message.content.find((b) => b.type === 'text');
+    if (!text || text.type !== 'text') throw new Error('claude_no_text');
+    try {
+      raw = JSON.parse(text.text);
+    } catch {
+      throw new Error('claude_bad_json');
+    }
+    const issues = review ? review(raw) : [];
+    if (attempts === 1) firstIssues = issues;
+    if (!issues.length || attempts === 2) break;
+    messages.push({ role: 'assistant', content: message.content as Anthropic.Beta.Messages.BetaContentBlockParam[] });
+    messages.push({ role: 'user', content: `The app's checks found these problems. Return the whole corrected block (same schema), changing only what is needed, and update the rationale:\n- ${issues.join('\n- ')}` });
   }
   return {
     raw,
-    model: message.model,
-    inputTokens: message.usage.input_tokens,
-    outputTokens: message.usage.output_tokens,
+    model,
+    attempts,
+    firstIssues,
+    inputTokens: inTok,
+    outputTokens: outTok,
     allowlist: new Set([...gym, ...home].map((x) => x.id)),
   };
 }

@@ -207,19 +207,28 @@ export function areaDose(cov: Record<string, MuscleDose>, area: PriorityArea): {
  * and no major muscle loses sessions below twice a week (where balanced had it).
  */
 export function planQualityIssues(program: ProgramBody, balanced: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home', focus: Target[]): string[] {
-  const issues: string[] = [];
+  return planQualityReport(program, balanced, catalog, venue, focus).map((r) => r.code);
+}
+
+/** Same checks with numbers, so a designer can be told exactly what to fix. Only the first three priorities count, as everywhere else. */
+export function planQualityReport(program: ProgramBody, balanced: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home', focus: readonly Target[]): { code: string; detail: string }[] {
+  const out: { code: string; detail: string }[] = [];
   const pc = weeklyCoverage(program, catalog, venue);
   const bc = weeklyCoverage(balanced, catalog, venue);
-  const areas = [...new Set(focus.map(areaForTarget).filter((a): a is PriorityArea => a !== null))];
-  const direct = (c: Record<string, MuscleDose>, a: PriorityArea) => c[areaKey(a)]?.direct ?? 0;
-  for (const a of areas) {
-    if (direct(bc, a) > 0 && direct(pc, a) < direct(bc, a) * 1.3) issues.push(`priority_${a}`);
+  const direct = (c: Record<string, MuscleDose>, k: string) => c[k]?.direct ?? 0;
+  for (const a of priorityAreas(focus)) {
+    const k = areaKey(a);
+    const need = Math.ceil(direct(bc, k) * 1.3);
+    if (direct(bc, k) > 0 && direct(pc, k) < need) out.push({ code: `priority_${a}`, detail: `${PRIORITY_AREAS[a].label} (priority) has ${direct(pc, k)} direct weekly sets; needs at least ${need} (balanced week ${direct(bc, k)}).` });
+    else if ((pc[k]?.sessions ?? 0) < 2 && (bc[k]?.sessions ?? 0) >= 2) out.push({ code: `priority_${a}`, detail: `${PRIORITY_AREAS[a].label} (priority) is trained in ${pc[k]?.sessions ?? 0} session(s); needs 2+.` });
   }
   for (const m of MAJOR_MUSCLES) {
-    if ((pc[m]?.sessions ?? 0) < Math.min(2, bc[m]?.sessions ?? 0)) issues.push(`coverage_${m}`);
+    const need = Math.min(2, bc[m]?.sessions ?? 0);
+    if ((pc[m]?.sessions ?? 0) < need) out.push({ code: `coverage_${m}`, detail: `${m} is a main target in ${pc[m]?.sessions ?? 0} session(s) a week; needs ${need}.` });
     // Dose ceiling (G-DOSE): very high weekly volume adds fatigue for little gain.
     const total = (c: Record<string, MuscleDose>) => (c[m]?.direct ?? 0) + (c[m]?.indirect ?? 0);
-    if (total(pc) > Math.max(24, total(bc) * 1.6)) issues.push(`overdose_${m}`);
+    const cap = Math.max(24, total(bc) * 1.6);
+    if (total(pc) > cap) out.push({ code: `overdose_${m}`, detail: `${m} gets ${Math.round(total(pc))} weekly sets counting assisting work at half; keep it at or under ${Math.floor(cap)}.` });
   }
-  return issues;
+  return out;
 }
