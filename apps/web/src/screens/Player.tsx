@@ -4,6 +4,7 @@ import { api, dropQueuedSet, finishWorkout, newSetId, pendingCount, pendingSets,
 import { Chips, ErrorNote, Sheet, Stepper, humanize, useNow } from '../ui.js';
 import { ExerciseArt, TILE, TargetsLabel, overlayTargets } from '../Art.js';
 import { ClockPicto, EquipPicto, LimitPicto } from '../Pictos.js';
+import { fmtLoad, fromShown, loadStep, loadUnit, localizeText, toShown } from '../units.js';
 
 interface Option { id: string; name: string; cues: string[]; alt: { start: string; finish: string } | null; status: string; pose: PoseSet | null; equipment: EquipmentId[][] }
 
@@ -102,7 +103,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
             {item.pose && <TargetsLabel targets={overlayTargets(item)} />}
           </div>
           {(item.setup[0] || item.cues[0]) && <p className="setup-cue">{shortCue(item.setup[0] ?? item.cues[0]!)}</p>}
-          {item.notes.map((n, k) => <div key={k} className="cue safety"><span aria-hidden="true">!</span><span>{n}</span></div>)}
+          {item.notes.map((n, k) => <div key={k} className="cue safety"><span aria-hidden="true">!</span><span>{localizeText(n)}</span></div>)}
 
           <div className="row" style={{ marginTop: 10, justifyContent: 'space-between' }}>
             <button className="ghost" onClick={() => setSheet('info')}>How to do it</button>
@@ -190,8 +191,8 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
       <div className="inputs">
         {kg && (
           <div>
-            <div className="lbl">{item.loadType === 'assisted_kg' ? 'Assist kg' : 'Weight kg'}</div>
-            <Stepper value={load} onChange={setLoad} step={item.loadType === 'machine_kg' ? 5 : 2.5} label="kilograms" />
+            <div className="lbl">{item.loadType === 'assisted_kg' ? 'Assist' : 'Weight'} {loadUnit()}</div>
+            <Stepper value={load === null ? null : toShown(load)} onChange={(v) => setLoad(fromShown(v))} step={loadStep(item.loadType === 'machine_kg')} label={loadUnit() === 'lb' ? 'pounds' : 'kilograms'} />
           </div>
         )}
         {item.loadType === 'band_level' && (
@@ -407,14 +408,14 @@ function FinishSheet({ workoutId, complete, onClose, onDone }: { workoutId: stri
 function describeSet(s: SetLog, item: WorkoutItem, short = false) {
   if (short) {
     const amount = s.durationSeconds !== null ? `${s.durationSeconds}s` : `${s.reps ?? 0}`;
-    if (s.loadKg !== null) return `${s.loadKg} kg × ${amount}`;
+    if (s.loadKg !== null) return `${fmtLoad(s.loadKg)} × ${amount}`;
     if (s.bandLevel) return `${s.bandLevel} × ${amount}`;
     return s.durationSeconds !== null ? amount : `${amount} reps`;
   }
   const parts: string[] = [];
   if (s.durationSeconds !== null) parts.push(`${s.durationSeconds}s`);
   if (s.reps !== null) parts.push(`${s.reps} reps`);
-  if (s.loadKg !== null) parts.push(`${item.loadType === 'assisted_kg' ? 'assist ' : ''}${s.loadKg} kg`);
+  if (s.loadKg !== null) parts.push(`${item.loadType === 'assisted_kg' ? 'assist ' : ''}${fmtLoad(s.loadKg)}`);
   if (s.bandLevel) parts.push(`${s.bandLevel} band`);
   return parts.join(' · ');
 }

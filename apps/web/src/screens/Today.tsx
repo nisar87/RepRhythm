@@ -8,6 +8,7 @@ import { FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/cont
 import { Chips, ErrorNote, Sheet, shortDate, weekdayName } from '../ui.js';
 import { EquipmentPicker, HOME_BASE, kitPayload, type PlaceKit } from '../EquipmentPicker.js';
 import { Player } from './Player.js';
+import { fmtLoad, loadUnit, setUnits, toShown } from '../units.js';
 
 export function TodayScreen({ onWorkoutChange, onOpenReview }: { onWorkoutChange: (inWorkout: boolean) => void; onOpenReview?: () => void }) {
   const [view, setView] = useState<TodayView | null>(null);
@@ -19,7 +20,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview }: { onWorkoutChange
 
   const load = useCallback(async () => {
     try {
-      setView(await getToday());
+      { const t = await getToday(); if (t.units) setUnits(t.units); setView(t); }
       setError(null);
     } catch (e) {
       setError(e);
@@ -225,12 +226,12 @@ function Finished({ view, workout: w, onChanged }: { view: TodayView; workout: W
         <div className="tile lilac"><div className="k">Sets</div><div className="v">{w.sets.length}</div><div className="s">{done} of {w.items.length} exercises</div></div>
         <div className="tile peach"><div className="k">Time</div><div className="v">{minutes ?? '—'}<span style={{ fontSize: '.9rem' }}> min</span></div><div className="s">{w.setting === 'gym' ? 'at the gym' : 'at home'}</div></div>
         {volume > 0 ? (
-          <div className="tile sage"><div className="k">Volume</div><div className="v">{volume.toLocaleString()}<span style={{ fontSize: '.9rem' }}> kg</span></div><div className="s">reps × weight</div></div>
+          <div className="tile sage"><div className="k">Volume</div><div className="v">{Math.round(toShown(volume)).toLocaleString()}<span style={{ fontSize: '.9rem' }}> {loadUnit()}</span></div><div className="s">reps × weight</div></div>
         ) : (
           <div className="tile sage"><div className="k">Reps</div><div className="v">{reps}</div><div className="s">in total</div></div>
         )}
         {best && best.top > 0 ? (
-          <div className="tile white"><div className="k">Heaviest</div><div className="v">{best.top} kg</div><div className="s">{best.i.name}</div></div>
+          <div className="tile white"><div className="k">Heaviest</div><div className="v">{fmtLoad(best.top)}</div><div className="s">{best.i.name}</div></div>
         ) : (
           <div className="tile white"><div className="k">Best set</div><div className="v">{topReps}<span style={{ fontSize: '.9rem' }}> reps</span></div><div className="s">{topRepsName}</div></div>
         )}
@@ -341,7 +342,7 @@ const HomeIcon = () => (
 
 function recapSet(x: { reps: number | null; loadKg: number | null; bandLevel: string | null; durationSeconds: number | null }) {
   const amount = x.durationSeconds ? `${x.durationSeconds}s` : `${x.reps ?? 0}`;
-  if (x.loadKg) return `${amount} × ${x.loadKg} kg`;
+  if (x.loadKg) return `${amount} × ${fmtLoad(x.loadKg)}`;
   if (x.bandLevel) return `${amount} · ${x.bandLevel}`;
   return x.durationSeconds ? amount : `${amount} reps`;
 }

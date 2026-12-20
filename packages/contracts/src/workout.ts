@@ -96,6 +96,8 @@ export type TodayState = z.infer<typeof TodayState>;
 
 export const TodayView = z.object({
   preferredName: z.string().nullable(),
+  /** Display units from the profile; loads are always stored in kg. */
+  units: z.enum(['metric', 'imperial']).default('metric'),
   localDate: LocalDate,
   timeZone: z.string(),
   state: TodayState,

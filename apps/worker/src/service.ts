@@ -415,7 +415,7 @@ function noCoverage(base: TodayView, state: UserState): TodayView {
 
 export async function deriveToday(env: Env, state: UserState, preferredName: string | null, isReviewer: boolean, tzParam: string | null): Promise<TodayView> {
   const { date, tz } = todayFor(state, tzParam);
-  const base: TodayView = { preferredName, localDate: date, timeZone: tz, state: 'needs_onboarding', workout: null, nextTraining: null, reconciliation: null, program: null, isReviewer };
+  const base: TodayView = { preferredName, units: state.profile?.units ?? 'metric', localDate: date, timeZone: tz, state: 'needs_onboarding', workout: null, nextTraining: null, reconciliation: null, program: null, isReviewer };
   if (!preferredName) return { ...base, state: 'needs_name' };
   if (!state.profile) return base;
   const catalog = await getCatalog(env);
