@@ -1,0 +1,109 @@
+# Operations runbook
+
+RepRhythm runs as one Cloudflare Worker per environment. The Worker serves the API (`/v1`), the
+installable web app (embedded at deploy time), a Durable Object that runs plan generation, and a
+15-minute cron for reminders and housekeeping. Data lives in one D1 database per environment.
+
+| Environment | Worker | D1 database | Purpose |
+|---|---|---|---|
+| staging | `reprhythm-staging` | `reprhythm-staging` | testing, catalog review, dev tooling |
+| pilot | `reprhythm-pilot` | `reprhythm-pilot` (not created yet) | invited people |
+
+## Secrets
+
+Set with `npx wrangler secret put NAME --env <staging|pilot>` from `apps/worker`. Never commit them,
+never paste them into chat, and never put them in the web app.
+
+| Secret | Needed | What it is |
+|---|---|---|
+| `ACCOUNT_PEPPER` | yes | random 32+ bytes; hashes account numbers. Changing it locks everyone out. |
+| `BOOTSTRAP_CODE` | first account only | one-time code that creates the owner account; delete it afterwards |
+| `ANTHROPIC_API_KEY` | for personal plans | without it everyone keeps the starter plan |
+| `VAPID_PRIVATE_JWK` | for reminders | web push signing key (JWK); the subject is the Worker URL, never an email |
+| `DEV_TOOLS_KEY` | staging only | catalog tooling. **Never set it on pilot**; the dev routes also refuse to run there. |
+
+Optional plain settings (`vars` or secrets): `CLAUDE_MODEL`, `GENERATION_CAP_PER_MONTH` (per account,
+default 10), `GENERATION_CAP_GLOBAL` (all accounts per month, default 200), `DEV_CLAUDE_DAILY_CAP`
+(staging tooling, default 30).
+
+## Deploying
+
+Preferred: GitHub → Actions → **Deploy** → choose the environment. The workflow runs every check
+(typecheck, all tests, catalog validation, pose check, coverage gate), applies D1 migrations, and
+deploys. It needs repository secrets `CLOUDFLARE_API_TOKEN` (Workers + D1 edit on the account) and
+`CLOUDFLARE_ACCOUNT_ID`.
+
+By hand, from the repository root:
+
+```bash
+pnpm install --frozen-lockfile && pnpm typecheck && pnpm test && pnpm catalog:coverage -- --gate
+```
+
+```bash
+cd apps/worker && npx wrangler d1 migrations apply DB --remote --env staging
+```
+
+```bash
+pnpm --filter @reprhythm/web build && (cd apps/worker && npx tsx scripts/embed-assets.ts && npx wrangler deploy --env staging)
+```
+
+Migrations are forward-only and additive. Apply them before deploying the code that uses them.
+
+## Catalog releases
+
+Approved exercises are reviewed in staging and frozen as a release file in `content/releases/`.
+
+- Export the approved set from staging:
+  `npx wrangler d1 execute DB --remote --env staging --json --command "SELECT id, version, data FROM catalog_exercises WHERE status='approved' ORDER BY id; SELECT value FROM catalog_meta WHERE key='revision'" > approved.json`
+  (from `apps/worker`; keep only the JSON array part of the output)
+  then `pnpm catalog:release export approved.json` (writes `content/releases/catalog-r<revision>.json`).
+- Check one: `pnpm catalog:release check content/releases/catalog-r169.json` (CI checks all of them).
+- Load into a database: `pnpm catalog:release sql content/releases/catalog-r169.json > /tmp/seed.sql`
+  then `npx wrangler d1 execute DB --remote --env pilot --file /tmp/seed.sql`. Loading is an upsert
+  and never lowers a record's version.
+- Roll back to an earlier release: generate with `--replace`. Records the release doesn't hold are
+  retired, so plans built afterwards stop using them. Plans already built keep their snapshot.
+
+## Backups and restore
+
+D1 keeps 30 days of point-in-time history (Time Travel).
+
+```bash
+npx wrangler d1 time-travel info DB --env pilot
+```
+
+```bash
+npx wrangler d1 time-travel restore DB --env pilot --timestamp <ISO time before the problem>
+```
+
+Restoring rewinds the whole database, including workouts logged since. Before a risky change, take an
+export as well: `npx wrangler d1 export DB --remote --env pilot --output backup.sql`.
+
+## First pilot deploy
+
+1. `cd apps/worker && npx wrangler d1 create reprhythm-pilot`, and put the printed id in place of
+   `REPLACE_WITH_PILOT_D1_ID` in `apps/worker/wrangler.jsonc`. Commit it (the id is not a secret).
+2. Apply migrations: `npx wrangler d1 migrations apply DB --remote --env pilot`.
+3. Seed the catalog from the newest release (see above).
+4. Set secrets: `ACCOUNT_PEPPER`, `BOOTSTRAP_CODE`, `ANTHROPIC_API_KEY`, `VAPID_PRIVATE_JWK`.
+   Do not set `DEV_TOOLS_KEY`.
+5. Deploy (workflow or by hand with `--env pilot`).
+6. Open the pilot URL, create the owner account with the bootstrap code, then delete it:
+   `npx wrangler secret delete BOOTSTRAP_CODE --env pilot`.
+7. Invite people from Settings → Invites.
+
+## Watching it
+
+- Logs: `npx wrangler tail --env pilot` (logs never hold account numbers, tokens, notes or prompts).
+- Claude spend: `SELECT status, COUNT(*), SUM(calls) FROM generation_requests WHERE created_at >= date('now','start of month') GROUP BY status`.
+- Stuck generation: rows left `running` over 10 minutes become `uncertain` on the next cron run.
+- If Claude is down or over budget, people keep the starter plan; nothing else depends on Claude.
+
+## Incidents
+
+- Bad deploy: `npx wrangler rollback --env pilot` returns to the previous Worker version.
+  Migrations are additive, so older code keeps working with a newer schema.
+- Bad catalog entry: retire it in D1 (`UPDATE catalog_exercises SET status='retired' WHERE id=...`)
+  and bump `catalog_meta.revision`, or roll back to the previous release.
+- Leaked key: rotate the secret with `wrangler secret put`; for `ACCOUNT_PEPPER` this signs everyone
+  out and their account numbers stop working, so rotate it only if it actually leaked.

@@ -22,6 +22,19 @@
       "d1_databases": [
         { "binding": "DB", "database_name": "reprhythm-staging", "database_id": "c0f3b723-3813-497a-abea-5301165411a6", "migrations_dir": "../../db/migrations" }
       ]
+    },
+    // Production for invited people. Not created yet: see docs/operations.md ("First pilot deploy").
+    // Replace database_id with the id `wrangler d1 create reprhythm-pilot` prints. Dev routes and
+    // test-only switches are off whenever ENVIRONMENT is "pilot"; never set DEV_TOOLS_KEY here.
+    "pilot": {
+      "name": "reprhythm-pilot",
+      "workers_dev": true,
+      "vars": { "ENVIRONMENT": "pilot", "VAPID_SUBJECT": "https://reprhythm-pilot.reprhythm.workers.dev" },
+      "triggers": { "crons": ["*/15 * * * *"] },
+      "durable_objects": { "bindings": [{ "name": "PROGRAM_RUNNER", "class_name": "ProgramRunner" }] },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "reprhythm-pilot", "database_id": "REPLACE_WITH_PILOT_D1_ID", "migrations_dir": "../../db/migrations" }
+      ]
     }
   }
 }
