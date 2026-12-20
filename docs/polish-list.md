@@ -1,6 +1,6 @@
 # Polish list (after the core redesign)
 
-- **Muscle overlay (owner request):** highlight primary target muscles in red on exercise illustrations,
+- **Muscle overlay (owner request):** highlight primary target muscles in red on exercise illustrations,  — DONE 2026-12-20 (D-23)
   driven by reviewed target-muscle data per variation, with a text label such as "Targets: Chest" so it
   doesn't rely on colour alone. The core redesign ships a subtle highlight only.
 

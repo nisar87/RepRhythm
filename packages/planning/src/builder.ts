@@ -8,6 +8,7 @@ import {
   type ProgramBody,
   type ProgramItem,
   type Restriction,
+  type Target,
   type WorkoutItem,
 } from '@reprhythm/contracts';
 import { findSubstitutes, ineligibility, isEligible, lighterStandIn, type CatalogView, type PlanningContext } from './eligibility.js';
@@ -15,6 +16,7 @@ import { GENERIC_WARMUP_SECONDS, itemSeconds, type Prescription } from './durati
 import { suggestNext, type ExerciseHistoryEntry } from './progression.js';
 import { RESTRICTION_RULES } from './policy.js';
 import { patternAccepts } from './templates.js';
+import { muscleContribution } from './priority.js';
 import type { GapEvent } from './gaps.js';
 
 export interface BuildInput {
@@ -68,6 +70,13 @@ function bandLevelsFor(e: Exercise, levels: BuildInput['bandLevels']): readonly 
 }
 
 const MAX_SETS_PER_EXERCISE = 5;
+
+/** Reviewed primary targets that are prime movers for the lift's pattern (weight 1 under D-21); all primaries if none qualify. */
+export function mainTargetsOf(e: Parameters<typeof muscleContribution>[0]): Target[] {
+  const w = muscleContribution(e);
+  const main = e.primaryTargets.filter((t) => (w[t] ?? 0) >= 1);
+  return main.length ? main : [...e.primaryTargets];
+}
 
 /** The built item that best stands in for a planned item with no option: same pattern, else shared primary muscles. */
 function closestHost(items: WorkoutItem[], planned: ProgramItem, catalog: CatalogView, setting: 'gym' | 'home', patternOnly: boolean): WorkoutItem | null {
@@ -172,6 +181,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       substitutedFrom,
       estimatedSeconds: itemSeconds(exercise, p),
       targets: exercise.primaryTargets,
+      mainTargets: mainTargetsOf(exercise),
     };
   };
   for (const item of slot.items) {

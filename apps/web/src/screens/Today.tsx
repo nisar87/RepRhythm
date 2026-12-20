@@ -3,7 +3,7 @@ import type { TodayView, Workout } from '@reprhythm/contracts';
 import { greeting } from '@reprhythm/planning';
 import { api, getToday } from '../api.js';
 import { WhySheet } from './WhySheet.js';
-import { ExerciseArt, TILE } from '../Art.js';
+import { ExerciseArt, TILE, TargetsLabel, overlayTargets } from '../Art.js';
 import { FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/contracts';
 import { Chips, ErrorNote, Sheet, shortDate, weekdayName } from '../ui.js';
 import { EquipmentPicker, HOME_BASE, kitPayload, type PlaceKit } from '../EquipmentPicker.js';
@@ -72,7 +72,8 @@ export function TodayScreen({ onWorkoutChange, onOpenReview }: { onWorkoutChange
         <>
           <section className="tile lilac hero" aria-label="Today's workout">
             <div className="k">{view.state === 'active' ? 'In progress' : 'Today'}{view.program ? ` · Week ${view.program.week} of ${view.program.blockWeeks}` : ''}</div>
-            {heroItem?.pose && <ExerciseArt pose={heroItem.pose} targets={heroItem.targets} bg={TILE.lilac} frame="finish" title={heroItem.name} />}
+            {heroItem?.pose && <ExerciseArt pose={heroItem.pose} targets={overlayTargets(heroItem)} bg={TILE.lilac} frame="finish" title={heroItem.name} />}
+            {heroItem?.pose && <TargetsLabel lead={heroItem.name} targets={overlayTargets(heroItem)} />}
             <h1>{w.title}</h1>
             <p className="hero-meta">{w.items.length} exercises · {w.items.reduce((n, i) => n + i.sets, 0)} sets · about {w.estimatedMinutes} min</p>
             {view.state === 'active' ? (

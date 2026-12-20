@@ -37,6 +37,8 @@ export const WorkoutItem = z.object({
   estimatedSeconds: z.number().int(),
   /** Main working muscles, for the illustration highlight. */
   targets: z.array(Target).default([]),
+  /** Muscles this lift trains most directly (prime movers among the reviewed targets): drawn in red with a "Targets" label. */
+  mainTargets: z.array(Target).default([]),
 });
 export type WorkoutItem = z.infer<typeof WorkoutItem>;
 

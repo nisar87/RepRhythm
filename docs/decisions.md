@@ -145,3 +145,6 @@ A priority never takes sets from the rest of the body, even when sessions are sh
 the area to the front of the stored focus (`POST /v1/me/profile/priority-first`); the first priority gets
 session room first, so the plan is rebuilt with that area raised. Focus order is now part of the plan
 signature. Indirect work is shown as "+N estimated indirect sets", apart from the direct sets in the chart.
+
+## D-23 Muscle overlay (2026-12-20)
+Exercise illustrations in the player and on Today's card paint the lift's main muscles red, with a "Targets: …" text label so the cue never relies on colour alone. Main muscles are the reviewed primary targets that are prime movers for the lift's pattern (the weight-1 muscles of D-21): a dumbbell press shows Chest, not Chest + Triceps + Front delts. The value is stored on each workout item (`mainTargets`); older saved workouts fall back to their primary targets. Small thumbnails stay unpainted.

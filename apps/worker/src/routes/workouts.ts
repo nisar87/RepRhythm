@@ -12,7 +12,7 @@ import { historyRecords, loadUserState, planningContext, type DayOverride, type 
 import { recordGaps } from '../gaps.js';
 import { buildForDay, deriveToday, ensureTemplateProgram, getOverride, plannedWorkout, todayFor, workoutFromRow } from '../service.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
-import { itemSeconds, sessionEnergyRange } from '@reprhythm/planning';
+import { itemSeconds, mainTargetsOf, sessionEnergyRange } from '@reprhythm/planning';
 
 /** Internal lookups need the day's workout, not the name prompt. */
 const INTERNAL_NAME = '_';
@@ -204,6 +204,7 @@ async function applySwap(env: Env, state: UserState, date: string, itemKey: stri
       substitutedFrom: item!.exerciseId,
       estimatedSeconds: itemSeconds(to, item!),
       targets: to.primaryTargets,
+      mainTargets: mainTargetsOf(to),
     };
     const snapshot = { ...w, items: w.items.map((i) => (i.key === itemKey ? replaced : i)) };
     snapshot.estimatedMinutes = Math.max(5, Math.round(snapshot.items.reduce((s, i) => s + i.estimatedSeconds, 0) / 60) + 5);

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import type { EquipmentId, PoseSet, SetLog, TodayView, WorkoutItem } from '@reprhythm/contracts';
 import { api, dropQueuedSet, finishWorkout, newSetId, pendingCount, pendingSets, prefs, queueSet } from '../api.js';
 import { Chips, ErrorNote, Sheet, Stepper, humanize, useNow } from '../ui.js';
-import { ExerciseArt, TILE } from '../Art.js';
+import { ExerciseArt, TILE, TargetsLabel, overlayTargets } from '../Art.js';
 import { ClockPicto, EquipPicto, LimitPicto } from '../Pictos.js';
 
 interface Option { id: string; name: string; cues: string[]; alt: { start: string; finish: string } | null; status: string; pose: PoseSet | null; equipment: EquipmentId[][] }
@@ -98,7 +98,8 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
             <button className="swap-btn" onClick={() => setSheet('swap')} aria-label={`Swap ${item.name}`}>⇄ Swap</button>
           </div>
           <div className="art-tile">
-            <ExerciseArt pose={item.pose} targets={item.targets} bg={TILE.lilac} layout="row" title={item.alt ? `${item.alt.start}. ${item.alt.finish}` : item.name} />
+            <ExerciseArt pose={item.pose} targets={overlayTargets(item)} bg={TILE.lilac} layout="row" title={item.alt ? `${item.alt.start}. ${item.alt.finish}` : item.name} />
+            {item.pose && <TargetsLabel targets={overlayTargets(item)} />}
           </div>
           {(item.setup[0] || item.cues[0]) && <p className="setup-cue">{shortCue(item.setup[0] ?? item.cues[0]!)}</p>}
           {item.notes.map((n, k) => <div key={k} className="cue safety"><span aria-hidden="true">!</span><span>{n}</span></div>)}
@@ -238,7 +239,7 @@ function RestView({ item, sets, end, onAdd, onDone }: { item: WorkoutItem; sets:
   return (
     <div className="rest">
       <div className="ctx">
-        <div className="thumb"><ExerciseArt pose={item.pose} targets={item.targets} bg={TILE.lilac} frame="finish" title={item.name} /></div>
+        <div className="thumb"><ExerciseArt pose={item.pose} bg={TILE.lilac} frame="finish" title={item.name} /></div>
         <div>
           <div className="eyebrow">Resting · next is set {sets.length + 1} of {item.sets}</div>
           <div style={{ fontWeight: 800, fontSize: '1.2rem' }}>{item.name}</div>
