@@ -108,6 +108,17 @@ export type PrepareOutcome =
   | { status: 'generated'; program: Program; model: string }
   | { status: 'template'; program: Program; reason: string };
 
+/** Test-only: replace the first exercise id of the proposal with one the catalog does not have. */
+function sabotage(raw: unknown): unknown {
+  const r = structuredClone(raw) as { slots?: { items?: { gymExerciseId?: string | null; homeExerciseId?: string | null }[] }[] };
+  const item = r?.slots?.[0]?.items?.[0];
+  if (item) {
+    if (item.gymExerciseId) item.gymExerciseId = 'not_a_catalog_exercise';
+    if (item.homeExerciseId) item.homeExerciseId = 'not_a_catalog_exercise';
+  }
+  return r;
+}
+
 /** Keep Claude's rationale within the stored limits instead of rejecting a good plan over wording length. */
 function tidyRationale(raw: unknown): unknown {
   if (!raw || typeof raw !== 'object') return raw;
@@ -188,7 +199,13 @@ function monthStart(): string {
  * Personalise with Claude when it can materially improve the plan: no Claude
  * program yet for these inputs, or an explicit request. Reuses otherwise.
  */
-export async function personaliseProgram(env: Env, state: UserState, opts: { force: boolean }): Promise<PrepareOutcome> {
+/**
+ * `rejectForTest` (staging and test only): puts an unknown exercise id into
+ * every proposal before the real validator runs, so the fallback path (starter
+ * kept, accurate failed status) can be checked end to end.
+ */
+export async function personaliseProgram(env: Env, state: UserState, opts: { force: boolean; rejectForTest?: boolean }): Promise<PrepareOutcome> {
+  if (opts.rejectForTest && env.ENVIRONMENT === 'pilot') fail(400, 'invalid_input', 'Not available');
   const catalog = await getCatalog(env);
   const ensured = await ensureTemplateProgram(env, state, catalog);
   if (!ensured.program) fail(409, 'unsupported_scenario', 'No approved exercises fit your equipment yet');
@@ -241,7 +258,7 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
     muscles: Object.fromEntries(MAJOR_MUSCLES.map((m) => [m, { balancedDirect: bc[m]?.direct ?? 0, minimumSessions: Math.min(2, bc[m]?.sessions ?? 0), maximumWeighted: Math.floor(Math.max(24, ((bc[m]?.direct ?? 0) + (bc[m]?.indirect ?? 0)) * 1.6)) }])),
   };
   const examine = (raw: unknown, allowlist: Set<string>) => {
-    const parsed = ProgramBody.safeParse(tidyRationale(raw));
+    const parsed = ProgramBody.safeParse(tidyRationale(opts.rejectForTest ? sabotage(raw) : raw));
     if (!parsed.success) return { body: null, problems: parsed.error.issues.slice(0, 6).map((i) => `schema: ${i.path.join('.')} ${i.message}`), codes: ['schema'] };
     const checked = validateProgram(repairProgram(parsed.data).body, { catalog: catalog.view, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist });
     if (!checked.ok) return { body: null, problems: checked.issues.slice(0, 8).map((i) => `${i.path}: ${i.message}`), codes: checked.issues.slice(0, 6).map((i) => `${i.code}@${i.path}`) };

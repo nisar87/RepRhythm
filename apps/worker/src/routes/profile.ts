@@ -149,7 +149,8 @@ profileRoutes.delete('/hidden/:exerciseId', async (c) => {
  * connection and returns the outcome (used by tooling).
  */
 profileRoutes.post('/programs/prepare', async (c) => {
-  const { force, wait } = await parseBody(c, z.object({ force: z.boolean().default(false), wait: z.boolean().default(false) }));
+  const { force, wait, rejectForTest } = await parseBody(c, z.object({ force: z.boolean().default(false), wait: z.boolean().default(false), rejectForTest: z.boolean().optional() }));
+  if (rejectForTest && (c.env.ENVIRONMENT === 'pilot' || !wait)) fail(400, 'invalid_input', 'Not available');
   const accountId = c.get('account').id;
   const state = await loadUserState(c.env, accountId);
   if (!state.profile) fail(409, 'invalid_input', 'Finish setup first');
@@ -158,7 +159,7 @@ profileRoutes.post('/programs/prepare', async (c) => {
     await stub.fetch('https://runner/start', { method: 'POST', body: JSON.stringify({ accountId, force }) });
     return c.json({ status: 'started' }, 202);
   }
-  const out = await personaliseProgram(c.env, state, { force });
+  const out = await personaliseProgram(c.env, state, { force, rejectForTest });
   return c.json({ status: out.status, programId: out.program.id, source: out.program.source, summary: out.program.body.summary, ...('reason' in out ? { reason: out.reason } : {}) });
 });
 

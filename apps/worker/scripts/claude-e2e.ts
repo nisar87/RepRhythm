@@ -6,7 +6,7 @@
  * Writes template.json / claude.json / status.json per profile to OUT for
  * packages/planning/scripts/compare-programs.ts. Deletes its accounts at the end.
  *
- * BASE=… OWN=<owner number> OUT=dir PROFILES=owner6,home3 tsx scripts/claude-e2e.ts
+ * BASE=… OWN=<owner number> OUT=dir PROFILES=owner6,home3,reject tsx scripts/claude-e2e.ts
  * Prints no numbers, names, tokens or prompts.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -54,6 +54,7 @@ async function profiles(): Promise<Record<string, { profile: Json; equipment: Js
     },
   };
 }
+const withReject = (all: Awaited<ReturnType<typeof profiles>>) => ({ ...all, reject: all.home3! });
 
 async function run(tag: string, setup: { profile: Json; equipment: Json; restrictions: Json }) {
   console.log(`\n== ${tag}`);
@@ -69,6 +70,19 @@ async function run(tag: string, setup: { profile: Json; equipment: Json; restric
   const s0 = await call('GET', '/me/programs/status', undefined, t);
   check(`${tag}: status before design is not_started (accurate, not "personalising")`, s0.state === 'not_started', s0);
 
+  if (tag === 'reject') {
+    // Real Claude call, real validator: the proposal gets an unknown exercise id (staging-only switch).
+    const r = await call('POST', '/me/programs/prepare', { force: true, wait: true, rejectForTest: true }, t, false);
+    const after = (await call('GET', '/me/program', undefined, t)).program;
+    const st = await call('GET', '/me/programs/status', undefined, t);
+    const today = await call('GET', '/me/today', undefined, t);
+    console.log(`   rejected: status=${r.status} reason=${r.reason}; app status ${st.state}: "${st.message}"`);
+    check('reject: validation rejection keeps the starter plan', after.id === tpl.id && after.source === 'template', { source: after.source });
+    check('reject: status says it failed, in plain words, with retry', st.state === 'failed' && !!st.message && st.canRetry === true, st);
+    check('reject: Today still has the starter workout', today.workout?.programId === tpl.id, today.workout?.programId);
+    writeFileSync(`${dir}/status.json`, JSON.stringify({ prepare: r, final: st }, null, 1));
+    return;
+  }
   // What the app does on Today: ask once, then poll status.
   const started = await call('POST', '/me/programs/prepare', { force: false }, t);
   check(`${tag}: prepare starts in the background`, started.httpStatus === 202, started);
@@ -105,6 +119,19 @@ async function run(tag: string, setup: { profile: Json; equipment: Json; restric
   }
   const why = await call('GET', '/me/plan/why', undefined, t);
   check(`${tag}: Why shows the same source and program`, why.program.id === prog.id && why.source === prog.source, { why: why.source, prog: prog.source });
+  writeFileSync(`${dir}/why.json`, JSON.stringify({ source: why.source, rationale: why.rationale, coverage: why.coverage, sessions: why.sessions, lines: why.lines }, null, 1));
+  if (why.source === 'claude') {
+    const text = why.rationale.map((r: Json) => `${r.change} ${r.why}`).join(' ');
+    check(`${tag}: Designed-for-you text states no counts`, !/\d/.test(text), text);
+    // Every displayed fact agrees with the chart computed from the same saved plan.
+    const chart = new Map<string, number>();
+    for (const c of why.coverage) { chart.set(c.key, c.sets); for (const part of c.parts ?? []) chart.set(part.key, part.sets); }
+    const facts = why.rationale.flatMap((r: Json) => r.facts);
+    const mismatched = facts.filter((f: Json) => chart.has(f.key) && chart.get(f.key) !== f.sets);
+    check(`${tag}: rationale facts match the weekly chart`, facts.length > 0 && mismatched.length === 0, { facts: facts.length, mismatched });
+    const planIds = new Set(prog.body.slots.flatMap((sl: Json) => sl.items.flatMap((i: Json) => [i.gymExerciseId, i.homeExerciseId])));
+    check(`${tag}: rationale pictures are exercises in the plan`, why.rationale.every((r: Json) => r.exercises.every((x: Json) => planIds.has(x.id) && x.pose)), why.rationale.map((r: Json) => r.exercises.map((x: Json) => x.id)));
+  }
 
   // Routine adjustments reuse the saved program (no new design).
   const before = prog.id;
@@ -112,8 +139,17 @@ async function run(tag: string, setup: { profile: Json; equipment: Json; restric
     await call('POST', `/me/days/${today.localDate}/adapt`, { minutesCap: 30, expectedRevision: w.revision }, t);
     const v = await call('GET', '/me/today', undefined, t);
     const item = v.workout.items.find((i: Json) => i.role !== 'warmup');
+    check(`${tag}: shortening keeps the session within 30 min`, v.workout.estimatedMinutes <= 30, v.workout.estimatedMinutes);
     const opts = await call('GET', `/me/days/${today.localDate}/swap-options?itemKey=${encodeURIComponent(item.key)}`, undefined, t, false);
-    if (opts.options?.length) await call('POST', `/me/days/${today.localDate}/swap`, { itemKey: item.key, exerciseId: opts.options[0].id, expectedRevision: v.workout.revision }, t, false);
+    if (opts.options?.length) {
+      const pick = opts.options[0];
+      await call('POST', `/me/days/${today.localDate}/swap`, { itemKey: item.key, exerciseId: pick.id, expectedRevision: v.workout.revision }, t, false);
+      const reopened = await call('GET', '/me/today', undefined, t);
+      const swapped = reopened.workout.items.find((i: Json) => i.exerciseId === pick.id);
+      check(`${tag}: swap shows the chosen exercise with its own name, cues and picture`, !!swapped && swapped.name === pick.name && swapped.cues.length > 0 && !!swapped.pose, { pick: pick.id, got: swapped?.exerciseId });
+      const again2 = await call('GET', '/me/today', undefined, t);
+      check(`${tag}: reopening Today shows the same adjusted session`, JSON.stringify(again2.workout.items.map((i: Json) => [i.exerciseId, i.sets])) === JSON.stringify(reopened.workout.items.map((i: Json) => [i.exerciseId, i.sets])));
+    } else console.log(`   no swap options for ${item.exerciseId}`);
   }
   const cur = await call('GET', '/me/profile', undefined, t);
   const moved = { ...cur.profile, weekdays: cur.profile.weekdays.map((d: number) => d) };
@@ -129,7 +165,7 @@ async function run(tag: string, setup: { profile: Json; equipment: Json; restric
   check(`${tag}: status unchanged after routine changes`, st2.state === st?.state, st2);
 }
 
-const all = await profiles();
+const all = withReject(await profiles());
 try {
   for (const tag of WANT) await run(tag, all[tag]!);
 } finally {
