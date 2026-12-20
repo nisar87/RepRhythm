@@ -179,7 +179,7 @@ try {
   for (const a of mine) {
     const { number } = await call('POST', `/admin/accounts/${a.id}/replace-number`, undefined, owner);
     const tt = (await call('POST', '/auth/enter', { number })).token;
-    await call('DELETE', '/me/account', { confirm: 'DELETE' }, tt);
+    await call('DELETE', '/me/account', { confirm: 'DELETE', number }, tt);
   }
   if (!process.env.KEEP) console.log(`\ncleanup: deleted ${mine.length} test account(s)`);
   console.log(`${pass} passed, ${fail} failed`);

@@ -50,4 +50,4 @@ if (t.workout) {
   const h = (await call('GET', '/me/today')).json;
   console.log('home+30min:', h.workout?.setting, h.workout?.estimatedMinutes + 'min', h.workout?.items?.map((i: any) => i.name).join(' | '));
 }
-if (!process.env.KEEP) await call('DELETE', '/me/account', { confirm: 'DELETE' }).then((r) => console.log('cleanup:', JSON.stringify(r.json)));
+if (!process.env.KEEP) await call('DELETE', '/me/account', { confirm: 'DELETE', number: process.env.NUMBER }).then((r) => console.log('cleanup:', JSON.stringify(r.json)));

@@ -13,6 +13,7 @@ const owner = (await call('POST', '/auth/enter', { number: process.env.OWNER }))
 async function person(label: string, name: string) {
   const { number } = (await call('POST', '/admin/accounts', { label }, owner)).json;
   const token = (await call('POST', '/auth/enter', { number })).json.token;
+  numbers.set(token, number);
   await call('POST', '/me/name', { preferredName: name }, token);
   const put = await call('PUT', '/me/profile', { expectedRevision: 0, profile: {
     ageYears: 30, goals: ['muscle_gain'], primaryGoal: 'muscle_gain', focusAreas: [], startingPoint: 'unsure', experience: 'intermediate', yearsTrained: 3,
@@ -22,6 +23,7 @@ async function person(label: string, name: string) {
   if (put.status !== 200) throw new Error(JSON.stringify(put.json));
   return token;
 }
+const numbers = new Map<string, string>();
 const a = await person('Isolation A', 'Alpha');
 const b = await person('Isolation B', 'Bravo');
 
@@ -71,8 +73,8 @@ check(expA.includes('88.8'), "A's export includes A's body measurements");
 const adm = await call('GET', '/admin/accounts', undefined, b);
 check(adm.status === 403 || adm.status === 401, `normal user cannot list accounts (${adm.status})`);
 
-await call('DELETE', '/me/account', { confirm: 'DELETE' }, a);
-await call('DELETE', '/me/account', { confirm: 'DELETE' }, b);
+await call('DELETE', '/me/account', { confirm: 'DELETE', number: numbers.get(a) }, a);
+await call('DELETE', '/me/account', { confirm: 'DELETE', number: numbers.get(b) }, b);
 const gone = await call('GET', '/me/today', undefined, a);
 check(gone.status === 401, `deleted account's phone is signed out (${gone.status})`);
 console.log(failures ? `\n${failures} FAILED` : '\nALL PASSED');

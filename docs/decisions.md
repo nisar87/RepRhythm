@@ -186,3 +186,21 @@ D-04 promised snapshots. `content/releases/catalog-r<revision>.json` holds every
 database serves, with a digest. A new environment is seeded from the latest release; an earlier
 release with `--replace` rolls back. CI fails when a release is invalid or a P0 coverage
 scenario fails on the latest release.
+
+## D-29 · One time zone
+The profile zone is the only source for "today" (start, record, corrections, reminders, history cutoffs). The phone reports its zone on every Today load and the profile follows it, without a revision bump (the zone is not a plan input). The next reminder is re-timed. Settings shows the zone.
+
+## D-30 · Account safety
+Deleting the account needs the account number (5 tries an hour). Device sessions end after 180 days unused; "Sign out other phones" is in Settings; signed-out sessions are pruned after 30 days. The export includes day changes, plan-design attempts (status only) and signed-in phones, never tokens or push endpoints.
+
+## D-31 · Reminders
+Training days only, at most one a day, a missed-sessions note once. Quiet period 22:00–05:00: those times are refused and never sent. Offered once on Today after setup; off until turned on.
+
+## D-32 · Schedule check-in
+After three full weeks of training fewer days than planned every week (or on other weekdays), Today suggests a matching schedule. Nothing changes until "Change" is tapped; "Keep" hides that suggestion on the phone. A week with no training is a break, not a mismatch.
+
+## D-33 · Limits are applied at once
+Settings saves profile, equipment and limits in one request. A new limit rebuilds the unstarted exercises of an active workout; done exercises stay. Tag-based limits trust only reviewed demand tags (every released record has them; the release check enforces it).
+
+## D-34 · Starting without signal
+Start works offline from the cached plan with a phone-made workout id. The start is sent before its sets; if another phone started the day first, queued sets move to that workout.

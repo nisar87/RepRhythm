@@ -41,6 +41,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
   const [vibrate, setVibrate] = useState(prefs.vibrate);
   const [confirmDelete, setConfirmDelete] = useState('');
   const [deleteNumber, setDeleteNumber] = useState('');
+  const [deleteError, setDeleteError] = useState<unknown>(null);
   const [showDelete, setShowDelete] = useState(false);
   const [privacy, setPrivacy] = useState(false);
   const [feedback, setFeedback] = useState(false);
@@ -183,9 +184,9 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
           <input id="del-number" inputMode="numeric" autoComplete="off" maxLength={7} value={deleteNumber} onChange={(e) => setDeleteNumber(e.target.value)} />
           <label htmlFor="del-confirm">Type DELETE to confirm</label>
           <input id="del-confirm" value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} />
-          <ErrorNote error={error} />
+          <ErrorNote error={deleteError} />
           <div style={{ marginTop: 12 }}>
-            <button className="danger full" disabled={confirmDelete !== 'DELETE' || deleteNumber.replace(/\D/g, '').length !== 6} onClick={() => api('DELETE', '/me/account', { confirm: 'DELETE', number: deleteNumber }).then(() => { localStorage.clear(); location.reload(); }).catch(setError)}>Delete permanently</button>
+            <button className="danger full" disabled={confirmDelete !== 'DELETE' || deleteNumber.replace(/\D/g, '').length !== 6} onClick={() => { setDeleteError(null); api('DELETE', '/me/account', { confirm: 'DELETE', number: deleteNumber }).then(() => { localStorage.clear(); location.reload(); }).catch(setDeleteError); }}>Delete permanently</button>
           </div>
           <button className="ghost full" onClick={() => setShowDelete(false)}>Cancel</button>
         </Sheet>
