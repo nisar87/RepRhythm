@@ -19,6 +19,7 @@ const CASES = [
   { venue: 'gym', ctx: gym, days: 4, mins: 60 },
   { venue: 'gym', ctx: gym, days: 5, mins: 60 },
   { venue: 'home', ctx: home, days: 4, mins: 45 },
+  { venue: 'home', ctx: home, days: 4, mins: 60 },
 ] as const;
 
 describe('priority areas', () => {
@@ -37,7 +38,10 @@ describe('priority areas', () => {
       const why = explainPlan({ program: p, catalog, goals: ["muscle_gain"], primaryGoal: "muscle_gain", experience: "intermediate", focusAreas: [AREA_TARGET[area]], daysPerWeek: c.days, sessionMinutes: c.mins, venue: c.venue, gymCtx: c.venue === "gym" ? c.ctx : null, homeCtx: c.venue === "home" ? c.ctx : null });
       const line = why.lines.find((l) => l.kind === "priority")!.detail;
       if (direct(pc, area) < direct(bc, area) * 1.3) expect(line).toMatch(/session time leaves no room/);
-      expect(direct(pc, area)).toBeGreaterThan(direct(bc, area));
+      // A balanced home week of 4 × 45 min is full once a long band covers every movement (a pulldown
+      // as well as a row): the priority keeps its dose and Why says time is the limit. With 60 min it gets more.
+      if (c.venue === 'home' && c.mins === 45) expect(direct(pc, area)).toBeGreaterThanOrEqual(direct(bc, area));
+      else expect(direct(pc, area)).toBeGreaterThan(direct(bc, area));
       expect(Math.max(...PRIORITY_AREAS[area].targets.map((t) => pc[t]?.sessions ?? 0))).toBeGreaterThanOrEqual(2);
       for (const m of MAJOR_MUSCLES) {
         expect(pc[m]?.sessions ?? 0, `${m} sessions`).toBeGreaterThanOrEqual(Math.min(2, bc[m]?.sessions ?? 0));

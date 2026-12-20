@@ -4704,12 +4704,11 @@
   },
   {
     "id": "long_band_romanian_deadlift",
-    "version": 1,
+    "version": 2,
     "familyId": "romanian_deadlift",
     "name": "Long Band Romanian Deadlift",
     "aliases": [
-      "Banded RDL",
-      "Band good morning (hands version)"
+      "Banded RDL"
     ],
     "description": "Stand on a long loop band, hold the other end and hinge. A mini loop band is too short for this; it needs a long band (about 1 m or more).",
     "patterns": [
@@ -4882,17 +4881,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.75,
-        "issues": [
-          "aliases: 'Band good morning (hands version)' is misleading; a good morning is a distinct exercise with the load on the upper back, so this alias should be removed."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:25:37.773Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -7216,7 +7205,7 @@
   },
   {
     "id": "mini_band_squat",
-    "version": 1,
+    "version": 2,
     "familyId": "banded_squat",
     "name": "Mini Band Squat",
     "aliases": [
@@ -7258,7 +7247,8 @@
       "increment": 1
     },
     "demandTags": [
-      "deep_knee_flexion"
+      "deep_knee_flexion",
+      "deep_hip_flexion"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "squat_free_weight",
@@ -7390,18 +7380,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.75,
-        "issues": [
-          "demandTags: missing deep_hip_flexion (a full-depth squat flexes the hip deeply; the sumo sibling record carries this tag).",
-          "settings: only 'home' is listed even though a mini band works in a gym too (minor)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:25:37.773Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -7600,7 +7579,7 @@
   },
   {
     "id": "mini_band_sumo_squat",
-    "version": 1,
+    "version": 2,
     "familyId": "sumo_squat",
     "name": "Mini Band Sumo Squat",
     "aliases": [
@@ -7644,7 +7623,8 @@
       "increment": 1
     },
     "demandTags": [
-      "deep_hip_flexion"
+      "deep_hip_flexion",
+      "deep_knee_flexion"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "squat_free_weight",
@@ -7771,17 +7751,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.75,
-        "issues": [
-          "demandTags: missing deep_knee_flexion (a wide-stance squat to depth still flexes the knee deeply; the regular mini band squat has this tag)."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:25:37.773Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -13951,7 +13921,7 @@
   },
   {
     "id": "long_band_good_morning",
-    "version": 1,
+    "version": 2,
     "familyId": "good_morning",
     "name": "Long-Band Good Morning",
     "aliases": [],
@@ -14009,7 +13979,10 @@
         "Send the hips back with soft knees and the spine steady.",
         "Stand up in control while keeping the band on the upper back."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Rounding the back to reach lower.",
+        "Letting the band ride up onto the neck."
+      ]
     },
     "media": {
       "alt": {
@@ -19559,6 +19532,857 @@
       "source": "manual",
       "license": "Original (RepRhythm)",
       "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_overhead_pulldown",
+    "version": 1,
+    "familyId": "band_pulldown",
+    "name": "Long-Band Overhead Pulldown",
+    "aliases": [
+      "Overhead band pull-apart pulldown",
+      "Banded lat pulldown without an anchor"
+    ],
+    "description": "Hold a long band overhead and pull it apart as the elbows drive down to the sides. Lat and upper-back work with a long band and no anchor; lighter than an anchored pulldown.",
+    "patterns": [
+      "vertical_pull"
+    ],
+    "primaryTargets": [
+      "lats"
+    ],
+    "secondaryTargets": [
+      "upper_back",
+      "rear_delts"
+    ],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary",
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "overhead_loading"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "lat_pulldown",
+    "substitutions": [
+      {
+        "to": "long_band_single_arm_pulldown",
+        "why": "One arm at a time with the same band."
+      },
+      {
+        "to": "mini_band_overhead_pulldown",
+        "why": "Lighter version with a mini loop."
+      },
+      {
+        "to": "long_band_anchored_lat_pulldown",
+        "why": "Anchored band for a heavier pull."
+      },
+      {
+        "to": "wide_grip_lat_pulldown",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym lat pulldown."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand tall and hold a long band overhead with both hands, a little wider than the shoulders, arms straight.",
+        "Shorten your grip or fold the band double if it is slack at the top."
+      ],
+      "cues": [
+        "Pull the hands apart and drive the elbows down toward your ribs.",
+        "Finish with the elbows at your sides, hands about head height, shoulder blades squeezed down.",
+        "Let the arms rise back overhead slowly."
+      ],
+      "mistakes": [
+        "Shrugging the shoulders up toward the ears.",
+        "Arching the lower back as the arms go overhead.",
+        "Pulling the band down behind the neck."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall, arms straight overhead, holding a long band a little wider than the shoulders.",
+        "finish": "Elbows pulled down to the sides in a W shape, hands at head height, band stretched wide between them."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 162,
+            "lower": 164
+          },
+          "farArm": {
+            "upper": 162,
+            "lower": 164
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 50,
+            "lower": 160
+          },
+          "farArm": {
+            "upper": 50,
+            "lower": 160
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "mini_loop_band",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms up",
+          "finish": "Pull apart"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_single_arm_pulldown",
+    "version": 1,
+    "familyId": "band_pulldown",
+    "name": "One-Arm Long-Band Overhead Pulldown",
+    "aliases": [
+      "Self-anchored band pulldown"
+    ],
+    "description": "Both hands hold a long band overhead; the top hand stays still as the anchor while the other elbow pulls down to the side. One-arm lat work with no anchor.",
+    "patterns": [
+      "vertical_pull"
+    ],
+    "primaryTargets": [
+      "lats"
+    ],
+    "secondaryTargets": [
+      "upper_back",
+      "biceps"
+    ],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary",
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "overhead_loading"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "lat_pulldown",
+    "substitutions": [
+      {
+        "to": "long_band_overhead_pulldown",
+        "why": "Two-arm version with the same band."
+      },
+      {
+        "to": "long_band_anchored_lat_pulldown",
+        "why": "Anchored band for a heavier pull."
+      },
+      {
+        "to": "wide_grip_lat_pulldown",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym lat pulldown."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand tall and hold a long band overhead with both hands about shoulder-width apart.",
+        "Lock the anchor arm straight above its shoulder; it stays there for the whole set."
+      ],
+      "cues": [
+        "Pull the working elbow down and slightly back toward your ribs.",
+        "Keep the ribs down and the torso still; do not lean away.",
+        "Return the arm overhead slowly. Switch sides."
+      ],
+      "mistakes": [
+        "Letting the anchor arm drift down, so the band goes slack.",
+        "Leaning sideways to finish the pull."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing, both arms straight overhead holding a long band.",
+        "finish": "One arm still straight overhead holding the band; the other elbow pulled down beside the ribs, band stretched between the hands."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 165,
+            "lower": 167
+          },
+          "farArm": {
+            "upper": 172,
+            "lower": 174
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 45,
+            "lower": 150
+          },
+          "farArm": {
+            "upper": 172,
+            "lower": 174
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "long_loop_band",
+            "attach": "near_hand",
+            "anchor": {
+              "x": 31,
+              "y": 210
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Both arms up",
+          "finish": "Pull one down"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_single_arm_overhead_press",
+    "version": 1,
+    "familyId": "band_overhead_press",
+    "name": "One-Arm Long-Band Overhead Press",
+    "aliases": [
+      "Single-arm band shoulder press"
+    ],
+    "description": "Stand on a long band and press one hand overhead. One side at a time lets a single band give more resistance than the two-arm press.",
+    "patterns": [
+      "vertical_push"
+    ],
+    "primaryTargets": [
+      "front_delts"
+    ],
+    "secondaryTargets": [
+      "triceps",
+      "side_delts",
+      "obliques"
+    ],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "overhead_loading"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "overhead_press",
+    "substitutions": [
+      {
+        "to": "long_band_overhead_press",
+        "why": "Both arms at once with the same band."
+      },
+      {
+        "to": "seated_single_arm_dumbbell_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym one-arm press with back support."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand on the band with feet hip-width and hold one side at shoulder height, palm forward, elbow under the wrist.",
+        "Rest the other hand on your hip."
+      ],
+      "cues": [
+        "Press straight up until the arm is long beside the ear.",
+        "Keep ribs down and hips level; do not lean away from the band.",
+        "Lower to shoulder height under control. Switch sides."
+      ],
+      "mistakes": [
+        "Leaning sideways or arching the lower back to finish the press.",
+        "Shrugging the working shoulder up to the ear."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing on a long band, one hand at shoulder height holding it, other hand on the hip.",
+        "finish": "Working arm pressed straight overhead, band taut from the foot to the hand, torso upright."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 48,
+            "lower": 178
+          },
+          "farArm": {
+            "upper": 30,
+            "lower": -60
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 168,
+            "lower": 174
+          },
+          "farArm": {
+            "upper": 30,
+            "lower": -60
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "long_loop_band",
+            "attach": "near_hand",
+            "anchor": {
+              "x": -3,
+              "y": 1
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Shoulder",
+          "finish": "Press one arm"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "bodyweight_sumo_squat",
+    "version": 1,
+    "familyId": "sumo_squat",
+    "name": "Bodyweight Sumo Squat",
+    "aliases": [
+      "Wide-stance squat",
+      "Plie squat"
+    ],
+    "description": "Wide-stance squat with the toes turned out and no equipment. More inner-thigh and glute than a regular squat, with an upright torso.",
+    "patterns": [
+      "squat"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes",
+      "adductors"
+    ],
+    "secondaryTargets": [],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary",
+      "accessory",
+      "warmup"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 5
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "squat_free_weight",
+    "substitutions": [
+      {
+        "to": "bodyweight_squat",
+        "why": "Regular-stance squat."
+      },
+      {
+        "to": "mini_band_sumo_squat",
+        "why": "Add a mini band above the knees."
+      },
+      {
+        "to": "goblet_squat",
+        "why": "Loaded squat with a dumbbell."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand with feet wide, toes turned out about 30–45 degrees.",
+        "Hold your hands together at the chest."
+      ],
+      "cues": [
+        "Sit straight down, knees tracking over the toes.",
+        "Keep the torso upright and heels down.",
+        "Squeeze the glutes to stand."
+      ],
+      "mistakes": [
+        "Knees caving inward.",
+        "Leaning far forward."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall in a wide stance, toes turned out, hands together at the chest.",
+        "finish": "Deep wide squat, thighs near parallel, knees over the toes, torso upright."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 1,
+          "nearArm": {
+            "upper": -5,
+            "lower": 135
+          },
+          "farArm": {
+            "upper": -5,
+            "lower": 135
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 14,
+          "head": 6,
+          "nearArm": {
+            "upper": 5,
+            "lower": 130
+          },
+          "farArm": {
+            "upper": 5,
+            "lower": 130
+          },
+          "nearLeg": {
+            "upper": 82,
+            "lower": -14,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 82,
+            "lower": -14,
+            "end": 90
+          }
+        },
+        "props": [],
+        "motionChecked": false,
+        "labels": {
+          "start": "Wide stance",
+          "finish": "Sit down"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "knee_push_up",
+    "version": 1,
+    "familyId": "push_up",
+    "name": "Knee Push-Up",
+    "aliases": [
+      "Kneeling push-up",
+      "Modified push-up"
+    ],
+    "description": "Push-up from the knees with the body straight from knees to head. Easier than a full push-up; needs no equipment.",
+    "patterns": [
+      "horizontal_push"
+    ],
+    "primaryTargets": [
+      "chest"
+    ],
+    "secondaryTargets": [
+      "triceps",
+      "front_delts",
+      "abs"
+    ],
+    "equipment": [],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary",
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "bodyweight",
+      "increment": 0
+    },
+    "demandTags": [
+      "kneeling",
+      "floor_transition",
+      "wrist_extension_load"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "push_up",
+    "substitutions": [
+      {
+        "to": "push_up",
+        "why": "Full push-up from the toes."
+      },
+      {
+        "to": "wall_push_up",
+        "why": "Easier standing version against a wall."
+      },
+      {
+        "to": "incline_push_up",
+        "why": "Hands on a bench."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Kneel on a mat or folded towel and place your hands slightly wider than the shoulders.",
+        "Walk the hands forward until your body is straight from knees to head."
+      ],
+      "cues": [
+        "Lower your chest toward the floor, elbows about 45 degrees out.",
+        "Keep the hips in line; do not bend at the waist.",
+        "Press back up to straight arms."
+      ],
+      "mistakes": [
+        "Hips piking up so only the head moves.",
+        "Elbows flaring straight out to the sides."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Kneeling plank: knees on the mat, arms straight under the shoulders, body straight from knees to head.",
+        "finish": "Chest lowered just above the floor, elbows bent back, body still straight from knees to head."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearKnee",
+            "x": 0,
+            "y": 6
+          },
+          "torso": 54.5,
+          "head": 58.5,
+          "nearArm": {
+            "upper": 11.4,
+            "lower": 13.5,
+            "end": 90
+          },
+          "farArm": {
+            "upper": 11.4,
+            "lower": 13.5,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": -54.5,
+            "lower": -90,
+            "end": -75
+          },
+          "farLeg": {
+            "upper": -54.5,
+            "lower": -90,
+            "end": -75
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearKnee",
+            "x": 0,
+            "y": 6
+          },
+          "torso": 77.4,
+          "head": 81.4,
+          "nearArm": {
+            "upper": -68.1,
+            "lower": 66.5,
+            "end": 90
+          },
+          "farArm": {
+            "upper": -68.1,
+            "lower": 66.5,
+            "end": 90
+          },
+          "nearLeg": {
+            "upper": -77.4,
+            "lower": -90,
+            "end": -75
+          },
+          "farLeg": {
+            "upper": -77.4,
+            "lower": -90,
+            "end": -75
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 20,
+              "y": 0
+            },
+            "length": 160
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms straight",
+          "finish": "Lower"
+        },
+        "depth": 0,
+        "motion": "auto"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
       "promptVersion": "starter-v1"
     },
     "review": {
