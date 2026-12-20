@@ -81,7 +81,11 @@ export as well: `npx wrangler d1 export DB --remote --env pilot --output backup.
 
 ## First pilot deploy
 
-1. `cd apps/worker && npx wrangler d1 create reprhythm-pilot`, and put the printed id in place of
+Done on 2026-12-20: database `reprhythm-pilot` (APAC location, nearest to Pakistan) holds release
+catalog-r208, and the Worker is at https://reprhythm-pilot.reprhythm.workers.dev. The steps, for a rebuild:
+
+
+1. `cd apps/worker && npx wrangler d1 create reprhythm-pilot --location apac`, and put the printed id in place of
    `REPLACE_WITH_PILOT_D1_ID` in `apps/worker/wrangler.jsonc`. Commit it (the id is not a secret).
 2. Apply migrations: `npx wrangler d1 migrations apply DB --remote --env pilot`.
 3. Seed the catalog from the newest release (see above).
