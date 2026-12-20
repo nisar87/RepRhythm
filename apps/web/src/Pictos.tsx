@@ -151,6 +151,7 @@ const EQUIP_ART: Partial<Record<EquipmentId, ReactNode>> = {
   long_loop_band: <rect x="23" y="6" width="18" height="52" rx="9" stroke={BAND} strokeWidth={5} />,
   tube_band_handles: <><path d="M14 18 C20 48 44 48 50 18" stroke={BAND} strokeWidth={4} /><path d="M8 12 H20 M44 12 H56 M10 12 a4 6 0 0 0 8 0 M46 12 a4 6 0 0 0 8 0" /></>,
   door_anchor: <><rect x="14" y="6" width="30" height="52" rx="2" fill={PEACH} /><circle cx="38" cy="34" r="2" fill={INK} /><path d="M44 22 H54" stroke={BAND} strokeWidth={5} /></>,
+  ankle_cuff: <><rect x="14" y="23" width="35" height="18" rx="6" /><path d="M24 23 V41 M38 23 V41" /><circle cx="51" cy="32" r="5" /></>,
   rated_anchor_point: <><path d="M10 10 V54" strokeWidth={5} /><circle cx="22" cy="28" r="7" /><path d="M29 28 H54" stroke={BAND} strokeWidth={4} /></>,
   dumbbell: <><path d="M18 32 H46" strokeWidth={4} /><rect x="10" y="22" width="9" height="20" rx="2.5" fill={INK} stroke="none" /><rect x="45" y="22" width="9" height="20" rx="2.5" fill={INK} stroke="none" /></>,
   kettlebell: <><path d="M24 26 V20 a8 8 0 0 1 16 0 V26" strokeWidth={4} /><path d="M18 40 a14 14 0 0 1 28 0 C46 50 40 54 32 54 C24 54 18 50 18 40Z" fill={INK} stroke="none" /></>,

@@ -35,5 +35,8 @@ export function interpolatePose(a: Pose, b: Pose, t: number, view: 'side' | 'fro
     farLeg: mixLimb(a.farLeg, b.farLeg, t, foot),
   };
   if (a.head !== undefined || b.head !== undefined) out.head = mix(a.head ?? a.torso, b.head ?? b.torso, t);
+  if (a.shoulderLift !== undefined || b.shoulderLift !== undefined) {
+    out.shoulderLift = mix(a.shoulderLift ?? 0, b.shoulderLift ?? 0, t);
+  }
   return out;
 }

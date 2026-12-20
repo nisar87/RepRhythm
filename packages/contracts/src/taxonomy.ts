@@ -20,6 +20,7 @@ export const EQUIPMENT = [
   'tube_band_handles',
   'door_anchor',
   'rated_anchor_point',
+  'ankle_cuff',
   // Free weights
   'dumbbell',
   'kettlebell',

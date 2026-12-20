@@ -1,4 +1,9 @@
 import { E, s } from './lib.mjs';
+import { coverageAdditions } from './coverage-additions.mjs';
+import { equipmentExpansion } from './equipment-expansion.mjs';
+import { remainingGapExercises } from './remaining-gap-exercises.mjs';
+import { cuffExercises } from './cuff-exercises.mjs';
+import { targetedGapExercises } from './targeted-gap-exercises.mjs';
 
 const G = { set: ['gym'] };
 const H = { set: ['home'] };
@@ -7,6 +12,55 @@ const HOME = ['home'];
 const MB = [['mini_loop_band']];
 
 export default [
+  ...targetedGapExercises.filter((exercise) => exercise.settings.includes('home')),
+  ...cuffExercises.filter((exercise) => exercise.settings.includes('home')),
+  ...remainingGapExercises.filter((exercise) => exercise.settings.includes('home')),
+  ...equipmentExpansion.filter((exercise) => exercise.settings.includes('home')),
+  ...coverageAdditions.filter((exercise) => exercise.settings.includes('home')),
+  // Low-equipment variants with dedicated poses and exact equipment requirements.
+  E({
+    id: 'wall_push_up', fam: 'push_up', sim: 'push_up', name: 'Wall Push-Up',
+    d: 'Standing push-up against a wall with no bench or floor transition.',
+    pat: ['horizontal_push'], pt: ['chest'], st: ['triceps', 'front_delts'],
+    eq: [['wall']], set: BOTH, roles: ['secondary', 'accessory', 'warmup'], lvl: 'beginner',
+    spr: 3, su: 5, load: 'bodyweight', tags: ['wrist_extension_load'],
+    setup: ['Face a solid wall. Place both palms against it at chest height and step back.'],
+    cues: ['Bend your elbows and bring your chest toward the wall.', 'Keep your body in one line as you press away.'],
+    mis: ['Letting the hips sag or moving the feet during the rep.'],
+    a0: 'Feet on the floor, body leaning toward the wall, palms at chest height and arms extended.',
+    a1: 'Chest closer to the wall, elbows bent, palms and feet still in place.',
+    subs: [s('incline_push_up', 'A lower, stable surface makes this press harder.', {})],
+    draftedBy: 'Codex',
+  }),
+  E({
+    id: 'chair_sit_to_stand', fam: 'bodyweight_squat', sim: 'squat_free_weight', name: 'Chair Sit-to-Stand',
+    d: 'A chair-height squat pattern using a stable seat as the starting position.',
+    pat: ['squat'], pt: ['quads', 'glutes'],
+    eq: [['chair']], set: BOTH, roles: ['primary', 'secondary', 'accessory', 'warmup'], lvl: 'beginner',
+    spr: 4, su: 10, load: 'bodyweight',
+    setup: ['Use a sturdy, non-wheeled chair against a wall. Sit near the front with both feet flat.'],
+    cues: ['Lean slightly forward and stand through both feet.', 'Bend knees and hips to sit down under control.'],
+    mis: ['Dropping onto the chair or letting it slide.'],
+    a0: 'Seated near the front of a stable chair with both feet flat and torso slightly forward.',
+    a1: 'Standing upright directly in front of the chair, with the feet still in place.',
+    subs: [s('bodyweight_squat', 'Free squat for the same movement pattern.', { roles: ['accessory', 'warmup'] })],
+    draftedBy: 'Codex',
+  }),
+  E({
+    id: 'supported_single_leg_calf_raise', fam: 'bodyweight_calf_raise', sim: 'calf_raise',
+    name: 'Supported Single-Leg Calf Raise',
+    d: 'Unilateral calf raise on level ground with a wall for balance.',
+    pat: ['calf_raise'], pt: ['calves'],
+    eq: [['wall']], set: BOTH, roles: ['accessory'], lvl: 'beginner',
+    lat: 'unilateral', ps: true, spr: 3, su: 5, load: 'bodyweight', tags: ['balance_demanding'],
+    setup: ['Stand beside a wall on level ground. Touch it lightly for balance and lift one foot.'],
+    cues: ['Lift the standing heel slowly.', 'Lower the heel under control and repeat on both sides.'],
+    mis: ['Bouncing or pushing against the wall to lift yourself.'],
+    a0: 'One heel rests on the floor, the other foot is lifted, and one hand rests on the wall.',
+    a1: 'The standing heel is raised, the free foot remains off the floor, and the hand still supports balance.',
+    subs: [s('bodyweight_calf_raise', 'Use both legs for a lighter calf raise.', {})],
+    draftedBy: 'Codex',
+  }),
   // ───────────────────────── BRIDGES / THRUSTS ─────────────────────────
   E({
     id: 'mini_band_glute_bridge', fam: 'glute_bridge', sim: 'hip_thrust_bridge', name: 'Mini Band Glute Bridge',
@@ -30,6 +84,7 @@ export default [
     a0: 'Lying on the back, knees bent, feet flat hip-width, mini band just above the knees, arms by the sides, hips on the floor.',
     a1: 'Hips lifted so shoulders, hips and knees form a straight line, knees pressed out against the band, feet flat.',
     subs: [
+      s('bodyweight_glute_bridge', 'Same movement without a band.', {}),
       s('mini_band_hip_thrust', 'Bigger range with the shoulders raised on a sofa.', {}),
       s('single_leg_glute_bridge', 'Harder bridge without the band.', {}),
       s('frog_pump', 'Short-range glute pump variation.', {}),
@@ -312,7 +367,7 @@ export default [
     al: ['Air squat'],
     d: 'Squat with no weight. Warm-up, technique practice, or high-rep leg work.',
     pat: ['squat'], pt: ['quads', 'glutes'], st: ['adductors'],
-    eq: [], set: BOTH, roles: ['warmup', 'accessory'], lvl: 'beginner',
+    eq: [], set: BOTH, roles: ['warmup', 'accessory', 'primary'], lvl: 'beginner',
     spr: 2.5, su: 5, load: 'bodyweight',
     tags: ['deep_knee_flexion'],
     setup: ['Stand with feet shoulder-width, toes slightly out, arms forward or hands together at the chest.'],
@@ -325,6 +380,7 @@ export default [
     a0: 'Standing tall, feet shoulder-width, toes slightly out, hands together in front of the chest.',
     a1: 'Squatting with thighs about parallel, torso slightly forward, knees over toes, heels flat, arms forward for balance.',
     subs: [
+      s('chair_sit_to_stand', 'Use a stable seat for a defined starting height.', {}),
       s('mini_band_squat', 'Same squat with a mini band.', {}),
       s('wall_sit', 'Squat hold against a wall.', {}),
       s('goblet_squat', 'Loaded gym squat.', G),
@@ -350,7 +406,7 @@ export default [
     mis: ['Letting the band pull the knees inward.', 'Squatting only a few centimetres.'],
     a0: 'Standing tall, feet shoulder-width, mini band above the knees, hands together at the chest.',
     a1: 'Thighs about parallel, knees pressed out over the toes against the band, chest up, heels flat.',
-    subs: [
+    subs: [s('mini_band_chair_squat', 'A stable seat gives the banded squat a clear bottom position.'), 
       s('mini_band_sumo_squat', 'Wide-stance banded squat.', {}),
       s('bodyweight_bulgarian_split_squat', 'Harder single-leg squat at home.', {}),
       s('goblet_squat', 'Loaded gym squat.', G),
@@ -638,7 +694,7 @@ export default [
     mis: ['Pushing off the floor foot.', 'Using a chair that can slide or tip.'],
     a0: 'Standing facing a step, one foot flat on top, the other on the floor, hands free or lightly on a rail.',
     a1: 'Standing fully upright on the step on the working leg, other foot lifted beside it.',
-    subs: [
+    subs: [s('lateral_step_up', 'A sideways step-up using the same stable platform.'), 
       s('bodyweight_reverse_lunge', 'Single-leg work with no step.', {}),
       s('bodyweight_bulgarian_split_squat', 'Harder single-leg work.', {}),
       s('dumbbell_step_up', 'Gym loaded version.', G),
@@ -664,6 +720,7 @@ export default [
     a0: 'High plank: hands slightly wider than shoulders, arms straight, body straight from head to heels, toes on the floor.',
     a1: 'Lowered: chest just above the floor, elbows bent about 45 degrees from the torso, body still straight.',
     subs: [
+      s('wall_push_up', 'Standing wall press without a floor transition.', { roles: ['secondary', 'accessory'] }),
       s('incline_push_up', 'Easier push-up with hands raised.', {}),
       s('long_band_push_up', 'Harder push-up with band resistance.', H),
       s('machine_chest_press', 'Gym chest press.', G),
@@ -673,13 +730,13 @@ export default [
   E({
     id: 'incline_push_up', fam: 'push_up', sim: 'push_up', name: 'Incline Push-Up',
     al: ['Hands-elevated push-up'],
-    d: 'Push-up with hands on a bench, sturdy chair, counter or wall. Higher hands make it easier; no floor transition needed.',
+    d: 'Push-up with hands on a flat bench. The raised support makes it easier than a floor push-up.',
     pat: ['horizontal_push'], pt: ['chest', 'triceps', 'front_delts'], st: ['abs'],
-    eq: [['flat_bench', 'chair', 'step_or_box', 'wall']], set: BOTH, roles: ['secondary', 'accessory', 'warmup'], lvl: 'beginner',
+    eq: [['flat_bench']], set: BOTH, roles: ['secondary', 'accessory', 'warmup'], lvl: 'beginner',
     spr: 2.5, su: 10, load: 'bodyweight',
     tags: ['wrist_extension_load'],
     setup: [
-      'Place hands slightly wider than shoulders on a stable raised surface (a chair must be against a wall).',
+      'Place hands slightly wider than shoulders on the edge of a stable flat bench.',
       'Walk feet back until your body is a straight line.',
     ],
     cues: [
@@ -691,6 +748,7 @@ export default [
     a0: 'Leaning plank with hands on a raised edge, arms straight, body straight from head to heels.',
     a1: 'Chest lowered to the edge, elbows bent about 45 degrees from the torso, body still straight.',
     subs: [
+      s('wall_push_up', 'Standing wall press with no bench.', {}),
       s('push_up', 'Harder floor push-up.', {}),
       s('machine_chest_press', 'Gym chest press.', G),
       s('incline_dumbbell_press', 'Gym incline press.', G),
@@ -861,6 +919,7 @@ export default [
     a0: 'Standing on a band, hips hinged to about 45 degrees, back flat, arms straight down holding the band.',
     a1: 'Band pulled up with hands beside the hips, elbows behind the torso, shoulder blades squeezed, hinge unchanged.',
     subs: [
+      s('long_band_supported_one_arm_row', 'Supported one-arm row with the same band.', {}),
       s('long_band_anchored_row', 'Upright band row (needs an anchor).', {}),
       s('one_arm_dumbbell_row', 'Gym supported row.', G),
       s('seated_cable_row', 'Gym cable row.', G),
@@ -904,6 +963,7 @@ export default [
     a0: 'Standing on a band, arms by the sides holding the ends, elbows softly bent.',
     a1: 'Arms raised out to the sides at shoulder height, band stretched, shoulders relaxed.',
     subs: [
+      s('long_band_single_arm_lateral_raise', 'Single-arm variation with the same band.', {}),
       s('dumbbell_lateral_raise', 'Gym dumbbell raise.', G),
       s('cable_lateral_raise', 'Gym cable raise.', G),
     ],
@@ -922,6 +982,7 @@ export default [
     a0: 'Standing on a band, arms straight down at the sides, palms forward.',
     a1: 'Hands curled up to the shoulders, elbows still at the sides.',
     subs: [
+      s('long_band_hammer_curl', 'Neutral-grip variation with the same band.', {}),
       s('dumbbell_curl', 'Gym dumbbell curl.', G),
       s('cable_curl', 'Gym cable curl.', G),
     ],
@@ -998,7 +1059,7 @@ export default [
     al: ['Hands-elevated plank'],
     d: 'Plank with hands on a bench, sturdy chair or counter. Easier than a floor plank and needs no getting down.',
     pat: ['core_anti_extension'], pt: ['abs'], st: ['obliques'],
-    eq: [['flat_bench', 'chair', 'step_or_box', 'wall']], set: BOTH, roles: ['accessory', 'warmup'], lvl: 'beginner',
+    eq: [['flat_bench']], set: BOTH, roles: ['accessory', 'warmup'], lvl: 'beginner',
     mode: 'timed', spr: 1, su: 10, load: 'bodyweight',
     tags: ['wrist_extension_load'],
     setup: [
@@ -1092,23 +1153,24 @@ export default [
   E({
     id: 'bodyweight_calf_raise', fam: 'bodyweight_calf_raise', sim: 'calf_raise', name: 'Bodyweight Calf Raise',
     al: ['Standing calf raise', 'Step calf raise'],
-    d: 'Rise onto the toes, ideally with heels hanging off a step. Go single-leg to make it harder.',
+    d: 'Raise both heels from level ground with no required equipment.',
     pat: ['calf_raise'], pt: ['calves'], st: [],
     eq: [], set: BOTH, roles: ['accessory'], lvl: 'beginner',
     spr: 2.5, su: 10, load: 'bodyweight',
     tags: [],
     setup: [
-      'Stand on the edge of a step with heels hanging off (or flat on the floor), holding a wall or rail for balance.',
+      'Stand on level ground with both feet flat. Use a wall for balance if needed.',
     ],
     cues: [
-      'Lower heels slowly into a stretch.',
+      'Lower both heels slowly to the floor.',
       'Rise as high as you can and pause.',
       'No bouncing.',
     ],
     mis: ['Fast bouncing reps.', 'Rolling onto the little toes.'],
-    a0: 'Standing on a step edge, balls of the feet on the step, heels dropped below it, one hand on a wall.',
-    a1: 'Up on the toes as high as possible, heels well above the step, body tall.',
+    a0: 'Standing tall on level ground with both heels down.',
+    a1: 'Standing tall with both heels raised and weight on the balls of both feet.',
     subs: [
+      s('supported_single_leg_calf_raise', 'Single-leg calf raise on level ground.', {}),
       s('machine_standing_calf_raise', 'Gym loaded calf raise.', G),
       s('machine_seated_calf_raise', 'Gym seated calf raise.', G),
     ],

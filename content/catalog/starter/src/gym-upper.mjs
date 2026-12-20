@@ -43,7 +43,7 @@ export default [
     al: ['Dumbbell bench press', 'DB press'],
     d: 'Press a pair of dumbbells from chest level on a flat bench. Each arm works independently; easy to bail out of safely.',
     pat: ['horizontal_push'], pt: ['chest', 'triceps', 'front_delts'], st: [],
-    eq: [['dumbbell'], ['flat_bench', 'adjustable_bench']], roles: ['anchor', 'primary', 'secondary'], lvl: 'beginner',
+    eq: [['dumbbell'], ['flat_bench', 'adjustable_bench']], set: ['gym', 'home'], roles: ['anchor', 'primary', 'secondary'], lvl: 'beginner',
     spr: 3, su: 30, load: 'dumbbell',
     tags: ['lying_supine'],
     setup: [
@@ -76,7 +76,7 @@ export default [
     al: ['Incline DB press'],
     d: 'Press dumbbells on a bench set to about 30 degrees. Shifts work toward the upper chest and front shoulders.',
     pat: ['horizontal_push'], pt: ['chest', 'front_delts', 'triceps'], st: [],
-    eq: [['dumbbell'], ['adjustable_bench']], roles: ['primary', 'secondary'], lvl: 'beginner',
+    eq: [['dumbbell'], ['adjustable_bench']], set: ['gym', 'home'], roles: ['primary', 'secondary'], lvl: 'beginner',
     spr: 3, su: 30, load: 'dumbbell',
     tags: [],
     setup: [
@@ -348,10 +348,10 @@ export default [
   }),
   E({
     id: 'pull_up', fam: 'pull_up', sim: 'pull_up', name: 'Pull-Up',
-    al: ['Chin-up (underhand variant)', 'Pullup'],
+    al: ['Pullup'],
     d: 'Hang from a bar and pull your chin over it. Demanding bodyweight vertical pull.',
     pat: ['vertical_pull'], pt: ['lats', 'upper_back'], st: ['biceps', 'forearms'],
-    eq: [['pullup_bar']], roles: ['anchor', 'primary'], lvl: 'intermediate',
+    eq: [['pullup_bar']], set: ['gym', 'home'], roles: ['anchor', 'primary'], lvl: 'intermediate',
     spr: 3.5, su: 15, load: 'bodyweight',
     tags: ['grip_intensive'],
     setup: [
@@ -370,6 +370,7 @@ export default [
     a0: 'Hanging from a pull-up bar with straight arms, hands just wider than shoulders, palms forward, feet off the floor.',
     a1: 'Pulled up with chin above the bar, elbows bent and down beside the ribs, chest close to the bar.',
     subs: [
+      s('chin_up', 'Underhand grip on the same bar.', {}),
       s('machine_assisted_pull_up', 'Same movement with assistance.', {}),
       s('wide_grip_lat_pulldown', 'Seated vertical pull with adjustable load.', {}),
       s('close_grip_lat_pulldown', 'Seated vertical pull, neutral grip.', {}),
@@ -473,7 +474,7 @@ export default [
     al: ['Incline bench row', 'Seal row (incline)'],
     d: 'Lie chest-down on an incline bench and row two dumbbells. Back work with no lower-back load and no machine needed.',
     pat: ['horizontal_pull'], pt: ['upper_back', 'lats'], st: ['rear_delts', 'biceps'],
-    eq: [['dumbbell'], ['adjustable_bench']], roles: ['primary', 'secondary'], lvl: 'beginner',
+    eq: [['dumbbell'], ['adjustable_bench']], set: ['gym', 'home'], roles: ['primary', 'secondary'], lvl: 'beginner',
     spr: 3, su: 30, load: 'dumbbell',
     tags: ['lying_prone'],
     setup: [
@@ -504,7 +505,7 @@ export default [
     al: ['Single-arm DB row', 'Bench row'],
     d: 'Row a dumbbell with one hand and knee supported on a bench. Lats and mid-back, one side at a time.',
     pat: ['horizontal_pull'], pt: ['lats', 'upper_back'], st: ['biceps', 'rear_delts'],
-    eq: [['dumbbell'], ['flat_bench', 'adjustable_bench']], roles: ['primary', 'secondary'], lvl: 'beginner',
+    eq: [['dumbbell'], ['flat_bench', 'adjustable_bench']], set: ['gym', 'home'], roles: ['primary', 'secondary'], lvl: 'beginner',
     lat: 'unilateral', ps: true, spr: 3, su: 20, load: 'dumbbell',
     tags: ['kneeling'],
     setup: [
@@ -524,6 +525,7 @@ export default [
     a0: 'One knee and one hand on a flat bench, back flat and level, other arm hanging straight down holding a dumbbell.',
     a1: 'Dumbbell rowed up beside the hip, elbow bent and pointing back past the torso, shoulders still square to the floor.',
     subs: [
+      s('bent_over_dumbbell_row', 'Two-arm row when no bench is available.', {}),
       s('seated_cable_row', 'Seated cable row.', {}),
       s('machine_chest_supported_row', 'Chest-supported machine row.', {}),
       s('incline_dumbbell_row', 'Two-arm supported dumbbell row.', {}),
@@ -628,7 +630,7 @@ export default [
     al: ['Dumbbell overhead press', 'Seated DB press'],
     d: 'Press dumbbells overhead from shoulder height while seated with back support. Shoulders and triceps without standing bracing.',
     pat: ['vertical_push'], pt: ['front_delts', 'side_delts', 'triceps'], st: ['traps'],
-    eq: [['dumbbell'], ['adjustable_bench']], roles: ['anchor', 'primary', 'secondary'], lvl: 'beginner',
+    eq: [['dumbbell'], ['adjustable_bench']], set: ['gym', 'home'], roles: ['anchor', 'primary', 'secondary'], lvl: 'beginner',
     spr: 3, su: 30, load: 'dumbbell',
     tags: ['overhead_loading'],
     setup: [
@@ -1209,7 +1211,7 @@ export default [
     mis: ['Standing too close so there is no tension.', 'Rotating toward the stack.'],
     a0: 'Standing side-on to a chest-height cable, feet hip-width, both hands holding the handle against the chest.',
     a1: 'Arms pressed straight out in front of the chest, handle centred, torso square and not twisted.',
-    subs: [
+    subs: [s('split_stance_cable_pallof', 'Use staggered feet on the same cable station.'), 
       s('side_plank', 'Floor core anti-lateral work.', {}),
       s('dead_bug', 'Floor core control.', {}),
       s('bird_dog', 'Floor anti-rotation core work.', {}),

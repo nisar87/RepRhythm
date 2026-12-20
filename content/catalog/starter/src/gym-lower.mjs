@@ -1,8 +1,18 @@
 import { E, s } from './lib.mjs';
+import { coverageAdditions } from './coverage-additions.mjs';
+import { equipmentExpansion } from './equipment-expansion.mjs';
+import { remainingGapExercises } from './remaining-gap-exercises.mjs';
+import { cuffExercises } from './cuff-exercises.mjs';
+import { targetedGapExercises } from './targeted-gap-exercises.mjs';
 
 const H = { set: ['home'] };
 
 export default [
+  ...targetedGapExercises.filter((exercise) => !exercise.settings.includes('home')),
+  ...cuffExercises.filter((exercise) => !exercise.settings.includes('home')),
+  ...remainingGapExercises.filter((exercise) => !exercise.settings.includes('home')),
+  ...equipmentExpansion.filter((exercise) => !exercise.settings.includes('home')),
+  ...coverageAdditions.filter((exercise) => !exercise.settings.includes('home')),
   // ───────────────────────── SQUAT ─────────────────────────
   E({
     id: 'barbell_back_squat', fam: 'back_squat', sim: 'squat_free_weight', name: 'Barbell Back Squat',
@@ -109,7 +119,7 @@ export default [
     al: ['Plié squat', 'Wide-stance goblet squat'],
     d: 'Wide-stance squat holding one dumbbell hanging between the legs. More inner-thigh and glute emphasis than a regular squat.',
     pat: ['squat'], pt: ['glutes', 'adductors', 'quads'], st: [],
-    eq: [['dumbbell', 'kettlebell']], roles: ['secondary', 'accessory'], lvl: 'beginner',
+    eq: [['dumbbell', 'kettlebell']], set: ['gym', 'home'], roles: ['secondary', 'accessory'], lvl: 'beginner',
     spr: 3.5, su: 20, load: 'dumbbell',
     tags: ['deep_hip_flexion'],
     setup: [
@@ -315,7 +325,7 @@ export default [
     ],
     a0: 'Standing facing a knee-high box, one foot flat on top, the other on the floor, a dumbbell in each hand at the sides.',
     a1: 'Standing fully upright on top of the box on the working leg, other foot beside it or knee lifted, dumbbells at the sides.',
-    subs: [
+    subs: [s('dumbbell_lateral_step_up', 'A sideways step-up using the same dumbbells and platform.'), 
       s('dumbbell_reverse_lunge', 'Similar single-leg glute and quad work.', {}),
       s('dumbbell_bulgarian_split_squat', 'Harder single-leg squat option.', {}),
       s('bodyweight_step_up', 'Same movement at home on a sturdy step.', H),
@@ -428,7 +438,7 @@ export default [
     al: ['DB RDL'],
     d: 'Romanian deadlift holding a dumbbell in each hand. Grip limits the load, which keeps it a controlled hamstring and glute hinge.',
     pat: ['hinge'], pt: ['hamstrings', 'glutes'], st: ['lower_back', 'forearms'],
-    eq: [['dumbbell']], roles: ['primary', 'secondary'], lvl: 'beginner',
+    eq: [['dumbbell']], set: ['gym', 'home'], roles: ['primary', 'secondary'], lvl: 'beginner',
     spr: 4, su: 20, load: 'dumbbell',
     tags: [],
     setup: [
@@ -447,6 +457,7 @@ export default [
     a0: 'Standing tall, feet hip-width, dumbbells held in front of the thighs, palms facing the body, knees slightly bent.',
     a1: 'Hinged: hips back, torso about 45 degrees or lower, back flat, knees slightly bent, dumbbells at mid-shin close to the legs.',
     subs: [
+      s('kickstand_dumbbell_rdl', 'Staggered stance with the same dumbbells.', {}),
       s('back_extension', 'Hinge-pattern glute and hamstring work.', { roles: ['primary', 'secondary'] }),
       s('cable_pull_through', 'Hinge pattern with a cable; less grip.', { roles: ['secondary', 'accessory'] }),
       s('single_leg_dumbbell_rdl', 'Single-leg version; more glute and balance.', { roles: ['secondary', 'accessory'] }),
@@ -460,7 +471,7 @@ export default [
     al: ['Single-leg RDL', 'SLDL'],
     d: 'Hinge on one leg while the other leg reaches back, holding one dumbbell. Glute and hamstring work with a balance challenge at light loads.',
     pat: ['hinge'], pt: ['glutes', 'hamstrings'], st: ['glute_med'],
-    eq: [['dumbbell']], roles: ['secondary', 'accessory'], lvl: 'intermediate',
+    eq: [['dumbbell']], set: ['gym', 'home'], roles: ['primary', 'secondary', 'accessory'], lvl: 'intermediate',
     lat: 'unilateral', ps: true, spr: 4, su: 15, load: 'dumbbell',
     tags: ['balance_demanding'],
     setup: [
@@ -508,7 +519,7 @@ export default [
     ],
     a0: 'Standing facing away from a low cable, feet wide, hips hinged back, back flat, both hands holding a rope between the legs.',
     a1: 'Standing fully upright, hips locked forward, arms long with the rope in front of the hips, cable running back between the legs.',
-    subs: [
+    subs: [s('low_cable_romanian_deadlift', 'Face the pulley for a straight-arm hinge.'), 
       s('dumbbell_romanian_deadlift', 'Same hinge with free weights.', {}),
       s('back_extension', 'Glute and hamstring hinge with body support.', {}),
       s('machine_hip_thrust', 'Glute-focused hip extension with heavier loading.', {}),
@@ -703,6 +714,7 @@ export default [
     a0: 'Lying face down on a leg curl bench, knees just past the pad edge, legs straight, ankle roller just above the heels.',
     a1: 'Knees bent about 90 degrees or more, ankle roller pulled toward the glutes, hips still pressed into the pad.',
     subs: [
+      s('single_leg_lying_leg_curl', 'Use one leg on a machine that permits unilateral work.', {}),
       s('seated_leg_curl', 'Same hamstring curl seated; no lying face down.', {}),
       s('dumbbell_romanian_deadlift', 'Hamstring work through a hinge.', { roles: ['secondary'] }),
       s('single_leg_glute_bridge', 'Home bridge with feet further out for hamstrings.', H),
@@ -733,6 +745,7 @@ export default [
     a0: 'Seated in a leg curl machine, back against the pad, thigh pad locked, legs nearly straight out front with heels on the lower pad.',
     a1: 'Knees bent about 90 degrees or more, heels pulled down and under the seat, back still against the pad.',
     subs: [
+      s('single_leg_lying_leg_curl', 'Prone unilateral curl when the other machine is available.', {}),
       s('lying_leg_curl', 'Same curl lying face down.', {}),
       s('dumbbell_romanian_deadlift', 'Hamstring work through a hinge.', { roles: ['secondary'] }),
       s('single_leg_glute_bridge', 'Home hamstring and glute bridge.', H),
@@ -763,6 +776,7 @@ export default [
     a0: 'Seated in a leg extension machine, knees bent about 90 degrees, shin pad just above the ankles, hands on the handles.',
     a1: 'Legs fully straight out in front, shin pad raised, thighs and hips still on the seat.',
     subs: [
+      s('single_leg_leg_extension', 'Use one leg on a machine that permits unilateral work.', {}),
       s('leg_press', 'Compound quad work.', { roles: ['secondary'] }),
       s('goblet_squat', 'Squat-pattern quad work.', { roles: ['secondary'] }),
       s('wall_sit', 'Home quad hold.', H),
@@ -834,7 +848,7 @@ export default [
     al: ['Cable side leg raise'],
     d: 'Standing side leg raise against a low cable attached at the ankle. Side-glute work, one leg at a time.',
     pat: ['hip_abduction'], pt: ['glute_med'], st: ['glutes'],
-    eq: [['cable_station']], roles: ['accessory'], lvl: 'beginner',
+    eq: [['cable_station'], ['ankle_cuff']], roles: ['accessory'], lvl: 'beginner',
     lat: 'unilateral', ps: true, spr: 2.5, su: 40, load: 'cable',
     tags: ['balance_demanding'],
     setup: [

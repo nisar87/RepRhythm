@@ -7,9 +7,9 @@ import {
   AREA_TARGET, MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, buildWorkout, catalogView, composeFromTemplate, explainPlan, slotSeconds, validateProgram, weeklyCoverage,
   type PlanningContext, type PriorityArea,
 } from '../src/index.js';
-import { asApproved } from './approved.js';
+import { asPriorityBaseline } from './approved.js';
 
-const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => asApproved(Exercise.parse(x)));
+const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => asPriorityBaseline(Exercise.parse(x)));
 const catalog = catalogView([...load('gym'), ...load('home-bands')]);
 const gym: PlanningContext = { setting: 'gym', inventory: new Set(FULL_GYM_PRESET), restrictions: [], hidden: [] };
 const home: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', ...HOME_BANDS_PRESET, 'long_loop_band']), restrictions: [], hidden: [] };

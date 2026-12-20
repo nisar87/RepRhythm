@@ -43,7 +43,11 @@ export const Scenario = z.object({
   inventoryPreset: z.string(),
   experience: Experience,
   restrictions: z.array(RestrictionCode),
-  intent: z.object({ patterns: z.array(MovementPattern).optional(), targets: z.array(Target).optional() }),
+  intent: z.object({
+    patterns: z.array(MovementPattern).optional(),
+    targets: z.array(Target).optional(),
+    requiredDemandTags: z.array(DemandTag).optional(),
+  }),
   role: Role,
   minAlternatives: z.number().int().min(1),
   split: z.array(z.string()).optional(),
@@ -93,6 +97,7 @@ export function matchesScenario(e: Exercise, s: Scenario, ctx: MatchContext): bo
   const pats = s.intent.patterns;
   if (pats && !pats.some((p) => e.patterns.includes(p))) return false;
   if (!pats?.includes('mobility') && e.patterns[0] === 'mobility' && s.role !== 'warmup') return false;
+  if (s.intent.requiredDemandTags?.some((tag) => !e.demandTags.includes(tag))) return false;
   const tg = s.intent.targets;
   if (tg && !tg.some((t) => e.primaryTargets.includes(t))) return false;
   for (const r of s.restrictions) {

@@ -18,6 +18,7 @@ export function s(to, why, opts = {}) {
 const LOADS = {
   barbell: ['external_kg', 2.5],
   dumbbell: ['external_kg', 2],
+  kettlebell: ['external_kg', 2],
   machine: ['machine_kg', 5],
   cable: ['machine_kg', 2.5],
   assisted: ['assisted_kg', 5],
@@ -57,7 +58,7 @@ export function E(o) {
     substitutions: o.subs ?? [],
     instructions: { setup: o.setup, cues: o.cues, mistakes: o.mis ?? [] },
     media: { alt: { start: o.a0, finish: o.a1 } },
-    provenance: { ...PROVENANCE },
+    provenance: { ...PROVENANCE, ...(o.draftedBy ? { draftedBy: o.draftedBy } : {}) },
     review: { status: 'draft' },
   };
 }

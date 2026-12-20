@@ -36,6 +36,7 @@ export const cableStandingHipAbduction: PoseSet = {
   finish,
   props: [
     { type: 'weight_stack', attach: 'fixed', at: { x: STACK_X, y: 0 }, height: 150 },
+    { type: 'ankle_cuff', attach: 'near_ankle' },
     { type: 'cable', attach: 'near_ankle', anchor: { x: STACK_X - 8, y: 8 } },
     { type: 'machine_handle', attach: 'fixed', at: grip },
   ],

@@ -36,7 +36,7 @@ const HOME_CARDS: { id: EquipmentId; label: string }[] = [
   { id: 'pullup_bar', label: 'Pull-up bar' },
   { id: 'step_or_box', label: 'Step or box' },
 ];
-const HOME_MORE: EquipmentId[] = ['tube_band_handles', 'stability_ball', 'flat_bench', 'adjustable_bench', 'jump_rope', 'medicine_ball', 'ab_wheel', 'suspension_trainer', 'rated_anchor_point'];
+const HOME_MORE: EquipmentId[] = ['tube_band_handles', 'stability_ball', 'flat_bench', 'adjustable_bench', 'jump_rope', 'medicine_ball', 'ab_wheel', 'suspension_trainer', 'rated_anchor_point', 'ankle_cuff'];
 export const HOME_OPTIONS: EquipmentId[] = [...HOME_BASE, ...HOME_CARDS.map((c) => c.id), 'door_anchor', ...HOME_MORE];
 
 const GYM_GROUPS: { label: string; icon: EquipmentId; items: EquipmentId[] }[] = [

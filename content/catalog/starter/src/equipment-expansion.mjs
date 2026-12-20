@@ -1,0 +1,222 @@
+import { E, s } from './lib.mjs';
+
+const both = ['gym', 'home'];
+const unilateral = { lat: 'unilateral', ps: true };
+const hingeLoad = ['grip_intensive', 'heavy_bracing', 'breath_hold_risk'];
+const lowerLoad = ['deep_knee_flexion', 'deep_hip_flexion'];
+const rows = ['primary', 'secondary'];
+const accessory = ['accessory'];
+
+export function movement(id, name, family, pattern, targets, equipment, load, details) {
+  return E({
+    id, name, fam: family, sim: id, pat: [pattern], pt: targets,
+    eq: equipment.map((item) => [item]), load, set: both, roles: rows,
+    lvl: 'intermediate', draftedBy: 'Codex', ...details,
+  });
+}
+
+export const equipmentExpansion = [
+  movement('kettlebell_goblet_squat', 'Kettlebell Goblet Squat', 'goblet_squat', 'squat', ['quads', 'glutes'], ['kettlebell'], 'kettlebell', {
+    d: 'Squat with a single kettlebell held in front of the chest.',
+    tags: lowerLoad,
+    setup: ['Hold one kettlebell by the sides of its handle close to your chest.'],
+    cues: ['Bend knees and hips with both feet planted.', 'Stand up smoothly while keeping the bell close.'],
+    a0: 'Standing tall with a kettlebell held near the chest.',
+    a1: 'In a squat with both heels down and the bell still at the chest.',
+    subs: [s('bodyweight_squat', 'Unloaded squat from the same stance.', {})],
+  }),
+  movement('double_kettlebell_front_squat', 'Double-Kettlebell Front Squat', 'front_squat', 'squat', ['quads', 'glutes'], ['kettlebell'], 'kettlebell', {
+    d: 'Squat with a kettlebell in each front-rack position.',
+    tags: [...lowerLoad, ...hingeLoad],
+    setup: ['Use two kettlebells you can comfortably bring to front rack. Support each bell against its forearm.'],
+    cues: ['Lower between your feet without letting your heels lift.', 'Stand tall with both bells held close.'],
+    a0: 'Standing with a kettlebell supported beside each shoulder.',
+    a1: 'Squatting with the kettlebells still supported beside the shoulders.',
+    subs: [s('kettlebell_goblet_squat', 'Single-bell front-loaded squat.', {})],
+  }),
+  movement('kettlebell_romanian_deadlift', 'Double-Kettlebell Romanian Deadlift', 'romanian_deadlift', 'hinge', ['hamstrings', 'glutes'], ['kettlebell'], 'kettlebell', {
+    d: 'Hip hinge with a kettlebell in each hand and soft knees.',
+    tags: hingeLoad,
+    setup: ['Stand with two kettlebells in front of the thighs and soften the knees.'],
+    cues: ['Send the hips back and let the bells travel close to your legs.', 'Return to standing without leaning backward.'],
+    a0: 'Standing with a kettlebell in each hand.',
+    a1: 'Hip-hinged position with both bells in front of the lower legs.',
+    subs: [s('kettlebell_single_leg_rdl', 'Single-leg hinge with one kettlebell.', {})],
+  }),
+  movement('kettlebell_single_leg_rdl', 'Single-Leg Kettlebell Romanian Deadlift', 'single_leg_rdl', 'hinge', ['hamstrings', 'glutes'], ['kettlebell'], 'kettlebell', {
+    d: 'One-leg hinge holding one kettlebell opposite the standing leg.',
+    ...unilateral, tags: [...hingeLoad, 'balance_demanding'],
+    setup: ['Hold one kettlebell opposite the working leg. Slightly bend the standing knee.'],
+    cues: ['Reach the free leg back while the bell lowers.', 'Return to standing without twisting and repeat on the other side.'],
+    a0: 'Standing on one leg with a kettlebell in the opposite hand.',
+    a1: 'Hinged over the standing leg with the free leg reaching back.',
+    subs: [s('kettlebell_romanian_deadlift', 'Bilateral hinge with two kettlebells.', {})],
+  }),
+  movement('kettlebell_goblet_reverse_lunge', 'Kettlebell Goblet Reverse Lunge', 'reverse_lunge', 'lunge', ['quads', 'glutes'], ['kettlebell'], 'kettlebell', {
+    d: 'Reverse lunge with a single kettlebell held in front of the chest.',
+    ...unilateral, tags: [...lowerLoad, 'balance_demanding'],
+    setup: ['Hold one kettlebell close to the chest.'],
+    cues: ['Step backward into a controlled lunge.', 'Push through the front foot to return and repeat on the other side.'],
+    a0: 'Standing with a kettlebell held at the chest.',
+    a1: 'One foot stepped back, with the kettlebell held at the chest.',
+    subs: [s('bodyweight_reverse_lunge', 'Unloaded reverse lunge.', {})],
+  }),
+  movement('kettlebell_suitcase_reverse_lunge', 'Kettlebell Suitcase Reverse Lunge', 'reverse_lunge', 'lunge', ['quads', 'glutes'], ['kettlebell'], 'kettlebell', {
+    d: 'Reverse lunge with an offset kettlebell held at one side.',
+    ...unilateral, tags: [...lowerLoad, 'balance_demanding', 'grip_intensive'],
+    setup: ['Hold one kettlebell beside the working front leg.'],
+    cues: ['Step the other leg back while staying upright.', 'Return through the front foot. Switch the bell and working leg together.'],
+    a0: 'Standing with one kettlebell at the side.',
+    a1: 'Back knee lowered in a lunge with one bell hanging beside the front leg.',
+    subs: [s('kettlebell_goblet_reverse_lunge', 'Centered load in front of the chest.', {})],
+  }),
+  movement('kettlebell_goblet_step_up', 'Kettlebell Goblet Step-Up', 'step_up', 'step_up', ['quads', 'glutes'], ['kettlebell','step_or_box'], 'kettlebell', {
+    d: 'Step onto a stable low platform with a kettlebell held at the chest.',
+    ...unilateral, tags: ['balance_demanding'],
+    setup: ['Check that the platform is stable. Hold one bell close to the chest and plant the whole working foot.'],
+    cues: ['Rise through the foot on the platform.', 'Step back down slowly and repeat on the other side.'],
+    a0: 'One foot flat on a platform, the other on the floor, bell at the chest.',
+    a1: 'Standing on the platform with the bell at the chest.',
+    subs: [s('bodyweight_step_up', 'Use the same stable platform without the bell.', {})],
+  }),
+  movement('kettlebell_suitcase_step_up', 'Kettlebell Suitcase Step-Up', 'step_up', 'step_up', ['quads', 'glutes'], ['kettlebell','step_or_box'], 'kettlebell', {
+    d: 'Step-up with a single kettlebell carried beside the working leg.',
+    ...unilateral, tags: ['balance_demanding', 'grip_intensive'],
+    setup: ['Use a stable low platform. Hold one kettlebell on the side of the stepping leg.'],
+    cues: ['Step up through the planted foot without leaning toward the bell.', 'Step down under control, then switch the leg and bell.'],
+    a0: 'One foot on a platform and one on the floor, with one kettlebell hanging at the side.',
+    a1: 'Standing on the platform with one kettlebell still at the side.',
+    subs: [s('kettlebell_goblet_step_up', 'Center the bell at the chest.', {})],
+  }),
+  movement('kettlebell_bent_over_row', 'Double-Kettlebell Bent-Over Row', 'kettlebell_row', 'horizontal_pull', ['lats', 'upper_back'], ['kettlebell'], 'kettlebell', {
+    d: 'Two-bell row from a standing hip hinge.',
+    tags: hingeLoad, st: ['biceps'],
+    setup: ['Hold one bell in each hand and hinge with both feet planted.'],
+    cues: ['Row both elbows back while keeping the torso still.', 'Lower the bells in control.'],
+    a0: 'Hip hinge with two kettlebells hanging beneath the shoulders.',
+    a1: 'Both kettlebells drawn toward the lower ribs in the same hinge.',
+    subs: [s('kettlebell_supported_row', 'Use a bench for support and work one side at a time.', {})],
+  }),
+  movement('kettlebell_supported_row', 'Bench-Supported Kettlebell Row', 'one_arm_row', 'horizontal_pull', ['lats', 'upper_back'], ['kettlebell','flat_bench'], 'kettlebell', {
+    d: 'Single-arm kettlebell row with one hand and knee supported on a bench.',
+    ...unilateral, st: ['biceps'], tags: ['kneeling', 'grip_intensive'],
+    setup: ['Use a stable bench. Support one hand and knee on it and hold one kettlebell in the other hand.'],
+    cues: ['Draw the working elbow back without rotating your torso.', 'Lower the weight and repeat on the other side.'],
+    a0: 'One hand and knee on a bench, kettlebell hanging below the other shoulder.',
+    a1: 'Kettlebell beside the ribs while the supported arm and knee stay on the bench.',
+    subs: [s('kettlebell_bent_over_row', 'Two-bell option without a bench.', {})],
+  }),
+  ...[
+    ['kettlebell_farmers_carry', 'Kettlebell Farmer Carry', 'Hold one bell in each hand at your sides.', 'Two kettlebells held at the sides.', 'Walking with a bell in each hand.', {}],
+    ['kettlebell_suitcase_carry', 'Single-Kettlebell Suitcase Carry', 'Hold one bell in one hand. Leave the other hand free.', 'One kettlebell held beside the body.', 'Walking upright with one bell at the side.', unilateral],
+  ].map(([id, name, setup, a0, a1, flags]) => movement(id, name, 'loaded_carry', 'carry', ['forearms', 'traps', 'full_body'], ['kettlebell'], 'kettlebell', {
+    d: setup, ...flags, roles: accessory, mode: 'timed', tags: hingeLoad,
+    setup: [setup, 'Use a clear, level path.'],
+    cues: ['Walk with controlled steps and keep the torso upright.', 'Set the weight down under control.'],
+    a0, a1,
+  })),
+  movement('unloaded_side_lying_hip_abduction', 'Side-Lying Hip Abduction', 'side_lying_hip_abduction', 'hip_abduction', ['glute_med'], [], 'bodyweight', {
+    d: 'Raise the top leg while lying on one side without a band.',
+    ...unilateral, roles: accessory, lvl: 'beginner', tags: ['floor_transition'],
+    setup: ['Lie on your side with legs stacked and support your head.'],
+    cues: ['Lift the top leg without rolling the pelvis backward.', 'Lower it slowly and repeat on the other side.'],
+    a0: 'Lying on the side with both legs stacked and no band.',
+    a1: 'Top leg lifted while the bottom leg and torso stay still.',
+    subs: [s('mini_band_side_lying_hip_abduction', 'Same movement with a mini loop.', { set: ['home'] })],
+  }),
+  movement('long_band_pallof_press', 'Long-Band Pallof Press', 'pallof_press', 'core_anti_rotation', ['obliques', 'abs'], ['long_loop_band', 'rated_anchor_point'], 'band', {
+    d: 'Press a long band away from the chest while resisting a sideways pull.',
+    ...unilateral, roles: accessory, lvl: 'beginner',
+    setup: ['Use a rated chest-height anchor. Stand side-on with the band held in both hands at the chest.'],
+    cues: ['Press the hands out without twisting toward the band.', 'Return slowly and change sides.'],
+    a0: 'Standing sideways to the anchor with hands close to the chest.',
+    a1: 'Arms extended forward with the torso facing the same direction.',
+    subs: [s('pallof_press', 'Cable version when a station is available.', { set: ['gym'] })],
+  }),
+  movement('mini_band_reverse_lunge', 'Mini-Band Reverse Lunge', 'reverse_lunge', 'lunge', ['quads', 'glutes'], ['mini_loop_band'], 'band', {
+    d: 'Reverse lunge with a mini loop just above the knees.',
+    ...unilateral, tags: [...lowerLoad, 'balance_demanding'],
+    setup: ['Place a light mini loop above the knees and start with feet hip-width.'],
+    cues: ['Step back only as far as you can control without the band pulling the knees inward.', 'Return through the front foot and repeat on both sides.'],
+    a0: 'Standing with a mini loop above both knees.',
+    a1: 'One foot stepped back in a lunge with the loop still above both knees.',
+    subs: [s('bodyweight_reverse_lunge', 'Same movement without a loop.', {})],
+  }),
+  movement('long_band_reverse_lunge', 'Long-Band Reverse Lunge', 'reverse_lunge', 'lunge', ['quads', 'glutes'], ['long_loop_band'], 'band', {
+    d: 'Reverse lunge with a long loop secured under the front foot.',
+    ...unilateral, tags: [...lowerLoad, 'balance_demanding'],
+    setup: ['Pin the middle of the band under the front foot and hold both sides near the shoulders.'],
+    cues: ['Step back with the free foot and keep the front foot planted.', 'Return without altering the band anchor. Switch sides.'],
+    a0: 'Standing with the band under the front foot and both hands at shoulder height.',
+    a1: 'Rear leg lowered in a lunge while the front foot holds the band in place.',
+    subs: [s('bodyweight_reverse_lunge', 'Same movement without a band.', {})],
+  }),
+  movement('cable_goblet_squat', 'Low-Cable Squat', 'cable_squat', 'squat', ['quads', 'glutes'], ['cable_station'], 'cable', {
+    d: 'Squat facing a low cable while holding the handle close to the chest.',
+    set: ['gym'], tags: lowerLoad,
+    setup: ['Face a low cable and take a secure two-hand grip. Stand far enough away for tension.'],
+    cues: ['Keep both feet flat as the knees and hips bend.', 'Stand smoothly without letting the cable pull you forward.'],
+    a0: 'Standing facing a low pulley, cable attached to a handle held near the chest.',
+    a1: 'In a squat with the same grip and the cable running down to the low pulley.',
+    subs: [s('cable_split_squat', 'Use a stationary split stance for a unilateral knee-dominant option.'), s('goblet_squat', 'Free-weight front-loaded squat.', {})],
+  }),
+  movement('cable_reverse_lunge', 'Low-Cable Reverse Lunge', 'cable_lunge', 'lunge', ['quads', 'glutes'], ['cable_station'], 'cable', {
+    d: 'Reverse lunge facing a low cable with a two-hand grip in front of the chest.',
+    ...unilateral, set: ['gym'], tags: [...lowerLoad,'balance_demanding'],
+    setup: ['Face the low pulley and hold the handle in both hands. Leave clear space behind you.'],
+    cues: ['Step back while the front foot stays planted.', 'Return to standing without being pulled forward by the cable.'],
+    a0: 'Standing facing a low pulley, holding the handle in front of the chest.',
+    a1: 'Lowered into a reverse lunge with the handle still at the chest.',
+    subs: [s('cable_split_squat', 'Keep the feet still for a stationary variation.'), s('dumbbell_reverse_lunge', 'Free-weight reverse lunge.', {})],
+  }),
+];
+
+equipmentExpansion.push(
+  movement('mini_band_split_squat', 'Mini-Band Split Squat', 'split_squat', 'lunge', ['quads', 'glutes'], ['mini_loop_band'], 'band', {
+    d: 'Stationary split squat with a light mini loop above the knees.',
+    ...unilateral, tags: [...lowerLoad, 'balance_demanding'],
+    setup: ['Place a light loop above both knees and hold a comfortable split stance.'],
+    cues: ['Lower straight down with both feet staying in place.', 'Rise through the front foot without the loop pulling the knee inward.'],
+    a0: 'Standing in a split stance with a mini loop above the knees.',
+    a1: 'Both knees bent in a split squat with the same foot positions.',
+    subs: [s('bodyweight_split_squat', 'Stationary split squat without a band.', {})],
+  }),
+  movement('long_band_split_squat', 'Long-Band Split Squat', 'split_squat', 'lunge', ['quads', 'glutes'], ['long_loop_band'], 'band', {
+    d: 'Stationary split squat with a long band secured under the front foot.',
+    ...unilateral, tags: [...lowerLoad, 'balance_demanding'],
+    setup: ['Trap the band under the front foot, then take a stable split stance and hold the band at the shoulders.'],
+    cues: ['Bend both knees while the feet stay in place.', 'Rise through the front foot and change sides after the set.'],
+    a0: 'Split stance with a long loop secured under the front foot and held at the shoulders.',
+    a1: 'Lowered in the same split stance, with the band still held at the shoulders.',
+    subs: [s('long_band_reverse_lunge', 'Stepping variation with the same band setup.', {})],
+  }),
+  movement('long_band_good_morning', 'Long-Band Good Morning', 'good_morning', 'hinge', ['glutes', 'hamstrings'], ['long_loop_band'], 'band', {
+    d: 'Foot-anchored hip hinge with the band supported across the upper back.',
+    tags: ['heavy_bracing', 'breath_hold_risk'],
+    setup: ['Use an intact long loop pinned beneath both feet. Hold it across the upper back below the neck.'],
+    cues: ['Send the hips back with soft knees and the spine steady.', 'Stand up in control while keeping the band on the upper back.'],
+    a0: 'Standing on a long loop that runs up to the upper back below the neck.',
+    a1: 'Hip-hinged position with the long band still secured under both feet.',
+    subs: [s('long_band_romanian_deadlift', 'Hold the band in the hands for the hinge instead.', {})],
+  }),
+  ...[
+    ['dumbbell_floor_glute_bridge', 'Dumbbell Floor Glute Bridge', 'dumbbell', 'dumbbell'],
+  ].map(([id, name, item, load]) => movement(id, name, 'glute_bridge', 'hip_extension', ['glutes'], [item], load, {
+    d: 'Bilateral floor bridge with one weight steadied on the hips.',
+    st: ['hamstrings'], tags: ['floor_transition', 'lying_supine'],
+    setup: ['Lie on your back with feet flat and steady a light weight on the hips with both hands.'],
+    cues: ['Drive through both feet and lift the hips under control.', 'Lower slowly while keeping the weight steady.'],
+    a0: 'Lying with knees bent and a weight supported on the hips.',
+    a1: 'Hips raised with both hands still steadying the weight.',
+    subs: [s('bodyweight_glute_bridge', 'Same floor bridge without the weight.', {})],
+  })),
+  movement('dumbbell_suitcase_carry', 'Single-Dumbbell Suitcase Carry', 'loaded_carry', 'carry', ['forearms', 'traps', 'full_body'], ['dumbbell'], 'dumbbell', {
+    d: 'Walk with one dumbbell held at one side.',
+    ...unilateral, roles: accessory, mode: 'timed', tags: hingeLoad,
+    setup: ['Hold a dumbbell beside one hip and use a clear, level path.'],
+    cues: ['Walk without leaning toward or away from the weight.', 'Repeat with the other hand.'],
+    a0: 'Holding one dumbbell at the side.',
+    a1: 'Walking upright with the weight still on one side.',
+    subs: [s('farmers_carry', 'Two-dumbbell carry.', { set: ['gym'] })],
+  }),
+);
