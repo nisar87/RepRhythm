@@ -9,7 +9,7 @@ import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, 
 import { chooseTemplate, composeFromTemplate, slotSeconds } from './templates.js';
 
 export interface WhyLine {
-  /** Stable id for an icon: schedule, goal, priority, coverage, consistency, equipment, restriction, time, cardio. */
+  /** Stable id for an icon: schedule, goal, priority, room, coverage, consistency, equipment, restriction, time, cardio. */
   kind: string;
   title: string;
   detail: string;
@@ -39,11 +39,18 @@ export interface WhyInput {
 export interface WhyCoverage {
   key: string; label: string; sets: number; balanced: number; sessions: number; priority: boolean;
   helper: number; balancedHelper: number;
+  /** A priority that got no or little extra work because the sessions are full. */
+  timeLimited?: boolean;
   parts?: { key: string; label: string; sets: number; balanced: number }[];
 }
 
 export interface WhyPlan {
   lines: WhyLine[];
+  /**
+   * Priorities the user can put first: those time kept from extra work, when
+   * there is more than one priority. The first priority gets the room first.
+   */
+  firstChoices: { key: string; label: string }[];
   /** Weekly sets for each major muscle and any priority area, this plan vs a balanced week. */
   coverage: WhyCoverage[];
   minutes: { min: number; max: number; cap: number };
@@ -72,6 +79,7 @@ const RESTRICTION_TEXT: Record<string, string> = {
 };
 
 const round = (n: number) => Math.round(n * 10) / 10;
+const listOf = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** A breakdown is shown only when each set belongs to one muscle, so the parts add up to the total. */
 const sum = (parts: { sets: number }[]) => round(parts.reduce((n, p) => n + p.sets, 0));
@@ -112,7 +120,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
     ...MAJOR_MUSCLES.filter((m) => !areas.some((a) => PRIORITY_AREAS[a].targets.includes(m))).map((m) => ({ key: m, label: MUSCLE[m]!, targets: [m], priority: false })),
   ];
   // One set of rows feeds both the chart and the sentences, so they cannot disagree.
-  const coverage = keys.map((k) => {
+  const coverage: WhyCoverage[] = keys.map((k) => {
     const ck = k.priority ? areaKey(k.key as PriorityArea) : k.key;
     const parts = k.priority && k.targets.length > 1
       ? k.targets.map((t) => ({ key: t, label: PART[t] ?? t, sets: round(cov[t]?.direct ?? 0), balanced: round(balCov[t]?.direct ?? 0) })).filter((r) => r.sets > 0 || r.balanced > 0)
@@ -133,8 +141,9 @@ export function explainPlan(x: WhyInput): WhyPlan {
   for (const c of coverage.filter((r) => r.priority)) {
     const pct = c.balanced > 0 ? Math.round((c.sets / c.balanced - 1) * 100) : 0;
     const split = c.parts ? ` ${c.parts.map((p, i) => `${i === 0 ? p.label : p.label.toLowerCase()} ${p.sets}`).join(', ')}.` : '';
-    const helper = c.helper >= 1 ? ` Other lifts also help, worth about ${Math.round(c.helper)} more.` : '';
+    const helper = c.helper >= 1 ? ` +${Math.round(c.helper)} estimated indirect sets.` : '';
     const short = pct < 30 && spare < 6 ? ' Your session time leaves no room for more.' : '';
+    if (short || (c.sets <= c.balanced && (c.sets < c.balanced || kitHasExtra(c.key as PriorityArea)))) c.timeLimited = true;
     lines.push({
       kind: 'priority',
       title: `Priority: ${c.label}`,
@@ -143,6 +152,18 @@ export function explainPlan(x: WhyInput): WhyPlan {
         : c.sets < c.balanced || kitHasExtra(c.key as PriorityArea)
           ? `${c.sets} sets a week, the same as a balanced week: your session time leaves no room for more.${split}`
           : `Your kit has no extra ${c.label.toLowerCase()} exercises here, so the dose stays at ${c.sets} sets a week.`,
+    });
+  }
+  const limited = coverage.filter((r) => r.timeLimited);
+  const firstChoices = areas.length > 1 ? limited.map((r) => ({ key: r.key, label: r.label })) : [];
+  if (limited.length) {
+    const names = listOf(limited.map((r) => r.label));
+    lines.push({
+      kind: 'room',
+      title: `No time for more ${names}`,
+      detail: areas.length > 1
+        ? `Your ${x.sessionMinutes}-min sessions are full, so ${names} ${limited.length === 1 ? 'stays' : 'stay'} near a balanced week. Put one priority first and it gets the room first.`
+        : `Your ${x.sessionMinutes}-min sessions are full, so ${names} stays near a balanced week. Longer sessions leave room for more.`,
     });
   }
   if (areas.length) {
@@ -217,7 +238,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
     detail: `Sessions run about ${min === max ? `${min}` : `${min}–${max}`} min, counting warm-up, setup, rests and moving between exercises.`,
   });
 
-  return { lines, coverage, minutes: { min, max, cap: x.sessionMinutes } };
+  return { lines, firstChoices, coverage, minutes: { min, max, cap: x.sessionMinutes } };
 }
 
 

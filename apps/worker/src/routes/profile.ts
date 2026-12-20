@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { EquipmentSetting, ProfileData, RestrictionInput, Setting, type Restriction } from '@reprhythm/contracts';
-import { explainPlan, localDateInZone, slotSeconds } from '@reprhythm/planning';
+import { PRIORITY_AREAS, explainPlan, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
 import { loadUserState, planningContext } from '../state.js';
 import { ensureTemplateProgram, personaliseProgram } from '../service.js';
@@ -68,6 +68,27 @@ profileRoutes.put('/profile', async (c) => {
   const { program } = await ensureTemplateProgram(c.env, state, await getCatalog(c.env));
   // Setup always saves; with no approved exercises for this kit yet, Today shows the coverage gap.
   return c.json({ revision: state.profileRevision, programId: program?.id ?? null, programSource: program?.source ?? null });
+});
+
+/**
+ * "Put first" in "Why this plan?": move one priority area to the front of the
+ * stored focus, so it gets session room first, and rebuild the plan.
+ */
+const PriorityFirstBody = z.object({ area: z.enum(Object.keys(PRIORITY_AREAS) as [PriorityArea, ...PriorityArea[]]), expectedRevision: z.number().int().min(1) });
+profileRoutes.post('/profile/priority-first', async (c) => {
+  const body = await parseBody(c, PriorityFirstBody);
+  const acc = c.get('account');
+  const state = await loadUserState(c.env, acc.id);
+  const current = state.profile;
+  if (!current) return fail(409, 'invalid_input', 'Finish setup first');
+  if (!priorityAreas(current.focusAreas).includes(body.area)) fail(400, 'invalid_input', 'That area is not one of your priorities');
+  const profile = { ...current, focusAreas: putPriorityFirst(current.focusAreas, body.area) };
+  const res = await c.env.DB.prepare('UPDATE profiles SET revision = revision + 1, data = ?, updated_at = ? WHERE account_id = ? AND revision = ?')
+    .bind(JSON.stringify(profile), nowIso(), acc.id, body.expectedRevision).run();
+  if (!res.meta.changes) fail(409, 'revision_conflict', 'Your profile changed on another device. Reload and try again.');
+  const next = await loadUserState(c.env, acc.id);
+  const { program } = await ensureTemplateProgram(c.env, next, await getCatalog(c.env));
+  return c.json({ revision: next.profileRevision, programId: program?.id ?? null, priorities: priorityAreas(profile.focusAreas) });
 });
 
 /** Add or change one place's equipment (the Gym/Home picker on Today). */
@@ -164,7 +185,7 @@ profileRoutes.get('/plan/why', async (c) => {
   });
   const sessions = program!.body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));
   // The plan revision lets the app check that Today shows the same plan.
-  return c.json({ venue, source: program!.source, program: { id: program!.id, revision: program!.revision }, ...why, sessions });
+  return c.json({ venue, profileRevision: state.profileRevision, source: program!.source, program: { id: program!.id, revision: program!.revision }, ...why, sessions });
 });
 
 /** Self-service deletion: disables first, then purges everything owned. */

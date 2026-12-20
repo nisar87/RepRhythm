@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, type ProgramBody, type Restriction, type Target } from '@reprhythm/contracts';
 import {
-  MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, catalogView, composeFromTemplate, explainPlan, isEligible, muscleContribution, slotSeconds, validateProgram, weeklyCoverage,
+  MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, putPriorityFirst, catalogView, composeFromTemplate, explainPlan, isEligible, muscleContribution, slotSeconds, validateProgram, weeklyCoverage,
   type PlanningContext, type PriorityArea,
 } from '../src/index.js';
 import { asApproved } from './approved.js';
@@ -153,5 +153,40 @@ describe('six-day owner profile: exact weekly numbers', () => {
       { key: 'biceps', label: 'Biceps', sets: 9, balanced: 6 },
       { key: 'triceps', label: 'Triceps', sets: 9, balanced: 6 },
     ]);
+  });
+});
+
+describe('short sessions keep balanced coverage and say which priority missed out', () => {
+  it('4 days × 45 min: Shoulders and Arms are named, and either can be put first', () => {
+    const { why } = build(4, 45, FOCUS);
+    const room = why.lines.find((l) => l.kind === 'room')!;
+    expect(room.title).toBe('No time for more Shoulders and Arms');
+    expect(room.detail).toMatch(/45-min sessions are full.*Put one priority first/);
+    expect(why.firstChoices.map((c) => c.key)).toEqual(['shoulders', 'arms']);
+    expect(why.coverage.filter((c) => c.timeLimited).map((c) => c.key)).toEqual(['shoulders', 'arms']);
+  });
+  it('putting Shoulders first gives it the room and names Chest instead', () => {
+    const order = putPriorityFirst(FOCUS, 'shoulders');
+    expect(order).toEqual(['side_delts', 'chest', 'biceps', 'lats']);
+    const { why, pc, bc } = build(4, 45, order);
+    expect(why.coverage.filter((c) => c.priority).map((c) => c.key)).toEqual(['shoulders', 'chest', 'arms']);
+    expect(pc[areaKey('shoulders')]!.direct).toBeGreaterThan(bc[areaKey('shoulders')]!.direct);
+    expect(why.lines.find((l) => l.kind === 'room')!.title).toBe('No time for more Chest and Arms');
+    for (const m of MAJOR_MUSCLES) expect(pc[m]?.direct ?? 0, m).toBeGreaterThanOrEqual(bc[m]?.direct ?? 0);
+  });
+  it('a single time-limited priority is named without a put-first choice', () => {
+    const { why } = build(4, 45, ['side_delts']);
+    const shoulders = why.coverage.find((c) => c.key === 'shoulders')!;
+    if (shoulders.timeLimited) {
+      expect(why.lines.find((l) => l.kind === 'room')!.title).toBe('No time for more Shoulders');
+      expect(why.firstChoices).toEqual([]);
+    }
+  });
+  it('six days × 60 min: nothing is time-limited; indirect work is a separate estimate', () => {
+    const { why } = build(6, 60, FOCUS);
+    expect(why.lines.some((l) => l.kind === 'room')).toBe(false);
+    expect(why.firstChoices).toEqual([]);
+    const arms = why.lines.find((l) => l.title === 'Priority: Arms')!.detail;
+    expect(arms).toBe('18 sets a week instead of 12 (+50%), spread over 4 sessions. Biceps 9, triceps 9. +19 estimated indirect sets.');
   });
 });

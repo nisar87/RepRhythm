@@ -137,3 +137,11 @@ balanced week trains least, adds a whole exercise only when the budget covers it
 the session's estimated time still fits. Other muscles never lose sets to a priority. In short sessions
 (45 min) that can leave a priority unraised; "Why this plan?" then says time is the limit.
 `packages/planning/scripts/trace-volume.ts` traces any plan to its prescriptions.
+
+## D-22 — Short sessions stay balanced; the user picks which priority gets the room
+A priority never takes sets from the rest of the body, even when sessions are short (owner decision,
+2026-12-20). When full sessions keep a priority at or near its balanced dose, "Why this plan?" names it
+("No time for more Shoulders and Arms") and, with more than one priority, offers "Put … first". That moves
+the area to the front of the stored focus (`POST /v1/me/profile/priority-first`); the first priority gets
+session room first, so the plan is rebuilt with that area raised. Focus order is now part of the plan
+signature. Indirect work is shown as "+N estimated indirect sets", apart from the direct sets in the chart.

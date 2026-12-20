@@ -105,6 +105,16 @@ export function priorityAreas(focusAreas: readonly Target[]): PriorityArea[] {
   return [...new Set(focusAreas.map(areaForTarget).filter((a): a is PriorityArea => a !== null))].slice(0, MAX_PRIORITIES);
 }
 
+/**
+ * Stored focus targets with one area's targets moved to the front, the rest in
+ * their order. The first priority gets session room first, so this is how a
+ * user chooses which priority wins when time is short.
+ */
+export function putPriorityFirst(focusAreas: readonly Target[], area: PriorityArea): Target[] {
+  const mine = focusAreas.filter((t) => areaForTarget(t) === area);
+  return [...mine, ...focusAreas.filter((t) => areaForTarget(t) !== area)];
+}
+
 export const AREA_TARGET: Record<PriorityArea, Target> = {
   glutes: 'glutes', legs: 'quads', hamstrings: 'hamstrings', calves: 'calves', chest: 'chest', back: 'lats', shoulders: 'side_delts', arms: 'biceps', core: 'abs',
 };

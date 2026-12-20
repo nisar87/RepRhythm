@@ -28,7 +28,8 @@ export async function programSignature(state: UserState): Promise<string> {
       v: [POLICY_VERSION, TEMPLATE_VERSION, PROMPT_VERSION],
       goals: [...p.goals].sort(),
       primaryGoal: p.primaryGoal,
-      focus: [...p.focusAreas].sort(),
+      // Order matters: the first priority gets session room first, and only the first three count.
+      focus: p.focusAreas,
       experience: p.experience,
       days: p.weekdays.length,
       minutes: Math.round(p.sessionMinutes / 15) * 15,

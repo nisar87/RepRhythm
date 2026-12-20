@@ -5,7 +5,7 @@ import { ErrorNote, Sheet } from '../ui.js';
 
 interface Line { kind: string; title: string; detail: string }
 interface Cov { key: string; label: string; sets: number; balanced: number; sessions: number; priority: boolean; helper?: number; parts?: { key: string; label: string; sets: number; balanced: number }[] }
-interface Why { venue: 'gym' | 'home'; program: { id: string; revision: number }; lines: Line[]; coverage: Cov[]; minutes: { min: number; max: number; cap: number }; sessions: { title: string; minutes: number; exercises: number; sets: number }[] }
+interface Why { venue: 'gym' | 'home'; profileRevision: number; firstChoices: { key: string; label: string }[]; program: { id: string; revision: number }; lines: Line[]; coverage: Cov[]; minutes: { min: number; max: number; cap: number }; sessions: { title: string; minutes: number; exercises: number; sets: number }[] }
 
 /** Small line icons, one per kind of reason. */
 function Icon({ kind }: { kind: string }) {
@@ -18,6 +18,7 @@ function Icon({ kind }: { kind: string }) {
     restriction: 'M12 3l8 4v5c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V7z',
     equipment: 'M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12',
     time: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 8v4l3 2',
+    room: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 8v4l3 2M4 4l16 16',
     today: 'M4 12h10M10 6l6 6-6 6M20 5v14',
   };
   return <svg className="why-icon" viewBox="0 0 24 24" aria-hidden><path d={p[kind] ?? p.goal} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -39,9 +40,27 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
   const setting = workout.setting;
   const [why, setWhy] = useState<Why | null>(null);
   const [error, setError] = useState<unknown>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const load = () => api<Why>('GET', `/me/plan/why?setting=${setting}`).then(setWhy).catch(setError);
   useEffect(() => {
-    api<Why>('GET', `/me/plan/why?setting=${setting}`).then(setWhy).catch(setError);
+    void load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [setting]);
+  // The first priority gets session room first; this rebuilds the plan with the chosen one first.
+  const putFirst = async (area: string) => {
+    if (!why) return;
+    setBusy(area);
+    setError(null);
+    try {
+      await api('POST', '/me/profile/priority-first', { area, expectedRevision: why.profileRevision });
+      await load();
+      onStale();
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(null);
+    }
+  };
   // Today was loaded from an older plan revision (the plan changed since): refresh it so both agree.
   const stale = !!why && why.program.id !== workout.programId && workout.status === 'planned';
   useEffect(() => {
@@ -73,7 +92,18 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
           {why.lines.map((l) => (
             <div key={l.kind + l.title} className={`why-line ${l.kind}`}>
               <Icon kind={l.kind} />
-              <div><b>{l.title}</b><span className="muted small">{l.detail}</span></div>
+              <div>
+                <b>{l.title}</b><span className="muted small">{l.detail}</span>
+                {l.kind === 'room' && why.firstChoices.length > 0 && (
+                  <span className="row wrap" style={{ gap: 6, marginTop: 8 }}>
+                    {why.firstChoices.map((c) => (
+                      <button key={c.key} type="button" className="chip" disabled={busy !== null} onClick={() => void putFirst(c.key)}>
+                        {busy === c.key ? 'Updating…' : `Put ${c.label} first`}
+                      </button>
+                    ))}
+                  </span>
+                )}
+              </div>
             </div>
           ))}
           <h3 className="why-h">Weekly sets per muscle</h3>
