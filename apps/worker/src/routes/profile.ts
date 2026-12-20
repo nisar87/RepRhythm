@@ -95,6 +95,22 @@ profileRoutes.put('/profile', async (c) => {
   return c.json({ revision: state.profileRevision, programId: program?.id ?? null, programSource: program?.source ?? null });
 });
 
+/** Schedule check-in accepted: train on these weekdays from now on (the person confirmed it). */
+profileRoutes.post('/profile/schedule', async (c) => {
+  const body = await parseBody(c, z.object({ weekdays: z.array(z.number().int().min(0).max(6)).min(1).max(7), expectedRevision: z.number().int().min(1) }));
+  const weekdays = [...new Set(body.weekdays)].sort((a, b) => a - b);
+  const acc = c.get('account');
+  const current = (await loadUserState(c.env, acc.id)).profile;
+  if (!current) return fail(409, 'invalid_input', 'Finish setup first');
+  const res = await c.env.DB.prepare('UPDATE profiles SET revision = revision + 1, data = ?, updated_at = ? WHERE account_id = ? AND revision = ?')
+    .bind(JSON.stringify({ ...current, weekdays }), nowIso(), acc.id, body.expectedRevision).run();
+  if (!res.meta.changes) fail(409, 'revision_conflict', 'Your profile changed on another device. Reload and try again.');
+  const next = await loadUserState(c.env, acc.id);
+  const { program } = await ensureTemplateProgram(c.env, next, await getCatalog(c.env));
+  // A new day count is a new plan; personalise it in the background like any setup change.
+  return c.json({ revision: next.profileRevision, weekdays, programId: program?.id ?? null });
+});
+
 /**
  * "Put first" in "Why this plan?": move one priority area to the front of the
  * stored focus, so it gets session room first, and rebuild the plan.

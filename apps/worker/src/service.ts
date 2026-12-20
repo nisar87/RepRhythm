@@ -15,6 +15,7 @@ import { repairProgram,
   buildWorkout,
   composeFromTemplate,
   localDateInZone,
+  scheduleCheckIn,
   addDays,
   resolveDay,
   templateIdFor,
@@ -553,6 +554,9 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
     return { done, planned: state.profile!.weekdays.length * program.body.blockWeeks };
   })() : null;
   const programInfo = { id: program.id, summary: program.body.summary, week: day.week, blockWeeks: program.body.blockWeeks, source: program.source, block: day.block, lastBlock };
+  const counted = new Set(state.workouts.filter((w) => w.status === 'completed' || w.status === 'partial').map((w) => w.local_date));
+  const mismatch = scheduleCheckIn({ weekdays: state.profile.weekdays, startDate: program.startDate, today: date, counted });
+  base.checkIn = mismatch ? { ...mismatch, profileRevision: state.profileRevision } : null;
   const reconciliation = day.reconciliationDate ? { localDate: day.reconciliationDate, title: slotTitle(day.slotIndex) } : null;
   const row = state.workouts.find((w) => w.local_date === date);
   // Once today's session is recorded, the next training day gets the following slot.

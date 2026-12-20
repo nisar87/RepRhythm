@@ -113,6 +113,11 @@ export const TodayView = z.object({
     /** In the first week of a new block: how the previous block went (spec §6 rule 7). */
     lastBlock: z.object({ done: z.number().int(), planned: z.number().int() }).nullable().default(null),
   }).nullable(),
+  /** Repeated schedule mismatch: a suggested schedule the person can accept (spec §7). */
+  checkIn: z.object({
+    kind: z.enum(['fewer', 'move']), current: z.array(z.number().int()), suggested: z.array(z.number().int()), done: z.array(z.number().int()),
+    profileRevision: z.number().int(),
+  }).nullable().default(null),
   isReviewer: z.boolean(),
 });
 export type TodayView = z.infer<typeof TodayView>;

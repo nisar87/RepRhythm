@@ -144,7 +144,8 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
         </section>
       )}
 
-      {onOpenReminders && view.program && !view.program.lastBlock && <ReminderOffer onOpen={onOpenReminders} />}
+      {view.checkIn && <ScheduleCheckIn checkIn={view.checkIn} busy={busy} onAccept={(weekdays) => act(() => api('POST', '/me/profile/schedule', { weekdays, expectedRevision: view.checkIn!.profileRevision }))} />}
+      {onOpenReminders && view.program && !view.program.lastBlock && !view.checkIn && <ReminderOffer onOpen={onOpenReminders} />}
 
       {view.state === 'preparing_program' && <p>Preparing your plan…</p>}
       {view.state === 'no_coverage' && (
@@ -448,6 +449,34 @@ function ReminderOffer({ onOpen }: { onOpen: () => void }) {
       <span className="row">
         <button className="ghost" onClick={done}>Not now</button>
         <button className="primary" onClick={() => { done(); onOpen(); }}>Set up</button>
+      </span>
+    </section>
+  );
+}
+
+const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const dayList = (days: number[]) => days.map((d) => DAY_SHORT[d]).join(', ');
+
+/** Spec §7: repeated schedule mismatch. A brief check-in; the plan changes only if they tap Change. */
+function ScheduleCheckIn({ checkIn, busy, onAccept }: { checkIn: NonNullable<TodayView['checkIn']>; busy: boolean; onAccept: (weekdays: number[]) => void }) {
+  const key = `rr.pref.checkIn.${checkIn.current.join('')}-${checkIn.suggested.join('')}`;
+  const [hidden, setHidden] = useState(() => localStorage.getItem(key) === 'kept');
+  if (hidden) return null;
+  const avg = Math.round(checkIn.done.reduce((a, b) => a + b, 0) / checkIn.done.length);
+  return (
+    <section className="tile white checkin" aria-label="Schedule check-in">
+      <div className="k">Your weeks lately</div>
+      <div className="week-dots" role="img" aria-label={`Sessions in the last three weeks: ${checkIn.done.join(', ')}`}>
+        {checkIn.done.map((n, i) => <span key={i}><b>{n}</b><span className="muted small">/{checkIn.current.length}</span></span>)}
+      </div>
+      <p style={{ margin: '6px 0' }}>
+        {checkIn.kind === 'fewer'
+          ? <>About {avg} sessions a week. Plan for <b>{dayList(checkIn.suggested)}</b>?</>
+          : <>You often train on other days. Move to <b>{dayList(checkIn.suggested)}</b>?</>}
+      </p>
+      <span className="row">
+        <button className="ghost" disabled={busy} onClick={() => { localStorage.setItem(key, 'kept'); setHidden(true); }}>Keep {dayList(checkIn.current)}</button>
+        <button className="primary" disabled={busy} onClick={() => onAccept(checkIn.suggested)}>Change</button>
       </span>
     </section>
   );

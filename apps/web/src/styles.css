@@ -317,3 +317,8 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .reminder-offer { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .reminder-offer > span:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .reminder-offer .row button { min-height: 44px; }
+
+/* Schedule check-in */
+.checkin .week-dots { display: flex; gap: 14px; margin-top: 6px; font-size: 20px; }
+.checkin .row { flex-wrap: wrap; }
+.checkin .row button { min-height: 44px; }
