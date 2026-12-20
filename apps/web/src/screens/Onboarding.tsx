@@ -50,7 +50,8 @@ const EXPERIENCE: { value: Experience; label: string; hint: string }[] = [
   { value: 'experienced', label: '3+ years', hint: 'Consistent' },
 ];
 const STARTS: { value: StartingPoint; label: string }[] = [
-  { value: 'muscular', label: 'Muscular' }, { value: 'fairly_lean', label: 'Lean' }, { value: 'extra_weight', label: 'Some extra weight' }, { value: 'unsure', label: 'Not sure' },
+  { value: 'muscular', label: 'Muscular & lean' }, { value: 'muscle_some_fat', label: 'Muscle + some fat' }, { value: 'average', label: 'Average' },
+  { value: 'fairly_lean', label: 'Slim' }, { value: 'extra_weight', label: 'Some extra weight' }, { value: 'unsure', label: 'Not sure' },
 ];
 const LIMITS: { value: RestrictionCode; label: string; does: string }[] = [
   { value: 'avoid_heavy_straining', label: 'Avoid heavy straining', does: 'Every set stops 2+ reps short. Breathe out on effort.' },
@@ -233,7 +234,7 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0 }: { 
             })}
           </div>
           <h3 className="wz-h3">Where are you starting? <span className="muted small">(optional)</span></h3>
-          <div className="pick-grid four">
+          <div className="pick-grid three">
             {STARTS.map((s) => (
               <button key={s.value} type="button" className={`pick xs ${d.startingPoint === s.value ? 'on' : ''}`} aria-pressed={d.startingPoint === s.value}
                 onClick={() => set({ startingPoint: d.startingPoint === s.value ? null : s.value })}>

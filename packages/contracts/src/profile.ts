@@ -23,7 +23,7 @@ export const ProfileData = z.object({
   goals: z.array(Goal).min(1).max(4),
   primaryGoal: Goal,
   focusAreas: z.array(Target).max(4).default([]),
-  startingPoint: z.enum(['muscular', 'fairly_lean', 'extra_weight', 'unsure']).nullable().default(null),
+  startingPoint: z.enum(['muscular', 'muscle_some_fat', 'average', 'fairly_lean', 'extra_weight', 'unsure']).nullable().default(null),
   experience: Experience,
   yearsTrained: z.number().int().min(0).max(60).nullable().default(null),
   weekdays: z.array(Weekday).min(1).max(7),

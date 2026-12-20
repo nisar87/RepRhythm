@@ -81,10 +81,13 @@ export function ExperiencePicto({ level, size }: { level: Experience; size?: num
 }
 
 // ---------- Starting point ----------
-export type StartingPoint = 'muscular' | 'fairly_lean' | 'extra_weight' | 'unsure';
+export type StartingPoint = 'muscular' | 'muscle_some_fat' | 'average' | 'fairly_lean' | 'extra_weight' | 'unsure';
 export function StartPicto({ kind, size = 48 }: { kind: StartingPoint; size?: number }) {
   const body: Record<StartingPoint, string> = {
     muscular: 'M18 20 H46 L41 40 L39 58 H25 L23 40Z',
+    // Broad shoulders with a softer middle: built, carrying some fat too.
+    muscle_some_fat: 'M18 20 H46 L43 33 C47 39 46 46 41 50 L39 58 H25 L23 50 C18 46 17 39 21 33Z',
+    average: 'M21 20 H43 L42 40 L40 58 H24 L22 40Z',
     fairly_lean: 'M24 20 H40 L39 40 L38 58 H26 L25 40Z',
     extra_weight: 'M22 20 H42 C50 30 50 42 42 50 L40 58 H24 L22 50 C14 42 14 30 22 20Z',
     unsure: 'M22 20 H42 L40 40 L39 58 H25 L24 40Z',
