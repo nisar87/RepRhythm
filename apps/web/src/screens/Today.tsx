@@ -175,15 +175,19 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
           </ul>
           {w.droppedItems.length > 0 && <p className="muted small">Left out today: {w.droppedItems.map((d) => d.name).join(', ')}</p>}
           {w.explanation.map((e, n) => <p key={n} className="muted small">{e}</p>)}
+          {view.state === 'workout' && view.edited && (
+            <div className="edited-note" role="status">
+              <span>You changed today’s workout.</span>
+              <button className="ghost" disabled={busy} onClick={() => act(() => api('POST', `/me/days/${date}/reset`, {}))}>Undo changes</button>
+            </div>
+          )}
           {view.state === 'workout' && (
-            <>
+            <details className="why-more wk-actions">
+              <summary>Workout actions<span className="muted small">Energy today, skip today</span></summary>
               <label>Energy today</label>
               <Chips disabled={busy} value={w.explanation.some((e) => /lighter/i.test(e)) ? 'lighter' : 'normal'} onChange={(readiness) => adapt({ readiness })} options={[{ value: 'normal', label: 'Normal' }, { value: 'lighter', label: 'Go lighter' }]} />
-              <div className="row" style={{ marginTop: 12 }}>
-                <button className="ghost" disabled={busy} onClick={() => act(() => api('POST', `/me/days/${date}/reset`, {}))}>Undo changes</button>
-                <button className="ghost" disabled={busy} onClick={() => { setSheet(null); void act(() => api('POST', `/me/days/${date}/record`, { status: 'skipped' })); }}>Skip today</button>
-              </div>
-            </>
+              <button className="ghost skip" disabled={busy} onClick={() => { setSheet(null); void act(() => api('POST', `/me/days/${date}/record`, { status: 'skipped' })); }}>Skip today</button>
+            </details>
           )}
           <button className="full" onClick={() => setSheet(null)}>Close</button>
         </Sheet>
@@ -375,7 +379,7 @@ function droppedLines(items: { name: string; reason: string }[]): string[] {
   });
 }
 
-interface GenStatus { state: 'personal' | 'running' | 'not_started' | 'failed' | 'off'; message: string; canRetry: boolean; programId: string | null }
+interface GenStatus { state: 'personal' | 'running' | 'not_started' | 'failed' | 'off'; message: string; canRetry: boolean; programId: string | null; lastAttemptAt?: string | null }
 
 /**
  * Accurate personal-plan status. Starts a design only when none exists for the
@@ -396,7 +400,7 @@ function PlanStatus({ programId, source, onChanged }: { programId: string; sourc
   }, []);
   const begin = useCallback(async (force: boolean) => {
     setAsked(programId);
-    setSt((s) => ({ state: 'running', message: 'Starter plan · designing your personal plan', canRetry: false, programId: s?.programId ?? null }));
+    setSt((s) => ({ state: 'running', message: 'Starter plan · designing your personal plan', canRetry: false, programId: s?.programId ?? null, lastAttemptAt: new Date().toISOString() }));
     await api('POST', '/me/programs/prepare', { force }).catch(() => undefined);
   }, [programId]);
   useEffect(() => { void check(); }, [check, programId]);
@@ -418,9 +422,16 @@ function PlanStatus({ programId, source, onChanged }: { programId: string; sourc
   return (
     <span className="muted small plan-status" role="status">
       {st.state === 'not_started' ? 'Starter plan' : st.message}
+      {st.state === 'running' && <>{designingFor(st.lastAttemptAt)} · usually 2–4 min. The starter workout is ready meanwhile.</>}
       {st.state === 'failed' && st.canRetry && <> · <button className="link" onClick={() => void begin(true)}>Try again</button></>}
     </span>
   );
+}
+
+/** " (3 min so far)" once a design has run a minute or more. */
+function designingFor(since: string | null | undefined): string {
+  const mins = since ? Math.floor((Date.now() - Date.parse(since)) / 60_000) : 0;
+  return mins >= 1 ? ` (${mins} min so far)` : '';
 }
 
 const OFFER_KEY = 'rr.pref.reminderOffer';

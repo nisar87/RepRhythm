@@ -242,8 +242,11 @@ export async function generationStatus(env: Env, state: UserState): Promise<Gene
   if (last?.status === 'running' && Date.parse(last.created_at) > Date.now() - STALE_RUNNING_MS) {
     return { ...base, state: 'running', message: 'Starter plan · designing your personal plan', lastAttemptAt: last.created_at };
   }
-  if (last && ['rejected', 'failed', 'uncertain'].includes(last.status)) {
-    const outcome = last.outcome ?? last.status;
+  // A run that died is reported as the failure it is (with Try again), never as "designing" or "not started":
+  // "not started" would make the app quietly start another paid run.
+  const stalled = last?.status === 'running';
+  if (last && (stalled || ['rejected', 'failed', 'uncertain'].includes(last.status))) {
+    const outcome = stalled ? 'stale_running' : last.outcome ?? last.status;
     const message = FAIL_MESSAGE.find(([re]) => re.test(outcome))?.[1] ?? 'The personal plan didn’t pass the app’s checks, so your starter plan stays.';
     return { state: 'failed', reason: outcome, message: budgetLeft ? message : `${message} Monthly limit reached.`, canRetry: budgetLeft, model: last.model, lastAttemptAt: last.created_at };
   }
@@ -294,7 +297,8 @@ function budgetCondition(env: Env, accountId: string): { sql: string; binds: (st
 }
 
 /** Rows still "running" after this long lost their worker; they become `uncertain` (still counted). */
-export const STALE_RUNNING_MS = 10 * 60_000;
+/** A run takes at most two Claude calls of up to 170 s each; one still running after this has died. */
+export const STALE_RUNNING_MS = 7 * 60_000;
 
 /** Marks this account's abandoned running rows as uncertain. They may have been billed, so they are kept and counted. */
 export async function retireStaleRuns(env: Env, accountId: string, now = Date.now()): Promise<void> {
@@ -478,6 +482,12 @@ export async function getOverride(env: Env, accountId: string, date: string): Pr
   return row ? { data: JSON.parse(row.data) as DayOverride, revision: row.revision } : { data: {}, revision: 0 };
 }
 
+/** Whether today's override really changes the planned session, so Undo has something to undo. */
+export function isEdited(ov: DayOverride & { trainAnyway?: boolean }, defaultSetting: Setting): boolean {
+  return (ov.setting !== undefined && ov.setting !== defaultSetting) || ov.minutesCap != null || ov.readiness === 'lighter' || !!ov.trainAnyway
+    || Object.keys(ov.swaps ?? {}).length > 0 || (ov.removed ?? []).length > 0;
+}
+
 export function buildForDay(env: Env, state: UserState, catalog: CatalogView, slotIndex: number, week: number, override: DayOverride, date?: string): { built: BuiltWorkout; setting: Setting } | null {
   const p = state.profile!;
   const program = state.program!;
@@ -557,7 +567,7 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   // asOf: the view as it was on an earlier day (a start made offline before midnight).
   const { tz } = now;
   const date = asOf ?? now.date;
-  const base: TodayView = { preferredName, units: state.profile?.units ?? 'metric', localDate: date, timeZone: tz, state: 'needs_onboarding', workout: null, nextTraining: null, reconciliation: null, program: null, checkIn: null, isReviewer };
+  const base: TodayView = { preferredName, units: state.profile?.units ?? 'metric', localDate: date, timeZone: tz, state: 'needs_onboarding', workout: null, nextTraining: null, reconciliation: null, program: null, checkIn: null, isReviewer, edited: false };
   if (!preferredName) return { ...base, state: 'needs_name' };
   if (!state.profile) return base;
   const catalog = await getCatalog(env);
@@ -602,5 +612,5 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   const b = buildForDay(env, state, catalog.view, day.slotIndex, day.week, ov.data, date);
   if (!b) return { ...base, state: 'needs_onboarding' };
   if (b.built.items.length === 0) return { ...base, state: 'no_coverage', program: programInfo, nextTraining };
-  return { ...base, state: 'workout', workout: plannedWorkout(state, date, tz, day.slotIndex, b.built, b.setting, ov.data.minutesCap ?? null), program: programInfo, reconciliation, nextTraining };
+  return { ...base, state: 'workout', workout: plannedWorkout(state, date, tz, day.slotIndex, b.built, b.setting, ov.data.minutesCap ?? null), program: programInfo, reconciliation, nextTraining, edited: isEdited(ov.data, state.profile!.defaultSetting) };
 }

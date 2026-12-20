@@ -70,6 +70,28 @@ describe('program generation spend', () => {
     expect(rows(h, acc.id)).toEqual([expect.objectContaining({ id: 'gen_old', status: 'uncertain', outcome: 'stale_running', calls: 1 })]);
   });
 
+  it('a run that died shows as failed with Try again, never as designing or not started', async () => {
+    const { h, acc, state } = await setup();
+    const { programSignature } = await import('../src/service.js');
+    const sig = await programSignature(state);
+    const at = (msAgo: number) => new Date(Date.now() - msAgo).toISOString();
+    const plant = (msAgo: number) => {
+      h.db.sqlite.prepare('DELETE FROM generation_requests WHERE account_id = ?').run(acc.id);
+      h.db.sqlite.prepare("INSERT INTO generation_requests (id, account_id, kind, input_signature, status, calls, created_at, updated_at) VALUES ('gen_dead', ?, 'program', ?, 'running', 1, ?, ?)").run(acc.id, sig, at(msAgo), at(msAgo));
+    };
+    plant(3 * 60_000);
+    expect(await generationStatus(h.env, state)).toMatchObject({ state: 'running', canRetry: false });
+    plant(STALE_RUNNING_MS + 60_000);
+    const st = await generationStatus(h.env, state);
+    expect(st).toMatchObject({ state: 'failed', reason: 'stale_running', canRetry: true });
+    expect(st.message).toMatch(/didn’t finish, so your starter plan stays/);
+    // Try again retires the dead run and designs a new plan.
+    fake.replies.push(JSON.stringify(state.program!.body));
+    const out = await personaliseProgram(h.env, state, { force: true });
+    expect(out.status).toBe('generated');
+    expect(rows(h, acc.id).map((r) => [r.id, r.status])).toEqual([['gen_dead', 'uncertain'], [expect.any(String), 'succeeded']]);
+  });
+
   it('a fresh running row blocks a second generation (no duplicate paid call)', async () => {
     const { h, acc, state } = await setup();
     const now = new Date().toISOString();

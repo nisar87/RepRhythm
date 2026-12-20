@@ -43,6 +43,35 @@ export function todayDiffLabel(w: Workout, planned: number): string | null {
   return 'adjusted for today';
 }
 
+export interface SummaryRow { key: 'focus' | 'limits' | 'kit' | 'schedule'; label: string; value: string; note?: string }
+
+/**
+ * The four things a person checks first (priorities, limits, kit, schedule), pulled from the
+ * plan's own reason lines so the summary can never disagree with the details below it.
+ */
+export function whySummary(lines: Line[]): SummaryRow[] {
+  const of = (kind: string) => lines.filter((l) => l.kind === kind);
+  const prios = of('priority');
+  const flat = prios.filter((l) => !/instead of/.test(l.detail)).map((l) => l.title.replace(/^Priority:\s*/, ''));
+  const rows: SummaryRow[] = [{
+    key: 'focus',
+    label: 'Priorities',
+    value: prios.length ? prios.map((l) => l.title.replace(/^Priority:\s*/, '')).join(' · ') : 'Balanced',
+    ...(flat.length ? { note: `No extra sets for ${flat.join(', ')}` } : {}),
+  }];
+  const limits = of('restriction').map((l) => l.title);
+  rows.push({ key: 'limits', label: 'Limits', value: limits.length ? limits.join(' · ') : 'None' });
+  const kit = of('equipment')[0];
+  if (kit) {
+    const gap = /can’t load (.+?), so/.exec(kit.detail)?.[1];
+    rows.push({ key: 'kit', label: 'Kit', value: kit.title.replace(/^(Gym|Home):\s*/, '$1 · '), ...(gap ? { note: `No direct work for ${gap}` } : {}) });
+  }
+  const days = of('schedule')[0]?.title.split(' →')[0];
+  const time = /\d+ min/.exec(of('time')[0]?.title ?? '')?.[0];
+  if (days || time) rows.push({ key: 'schedule', label: 'Schedule', value: [days, time].filter(Boolean).join(' · ') });
+  return rows;
+}
+
 export function WhySheet({ workout, today, onStale, onClose }: { workout: Workout; today: string[]; onStale: () => void; onClose: () => void }) {
   const setting = workout.setting;
   const [why, setWhy] = useState<Why | null>(null);
@@ -90,6 +119,14 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
       {!why && !error && <p className="muted">Loading…</p>}
       {why && (
         <>
+          <dl className="why-sum" aria-label="At a glance">
+            {whySummary(why.lines).map((r) => (
+              <div key={r.key} className={`why-sum-row ${r.key}`}>
+                <dt><Icon kind={r.key === 'focus' ? 'priority' : r.key === 'limits' ? 'restriction' : r.key === 'kit' ? 'equipment' : 'schedule'} />{r.label}</dt>
+                <dd><b>{r.value}</b>{r.note && <span className="muted small">{r.note}</span>}</dd>
+              </div>
+            ))}
+          </dl>
           {today.length > 0 && (
             <div className="why-line today">
               <Icon kind="today" />
@@ -149,31 +186,34 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
               </div>
             </div>
           ))}
-          <h3 className="why-h">Weekly sets per muscle</h3>
-          <div className="cov" role="list">
-            {why.coverage.map((c) => (
-              <div key={c.key} className={`cov-row ${c.priority ? 'prio' : ''}`} role="listitem" aria-label={`${c.label}: ${c.sets} sets a week over ${c.sessions} sessions${c.priority ? `, ${c.balanced} in a balanced week` : ''}`}>
-                <span className="cov-label">{c.label}</span>
-                <span className="cov-track">
-                  <span className="cov-bar" style={{ width: `${(c.sets / max) * 100}%` }} />
-                  {c.balanced !== c.sets && <span className="cov-base" style={{ left: `${(c.balanced / max) * 100}%` }} title="Balanced week" />}
-                </span>
-                <span className="cov-n">{c.sets}<small>×{c.sessions}</small></span>
-                {c.parts && <span className="cov-parts muted small">{c.parts.map((p) => `${p.label} ${p.sets}`).join(' · ')}</span>}
-              </div>
-            ))}
-          </div>
-          <p className="muted small" style={{ marginTop: 6 }}>Sets aimed at each muscle a week × sessions. Lifts that only help (a press for the triceps) count at half and aren’t in the bars.{why.coverage.some((c) => c.priority) ? ' The thin line marks a balanced week.' : ''}</p>
-          <h3 className="why-h">Your week</h3>
-          <div className="week-strip">
-            {why.sessions.map((s, i) => (
-              <div key={i} className={`week-day${i === todayIndex ? ' today' : ''}`} aria-current={i === todayIndex ? 'date' : undefined}>
-                <span className="wd-bar" style={{ height: Math.round(Math.min(1, s.minutes / why.minutes.cap) * 60) }} />
-                <b>{s.title}</b>
-                <span className="muted small">{s.minutes} min</span>
-              </div>
-            ))}
-          </div>
+          <details className="why-more">
+            <summary>Weekly breakdown<span className="muted small">sets per muscle and each day</span></summary>
+            <h3 className="why-h">Weekly sets per muscle</h3>
+            <div className="cov" role="list">
+              {why.coverage.map((c) => (
+                <div key={c.key} className={`cov-row ${c.priority ? 'prio' : ''}`} role="listitem" aria-label={`${c.label}: ${c.sets} sets a week over ${c.sessions} sessions${c.priority ? `, ${c.balanced} in a balanced week` : ''}`}>
+                  <span className="cov-label">{c.label}</span>
+                  <span className="cov-track">
+                    <span className="cov-bar" style={{ width: `${(c.sets / max) * 100}%` }} />
+                    {c.balanced !== c.sets && <span className="cov-base" style={{ left: `${(c.balanced / max) * 100}%` }} title="Balanced week" />}
+                  </span>
+                  <span className="cov-n">{c.sets}<small>×{c.sessions}</small></span>
+                  {c.parts && <span className="cov-parts muted small">{c.parts.map((p) => `${p.label} ${p.sets}`).join(' · ')}</span>}
+                </div>
+              ))}
+            </div>
+            <p className="muted small" style={{ marginTop: 6 }}>Sets aimed at each muscle a week × sessions. Lifts that only help (a press for the triceps) count at half and aren’t in the bars.{why.coverage.some((c) => c.priority) ? ' The thin line marks a balanced week.' : ''}</p>
+            <h3 className="why-h">Your week</h3>
+            <div className="week-strip">
+              {why.sessions.map((s, i) => (
+                <div key={i} className={`week-day${i === todayIndex ? ' today' : ''}`} aria-current={i === todayIndex ? 'date' : undefined}>
+                  <span className="wd-bar" style={{ height: Math.round(Math.min(1, s.minutes / why.minutes.cap) * 60) }} />
+                  <b>{s.title}</b>
+                  <span className="muted small">{s.minutes} min</span>
+                </div>
+              ))}
+            </div>
+          </details>
           {todayNote && <p className="wd-note"><span className="dot" aria-hidden />{todayNote}</p>}
         </>
       )}

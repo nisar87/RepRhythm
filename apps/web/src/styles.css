@@ -328,3 +328,25 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .usage .bar > span { display: block; height: 100%; background: #5B2A63; }
 .usage-list { list-style: none; padding: 0; margin: 8px 0 0; }
 .usage-list li { display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px solid #F0ECF2; }
+/* Why this plan?: the four facts people look for first, then the long breakdown on demand */
+.why-sum { margin: 0 0 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 4px 12px; }
+.why-sum-row { display: grid; grid-template-columns: 104px 1fr; gap: 8px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.why-sum-row:last-child { border-bottom: 0; }
+.why-sum dt { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted, #6b6478); }
+.why-sum dt .why-icon { width: 18px; height: 18px; padding: 3px; border-radius: 7px; }
+.why-sum dd { margin: 0; display: flex; flex-direction: column; gap: 1px; padding-top: 2px; }
+.why-sum-row.focus .why-icon { background: #FBE6DA; }
+.why-more { margin-top: 14px; border: 1px solid var(--line); border-radius: 18px; padding: 0 12px; background: var(--surface); }
+.why-more > summary { cursor: pointer; list-style: none; display: flex; flex-direction: column; gap: 1px; padding: 12px 28px 12px 0; font-weight: 700; position: relative; min-height: 44px; justify-content: center; }
+.why-more > summary::-webkit-details-marker { display: none; }
+.why-more > summary::after { content: ''; position: absolute; right: 4px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--plum); border-bottom: 2px solid var(--plum); transform: translateY(-70%) rotate(45deg); transition: transform .15s; }
+.why-more[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
+.why-more > summary:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; border-radius: 10px; }
+.why-more[open] { padding-bottom: 12px; }
+.why-more .why-h:first-of-type { margin-top: 4px; }
+.why-more > summary .small { font-weight: 400; }
+/* View workout: Undo appears only once today was changed; less common actions sit in one fold */
+.edited-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; padding: 6px 6px 6px 12px; border-radius: 14px; background: var(--lilac, #ECE4F4); font-size: .9rem; }
+.wk-actions { margin: 10px 0 12px; }
+.wk-actions label { margin-top: 2px; }
+.wk-actions .skip { display: block; margin-top: 10px; padding-left: 0; color: var(--muted); }
