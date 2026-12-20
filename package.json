@@ -12,6 +12,16 @@
     "catalog:validate": "pnpm --filter @reprhythm/catalog-tools validate",
     "catalog:import": "pnpm --filter @reprhythm/catalog-tools import",
     "catalog:coverage": "pnpm --filter @reprhythm/catalog-tools coverage",
-    "catalog:release": "pnpm --filter @reprhythm/catalog-tools release"
+    "catalog:release": "pnpm --filter @reprhythm/catalog-tools release",
+    "lint": "eslint apps/*/src packages/*/src tools/*/src",
+    "e2e": "node e2e/run-local.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "playwright": "1.63.0",
+    "typescript-eslint": "^8.76.0"
   }
 }

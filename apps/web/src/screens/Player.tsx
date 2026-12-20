@@ -37,7 +37,6 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
   const item = w.items[idx];
   if (!item) return null;
   const itemSets = allSets.filter((s) => s.itemKey === item.key).sort((a, b) => a.setIndex - b.setIndex);
-  const totalDone = w.items.filter((i) => allSets.some((s) => s.itemKey === i.key)).length;
 
   const logSet = (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => {
     const set: SetLog = { ...s, id: newSetId(), itemKey: item.key, exerciseId: item.exerciseId, setIndex: itemSets.length, loggedAt: new Date().toISOString() };
