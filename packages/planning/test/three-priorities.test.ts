@@ -8,9 +8,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, FULL_GYM_PRESET, HOME_BANDS_PRESET, type Experience } from '@reprhythm/contracts';
 import { AREA_TARGET, MAJOR_MUSCLES, areaKey, catalogView, composeFromTemplate, slotSeconds, validateProgram, weeklyCoverage, type PlanningContext, type PriorityArea } from '../src/index.js';
-import { asApproved } from './approved.js';
+import { asPriorityBaseline } from './approved.js';
 
-const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => asApproved(Exercise.parse(x)));
+const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => asPriorityBaseline(Exercise.parse(x)));
 const catalog = catalogView([...load('gym'), ...load('home-bands')]);
 const gym: PlanningContext = { setting: 'gym', inventory: new Set(FULL_GYM_PRESET), restrictions: [], hidden: [] };
 const miniBands: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', ...HOME_BANDS_PRESET]), restrictions: [], hidden: [] };

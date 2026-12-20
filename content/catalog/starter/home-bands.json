@@ -17629,5 +17629,1487 @@
     "review": {
       "status": "draft"
     }
+  },
+  {
+    "id": "mini_band_prone_leg_curl",
+    "version": 1,
+    "familyId": "prone_leg_curl",
+    "name": "Mini-Band Prone Leg Curl",
+    "aliases": [],
+    "description": "Curl one heel toward the hips while lying face down.",
+    "patterns": [
+      "knee_flexion"
+    ],
+    "primaryTargets": [
+      "hamstrings"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "lying_prone",
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "mini_band_prone_leg_curl",
+    "substitutions": [
+      {
+        "to": "single_leg_lying_leg_curl",
+        "settings": [
+          "gym"
+        ],
+        "why": "Machine variation when compatible equipment is available."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie face down and set the loop from the supporting foot to the working ankle. Check the band or cable and the connection before moving."
+      ],
+      "cues": [
+        "Bend the working knee without lifting your thigh or rotating the hips.",
+        "Lower under control and keep the supporting leg still."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Face down with both legs long and the loop from the supporting foot to the working ankle.",
+        "finish": "Working knee bent as the heel moves toward the hips; the other leg stays long."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 13
+          },
+          "torso": 90,
+          "head": 87,
+          "nearArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90,
+            "end": -39
+          },
+          "farLeg": {
+            "upper": -90,
+            "lower": -90,
+            "end": -39
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 13
+          },
+          "torso": 90,
+          "head": 87,
+          "nearArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -132,
+            "end": -83
+          },
+          "farLeg": {
+            "upper": -90,
+            "lower": -90,
+            "end": -39
+          }
+        },
+        "props": [
+          {
+            "type": "long_loop_band",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": -104.61996319868874,
+              "y": 2.010149078616571
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs long",
+          "finish": "Curl one leg"
+        },
+        "depth": 6,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_prone_leg_curl",
+    "version": 1,
+    "familyId": "prone_leg_curl",
+    "name": "Long-Band Prone Leg Curl",
+    "aliases": [],
+    "description": "Curl one heel toward the hips while lying face down.",
+    "patterns": [
+      "knee_flexion"
+    ],
+    "primaryTargets": [
+      "hamstrings"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ],
+      [
+        "ankle_cuff"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "lying_prone",
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_prone_leg_curl",
+    "substitutions": [
+      {
+        "to": "single_leg_lying_leg_curl",
+        "settings": [
+          "gym"
+        ],
+        "why": "Machine variation when compatible equipment is available."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie face down and set the cuff secured to a rated low anchor beyond the feet. Check the band or cable and the connection before moving."
+      ],
+      "cues": [
+        "Bend the working knee without lifting your thigh or rotating the hips.",
+        "Lower under control and keep the supporting leg still."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Face down with both legs long and the cuff secured to a rated low anchor beyond the feet.",
+        "finish": "Working knee bent as the heel moves toward the hips; the other leg stays long."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 13
+          },
+          "torso": 90,
+          "head": 87,
+          "nearArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90,
+            "end": -39
+          },
+          "farLeg": {
+            "upper": -90,
+            "lower": -90,
+            "end": -39
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 13
+          },
+          "torso": 90,
+          "head": 87,
+          "nearArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -167,
+            "end": -118
+          },
+          "farLeg": {
+            "upper": -90,
+            "lower": -90,
+            "end": -39
+          }
+        },
+        "props": [
+          {
+            "type": "long_loop_band",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": -126,
+              "y": 8
+            }
+          },
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": -135,
+              "y": 0
+            }
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "near_ankle"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs long",
+          "finish": "Curl one leg"
+        },
+        "depth": 6,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "mini_band_standing_leg_curl",
+    "version": 1,
+    "familyId": "standing_leg_curl",
+    "name": "Mini-Band Standing Leg Curl",
+    "aliases": [],
+    "description": "Standing single-leg curl with a mini loop supported by the standing foot.",
+    "patterns": [
+      "knee_flexion"
+    ],
+    "primaryTargets": [
+      "hamstrings"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ],
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "mini_band_standing_leg_curl",
+    "substitutions": [
+      {
+        "to": "mini_band_prone_leg_curl",
+        "why": "Floor version with no chair."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Use a stable chair for support. Secure a light mini loop under the supporting foot and around the working ankle."
+      ],
+      "cues": [
+        "Bend the working knee while the thigh stays still.",
+        "Lower slowly without releasing the anchor under the foot."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with chair support, mini loop pinned beneath the planted foot and around the other ankle.",
+        "finish": "Working heel raised behind the body, standing foot still pinning the loop."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 8,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 13.8,
+            "lower": 57.3
+          },
+          "nearLeg": {
+            "upper": -5,
+            "lower": -10,
+            "end": 85
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 8,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 13.8,
+            "lower": 57.3
+          },
+          "nearLeg": {
+            "upper": -5,
+            "lower": -55,
+            "end": 10
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 72,
+              "y": 56
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": 10,
+              "y": 1
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Leg long",
+          "finish": "Curl heel back"
+        },
+        "depth": 7,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_side_lying_hip_abduction",
+    "version": 1,
+    "familyId": "side_lying_hip_abduction",
+    "name": "Long-Band Side-Lying Hip Abduction",
+    "aliases": [],
+    "description": "Lift the cuffed top leg against a low attachment while lying on your side.",
+    "patterns": [
+      "hip_abduction"
+    ],
+    "primaryTargets": [
+      "glute_med"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ],
+      [
+        "ankle_cuff"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_side_lying_hip_abduction",
+    "substitutions": [
+      {
+        "to": "unloaded_side_lying_hip_abduction",
+        "why": "Same position without a cuff or resistance."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Attach the cuff to a secure low anchor or compatible low pulley. Lie on your side with the cuff on the upper ankle and the pull directed toward the feet."
+      ],
+      "cues": [
+        "Lift the top leg without rolling backward.",
+        "Lower slowly while keeping the bottom leg and pelvis still."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on one side with the cuff on the top ankle and low resistance attachment beyond the feet.",
+        "finish": "Top leg lifted while the bottom leg remains on the floor."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 17
+          },
+          "torso": -84,
+          "head": -92,
+          "nearArm": {
+            "upper": 91,
+            "lower": 91
+          },
+          "farArm": {
+            "upper": 88,
+            "lower": 66
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farLeg": {
+            "upper": 92,
+            "lower": 92
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 17
+          },
+          "torso": -84,
+          "head": -92,
+          "nearArm": {
+            "upper": 91,
+            "lower": 91
+          },
+          "farArm": {
+            "upper": 88,
+            "lower": 66
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farLeg": {
+            "upper": 124,
+            "lower": 124
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 0
+            },
+            "length": 200
+          },
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": 143,
+              "y": 8
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "far_ankle",
+            "anchor": {
+              "x": 143,
+              "y": 8
+            }
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "far_ankle"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs stacked",
+          "finish": "Lift top leg"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_terminal_knee_extension",
+    "version": 1,
+    "familyId": "terminal_knee_extension",
+    "name": "Long-Band Terminal Knee Extension",
+    "aliases": [],
+    "description": "Standing short-range knee extension against a band pulling the working knee forward.",
+    "patterns": [
+      "knee_extension"
+    ],
+    "primaryTargets": [
+      "quads"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_terminal_knee_extension",
+    "substitutions": [
+      {
+        "to": "seated_unloaded_knee_extension",
+        "why": "Use a chair for unloaded knee extension."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Face a rated anchor near knee height. Position an intact long loop behind the working knee."
+      ],
+      "cues": [
+        "Straighten the working knee with the whole foot planted.",
+        "Let the knee bend slightly again without locking or rocking the pelvis."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Both feet down with the working knee slightly bent and the band behind it.",
+        "finish": "Working knee straight, with the band still behind the knee and both feet planted."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 19,
+            "lower": -15,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 2.5,
+            "lower": -24.2,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -12.2,
+            "lower": -12.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": 85,
+              "y": 0
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "near_knee",
+            "anchor": {
+              "x": 85,
+              "y": 51
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Soft knee",
+          "finish": "Straighten"
+        },
+        "depth": 5,
+        "motion": "knees"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_standing_calf_raise",
+    "version": 1,
+    "familyId": "calf_raise",
+    "name": "Long-Band Standing Calf Raise",
+    "aliases": [],
+    "description": "Bilateral calf raise on level ground holding a long loop secured beneath both forefeet.",
+    "patterns": [
+      "calf_raise"
+    ],
+    "primaryTargets": [
+      "calves"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "balance_demanding"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "long_band_standing_calf_raise",
+    "substitutions": [
+      {
+        "to": "bodyweight_calf_raise",
+        "why": "Same standing calf raise without a band."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand on both sides of an intact long loop with the forefeet firmly pinning it. Hold the loop close to the shoulders."
+      ],
+      "cues": [
+        "Lift the heels slowly without shifting the feet on the band.",
+        "Lower the heels under control before the next repetition."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing on a long loop with heels down and the band held at the shoulders.",
+        "finish": "Heels lifted with the band still pinned beneath the forefeet."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearToe",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 15,
+            "lower": 157
+          },
+          "farArm": {
+            "upper": 15,
+            "lower": 157
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearToe",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 15,
+            "lower": 157
+          },
+          "farArm": {
+            "upper": 15,
+            "lower": 157
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 48
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 48
+          }
+        },
+        "props": [
+          {
+            "type": "long_loop_band",
+            "attach": "hands",
+            "anchor": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Heels down",
+          "finish": "Rise"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "band_dead_bug_heel_tap",
+    "version": 1,
+    "familyId": "dead_bug",
+    "name": "Long-Band Dead Bug Heel Tap",
+    "aliases": [],
+    "description": "Bend the moving knee as the heel reaches the floor while holding resistance above the chest.",
+    "patterns": [
+      "core_anti_extension"
+    ],
+    "primaryTargets": [
+      "abs"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "long_loop_band"
+      ],
+      [
+        "rated_anchor_point"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "floor_transition",
+      "lying_supine"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "band_dead_bug_heel_tap",
+    "substitutions": [
+      {
+        "to": "dead_bug",
+        "why": "Unloaded trunk-control option without an anchor."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie on your back in tabletop. Hold light resistance from a secure low attachment behind you, keeping its path clear of your face."
+      ],
+      "cues": [
+        "Lower one heel with the knee bent and both hands steady.",
+        "Bring the leg back before the lower back arches and alternate sides."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on the back with both knees bent up and arms steady against a low attachment behind the head.",
+        "finish": "One bent leg lowered until its heel nears the floor; the torso and hands remain steady."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "farArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "nearLeg": {
+            "upper": 180,
+            "lower": 90,
+            "end": 170
+          },
+          "farLeg": {
+            "upper": 176,
+            "lower": 86,
+            "end": 166
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "farArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "nearLeg": {
+            "upper": 180,
+            "lower": 90,
+            "end": 170
+          },
+          "farLeg": {
+            "upper": 134,
+            "lower": 40,
+            "end": 124
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 36,
+              "y": 0
+            },
+            "length": 212
+          },
+          {
+            "type": "wall",
+            "attach": "fixed",
+            "at": {
+              "x": -107,
+              "y": 0
+            }
+          },
+          {
+            "type": "long_loop_band",
+            "attach": "hands",
+            "anchor": {
+              "x": -107,
+              "y": 10
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Knees up",
+          "finish": "Tap heel"
+        },
+        "depth": 8,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_floor_glute_bridge",
+    "version": 1,
+    "familyId": "glute_bridge",
+    "name": "Kettlebell Floor Glute Bridge",
+    "aliases": [],
+    "description": "Floor bridge while steadying one kettlebell on the hips with both hands.",
+    "patterns": [
+      "hip_extension"
+    ],
+    "primaryTargets": [
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "hamstrings"
+    ],
+    "equipment": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "floor_transition",
+      "lying_supine"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_floor_glute_bridge",
+    "substitutions": [
+      {
+        "to": "bodyweight_glute_bridge",
+        "why": "Same floor bridge without the bell."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie down with both feet flat. Position a manageable kettlebell on the hips and steady it with both hands."
+      ],
+      "cues": [
+        "Lift the hips while keeping the bell stable.",
+        "Lower under control before changing your grip."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Lying with knees bent and one bell steadied on the hips.",
+        "finish": "Hips raised, with the bell still on the hips and supported by the hands."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 144,
+            "lower": 101.4,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 144,
+            "lower": 101.4,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 143.9,
+            "lower": 22.8,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 143.9,
+            "lower": 22.8,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -114,
+          "head": -86,
+          "nearArm": {
+            "upper": 141.7,
+            "lower": 141.7,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 141.7,
+            "lower": 141.7,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 113.1,
+            "lower": 9.2,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 113.1,
+            "lower": 9.2,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 45,
+              "y": 0
+            },
+            "length": 190
+          },
+          {
+            "type": "kettlebell",
+            "attach": "near_hand",
+            "size": 7
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hips down",
+          "finish": "Hips up"
+        },
+        "depth": 7,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "kettlebell_bench_hip_thrust",
+    "version": 1,
+    "familyId": "hip_thrust",
+    "name": "Kettlebell Bench Hip Thrust",
+    "aliases": [],
+    "description": "Bench-supported hip thrust with a single kettlebell steadied at the hips.",
+    "patterns": [
+      "hip_extension"
+    ],
+    "primaryTargets": [
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "hamstrings"
+    ],
+    "equipment": [
+      [
+        "kettlebell"
+      ],
+      [
+        "flat_bench"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "kettlebell_bench_hip_thrust",
+    "substitutions": [
+      {
+        "to": "kettlebell_floor_glute_bridge",
+        "why": "Floor version without a bench."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Brace the bench so it cannot move. Set your upper back against it and steady the bell over the hips."
+      ],
+      "cues": [
+        "Press through your feet until the hips line up with the torso and thighs.",
+        "Lower slowly without letting the bench or bell move."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Upper back on a bench and kettlebell at the hips in the lowered position.",
+        "finish": "Hips raised with the bell held steady over the pelvis."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 50
+          },
+          "torso": -42,
+          "head": -15,
+          "nearArm": {
+            "upper": 119.1,
+            "lower": 37.1,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 119.1,
+            "lower": 37.1,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 130.7,
+            "lower": 39.3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 130.7,
+            "lower": 39.3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 50
+          },
+          "torso": -92,
+          "head": -50,
+          "nearArm": {
+            "upper": 144.6,
+            "lower": 104.1,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 144.6,
+            "lower": 104.1,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 87.6,
+            "lower": 0.1,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 87.6,
+            "lower": 0.1,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -30,
+              "y": 42
+            },
+            "length": 60
+          },
+          {
+            "type": "kettlebell",
+            "attach": "near_hand",
+            "size": 7
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hips down",
+          "finish": "Drive up"
+        },
+        "depth": 6,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
   }
 ]

@@ -3,10 +3,12 @@ import { coverageAdditions } from './coverage-additions.mjs';
 import { equipmentExpansion } from './equipment-expansion.mjs';
 import { remainingGapExercises } from './remaining-gap-exercises.mjs';
 import { cuffExercises } from './cuff-exercises.mjs';
+import { targetedGapExercises } from './targeted-gap-exercises.mjs';
 
 const H = { set: ['home'] };
 
 export default [
+  ...targetedGapExercises.filter((exercise) => !exercise.settings.includes('home')),
   ...cuffExercises.filter((exercise) => !exercise.settings.includes('home')),
   ...remainingGapExercises.filter((exercise) => !exercise.settings.includes('home')),
   ...equipmentExpansion.filter((exercise) => !exercise.settings.includes('home')),

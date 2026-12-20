@@ -19321,5 +19321,690 @@
     "review": {
       "status": "draft"
     }
+  },
+  {
+    "id": "low_cable_prone_leg_curl",
+    "version": 1,
+    "familyId": "prone_leg_curl",
+    "name": "Low-Cable Prone Leg Curl",
+    "aliases": [],
+    "description": "Curl one heel toward the hips while lying face down.",
+    "patterns": [
+      "knee_flexion"
+    ],
+    "primaryTargets": [
+      "hamstrings"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ],
+      [
+        "ankle_cuff"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "lying_prone",
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "low_cable_prone_leg_curl",
+    "substitutions": [
+      {
+        "to": "single_leg_lying_leg_curl",
+        "settings": [
+          "gym"
+        ],
+        "why": "Machine variation when compatible equipment is available."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie face down and set the cuff clipped to a low pulley beyond the feet. Check the band or cable and the connection before moving."
+      ],
+      "cues": [
+        "Bend the working knee without lifting your thigh or rotating the hips.",
+        "Lower under control and keep the supporting leg still."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Face down with both legs long and the cuff clipped to a low pulley beyond the feet.",
+        "finish": "Working knee bent as the heel moves toward the hips; the other leg stays long."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 13
+          },
+          "torso": 90,
+          "head": 87,
+          "nearArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90,
+            "end": -39
+          },
+          "farLeg": {
+            "upper": -90,
+            "lower": -90,
+            "end": -39
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 13
+          },
+          "torso": 90,
+          "head": 87,
+          "nearArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farArm": {
+            "upper": -90,
+            "lower": -90
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -167,
+            "end": -118
+          },
+          "farLeg": {
+            "upper": -90,
+            "lower": -90,
+            "end": -39
+          }
+        },
+        "props": [
+          {
+            "type": "cable",
+            "attach": "near_ankle",
+            "anchor": {
+              "x": -126,
+              "y": 8
+            }
+          },
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -141,
+              "y": 0
+            },
+            "height": 110
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "near_ankle"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs long",
+          "finish": "Curl one leg"
+        },
+        "depth": 6,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "low_cable_side_lying_hip_abduction",
+    "version": 1,
+    "familyId": "side_lying_hip_abduction",
+    "name": "Low-Cable Side-Lying Hip Abduction",
+    "aliases": [],
+    "description": "Lift the cuffed top leg against a low attachment while lying on your side.",
+    "patterns": [
+      "hip_abduction"
+    ],
+    "primaryTargets": [
+      "glute_med"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ],
+      [
+        "ankle_cuff"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "low_cable_side_lying_hip_abduction",
+    "substitutions": [
+      {
+        "to": "unloaded_side_lying_hip_abduction",
+        "why": "Same position without a cuff or resistance."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Attach the cuff to a secure low anchor or compatible low pulley. Lie on your side with the cuff on the upper ankle and the pull directed toward the feet."
+      ],
+      "cues": [
+        "Lift the top leg without rolling backward.",
+        "Lower slowly while keeping the bottom leg and pelvis still."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on one side with the cuff on the top ankle and low resistance attachment beyond the feet.",
+        "finish": "Top leg lifted while the bottom leg remains on the floor."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 17
+          },
+          "torso": -84,
+          "head": -92,
+          "nearArm": {
+            "upper": 91,
+            "lower": 91
+          },
+          "farArm": {
+            "upper": 88,
+            "lower": 66
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farLeg": {
+            "upper": 92,
+            "lower": 92
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 17
+          },
+          "torso": -84,
+          "head": -92,
+          "nearArm": {
+            "upper": 91,
+            "lower": 91
+          },
+          "farArm": {
+            "upper": 88,
+            "lower": 66
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farLeg": {
+            "upper": 124,
+            "lower": 124
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 0
+            },
+            "length": 200
+          },
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 158,
+              "y": 0
+            },
+            "height": 110
+          },
+          {
+            "type": "cable",
+            "attach": "far_ankle",
+            "anchor": {
+              "x": 143,
+              "y": 8
+            }
+          },
+          {
+            "type": "ankle_cuff",
+            "attach": "far_ankle"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Legs stacked",
+          "finish": "Lift top leg"
+        },
+        "depth": 0,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "cable_dead_bug_heel_tap",
+    "version": 1,
+    "familyId": "dead_bug",
+    "name": "Low-Cable Dead Bug Heel Tap",
+    "aliases": [],
+    "description": "Bend the moving knee as the heel reaches the floor while holding resistance above the chest.",
+    "patterns": [
+      "core_anti_extension"
+    ],
+    "primaryTargets": [
+      "abs"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "floor_transition",
+      "lying_supine"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "cable_dead_bug_heel_tap",
+    "substitutions": [
+      {
+        "to": "dead_bug",
+        "why": "Unloaded trunk-control option without an anchor."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie on your back in tabletop. Hold light resistance from a secure low attachment behind you, keeping its path clear of your face."
+      ],
+      "cues": [
+        "Lower one heel with the knee bent and both hands steady.",
+        "Bring the leg back before the lower back arches and alternate sides."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on the back with both knees bent up and arms steady against a low attachment behind the head.",
+        "finish": "One bent leg lowered until its heel nears the floor; the torso and hands remain steady."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "farArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "nearLeg": {
+            "upper": 180,
+            "lower": 90,
+            "end": 170
+          },
+          "farLeg": {
+            "upper": 176,
+            "lower": 86,
+            "end": 166
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "farArm": {
+            "upper": 180,
+            "lower": 180
+          },
+          "nearLeg": {
+            "upper": 180,
+            "lower": 90,
+            "end": 170
+          },
+          "farLeg": {
+            "upper": 134,
+            "lower": 40,
+            "end": 124
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 36,
+              "y": 0
+            },
+            "length": 212
+          },
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -121,
+              "y": 0
+            },
+            "height": 120
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": -107,
+              "y": 10
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Knees up",
+          "finish": "Tap heel"
+        },
+        "depth": 8,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "cable_chair_squat",
+    "version": 1,
+    "familyId": "cable_squat",
+    "name": "Low-Cable Chair Squat",
+    "aliases": [],
+    "description": "Squat toward a stable seat while maintaining a two-hand hold on a low cable.",
+    "patterns": [
+      "squat"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station"
+      ],
+      [
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "cable_chair_squat",
+    "substitutions": [
+      {
+        "to": "cable_goblet_squat",
+        "why": "Remove the seat target when comfortable."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Position a sturdy chair that cannot move behind you. Face the low pulley with a two-hand grip."
+      ],
+      "cues": [
+        "Lower slowly to the seat without letting the cable pull you forward.",
+        "Stand through both feet with the handle close to your chest."
+      ],
+      "mistakes": []
+    },
+    "media": {
+      "alt": {
+        "start": "Standing in front of a chair, facing a low cable.",
+        "finish": "Hips at the chair and both feet flat while the cable stays in front."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 39,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 10,
+            "lower": 151
+          },
+          "farArm": {
+            "upper": 10,
+            "lower": 151
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 16,
+          "nearArm": {
+            "upper": 10,
+            "lower": 151
+          },
+          "farArm": {
+            "upper": 10,
+            "lower": 151
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 42
+            }
+          },
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 158,
+              "y": 0
+            },
+            "height": 132
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 144,
+              "y": 12
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Stand",
+          "finish": "Sit down"
+        },
+        "depth": 0,
+        "motion": "hips"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "Codex",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
   }
 ]
