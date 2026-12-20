@@ -87,7 +87,7 @@ export default [
     al: ['Dumbbell goblet squat', 'Kettlebell goblet squat'],
     d: 'Squat holding one dumbbell or kettlebell at the chest. Load is limited by what you can hold, so it trains the squat without heavy bracing.',
     pat: ['squat'], pt: ['quads', 'glutes'], st: ['adductors', 'abs'],
-    eq: [['dumbbell', 'kettlebell']], set: ['gym'], roles: ['primary', 'secondary', 'warmup'], lvl: 'beginner',
+    eq: [['dumbbell', 'kettlebell']], set: ['gym', 'home'], roles: ['primary', 'secondary', 'warmup'], lvl: 'beginner',
     spr: 3.5, su: 20, load: 'dumbbell',
     tags: ['deep_knee_flexion', 'deep_hip_flexion'],
     setup: [
@@ -217,7 +217,7 @@ export default [
     al: ['Rear-foot-elevated split squat', 'RFESS'],
     d: 'Single-leg squat with the back foot up on a bench and a dumbbell in each hand. Hard on quads and glutes at modest loads.',
     pat: ['lunge', 'squat'], pt: ['quads', 'glutes'], st: ['adductors'],
-    eq: [['dumbbell'], ['flat_bench', 'adjustable_bench']], roles: ['primary', 'secondary'], lvl: 'intermediate',
+    eq: [['dumbbell'], ['flat_bench', 'adjustable_bench']], set: ['gym', 'home'], roles: ['primary', 'secondary'], lvl: 'intermediate',
     lat: 'unilateral', ps: true, spr: 3.5, su: 40, load: 'dumbbell',
     tags: ['balance_demanding', 'deep_knee_flexion', 'grip_intensive'],
     setup: [

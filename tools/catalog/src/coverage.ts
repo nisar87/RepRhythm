@@ -128,9 +128,22 @@ export interface ScenarioResult {
   distinctSimilarityGroups: number;
   eligibleApprovedPrescribable: number;
   passes: boolean;
-  diagnosis: 'pass' | 'needs_review' | 'needs_content';
+  diagnosis: 'pass' | 'needs_review' | 'needs_content' | 'accepted_gap';
+  /** Why a failing scenario is accepted as a gap (SCENARIO_DECISIONS). */
+  decision?: string;
   sampleIds: string[];
 }
+
+/**
+ * Scenarios that cannot be met honestly with the scenario's kit, with the reviewed reason. They still count as
+ * failing (passes stays false); the diagnosis says the gap is accepted rather than waiting for review or content.
+ */
+export const SCENARIO_DECISIONS: Record<string, { outcome: 'accepted'; reason: string }> = {
+  p1_home_beginner_nojump_pull: {
+    outcome: 'accepted',
+    reason: 'With no equipment there is nothing to pull against: a row or pulldown needs a bar, band, suspension trainer or a fixture. Calling prone raises a pull would overstate them. Prone Y- and T-Raises (approved, no kit) give light upper-back work, and Why names the kit that would cover lats.',
+  },
+};
 
 export function evaluateScenario(records: Exercise[], s: Scenario, ctx: MatchContext): ScenarioResult {
   const matching = records.filter((e) => matchesScenario(e, s, ctx));
@@ -139,6 +152,7 @@ export function evaluateScenario(records: Exercise[], s: Scenario, ctx: MatchCon
   const eligible = matching.filter((e) => eligibleForPass(e, s, ctx)).length;
   const groups = new Set(matching.map((e) => e.similarityGroup)).size;
   const passes = eligible >= s.minAlternatives;
+  const decision = passes ? undefined : SCENARIO_DECISIONS[s.id];
   return {
     id: s.id,
     priority: s.priority,
@@ -149,7 +163,8 @@ export function evaluateScenario(records: Exercise[], s: Scenario, ctx: MatchCon
     distinctSimilarityGroups: groups,
     eligibleApprovedPrescribable: eligible,
     passes,
-    diagnosis: passes ? 'pass' : groups >= s.minAlternatives ? 'needs_review' : 'needs_content',
+    diagnosis: passes ? 'pass' : decision ? 'accepted_gap' : groups >= s.minAlternatives ? 'needs_review' : 'needs_content',
+    ...(decision ? { decision: decision.reason } : {}),
     sampleIds: matching.slice(0, 8).map((e) => e.id),
   };
 }
@@ -261,8 +276,8 @@ export const GAP_DECISIONS: Record<string, { outcome: 'not_applicable' | 'accept
   'knee_extension/quads/cable': { outcome: 'accepted', reason: 'Gyms with a cable usually have a leg extension machine; one cable option is enough.' },
   'knee_extension/quads/bodyweight': { outcome: 'accepted', reason: 'Seated extension plus squats and lunges cover quads; a reverse Nordic is advanced knee loading.' },
   'shoulder_rotation/rear_delts/mini_band': { outcome: 'accepted', reason: 'Mini-band external rotation covers it; rotator-cuff work is counted under rear delts, as in the imported records.' },
-  'core_rotation/obliques/long_band': { outcome: 'open', reason: 'A chop needs both arms crossing the body; the front-view figure cannot draw that yet. Anti-rotation work (Pallof press) covers the core meanwhile.' },
-  'core_rotation/obliques/bodyweight': { outcome: 'open', reason: 'A second option needs a picture that shows active rotation, not a side bend.' },
+  'core_rotation/obliques/long_band': { outcome: 'accepted', reason: 'The figure has no torso rotation in either view, so a chop picture would show the wrong movement. Resisting rotation is the obliques\' main job: band and cable Pallof presses, bird dog and side plank cover them.' },
+  'core_rotation/obliques/bodyweight': { outcome: 'accepted', reason: 'One option is enough: a second twist would need a picture of the torso turning, which the figure cannot draw. Side plank, bird dog and the Pallof presses cover oblique work.' },
 };
 
 export function findGaps(records: Exercise[], threshold = 2): Gap[] {
@@ -317,6 +332,7 @@ export function buildReport(records: Exercise[], file: ScenarioFile) {
       passing: xs.filter((s) => s.passes).length,
       needsReview: xs.filter((s) => s.diagnosis === 'needs_review').length,
       needsContent: xs.filter((s) => s.diagnosis === 'needs_content').length,
+      acceptedGap: xs.filter((s) => s.diagnosis === 'accepted_gap').length,
     };
   };
   return {
@@ -346,13 +362,18 @@ export function renderMarkdown(report: ReturnType<typeof buildReport>): string {
     '',
   );
   L.push('A scenario passes only with enough approved, prescribable records (reviewed demand tags where a restriction needs them). Until review starts every scenario fails; the diagnosis column says whether review or new content is the blocker.', '');
-  L.push('| Priority | Scenarios | Passing | Needs review | Needs content |', '|---|---|---|---|---|');
-  for (const [p, s] of Object.entries(report.scenarioSummary)) L.push(`| ${p} | ${s.total} | ${s.passing} | ${s.needsReview} | ${s.needsContent} |`);
+  L.push('| Priority | Scenarios | Passing | Needs review | Needs content | Accepted gap |', '|---|---|---|---|---|---|');
+  for (const [p, s] of Object.entries(report.scenarioSummary)) L.push(`| ${p} | ${s.total} | ${s.passing} | ${s.needsReview} | ${s.needsContent} | ${s.acceptedGap} |`);
   L.push('', '## Scenarios', '');
   L.push('| ID | Pri | Need | Any status | Imported | Draft | Checked | Approved+prescribable | Diagnosis |', '|---|---|---|---|---|---|---|---|---|');
   for (const s of report.scenarios) {
     const b = s.matchingByStatus;
     L.push(`| \`${s.id}\` | ${s.priority} | ${s.minAlternatives} | ${s.matchingAnyStatus} (${s.distinctSimilarityGroups} groups) | ${b.imported} | ${b.draft} | ${b.checked} | ${s.eligibleApprovedPrescribable} | ${s.diagnosis} |`);
+  }
+  const accepted = report.scenarios.filter((s) => s.decision);
+  if (accepted.length) {
+    L.push('', '### Accepted scenario gaps', '');
+    for (const s of accepted) L.push(`- \`${s.id}\`: ${s.decision}`);
   }
   const lb = report.loopBands;
   L.push('', '## Loop bands', '');
@@ -385,7 +406,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(join(CATALOG_DIR, 'COVERAGE.md'), renderMarkdown(report));
   console.log(`coverage: ${records.length} records, ${file.scenarios.length} scenarios`);
   for (const [p, s] of Object.entries(report.scenarioSummary)) {
-    console.log(`  ${p}: ${s.passing}/${s.total} pass (needs review ${s.needsReview}, needs content ${s.needsContent})`);
+    console.log(`  ${p}: ${s.passing}/${s.total} pass (needs review ${s.needsReview}, needs content ${s.needsContent}, accepted gap ${s.acceptedGap})`);
   }
   console.log(`  gaps: ${report.gaps.total} (loop bands ${report.gaps.loopBandGaps.length})`);
   console.log(`  release: ${release ? `${release.release} (${release.count} approved)` : 'none'}`);

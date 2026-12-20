@@ -195,6 +195,7 @@ equipmentExpansion.push(
     tags: ['heavy_bracing', 'breath_hold_risk'],
     setup: ['Use an intact long loop pinned beneath both feet. Hold it across the upper back below the neck.'],
     cues: ['Send the hips back with soft knees and the spine steady.', 'Stand up in control while keeping the band on the upper back.'],
+    mis: ['Rounding the back to reach lower.', 'Letting the band ride up onto the neck.'],
     a0: 'Standing on a long loop that runs up to the upper back below the neck.',
     a1: 'Hip-hinged position with the long band still secured under both feet.',
     subs: [s('long_band_romanian_deadlift', 'Hold the band in the hands for the hinge instead.', {})],
