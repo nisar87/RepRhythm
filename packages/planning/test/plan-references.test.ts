@@ -15,7 +15,7 @@ import { approvedIds } from './approved.js';
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
 const APPROVED = approvedIds();
 const records = [...load('gym'), ...load('home-bands')];
-const catalog = catalogView(records.map((e) => (APPROVED.has(e.id) ? { ...e, review: { ...e.review, status: 'approved' as const } } : e)));
+const catalog = catalogView(records.map((e) => (APPROVED.has(e.id) ? { ...e, demandTagsReviewed: true, review: { ...e.review, status: 'approved' as const } } : e)));
 const hbp: Restriction = { id: 'r', code: 'high_blood_pressure', status: 'active', duration: 'ongoing', note: null, clinicianProvided: false, exerciseId: null, similarityGroup: null, startedOn: '2026-12-01', resolvedOn: null };
 const gym: PlanningContext = { setting: 'gym', inventory: new Set(['bodyweight', 'floor_mat', 'flat_bench', 'adjustable_bench', 'dumbbell', 'cable_station', 'lat_pulldown', 'seated_row_machine', 'chest_supported_row_machine', 'leg_extension', 'lying_leg_curl', 'seated_leg_curl', 'hip_thrust_machine', 'standing_calf_raise_machine', 'pullup_bar', 'rear_delt_machine', 'pec_deck']), restrictions: [hbp], hidden: [] };
 const home: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', 'floor_mat', 'wall', 'chair', 'mini_loop_band']), restrictions: [], hidden: [] };
@@ -65,7 +65,7 @@ describe.each(cases)('$name: plan references', ({ body, ctx, venue }) => {
   });
 
   it('rejects a draft id', () => {
-    const draft = records.find((e) => !APPROVED.has(e.id) && e.review.status !== 'approved' && isEligible({ ...e, review: { ...e.review, status: 'approved' } }, ctx))!;
+    const draft = records.find((e) => !APPROVED.has(e.id) && e.review.status !== 'approved' && isEligible({ ...e, demandTagsReviewed: true, review: { ...e.review, status: 'approved' } }, ctx))!;
     expect(draft).toBeTruthy();
     expect(reject((b) => { firstLift(b, venue)[idKey(venue)] = draft.id; })).toContain('unpublished');
   });

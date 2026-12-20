@@ -12,7 +12,7 @@ import { approvedIds } from './approved.js';
 
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
 const APPROVED = approvedIds();
-const catalog = catalogView([...load('gym'), ...load('home-bands')].map((e) => (APPROVED.has(e.id) ? { ...e, review: { ...e.review, status: 'approved' as const } } : e)));
+const catalog = catalogView([...load('gym'), ...load('home-bands')].map((e) => (APPROVED.has(e.id) ? { ...e, demandTagsReviewed: true, review: { ...e.review, status: 'approved' as const } } : e)));
 const ids = (p: { slots: { items: { gymExerciseId: string | null; homeExerciseId: string | null }[] }[] }, venue: 'gym' | 'home') =>
   p.slots.flatMap((s) => s.items.map((i) => (venue === 'gym' ? i.gymExerciseId : i.homeExerciseId)!));
 

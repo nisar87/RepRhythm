@@ -25,6 +25,7 @@ export function ex(id: string, o: Partial2): Exercise {
       alt: { start: 'start', finish: 'finish' },
     },
     provenance: { source: 'manual', license: 'test' },
+    demandTagsReviewed: (o.review?.status ?? 'approved') === 'approved',
     review: { status: o.review?.status ?? 'approved' },
   });
 }

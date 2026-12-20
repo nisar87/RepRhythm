@@ -40,6 +40,8 @@ export function checkRelease(r: Release): string[] {
     seen.add(e.id);
     if (e.review.status !== 'approved') problems.push(`${e.id}: status ${e.review.status}`);
     else if (!isPrescribable(e)) problems.push(`${e.id}: approved but not prescribable (media or instructions missing)`);
+    // Limits filter on demand tags; an approved record must have had them checked by a reviewer.
+    if (!e.demandTagsReviewed) problems.push(`${e.id}: demand tags not reviewed`);
   }
   if (r.count !== r.records.length) problems.push(`count ${r.count} ≠ ${r.records.length} records`);
   if (r.digest !== digestOf(r.records)) problems.push('digest does not match the records');

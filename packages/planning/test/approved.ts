@@ -6,7 +6,8 @@ import type { Exercise } from '@reprhythm/contracts';
  * exercise planning behaviour stand in for the owner's approval here; the
  * eligibility tests use the records as they really are.
  */
-export const asApproved = (e: Exercise): Exercise => ({ ...e, review: { ...e.review, status: 'approved' } });
+// Approval on staging also marks the demand tags reviewed (every released record has both).
+export const asApproved = (e: Exercise): Exercise => ({ ...e, demandTagsReviewed: true, review: { ...e.review, status: 'approved' } });
 
 
 /** Ids approved on staging: every reviewed batch, in order. */

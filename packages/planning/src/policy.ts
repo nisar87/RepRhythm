@@ -19,21 +19,24 @@ export interface RestrictionRule {
   minRir?: number;
 }
 
+// Tag-based limits only trust tags a reviewer has checked (every approved record
+// has them; the release check enforces it). Draft records with unchecked tags are
+// never chosen for someone with these limits.
 export const RESTRICTION_RULES: Record<RestrictionCode, RestrictionRule> = {
   avoid_heavy_straining: {
     blocks: ['heavy_bracing', 'breath_hold_risk'],
-    requiresReviewedTags: false, // pilot: draft tags are applied; flip to true once tags are reviewed
+    requiresReviewedTags: true,
     cue: 'Keep breathing through each rep — no breath-holding.',
     minRir: 2,
   },
   high_blood_pressure: {
     blocks: ['heavy_bracing', 'breath_hold_risk', 'head_below_heart'],
-    requiresReviewedTags: false,
+    requiresReviewedTags: true,
     cue: 'Keep breathing through each rep — no breath-holding.',
     minRir: 2,
   },
-  no_jumping: { blocks: ['jumping', 'high_impact'], requiresReviewedTags: false },
-  no_floor_work: { blocks: ['floor_transition', 'lying_supine', 'lying_prone', 'kneeling'], requiresReviewedTags: false },
+  no_jumping: { blocks: ['jumping', 'high_impact'], requiresReviewedTags: true },
+  no_floor_work: { blocks: ['floor_transition', 'lying_supine', 'lying_prone', 'kneeling'], requiresReviewedTags: true },
   // Pain/injury and other free-form restrictions act through specific
   // exercise/similarity-group blocks rather than generic tags.
   pain_injury: { blocks: [], requiresReviewedTags: false },

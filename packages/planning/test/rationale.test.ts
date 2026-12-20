@@ -12,7 +12,7 @@ import { approvedIds } from './approved.js';
 
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
 const APPROVED = approvedIds();
-const catalog = catalogView([...load('gym'), ...load('home-bands')].filter((e) => APPROVED.has(e.id)).map((e) => ({ ...e, review: { ...e.review, status: 'approved' as const } })));
+const catalog = catalogView([...load('gym'), ...load('home-bands')].filter((e) => APPROVED.has(e.id)).map((e) => ({ ...e, demandTagsReviewed: true, review: { ...e.review, status: 'approved' as const } })));
 const hbp: Restriction = { id: 'r', code: 'high_blood_pressure', status: 'active', duration: 'ongoing', note: null, clinicianProvided: false, exerciseId: null, similarityGroup: null, startedOn: '2026-12-01', resolvedOn: null };
 const kit = ['dumbbell', 'flat_bench', 'adjustable_bench', 'barbell', 'squat_rack', 'cable_station', 'leg_press', 'leg_extension', 'lying_leg_curl', 'seated_leg_curl', 'hip_thrust_machine', 'hip_abduction_machine', 'standing_calf_raise_machine', 'lat_pulldown', 'chest_supported_row_machine', 'pullup_bar', 'bodyweight', 'floor_mat', 'lateral_raise_machine', 'pec_deck'];
 const ctx: PlanningContext = { setting: 'gym', inventory: new Set(kit), restrictions: [hbp], hidden: [] };
