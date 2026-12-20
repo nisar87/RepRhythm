@@ -147,6 +147,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
       </button>
 
       <div className="card stack">
+        {data?.profile && <p className="muted small" style={{ margin: 0 }}>Days follow this phone’s time zone: {data.profile.timeZone.replace(/_/g, ' ')}</p>}
         <button className="full" onClick={() => api('GET', '/me/export').then((d) => download(d)).catch(setError)}>Download my data</button>
         <button className="full" onClick={onSignOut}>Sign out of this phone</button>
         <button className="danger full" onClick={() => setShowDelete(true)}>Delete my account</button>

@@ -5,7 +5,7 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { EquipmentId, LocalDate, Setting, TimeZone, type Restriction, type Workout, type WorkoutItem } from '@reprhythm/contracts';
-import { CORRECTION_WINDOW_DAYS, addDays, blockPosition, daysBetween, findSubstitutes, nextSlotIndex, resolveDay, type PlanningContext } from '@reprhythm/planning';
+import { CORRECTION_WINDOW_DAYS, addDays, blockPosition, daysBetween, findSubstitutes, nextDueUtc, nextSlotIndex, resolveDay, type PlanningContext } from '@reprhythm/planning';
 import type { AppEnv, Env } from '../env.js';
 import { getCatalog } from '../catalog.js';
 import { historyRecords, loadUserState, planningContext, type DayOverride, type UserState, type WorkoutRow } from '../state.js';
@@ -22,8 +22,27 @@ export const workoutRoutes = new Hono<AppEnv>();
 
 async function today(env: Env, accountId: string, tz: string | null) {
   const acc = await env.DB.prepare('SELECT preferred_name, role FROM accounts WHERE id = ?').bind(accountId).first<{ preferred_name: string | null; role: string }>();
-  const state = await loadUserState(env, accountId);
-  return deriveToday(env, state, acc?.preferred_name ?? null, acc?.role === 'admin' || acc?.role === 'reviewer', tz);
+  let state = await loadUserState(env, accountId);
+  if (tz && state.profile && state.profile.timeZone !== tz) state = await followDeviceZone(env, state, tz);
+  return deriveToday(env, state, acc?.preferred_name ?? null, acc?.role === 'admin' || acc?.role === 'reviewer', null);
+}
+
+/**
+ * The profile zone is the one source for "today" (start, record, corrections,
+ * reminders). The device reports its zone on every Today load; when it differs
+ * (travel, a move, a phone set up abroad) the profile follows it. The zone is not
+ * a plan input, so the revision is left alone and no other device gets a conflict.
+ * The next reminder is re-timed for the new zone.
+ */
+async function followDeviceZone(env: Env, state: UserState, tz: string): Promise<UserState> {
+  const before = state.profile!.timeZone;
+  await env.DB.prepare("UPDATE profiles SET data = json_set(data, '$.timeZone', ?), updated_at = ? WHERE account_id = ? AND json_extract(data, '$.timeZone') IS ?")
+    .bind(tz, nowIso(), state.accountId, before).run();
+  const r = await env.DB.prepare('SELECT daily, missed_prompt, time FROM reminder_settings WHERE account_id = ?').bind(state.accountId).first<{ daily: number; missed_prompt: number; time: string }>();
+  if (r && (r.daily || r.missed_prompt)) {
+    await env.DB.prepare('UPDATE reminder_settings SET next_due_at = ?, updated_at = ? WHERE account_id = ?').bind(nextDueUtc(r.time, tz, new Date()).toISOString(), nowIso(), state.accountId).run();
+  }
+  return { ...state, profile: { ...state.profile!, timeZone: tz } };
 }
 
 /** Parses a route's query string with zod; a bad value is a 400, never a 500. */
