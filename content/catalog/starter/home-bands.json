@@ -3428,6 +3428,330 @@
     }
   },
   {
+    "id": "mini_band_external_rotation",
+    "version": 1,
+    "familyId": "band_external_rotation",
+    "name": "Mini-Band External Rotation",
+    "aliases": [
+      "Mini band shoulder external rotation",
+      "Banded W external rotation"
+    ],
+    "description": "Elbows tucked and bent, a light mini loop around both wrists; turn the forearms out against the band. Rotator-cuff and rear-shoulder work with only a mini band.",
+    "patterns": [
+      "shoulder_rotation"
+    ],
+    "primaryTargets": [
+      "rear_delts"
+    ],
+    "secondaryTargets": [
+      "upper_back"
+    ],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "shoulder_external_rotation",
+    "substitutions": [
+      {
+        "to": "band_pull_apart",
+        "why": "Long band rear-shoulder work."
+      },
+      {
+        "to": "face_pull",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym cable face pull."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand tall. Bend the elbows to 90° at your sides, forearms forward, with a light mini band around both wrists."
+      ],
+      "cues": [
+        "Keep the elbows touching your sides.",
+        "Turn the forearms out as far as is comfortable, then return slowly."
+      ],
+      "mistakes": [
+        "Letting the elbows drift away from the body.",
+        "Arching the lower back to get more range."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing with elbows bent at the sides, forearms forward, a mini band around both wrists.",
+        "finish": "Elbows still at the sides, forearms turned out to the sides, band stretched between the wrists."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 6,
+            "lower": 6,
+            "foreshortenLower": 0.25
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 6,
+            "foreshortenLower": 0.25
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 6,
+            "lower": 80,
+            "foreshortenLower": 0.8
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 80,
+            "foreshortenLower": 0.8
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "mini_loop_band",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Forearms in",
+          "finish": "Turn out"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "mini_band_overhead_pulldown",
+    "version": 1,
+    "familyId": "band_pulldown",
+    "name": "Mini-Band Overhead Pulldown",
+    "aliases": [
+      "Mini band W pulldown",
+      "Banded overhead pull-apart"
+    ],
+    "description": "Arms overhead with a light mini loop around both wrists; pull the elbows down to the sides while pressing the wrists apart. Light lat and upper-back work with only a mini band.",
+    "patterns": [
+      "vertical_pull"
+    ],
+    "primaryTargets": [
+      "lats"
+    ],
+    "secondaryTargets": [
+      "upper_back",
+      "rear_delts"
+    ],
+    "equipment": [
+      [
+        "mini_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 10
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "overhead_loading"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "lat_pulldown",
+    "substitutions": [
+      {
+        "to": "long_band_anchored_lat_pulldown",
+        "why": "Anchored long band for a heavier pull."
+      },
+      {
+        "to": "wide_grip_lat_pulldown",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym lat pulldown."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand tall with a light mini band around both wrists, arms straight overhead about shoulder-width apart."
+      ],
+      "cues": [
+        "Press the wrists apart against the band.",
+        "Pull the elbows down toward your ribs, squeezing the shoulder blades down.",
+        "Reach back overhead slowly."
+      ],
+      "mistakes": [
+        "Shrugging the shoulders up.",
+        "Arching the lower back as the arms go overhead."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing, arms straight overhead, mini band around the wrists.",
+        "finish": "Elbows pulled down to the sides in a W shape, band stretched between the wrists."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 168,
+            "lower": 170
+          },
+          "farArm": {
+            "upper": 168,
+            "lower": 170
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 45,
+            "lower": 165
+          },
+          "farArm": {
+            "upper": 45,
+            "lower": 165
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "mini_loop_band",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms up",
+          "finish": "Pull down"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
     "id": "long_band_curl",
     "version": 1,
     "familyId": "band_curl",

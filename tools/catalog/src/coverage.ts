@@ -259,8 +259,8 @@ export const GAP_DECISIONS: Record<string, { outcome: 'not_applicable' | 'accept
   'hip_adduction/adductors/bodyweight': { outcome: 'accepted', reason: 'Side-lying adduction covers it; a Copenhagen plank needs a bench and is advanced.' },
   'knee_extension/quads/cable': { outcome: 'accepted', reason: 'Gyms with a cable usually have a leg extension machine; one cable option is enough.' },
   'knee_extension/quads/bodyweight': { outcome: 'accepted', reason: 'Seated extension plus squats and lunges cover quads; a reverse Nordic is advanced knee loading.' },
-  'shoulder_rotation/rear_delts/mini_band': { outcome: 'open', reason: 'External rotation trains the rotator cuff, which the target list lacks; needs a shared taxonomy change first.' },
-  'core_rotation/obliques/long_band': { outcome: 'open', reason: 'Needs an anchored chop whose picture shows the torso turning; the 2-D figure cannot yet.' },
+  'shoulder_rotation/rear_delts/mini_band': { outcome: 'accepted', reason: 'Mini-band external rotation covers it; rotator-cuff work is counted under rear delts, as in the imported records.' },
+  'core_rotation/obliques/long_band': { outcome: 'open', reason: 'A chop needs both arms crossing the body; the front-view figure cannot draw that yet. Anti-rotation work (Pallof press) covers the core meanwhile.' },
   'core_rotation/obliques/bodyweight': { outcome: 'open', reason: 'A second option needs a picture that shows active rotation, not a side bend.' },
 };
 

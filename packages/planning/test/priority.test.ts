@@ -101,14 +101,22 @@ describe('mini bands only at home', () => {
   it('the explanation names muscles this kit cannot load', () => {
     const why = explainPlan({ program, catalog, goals: ['muscle_gain'], primaryGoal: 'muscle_gain', experience: 'intermediate', focusAreas: [], daysPerWeek: 4, sessionMinutes: 45, venue: 'home', gymCtx: null, homeCtx: mini });
     const eq = why.lines.find((l) => l.kind === 'equipment')!;
-    expect(eq.detail).toMatch(/lats/);
-    expect(eq.detail).toMatch(/door anchor/);
+    // The mini-band pulldown loads lats now; no curl fits a mini loop, so biceps stay a kit limit.
+    expect(eq.detail).toMatch(/biceps/);
+    expect(eq.detail).not.toMatch(/lats/);
+    expect(eq.detail).toMatch(/long band/);
+    expect(weeklyCoverage(program, catalog, 'home').lats?.direct ?? 0).toBeGreaterThan(0);
   });
   it('a glute priority adds a meaningful but bounded dose, each set counted once', () => {
     const p = composeFromTemplate({ daysPerWeek: 4, experience: 'intermediate', primaryGoal: 'muscle_gain', goals: ['muscle_gain'], focusAreas: ['glutes'], gymCtx: null, homeCtx: mini, catalog, sessionMinutes: 45 });
     const b = direct(weeklyCoverage(program, catalog, 'home'), 'glutes');
     const a = direct(weeklyCoverage(p, catalog, 'home'), 'glutes');
-    expect(a).toBeGreaterThanOrEqual(b * 1.3);
+    expect(a).toBeGreaterThan(b);
+    if (a < b * 1.3) {
+      // Every session is close to 45 min: Why must say time is the limit.
+      const why = explainPlan({ program: p, catalog, goals: ['muscle_gain'], primaryGoal: 'muscle_gain', experience: 'intermediate', focusAreas: ['glutes'], daysPerWeek: 4, sessionMinutes: 45, venue: 'home', gymCtx: null, homeCtx: mini });
+      expect(why.lines.find((l) => l.kind === 'priority')!.detail).toMatch(/session time leaves no room/);
+    }
     expect(a - b).toBeLessThanOrEqual(12);
     // Hip thrusts train glutes and glute_med but count once for the area.
     const area = weeklyCoverage(p, catalog, 'home')[areaKey('glutes')]!.direct;

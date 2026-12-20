@@ -35,12 +35,13 @@ describe('home beginner, mini loop bands only, 3 × 45', () => {
     const sc = weeklyCoverage(strengthOnly, catalog, 'home');
     for (const m of ['chest', 'upper_back', 'side_delts', 'quads', 'hamstrings', 'glutes', 'abs']) expect(cov[m]?.direct ?? 0, m).toBeGreaterThanOrEqual(sc[m]?.direct ?? 0);
   });
-  it('says plainly that lats need more equipment', () => {
-    expect(cov.lats?.direct ?? 0).toBe(0);
+  it('gives lats light work with the mini-band pulldown and names biceps as the kit limit', () => {
+    expect(cov.lats?.direct ?? 0).toBeGreaterThan(0);
+    expect(cov.biceps?.direct ?? 0).toBe(0);
     const why = explainPlan({ program: plan, catalog, goals: ['muscle_gain', 'fat_loss'], primaryGoal: 'muscle_gain', experience: 'beginner', focusAreas: [], daysPerWeek: 3, sessionMinutes: 45, venue: 'home', gymCtx: null, homeCtx: ctx });
     const kit = why.lines.find((l) => l.kind === 'equipment')!;
-    expect(kit.detail).toMatch(/can’t load lats/);
-    expect(kit.detail).toMatch(/Long bands with a door anchor, or dumbbells/);
+    expect(kit.detail).toMatch(/can’t load biceps/);
+    expect(kit.detail).toMatch(/A long band or dumbbells would cover them/);
   });
 });
 

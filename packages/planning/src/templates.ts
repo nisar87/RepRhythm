@@ -479,6 +479,10 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
           host.sets = Math.min(5, host.sets + schemeFor(d.role, input.experience, input.primaryGoal).sets);
           return;
         }
+        // A later movement in this session already covers it at home (a band row
+        // stands in for a vertical pull): no extra stand-in, the session keeps its time.
+        const fallback = HOME_PATTERN_FALLBACK[d.pattern];
+        if (fallback && input.homeCtx && defs.slice(i + 1).some((d2) => d2.pattern === fallback && pickExercise(d2, 'home', input.homeCtx!, input.catalog, input.experience, usedHome))) return;
         const alt = input.homeCtx && !input.gymCtx && d.role !== 'conditioning' ? lighterStandIn({ role: d.role, targets: d.targets }, undefined, { ...input.homeCtx, exclude: usedHome }, input.catalog) : null;
         if (alt) {
           usedHome.add(alt.id);

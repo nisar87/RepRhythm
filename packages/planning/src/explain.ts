@@ -231,15 +231,17 @@ export function explainPlan(x: WhyInput): WhyPlan {
     const kit = x.venue === 'gym'
       ? (inv.has('barbell') && inv.has('cable_station') && inv.has('leg_press') ? 'Standard gym' : 'Limited gym equipment')
       : [inv.has('mini_loop_band') && 'mini bands', (inv.has('long_loop_band') || inv.has('tube_band_handles')) && 'long bands', inv.has('dumbbell') && 'dumbbells'].filter(Boolean).join(', ') || 'bodyweight only';
-    const missing = MAJOR_MUSCLES.filter((m) => (cov[m]?.direct ?? 0) === 0);
-    const tip = x.venue === 'home' && missing.some((m) => m === 'lats' || m === 'side_delts' || m === 'upper_back')
-      ? ' Long bands with a door anchor, or dumbbells, would cover them.'
-      : '';
+    // Arms count too: a kit with no curl leaves biceps with only the help pulls give.
+    const missing = [...MAJOR_MUSCLES, 'biceps', 'triceps'].filter((m) => (cov[m]?.direct ?? 0) === 0) as Target[];
+    const needsAnchor = missing.some((m) => m === 'lats' || m === 'side_delts' || m === 'upper_back');
+    const tip = x.venue !== 'home' || missing.length === 0 ? ''
+      : needsAnchor ? ' Long bands with a door anchor, or dumbbells, would cover them.'
+      : ' A long band or dumbbells would cover them.';
     lines.push({
       kind: 'equipment',
       title: x.venue === 'gym' ? `Gym: ${kit}` : `Home: ${kit}`,
       detail: missing.length
-        ? `Every exercise matches what you have. This kit can’t load ${missing.map((m) => MUSCLE[m]!.toLowerCase()).join(' or ')}, so they get no direct work here.${tip}`
+        ? `Every exercise matches what you have. This kit can’t load ${missing.map((m) => (MUSCLE[m] ?? PART[m]!).toLowerCase()).join(' or ')}, so they get no direct work here.${tip}`
         : 'Every exercise matches what you said you have there.',
     });
   }

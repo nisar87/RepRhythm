@@ -1,9 +1,9 @@
 {
   "records": {
-    "total": 1103,
+    "total": 1105,
     "byStatus": {
       "imported": 887,
-      "draft": 168,
+      "draft": 170,
       "checked": 48
     },
     "prescribable": 0
@@ -1769,7 +1769,7 @@
       "kettlebell": 0,
       "machine": 0,
       "cable": 3,
-      "mini_band": 0,
+      "mini_band": 1,
       "long_band": 2,
       "suspension": 0,
       "cardio_machine": 0,
@@ -1817,7 +1817,7 @@
       "kettlebell": 0,
       "machine": 2,
       "cable": 13,
-      "mini_band": 0,
+      "mini_band": 1,
       "long_band": 2,
       "suspension": 0,
       "cardio_machine": 0,
@@ -1843,10 +1843,12 @@
   },
   "loopBands": {
     "miniLoopBand": {
-      "total": 23,
+      "total": 25,
       "byPattern": {
         "hip_abduction": 13,
         "shoulder_raise": 1,
+        "shoulder_rotation": 1,
+        "vertical_pull": 1,
         "hip_extension": 6,
         "conditioning": 1,
         "squat": 3,
@@ -1857,6 +1859,8 @@
       "ids": [
         "fedb_monster_walk",
         "mini_band_lateral_raise",
+        "mini_band_external_rotation",
+        "mini_band_overhead_pulldown",
         "mini_band_bridge_abduction_pulse",
         "mini_band_clamshell",
         "mini_band_donkey_kick",
@@ -2010,11 +2014,11 @@
         "pattern": "shoulder_rotation",
         "target": "rear_delts",
         "equipmentFamily": "mini_band",
-        "count": 0,
+        "count": 1,
         "approved": 0,
         "decision": {
-          "outcome": "open",
-          "reason": "External rotation trains the rotator cuff, which the target list lacks; needs a shared taxonomy change first."
+          "outcome": "accepted",
+          "reason": "Mini-band external rotation covers it; rotator-cuff work is counted under rear delts, as in the imported records."
         }
       },
       {
@@ -2025,7 +2029,7 @@
         "approved": 0,
         "decision": {
           "outcome": "open",
-          "reason": "Needs an anchored chop whose picture shows the torso turning; the 2-D figure cannot yet."
+          "reason": "A chop needs both arms crossing the body; the front-view figure cannot draw that yet. Anti-rotation work (Pallof press) covers the core meanwhile."
         }
       }
     ],

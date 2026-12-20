@@ -12,7 +12,7 @@ import { MAJOR_MUSCLES, TRAINING_GUIDANCE, catalogView, muscleContribution, slot
 
 const root = new URL('../../../', import.meta.url);
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`content/catalog/starter/${f}.json`, root), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
-const BATCH = new Set((process.env.APPROVED ?? 'content/catalog/reviews/starter-batch-1.mjs,content/catalog/reviews/starter-batch-2.mjs').split(',').flatMap((f) => {
+const BATCH = new Set((process.env.APPROVED ?? 'content/catalog/reviews/starter-batch-1.mjs,content/catalog/reviews/starter-batch-2.mjs,content/catalog/reviews/starter-batch-3.mjs').split(',').flatMap((f) => {
   const src = readFileSync(new URL(f, root), 'utf8');
   return ['BATCH', 'REVISED'].flatMap((k) => { const part = src.split(`export const ${k} = [`)[1]; return part ? [...part.split('];')[0]!.matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]!) : []; });
 }));

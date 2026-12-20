@@ -10,7 +10,7 @@ export const asApproved = (e: Exercise): Exercise => ({ ...e, review: { ...e.rev
 
 
 /** Ids approved on staging: every reviewed batch, in order. */
-export const REVIEW_BATCHES = ['starter-batch-1.mjs', 'starter-batch-2.mjs'];
+export const REVIEW_BATCHES = ['starter-batch-1.mjs', 'starter-batch-2.mjs', 'starter-batch-3.mjs'];
 export function approvedIds(batches: string[] = REVIEW_BATCHES): Set<string> {
   const ids = batches.flatMap((f) => {
     const src = readFileSync(new URL(`../../../content/catalog/reviews/${f}`, import.meta.url), 'utf8');
