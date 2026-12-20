@@ -163,7 +163,9 @@ export const PATTERN_TARGETS: Partial<Record<MovementPattern, Target[]>> = {
   hinge: ['hamstrings', 'glutes'],
   lunge: ['quads', 'glutes'],
   step_up: ['quads', 'glutes'],
-  hip_extension: ['glutes', 'hamstrings', 'lower_back'],
+  // Hip extension is glute work. Hamstrings are primary under hinge and knee
+  // flexion, and lower back stays secondary (audit 2026-12-20, 14 rows).
+  hip_extension: ['glutes'],
   hip_abduction: ['glute_med'],
   hip_adduction: ['adductors'],
   knee_flexion: ['hamstrings'],
@@ -219,6 +221,7 @@ export const PLAUSIBLE_FAMILIES: Partial<Record<MovementPattern, EquipmentFamily
 };
 
 export interface Gap {
+  decision?: { outcome: 'not_applicable' | 'accepted' | 'open'; reason: string };
   pattern: MovementPattern;
   target: Target;
   equipmentFamily: EquipmentFamily;
@@ -240,6 +243,27 @@ export function patternFamilyTotals(records: Exercise[]): Record<string, Record<
   return Object.fromEntries(Object.entries(out).sort((a, b) => a[0].localeCompare(b[0])));
 }
 
+/**
+ * Reviewed decisions for combos that stay below two records, keyed
+ * `pattern/target/family`. 'not_applicable': the combo is not a useful thing to
+ * train that way, so it is not a gap. 'accepted': one option is enough, for the
+ * reason given. 'open': still needed; the reason says what blocks it.
+ */
+export const GAP_DECISIONS: Record<string, { outcome: 'not_applicable' | 'accepted' | 'open'; reason: string }> = {
+  'rear_delt/rear_delts/mini_band': { outcome: 'not_applicable', reason: 'A mini loop cannot stretch over the pull-apart range; Prone T-Raise needs no kit.' },
+  'scapular/traps/mini_band': { outcome: 'not_applicable', reason: 'A mini loop gives shrugs or retraction no useful load; Prone Y-Raise needs no kit.' },
+  'knee_flexion/hamstrings/dumbbell': { outcome: 'not_applicable', reason: 'A dumbbell held between the feet is not secure; Dumbbell Romanian Deadlift trains hamstrings.' },
+  'horizontal_pull/lats/bodyweight': { outcome: 'not_applicable', reason: 'A row needs a fixture (bar, rings, suspension trainer, or a long band and anchor); those are listed as equipment.' },
+  'lunge/glutes/barbell': { outcome: 'accepted', reason: 'Dumbbell and kettlebell lunges cover the movement with less balance risk.' },
+  'step_up/glutes/barbell': { outcome: 'accepted', reason: 'Dumbbell and kettlebell step-ups cover the movement with less balance risk.' },
+  'hip_adduction/adductors/bodyweight': { outcome: 'accepted', reason: 'Side-lying adduction covers it; a Copenhagen plank needs a bench and is advanced.' },
+  'knee_extension/quads/cable': { outcome: 'accepted', reason: 'Gyms with a cable usually have a leg extension machine; one cable option is enough.' },
+  'knee_extension/quads/bodyweight': { outcome: 'accepted', reason: 'Seated extension plus squats and lunges cover quads; a reverse Nordic is advanced knee loading.' },
+  'shoulder_rotation/rear_delts/mini_band': { outcome: 'open', reason: 'External rotation trains the rotator cuff, which the target list lacks; needs a shared taxonomy change first.' },
+  'core_rotation/obliques/long_band': { outcome: 'open', reason: 'Needs an anchored chop whose picture shows the torso turning; the 2-D figure cannot yet.' },
+  'core_rotation/obliques/bodyweight': { outcome: 'open', reason: 'A second option needs a picture that shows active rotation, not a side bend.' },
+};
+
 export function findGaps(records: Exercise[], threshold = 2): Gap[] {
   const gaps: Gap[] = [];
   const act = records.filter(active);
@@ -247,8 +271,9 @@ export function findGaps(records: Exercise[], threshold = 2): Gap[] {
     for (const fam of PLAUSIBLE_FAMILIES[pattern] ?? []) {
       for (const target of targets) {
         const m = act.filter((e) => e.patterns.includes(pattern) && e.primaryTargets.includes(target) && equipmentFamily(e.equipment) === fam);
-        if (m.length < threshold) {
-          gaps.push({ pattern, target, equipmentFamily: fam, count: m.length, approved: m.filter((e) => e.review.status === 'approved').length });
+        if (m.length < threshold && GAP_DECISIONS[`${pattern}/${target}/${fam}`]?.outcome !== 'not_applicable') {
+          const decision = GAP_DECISIONS[`${pattern}/${target}/${fam}`];
+          gaps.push({ pattern, target, equipmentFamily: fam, count: m.length, approved: m.filter((e) => e.review.status === 'approved').length, ...(decision ? { decision } : {}) });
         }
       }
     }
@@ -309,6 +334,8 @@ export function buildReport(records: Exercise[], file: ScenarioFile) {
   };
 }
 
+const gapLine = (g: Gap) => `- \`${g.pattern}/${g.target}/${g.equipmentFamily}\` (${g.count})${g.decision ? ` — ${g.decision.outcome}: ${g.decision.reason}` : ''}`;
+
 export function renderMarkdown(report: ReturnType<typeof buildReport>): string {
   const L: string[] = [];
   L.push('# Catalog coverage', '');
@@ -332,9 +359,9 @@ export function renderMarkdown(report: ReturnType<typeof buildReport>): string {
   L.push(`- Long loop band records: **${lb.longLoopBand.total}** ${JSON.stringify(lb.longLoopBand.byPattern)}`);
   L.push(`- Long band usable with no anchor and nothing else: **${lb.longBandWithoutAnchorOrOtherEquipment.total}** ${JSON.stringify(lb.longBandWithoutAnchorOrOtherEquipment.byPattern)}`);
   L.push('', `Loop-band gaps (< 2 records): ${report.gaps.loopBandGaps.length}`, '');
-  L.push(report.gaps.loopBandGaps.map((g) => `\`${g.pattern}/${g.target}/${g.equipmentFamily}\` (${g.count})`).join(', ') || 'none');
+  L.push(report.gaps.loopBandGaps.map(gapLine).join('\n') || 'none');
   L.push('', `## Other gaps (< 2 records): ${report.gaps.otherGaps.length}`, '');
-  L.push(report.gaps.otherGaps.map((g) => `\`${g.pattern}/${g.target}/${g.equipmentFamily}\` (${g.count})`).join(', ') || 'none');
+  L.push(report.gaps.otherGaps.map(gapLine).join('\n') || 'none');
   L.push('', '## Pattern × equipment family (all active statuses)', '');
   const fams = EQUIPMENT_FAMILIES;
   L.push(`| Pattern | ${fams.join(' | ')} |`, `|---|${fams.map(() => '---').join('|')}|`);

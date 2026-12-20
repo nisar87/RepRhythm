@@ -2004,63 +2004,29 @@
   "gaps": {
     "threshold": 2,
     "note": "pattern × primary target × equipment family combos (plausible ones only) with fewer than 2 records of any status.",
-    "total": 26,
+    "total": 8,
     "loopBandGaps": [
-      {
-        "pattern": "hip_extension",
-        "target": "hamstrings",
-        "equipmentFamily": "mini_band",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "lower_back",
-        "equipmentFamily": "mini_band",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "hamstrings",
-        "equipmentFamily": "long_band",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "lower_back",
-        "equipmentFamily": "long_band",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "rear_delt",
-        "target": "rear_delts",
-        "equipmentFamily": "mini_band",
-        "count": 0,
-        "approved": 0
-      },
       {
         "pattern": "shoulder_rotation",
         "target": "rear_delts",
         "equipmentFamily": "mini_band",
         "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "scapular",
-        "target": "traps",
-        "equipmentFamily": "mini_band",
-        "count": 0,
-        "approved": 0
+        "approved": 0,
+        "decision": {
+          "outcome": "open",
+          "reason": "External rotation trains the rotator cuff, which the target list lacks; needs a shared taxonomy change first."
+        }
       },
       {
         "pattern": "core_rotation",
         "target": "obliques",
         "equipmentFamily": "long_band",
         "count": 0,
-        "approved": 0
+        "approved": 0,
+        "decision": {
+          "outcome": "open",
+          "reason": "Needs an anchored chop whose picture shows the torso turning; the 2-D figure cannot yet."
+        }
       }
     ],
     "otherGaps": [
@@ -2069,126 +2035,66 @@
         "target": "glutes",
         "equipmentFamily": "barbell",
         "count": 1,
-        "approved": 0
+        "approved": 0,
+        "decision": {
+          "outcome": "accepted",
+          "reason": "Dumbbell and kettlebell lunges cover the movement with less balance risk."
+        }
       },
       {
         "pattern": "step_up",
         "target": "glutes",
         "equipmentFamily": "barbell",
         "count": 1,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "hamstrings",
-        "equipmentFamily": "barbell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "lower_back",
-        "equipmentFamily": "barbell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "hamstrings",
-        "equipmentFamily": "dumbbell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "lower_back",
-        "equipmentFamily": "dumbbell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "hamstrings",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "lower_back",
-        "equipmentFamily": "kettlebell",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "hamstrings",
-        "equipmentFamily": "cable",
-        "count": 1,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "lower_back",
-        "equipmentFamily": "cable",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "hamstrings",
-        "equipmentFamily": "machine",
-        "count": 0,
-        "approved": 0
-      },
-      {
-        "pattern": "hip_extension",
-        "target": "lower_back",
-        "equipmentFamily": "machine",
-        "count": 0,
-        "approved": 0
+        "approved": 0,
+        "decision": {
+          "outcome": "accepted",
+          "reason": "Dumbbell and kettlebell step-ups cover the movement with less balance risk."
+        }
       },
       {
         "pattern": "hip_adduction",
         "target": "adductors",
         "equipmentFamily": "bodyweight",
         "count": 1,
-        "approved": 0
-      },
-      {
-        "pattern": "knee_flexion",
-        "target": "hamstrings",
-        "equipmentFamily": "dumbbell",
-        "count": 0,
-        "approved": 0
+        "approved": 0,
+        "decision": {
+          "outcome": "accepted",
+          "reason": "Side-lying adduction covers it; a Copenhagen plank needs a bench and is advanced."
+        }
       },
       {
         "pattern": "knee_extension",
         "target": "quads",
         "equipmentFamily": "cable",
         "count": 1,
-        "approved": 0
+        "approved": 0,
+        "decision": {
+          "outcome": "accepted",
+          "reason": "Gyms with a cable usually have a leg extension machine; one cable option is enough."
+        }
       },
       {
         "pattern": "knee_extension",
         "target": "quads",
         "equipmentFamily": "bodyweight",
         "count": 1,
-        "approved": 0
-      },
-      {
-        "pattern": "horizontal_pull",
-        "target": "lats",
-        "equipmentFamily": "bodyweight",
-        "count": 0,
-        "approved": 0
+        "approved": 0,
+        "decision": {
+          "outcome": "accepted",
+          "reason": "Seated extension plus squats and lunges cover quads; a reverse Nordic is advanced knee loading."
+        }
       },
       {
         "pattern": "core_rotation",
         "target": "obliques",
         "equipmentFamily": "bodyweight",
         "count": 1,
-        "approved": 0
+        "approved": 0,
+        "decision": {
+          "outcome": "open",
+          "reason": "A second option needs a picture that shows active rotation, not a side bend."
+        }
       }
     ]
   }

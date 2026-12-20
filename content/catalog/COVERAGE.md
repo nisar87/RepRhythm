@@ -77,13 +77,19 @@ A scenario passes only with enough approved, prescribable records (reviewed dema
 - Long loop band records: **51** {"rear_delt":3,"hinge":4,"hip_adduction":2,"elbow_extension":3,"calf_raise":2,"horizontal_push":2,"shoulder_rotation":2,"hip_extension":2,"core_flexion":2,"shoulder_raise":4,"knee_flexion":3,"vertical_push":2,"squat":3,"scapular":1,"horizontal_pull":3,"elbow_flexion":2,"vertical_pull":2,"core_anti_rotation":2,"lunge":2,"hip_abduction":2,"knee_extension":2,"core_anti_extension":2}
 - Long band usable with no anchor and nothing else: **21** {"hinge":3,"rear_delt":2,"calf_raise":2,"vertical_push":2,"squat":2,"scapular":1,"horizontal_pull":2,"elbow_flexion":2,"shoulder_raise":2,"elbow_extension":1,"horizontal_push":1,"lunge":2}
 
-Loop-band gaps (< 2 records): 8
+Loop-band gaps (< 2 records): 2
 
-`hip_extension/hamstrings/mini_band` (0), `hip_extension/lower_back/mini_band` (0), `hip_extension/hamstrings/long_band` (0), `hip_extension/lower_back/long_band` (0), `rear_delt/rear_delts/mini_band` (0), `shoulder_rotation/rear_delts/mini_band` (0), `scapular/traps/mini_band` (0), `core_rotation/obliques/long_band` (0)
+- `shoulder_rotation/rear_delts/mini_band` (0) — open: External rotation trains the rotator cuff, which the target list lacks; needs a shared taxonomy change first.
+- `core_rotation/obliques/long_band` (0) — open: Needs an anchored chop whose picture shows the torso turning; the 2-D figure cannot yet.
 
-## Other gaps (< 2 records): 18
+## Other gaps (< 2 records): 6
 
-`lunge/glutes/barbell` (1), `step_up/glutes/barbell` (1), `hip_extension/hamstrings/barbell` (0), `hip_extension/lower_back/barbell` (0), `hip_extension/hamstrings/dumbbell` (0), `hip_extension/lower_back/dumbbell` (0), `hip_extension/hamstrings/kettlebell` (0), `hip_extension/lower_back/kettlebell` (0), `hip_extension/hamstrings/cable` (1), `hip_extension/lower_back/cable` (0), `hip_extension/hamstrings/machine` (0), `hip_extension/lower_back/machine` (0), `hip_adduction/adductors/bodyweight` (1), `knee_flexion/hamstrings/dumbbell` (0), `knee_extension/quads/cable` (1), `knee_extension/quads/bodyweight` (1), `horizontal_pull/lats/bodyweight` (0), `core_rotation/obliques/bodyweight` (1)
+- `lunge/glutes/barbell` (1) — accepted: Dumbbell and kettlebell lunges cover the movement with less balance risk.
+- `step_up/glutes/barbell` (1) — accepted: Dumbbell and kettlebell step-ups cover the movement with less balance risk.
+- `hip_adduction/adductors/bodyweight` (1) — accepted: Side-lying adduction covers it; a Copenhagen plank needs a bench and is advanced.
+- `knee_extension/quads/cable` (1) — accepted: Gyms with a cable usually have a leg extension machine; one cable option is enough.
+- `knee_extension/quads/bodyweight` (1) — accepted: Seated extension plus squats and lunges cover quads; a reverse Nordic is advanced knee loading.
+- `core_rotation/obliques/bodyweight` (1) — open: A second option needs a picture that shows active rotation, not a side bend.
 
 ## Pattern × equipment family (all active statuses)
 
