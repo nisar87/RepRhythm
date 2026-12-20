@@ -185,7 +185,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
             <details className="why-more wk-actions">
               <summary>Workout actions<span className="muted small">Energy today, skip today</span></summary>
               <label>Energy today</label>
-              <Chips disabled={busy} value={w.explanation.some((e) => /lighter/i.test(e)) ? 'lighter' : 'normal'} onChange={(readiness) => adapt({ readiness })} options={[{ value: 'normal', label: 'Normal' }, { value: 'lighter', label: 'Go lighter' }]} />
+              <Chips disabled={busy} value={view.readiness} onChange={(readiness) => adapt({ readiness })} options={[{ value: 'normal', label: 'Normal' }, { value: 'lighter', label: 'Go lighter' }]} />
               <button className="ghost skip" disabled={busy} onClick={() => { setSheet(null); void act(() => api('POST', `/me/days/${date}/record`, { status: 'skipped' })); }}>Skip today</button>
             </details>
           )}

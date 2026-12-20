@@ -123,5 +123,7 @@ export const TodayView = z.object({
   isReviewer: z.boolean(),
   /** Today's planned workout was changed (place, time, energy, swaps, removals): Undo applies. */
   edited: z.boolean().default(false),
+  /** Today's energy choice for a planned workout. */
+  readiness: z.enum(['normal', 'lighter']).default('normal'),
 });
 export type TodayView = z.infer<typeof TodayView>;

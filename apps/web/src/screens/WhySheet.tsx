@@ -38,7 +38,7 @@ function Icon({ kind }: { kind: string }) {
 export function todayDiffLabel(w: Workout, planned: number): string | null {
   if (w.estimatedMinutes === planned) return null;
   if (w.minutesCap) return `shortened to ${w.minutesCap} min`;
-  if (w.explanation.some((e) => /lighter/i.test(e))) return 'lighter today';
+  if (w.explanation.some((e) => /^Lighter session/.test(e))) return 'lighter today';
   if (w.items.some((i) => i.substitutedFrom) || w.droppedItems.length > 0) return 'after today’s swaps';
   return 'adjusted for today';
 }

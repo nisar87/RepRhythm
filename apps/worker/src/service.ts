@@ -567,7 +567,7 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   // asOf: the view as it was on an earlier day (a start made offline before midnight).
   const { tz } = now;
   const date = asOf ?? now.date;
-  const base: TodayView = { preferredName, units: state.profile?.units ?? 'metric', localDate: date, timeZone: tz, state: 'needs_onboarding', workout: null, nextTraining: null, reconciliation: null, program: null, checkIn: null, isReviewer, edited: false };
+  const base: TodayView = { preferredName, units: state.profile?.units ?? 'metric', localDate: date, timeZone: tz, state: 'needs_onboarding', workout: null, nextTraining: null, reconciliation: null, program: null, checkIn: null, isReviewer, edited: false, readiness: 'normal' };
   if (!preferredName) return { ...base, state: 'needs_name' };
   if (!state.profile) return base;
   const catalog = await getCatalog(env);
@@ -612,5 +612,5 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   const b = buildForDay(env, state, catalog.view, day.slotIndex, day.week, ov.data, date);
   if (!b) return { ...base, state: 'needs_onboarding' };
   if (b.built.items.length === 0) return { ...base, state: 'no_coverage', program: programInfo, nextTraining };
-  return { ...base, state: 'workout', workout: plannedWorkout(state, date, tz, day.slotIndex, b.built, b.setting, ov.data.minutesCap ?? null), program: programInfo, reconciliation, nextTraining, edited: isEdited(ov.data, state.profile!.defaultSetting) };
+  return { ...base, state: 'workout', workout: plannedWorkout(state, date, tz, day.slotIndex, b.built, b.setting, ov.data.minutesCap ?? null), program: programInfo, reconciliation, nextTraining, edited: isEdited(ov.data, state.profile!.defaultSetting), readiness: ov.data.readiness ?? 'normal' };
 }

@@ -285,6 +285,8 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
     if (!fitsCap) explanation.push(`The shortest sound version is about ${Math.ceil(total() / 60)} min.`);
   }
 
+  if (readiness === 'lighter') explanation.unshift('Lighter session: one set fewer, stop further from failure.');
+
   for (const r of input.ctx.restrictions) {
     const note = r.status === 'active' ? RESTRICTION_RULES[r.code].sessionNote : undefined;
     if (note && !explanation.includes(note)) explanation.push(note);

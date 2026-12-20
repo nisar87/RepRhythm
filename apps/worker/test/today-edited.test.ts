@@ -10,6 +10,7 @@ describe('today.edited', () => {
     let today = (await call('GET', '/v1/me/today')).json;
     expect(today.state).toBe('workout');
     expect(today.edited).toBe(false);
+    expect(today.readiness).toBe('normal');
     const date = today.localDate;
     const adapt = async (body: Record<string, unknown>) => {
       const rev = (await call('GET', '/v1/me/today')).json.workout.revision;
@@ -17,7 +18,11 @@ describe('today.edited', () => {
       expect(r.status).toBe(200);
       return r.json;
     };
-    expect((await adapt({ readiness: 'lighter' })).edited).toBe(true);
+    const lighter = await adapt({ readiness: 'lighter' });
+    expect(lighter.edited).toBe(true);
+    // The energy choice comes back explicitly, with a line saying what changed.
+    expect(lighter.readiness).toBe('lighter');
+    expect(lighter.workout.explanation[0]).toMatch(/^Lighter session/);
     // Back to normal energy: nothing left to undo.
     expect((await adapt({ readiness: 'normal' })).edited).toBe(false);
     expect((await adapt({ minutesCap: 30 })).edited).toBe(true);
