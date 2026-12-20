@@ -298,3 +298,15 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .block-review .bar span { display: block; height: 100%; background: var(--plum); border-radius: 5px; }
 .block-review p { margin: 0; }
 .block-review button { justify-self: start; }
+
+/* Reduced motion: no animated transitions anywhere (the rest ring jumps each
+   second instead of sweeping). !important also beats inline transition styles. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

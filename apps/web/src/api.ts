@@ -1,7 +1,9 @@
 import type { SetLog, TodayView } from '@reprhythm/contracts';
+import { KEYS, beginSession, currentAccount, endSession, migrateLocal } from './local.js';
 
-const TOKEN_KEY = 'rr.token';
-const OUTBOX_KEY = 'rr.outbox';
+const TOKEN_KEY = KEYS.token;
+const OUTBOX_KEY = KEYS.outbox;
+migrateLocal();
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string) {
@@ -10,7 +12,8 @@ export class ApiError extends Error {
 }
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
-export const setToken = (t: string) => localStorage.setItem(TOKEN_KEY, t);
+/** Starts a session for `account` (see local.ts): another account's data on this phone is wiped first. */
+export const setSession = (token: string, account: string) => beginSession(token, account);
 
 /** Removes everything this app stored on the device. */
 export function clearDevice() {
@@ -35,8 +38,10 @@ export async function api<T = unknown>(method: string, path: string, body?: unkn
   }
   const json = (await res.json().catch(() => null)) as { error?: { code: string; message: string } } | null;
   if (!res.ok) {
-    if (res.status === 401 && path.startsWith('/me')) {
-      localStorage.removeItem(TOKEN_KEY);
+    // Only if the token that failed is still the current one (a late reply for
+    // a previous session must not end a newer one).
+    if (res.status === 401 && path.startsWith('/me') && getToken() === token) {
+      endSession();
       onSignedOut?.();
     }
     throw new ApiError(res.status, json?.error?.code ?? 'error', json?.error?.message ?? 'Something went wrong');
@@ -44,7 +49,7 @@ export async function api<T = unknown>(method: string, path: string, body?: unkn
   return json as T;
 }
 
-const TODAY_KEY = 'rr.today';
+const TODAY_KEY = KEYS.today;
 /**
  * Today's view, cached on this device so a started workout (its exercises,
  * cues and illustrations) keeps working without signal. Cleared on sign-out.
@@ -73,22 +78,41 @@ export const cacheToday = (v: TodayView) => localStorage.setItem(TODAY_KEY, JSON
 
 // ---- Set outbox: a logged set is saved locally first, then synced. The set id
 // is the server's idempotency key, so retries never duplicate.
+// Every queued item carries the account it was made under; only that
+// account's items are shown or sent.
 interface Pending {
+  account: string;
   workoutId: string;
   set: SetLog;
 }
-const readOutbox = (): Pending[] => JSON.parse(localStorage.getItem(OUTBOX_KEY) ?? '[]') as Pending[];
+const readAll = <T,>(key: string): T[] => {
+  try {
+    const v = JSON.parse(localStorage.getItem(key) ?? '[]') as unknown;
+    return Array.isArray(v) ? (v as T[]) : [];
+  } catch {
+    return [];
+  }
+};
+const mine = <T extends { account: string }>(list: T[]) => {
+  const a = currentAccount();
+  return a ? list.filter((x) => x.account === a) : [];
+};
+const readOutbox = (): Pending[] => mine(readAll<Pending>(OUTBOX_KEY));
 const writeOutbox = (p: Pending[]) => localStorage.setItem(OUTBOX_KEY, JSON.stringify(p));
 export const pendingSets = (workoutId: string) => readOutbox().filter((p) => p.workoutId === workoutId).map((p) => p.set);
 
 export function queueSet(workoutId: string, set: SetLog) {
-  writeOutbox([...readOutbox(), { workoutId, set }]);
+  const account = currentAccount();
+  if (!account) return;
+  writeOutbox([...readAll<Pending>(OUTBOX_KEY), { account, workoutId, set }]);
   void flushOutbox();
 }
 
-const FINISH_KEY = 'rr.finishbox';
-interface PendingFinish { workoutId: string; body: { status: 'completed' | 'partial'; effort: string | null } }
-const readFinish = (): PendingFinish[] => JSON.parse(localStorage.getItem(FINISH_KEY) ?? '[]') as PendingFinish[];
+const FINISH_KEY = KEYS.finish;
+interface PendingFinish { account: string; workoutId: string; body: { status: 'completed' | 'partial'; effort: string | null } }
+const readFinish = (): PendingFinish[] => mine(readAll<PendingFinish>(FINISH_KEY));
+const dropFinish = (workoutId: string, account: string) =>
+  localStorage.setItem(FINISH_KEY, JSON.stringify(readAll<PendingFinish>(FINISH_KEY).filter((x) => !(x.workoutId === workoutId && x.account === account))));
 /** Finish a workout; without signal it is queued and sent after its sets. */
 export async function finishWorkout(workoutId: string, body: PendingFinish['body']): Promise<'sent' | 'queued'> {
   try {
@@ -98,7 +122,10 @@ export async function finishWorkout(workoutId: string, body: PendingFinish['body
     return 'sent';
   } catch (e) {
     if (!(e instanceof ApiError) || e.status !== 0) throw e;
-    localStorage.setItem(FINISH_KEY, JSON.stringify([...readFinish().filter((f) => f.workoutId !== workoutId), { workoutId, body }]));
+    const account = currentAccount();
+    if (!account) throw e;
+    dropFinish(workoutId, account);
+    localStorage.setItem(FINISH_KEY, JSON.stringify([...readAll<PendingFinish>(FINISH_KEY), { account, workoutId, body }]));
     // Show the finished state on this phone until the server confirms it.
     const cached = localStorage.getItem(TODAY_KEY);
     if (cached) {
@@ -114,8 +141,8 @@ export async function finishWorkout(workoutId: string, body: PendingFinish['body
 /** Number of logged sets and finishes still waiting to reach the server. */
 export const pendingCount = () => readOutbox().length + readFinish().length;
 
-export function dropQueuedSet(setId: string) {
-  writeOutbox(readOutbox().filter((p) => p.set.id !== setId));
+export function dropQueuedSet(setId: string, account = currentAccount()) {
+  writeOutbox(readAll<Pending>(OUTBOX_KEY).filter((p) => !(p.set.id === setId && p.account === account)));
 }
 
 let flushing: Promise<number> | null = null;
@@ -127,22 +154,27 @@ export function flushOutbox(): Promise<number> {
 async function doFlush(): Promise<number> {
   {
     for (const p of readOutbox()) {
+      // Re-checked before every send: the account may have changed while the
+      // previous request was in flight. api() reads the token synchronously,
+      // in the same tick as this check.
+      if (p.account !== currentAccount()) break;
       try {
         await api('POST', `/me/workouts/${p.workoutId}/sets`, p.set);
-        dropQueuedSet(p.set.id);
+        dropQueuedSet(p.set.id, p.account);
       } catch (e) {
-        if (e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 409 && e.status !== 429) dropQueuedSet(p.set.id);
+        if (e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 409 && e.status !== 429) dropQueuedSet(p.set.id, p.account);
         else break;
       }
     }
     if (readOutbox().length === 0) {
       for (const f of readFinish()) {
+        if (f.account !== currentAccount()) break;
         try {
           await api('POST', `/me/workouts/${f.workoutId}/finish`, f.body);
         } catch (e) {
           if (!(e instanceof ApiError) || e.status === 0 || e.status >= 500 || e.status === 429) break;
         }
-        localStorage.setItem(FINISH_KEY, JSON.stringify(readFinish().filter((x) => x.workoutId !== f.workoutId)));
+        dropFinish(f.workoutId, f.account);
       }
     }
     window.dispatchEvent(new Event('rr-sync'));

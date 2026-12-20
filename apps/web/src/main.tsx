@@ -10,5 +10,6 @@ createRoot(document.getElementById('root')!).render(
 );
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  void navigator.serviceWorker.register('/sw.js');
+  // sw.js is rebuilt per deploy (see vite.config.ts); always check the server for it.
+  void navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
 }
