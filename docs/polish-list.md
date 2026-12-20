@@ -1,8 +1,8 @@
 # Polish list (after the core redesign)
 
-- **Muscle overlay (owner request):** highlight primary target muscles in red on exercise illustrations,  — DONE 2026-12-20 (D-23)
+- **Muscle overlay (owner request):** highlight primary target muscles in red on exercise illustrations,
   driven by reviewed target-muscle data per variation, with a text label such as "Targets: Chest" so it
-  doesn't rely on colour alone. The core redesign ships a subtle highlight only.
+  doesn't rely on colour alone. Done 2026-12-20 (D-23): red main muscles plus a "Targets" label in the player and on Today's card.
 
 ## Standing design rule
 Show it visually whenever that makes it easier to understand: exercise illustrations for movement, tiles for
