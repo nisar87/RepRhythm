@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { formatAccountNumber, generateAccountNumber, isValidAccountNumber, normalizeAccountNumber, PreferredName } from '@reprhythm/contracts';
 import type { AppEnv, AuthedAccount, Env } from './env.js';
 import { fail, hmacHex, newId, nowIso, parseBody, randomToken, sha256Hex } from './util.js';
+import { generationCaps, monthStart } from './service.js';
 
 // 6-digit codes: keep wrong guesses scarce. Phones already signed in are unaffected.
 export const MAX_FAILURES_PER_IP_HOUR = 5;
@@ -199,6 +200,23 @@ adminAccountRoutes.get('/', async (c) => {
        FROM accounts a ORDER BY a.created_at`,
   ).all();
   return c.json({ accounts: rows.results });
+});
+
+/**
+ * Claude spend this month (UTC): calls and tokens by outcome, and per person
+ * (label and name only). Read-only; the caps themselves are Worker settings.
+ */
+adminAccountRoutes.get('/usage', async (c) => {
+  const since = monthStart();
+  const [byStatus, byAccount] = await c.env.DB.batch([
+    c.env.DB.prepare(`SELECT status, COUNT(*) AS requests, COALESCE(SUM(calls), 0) AS calls, COALESCE(SUM(input_tokens), 0) AS input_tokens, COALESCE(SUM(output_tokens), 0) AS output_tokens
+       FROM generation_requests WHERE created_at >= ? GROUP BY status ORDER BY status`).bind(since),
+    c.env.DB.prepare(`SELECT a.label, a.preferred_name, COALESCE(SUM(g.calls), 0) AS calls
+       FROM generation_requests g JOIN accounts a ON a.id = g.account_id WHERE g.created_at >= ? GROUP BY g.account_id ORDER BY calls DESC LIMIT 50`).bind(since),
+  ]);
+  const rows = byStatus!.results as { status: string; requests: number; calls: number; input_tokens: number; output_tokens: number }[];
+  const total = rows.reduce((t, r) => ({ calls: t.calls + r.calls, inputTokens: t.inputTokens + r.input_tokens, outputTokens: t.outputTokens + r.output_tokens }), { calls: 0, inputTokens: 0, outputTokens: 0 });
+  return c.json({ since, caps: generationCaps(c.env), total, byStatus: rows, byPerson: byAccount!.results });
 });
 
 adminAccountRoutes.post('/', async (c) => {

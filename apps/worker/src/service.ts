@@ -236,7 +236,7 @@ export async function generationStatus(env: Env, state: UserState): Promise<Gene
   return { ...base, state: 'not_started', message: 'Starter plan', lastAttemptAt: last?.created_at ?? null };
 }
 
-function monthStart(now = new Date()): string {
+export function monthStart(now = new Date()): string {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
 }
 

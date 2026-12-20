@@ -322,3 +322,9 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .checkin .week-dots { display: flex; gap: 14px; margin-top: 6px; font-size: 20px; }
 .checkin .row { flex-wrap: wrap; }
 .checkin .row button { min-height: 44px; }
+
+/* Admin: personal-plan usage */
+.usage .bar { height: 8px; border-radius: 4px; background: #E7E2EC; overflow: hidden; margin-top: 8px; }
+.usage .bar > span { display: block; height: 100%; background: #5B2A63; }
+.usage-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.usage-list li { display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px solid #F0ECF2; }

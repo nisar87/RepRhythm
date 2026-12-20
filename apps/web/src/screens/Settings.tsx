@@ -144,6 +144,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
         </button>
       )}
       {me.role === 'admin' && <People />}
+      {me.role === 'admin' && <ClaudeUsage />}
       {me.role === 'admin' && <FeedbackInbox />}
 
       <button className="tile white review-entry" onClick={() => setPrivacy(true)}>
@@ -205,6 +206,32 @@ function download(data: unknown) {
 }
 
 interface Account { id: string; label: string | null; preferred_name: string | null; role: string; status: string; created_at: string; onboarded_at: string | null; last_seen: string | null }
+
+interface Usage { since: string; caps: { perAccount: number; global: number }; total: { calls: number; inputTokens: number; outputTokens: number }; byStatus: { status: string; requests: number; calls: number }[]; byPerson: { label: string | null; preferred_name: string | null; calls: number }[] }
+const STATUS_LABEL: Record<string, string> = { succeeded: 'Used', rejected: 'Checked and refused', failed: 'Failed', uncertain: 'No answer', running: 'Running' };
+
+/** Admin: personal-plan (Claude) calls this month against the caps. */
+function ClaudeUsage() {
+  const [u, setU] = useState<Usage | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  useEffect(() => void api<Usage>('GET', '/admin/accounts/usage').then(setU).catch(setError), []);
+  if (!u) return error ? <ErrorNote error={error} /> : null;
+  const pct = Math.min(100, Math.round((100 * u.total.calls) / Math.max(1, u.caps.global)));
+  const k = (n: number) => (n >= 10_000 ? `${Math.round(n / 1000)}k` : n.toLocaleString());
+  return (
+    <div className="card usage">
+      <b>Personal plans this month</b>
+      <div className="bar" role="img" aria-label={`${u.total.calls} of ${u.caps.global} calls`}><span style={{ width: `${pct}%` }} /></div>
+      <p className="small" style={{ margin: '6px 0' }}><b>{u.total.calls}</b> of {u.caps.global} calls · up to {u.caps.perAccount} per person · {k(u.total.inputTokens)} in / {k(u.total.outputTokens)} out tokens</p>
+      {u.byStatus.length > 0 && <p className="muted small" style={{ margin: 0 }}>{u.byStatus.map((r) => `${STATUS_LABEL[r.status] ?? r.status} ${r.calls}`).join(' · ')}</p>}
+      {u.byPerson.length > 0 && (
+        <ul className="usage-list">
+          {u.byPerson.map((p, i) => <li key={i}><span>{p.preferred_name ?? p.label ?? 'Someone'}</span><b>{p.calls}</b></li>)}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 function People() {
   const [list, setList] = useState<Account[]>([]);
