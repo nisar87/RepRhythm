@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { TodayView, Workout } from '@reprhythm/contracts';
 import { greeting } from '@reprhythm/planning';
-import { api, getToday } from '../api.js';
+import { api, getToday, startWorkout } from '../api.js';
 import { WhySheet } from './WhySheet.js';
 import { ExerciseArt, TILE, TargetsLabel, overlayTargets } from '../Art.js';
 import { FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/contracts';
@@ -60,8 +60,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
   const adapt = (body: Record<string, unknown>) => act(() => api('POST', `/me/days/${date}/adapt`, { ...body, expectedRevision: w?.revision ?? 0 }));
   const start = () =>
     act(async () => {
-      await api('POST', `/me/days/${date}/start`, {});
-      const v = await getToday();
+      const v = await startWorkout(view);
       setView(v);
       if (v.state === 'active') setPlaying(true);
       return v;

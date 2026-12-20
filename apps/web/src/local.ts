@@ -14,11 +14,12 @@ export const KEYS = {
   today: 'rr.today',
   outbox: 'rr.outbox',
   finish: 'rr.finishbox',
+  start: 'rr.startbox',
 } as const;
 
 /** Device preferences, not personal data: kept across accounts. */
 const SHARED_PREFIX = 'rr.pref.';
-const PENDING_KEYS: readonly string[] = [KEYS.outbox, KEYS.finish];
+const PENDING_KEYS: readonly string[] = [KEYS.outbox, KEYS.finish, KEYS.start];
 
 interface Owned { account?: string | null }
 

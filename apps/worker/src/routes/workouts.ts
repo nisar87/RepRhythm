@@ -366,9 +366,21 @@ workoutRoutes.get('/days/:date/pain-options', async (c) => {
 });
 
 /** Start = freeze today's planned workout as a stable snapshot (idempotent per day). */
+/**
+ * A phone without signal starts the workout itself and sends the start later with
+ * its own id, so sets logged meanwhile already point at the right workout. If the
+ * day was started elsewhere first, the existing workout is returned and the phone
+ * re-points its queued sets.
+ */
+const StartBody = z.object({
+  clientWorkoutId: z.string().regex(/^wkt_[A-Za-z0-9_-]{8,40}$/).optional(),
+  startedAt: z.string().datetime().optional(),
+}).default({});
+
 workoutRoutes.post('/days/:date/start', async (c) => {
   const date = c.req.param('date');
   const acc = c.get('account');
+  const body = await parseBody(c, StartBody);
   const state = await loadUserState(c.env, acc.id);
   assertDate(date, state);
   const existing = state.workouts.find((w) => w.local_date === date);
@@ -376,15 +388,18 @@ workoutRoutes.post('/days/:date/start', async (c) => {
   const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
   if (view.state !== 'workout' || !view.workout) fail(409, 'invalid_input', 'Nothing to start today');
   const w = view.workout!;
-  const id = newId('wkt_');
+  const taken = body.clientWorkoutId ? await c.env.DB.prepare('SELECT 1 AS x FROM workouts WHERE id = ?').bind(body.clientWorkoutId).first() : null;
+  const id = body.clientWorkoutId && !taken ? body.clientWorkoutId : newId('wkt_');
   const now = nowIso();
-  const { sets: _sets, ...snap } = { ...w, id, status: 'active' as const, revision: 1, startedAt: now };
+  const startedMs = body.startedAt ? Date.parse(body.startedAt) : NaN;
+  const startedAt = Number.isFinite(startedMs) && startedMs <= Date.now() && Date.now() - startedMs < 36 * 3_600_000 ? new Date(startedMs).toISOString() : now;
+  const { sets: _sets, ...snap } = { ...w, id, status: 'active' as const, revision: 1, startedAt };
   void _sets;
   try {
     await c.env.DB.prepare(
       `INSERT INTO workouts (id, account_id, program_id, local_date, time_zone, slot_index, status, revision, snapshot, started_at, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, 'active', 1, ?, ?, ?, ?)`,
-    ).bind(id, acc.id, w.programId, date, w.timeZone, w.slotIndex, JSON.stringify(snap), now, now, now).run();
+    ).bind(id, acc.id, w.programId, date, w.timeZone, w.slotIndex, JSON.stringify(snap), startedAt, now, now).run();
   } catch (e) {
     if (!String(e).includes('UNIQUE')) throw e;
     const row = await c.env.DB.prepare('SELECT id, status, revision FROM workouts WHERE account_id = ? AND local_date = ?').bind(acc.id, date).first<{ id: string; status: string; revision: number }>();

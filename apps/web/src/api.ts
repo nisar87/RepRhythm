@@ -55,6 +55,8 @@ const TODAY_KEY = KEYS.today;
  * cues and illustrations) keeps working without signal. Cleared on sign-out.
  */
 export async function getToday(): Promise<TodayView & { offline?: boolean }> {
+  // A start made offline must reach the server before its fresh view replaces the cached one.
+  if (readStarts().length) await flushOutbox().catch(() => 0);
   try {
     const v = await api<TodayView>('GET', `/me/today?tz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone)}`);
     localStorage.setItem(TODAY_KEY, JSON.stringify(v));
@@ -138,8 +140,47 @@ export async function finishWorkout(workoutId: string, body: PendingFinish['body
     return 'queued';
   }
 }
+// ---- Offline start: the phone starts today's workout itself with its own id.
+const START_KEY = KEYS.start;
+interface PendingStart { account: string; date: string; workoutId: string; startedAt: string }
+const readStarts = (): PendingStart[] => mine(readAll<PendingStart>(START_KEY));
+const dropStart = (workoutId: string, account: string) =>
+  localStorage.setItem(START_KEY, JSON.stringify(readAll<PendingStart>(START_KEY).filter((x) => !(x.workoutId === workoutId && x.account === account))));
+const randomPart = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => (b % 36).toString(36)).join('');
+
+/**
+ * Start today's workout. Without signal, the cached plan is started on this phone
+ * and the start is queued (sent before its sets). Returns the view to show.
+ */
+export async function startWorkout(view: TodayView): Promise<TodayView> {
+  try {
+    await api('POST', `/me/days/${view.localDate}/start`, {});
+    return await getToday();
+  } catch (e) {
+    const account = currentAccount();
+    if (!(e instanceof ApiError) || e.status !== 0 || !account || view.state !== 'workout' || !view.workout) throw e;
+    const workoutId = `wkt_${randomPart()}`;
+    const startedAt = new Date().toISOString();
+    localStorage.setItem(START_KEY, JSON.stringify([...readAll<PendingStart>(START_KEY), { account, date: view.localDate, workoutId, startedAt }]));
+    const started: TodayView = { ...view, state: 'active', workout: { ...view.workout, id: workoutId, status: 'active', revision: 1, startedAt, sets: [] } };
+    cacheToday(started);
+    return { ...started, offline: true } as TodayView;
+  }
+}
+/** The server kept a different workout for that day (started elsewhere first): move queued writes to it. */
+function repoint(from: string, to: string, account: string) {
+  writeOutbox(readAll<Pending>(OUTBOX_KEY).map((p) => (p.workoutId === from && p.account === account ? { ...p, workoutId: to } : p)));
+  localStorage.setItem(FINISH_KEY, JSON.stringify(readAll<PendingFinish>(FINISH_KEY).map((f) => (f.workoutId === from && f.account === account ? { ...f, workoutId: to } : f))));
+}
+/** A start the server refused (the day has passed): its queued sets can never land. */
+function dropStarted(workoutId: string, account: string) {
+  writeOutbox(readAll<Pending>(OUTBOX_KEY).filter((p) => !(p.workoutId === workoutId && p.account === account)));
+  dropFinish(workoutId, account);
+  dropStart(workoutId, account);
+}
+
 /** Number of logged sets and finishes still waiting to reach the server. */
-export const pendingCount = () => readOutbox().length + readFinish().length;
+export const pendingCount = () => readOutbox().length + readFinish().length + readStarts().length;
 
 export function dropQueuedSet(setId: string, account = currentAccount()) {
   writeOutbox(readAll<Pending>(OUTBOX_KEY).filter((p) => !(p.set.id === setId && p.account === account)));
@@ -153,7 +194,20 @@ export function flushOutbox(): Promise<number> {
 }
 async function doFlush(): Promise<number> {
   {
+    for (const st of readStarts()) {
+      if (st.account !== currentAccount()) break;
+      try {
+        const res = await api<{ workoutId: string }>('POST', `/me/days/${st.date}/start`, { clientWorkoutId: st.workoutId, startedAt: st.startedAt });
+        if (res.workoutId !== st.workoutId) repoint(st.workoutId, res.workoutId, st.account);
+        dropStart(st.workoutId, st.account);
+      } catch (e) {
+        if (e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 429) dropStarted(st.workoutId, st.account);
+        else break;
+      }
+    }
+    const waiting = new Set(readStarts().map((x) => x.workoutId));
     for (const p of readOutbox()) {
+      if (waiting.has(p.workoutId)) break;
       // Re-checked before every send: the account may have changed while the
       // previous request was in flight. api() reads the token synchronously,
       // in the same tick as this check.
@@ -170,7 +224,7 @@ async function doFlush(): Promise<number> {
     }
     if (readOutbox().length === 0) {
       for (const f of readFinish()) {
-        if (f.account !== currentAccount()) break;
+        if (f.account !== currentAccount() || waiting.has(f.workoutId)) break;
         try {
           await api('POST', `/me/workouts/${f.workoutId}/finish`, f.body);
         } catch (e) {
