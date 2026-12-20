@@ -8,8 +8,8 @@ interface Line { kind: string; title: string; detail: string }
 interface Cov { key: string; label: string; sets: number; balanced: number; sessions: number; priority: boolean; helper?: number; parts?: { key: string; label: string; sets: number; balanced: number }[] }
 interface Why { source?: string; rationale?: { change: string; why: string; evidence: string[] }[]; guidanceVersion?: string | null; venue: 'gym' | 'home'; profileRevision: number; firstChoices: { key: string; label: string }[]; program: { id: string; revision: number }; lines: Line[]; coverage: Cov[]; minutes: { min: number; max: number; cap: number }; sessions: { title: string; minutes: number; exercises: number; sets: number }[] }
 
-/** "Refalo et al. 2023" from a guidance rule id: the first source, without journal detail. */
-const cite = (id: string) => TRAINING_GUIDANCE.find((g) => g.id === id)?.source.split(/[,;(]/)[0]!.trim() ?? id;
+/** Short citations ("Refalo 2023 · Singer 2024") for guidance rule ids. */
+const cite = (ids: string[]) => [...new Set(ids.map((id) => TRAINING_GUIDANCE.find((g) => g.id === id)?.cite ?? id))].join(' · ');
 
 /** Small line icons, one per kind of reason. */
 function Icon({ kind }: { kind: string }) {
@@ -101,7 +101,7 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
                   <Icon kind="goal" />
                   <div>
                     <b>{r.change}</b><span className="muted small">{r.why}</span>
-                    {r.evidence.length > 0 && <span className="muted small evidence">Evidence: {r.evidence.map((id) => cite(id)).join('; ')}</span>}
+                    {r.evidence.length > 0 && <span className="muted small evidence">Evidence: {cite(r.evidence)}</span>}
                   </div>
                 </div>
               ))}

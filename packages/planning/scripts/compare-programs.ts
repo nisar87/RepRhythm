@@ -48,7 +48,7 @@ p();
 p(`### Weekly sets per muscle (direct, sessions; +indirect at half)`);
 p(`| Muscle | Template | Claude | Change |`);
 p(`|---|---|---|---|`);
-for (const m of MAJOR_MUSCLES) {
+for (const m of [...MAJOR_MUSCLES, 'front_delts', 'rear_delts', 'biceps', 'triceps', 'area:chest', 'area:shoulders', 'area:arms', 'area:back']) {
   const t = tc[m];
   const a = ac[m];
   const f = (d?: { direct: number; indirect: number; sessions: number }) => (d ? `${d.direct} × ${d.sessions} (+${Math.round(d.indirect)})` : '0');
@@ -58,8 +58,8 @@ for (const m of MAJOR_MUSCLES) {
 
 const style = (b: ProgramBody) => {
   const L = lifts(b);
-  const main = L.filter((i) => i.role === 'main');
-  const acc = L.filter((i) => i.role !== 'main');
+  const main = L.filter((i) => i.role === 'anchor' || i.role === 'primary');
+  const acc = L.filter((i) => i.role !== 'anchor' && i.role !== 'primary');
   const avg = (xs: number[]) => (xs.length ? Math.round((xs.reduce((a, x) => a + x, 0) / xs.length) * 10) / 10 : 0);
   const reps = (xs: typeof L) => `${avg(xs.map((i) => i.repsMin ?? 0))}–${avg(xs.map((i) => i.repsMax ?? 0))}`;
   return {
@@ -78,7 +78,7 @@ p(`| | Template | Claude |`);
 p(`|---|---|---|`);
 p(`| Weekly working sets | ${ts.sets} | ${as.sets} |`);
 p(`| Different exercises | ${ts.exercises} | ${as.exercises} |`);
-p(`| Main lifts | ${ts.main} | ${as.main} |`);
+p(`| Anchor + primary lifts | ${ts.main} | ${as.main} |`);
 p(`| Accessories | ${ts.acc} | ${as.acc} |`);
 p(`| Progression rules | ${ts.progression} | ${as.progression} |`);
 

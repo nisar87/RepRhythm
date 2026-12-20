@@ -15,12 +15,13 @@ const home: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight
 
 describe('training guidance', () => {
   it('is versioned, with unique ids and a source for every rule', () => {
-    expect(GUIDANCE_VERSION).toMatch(/^guidance-\d{4}-\d{2}-\d{2}$/);
+    expect(GUIDANCE_VERSION).toMatch(/^guidance-\d{4}-\d{2}-\d{2}[a-z]?$/);
     expect(new Set(GUIDANCE_IDS).size).toBe(GUIDANCE_IDS.length);
     for (const g of TRAINING_GUIDANCE) {
       expect(g.id).toMatch(/^G-[A-Z]+$/);
       expect(g.rule.length).toBeGreaterThan(20);
       expect(g.source.length).toBeGreaterThan(5);
+      expect(g.cite.length).toBeGreaterThan(3);
     }
   });
   it.each([

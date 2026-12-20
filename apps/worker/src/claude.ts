@@ -148,7 +148,7 @@ Rules:
 - Do not give medical advice or diagnoses. Restriction codes are already enforced by the shortlist; do not add intensity rules for them.
 - Follow the reviewed training guidance in the request (rule ids G-…). It is the evidence base; do not rely on other claims.
 - summary: one plain-language sentence (≤ 200 chars) the person will read, explaining the block.
-- rationale: 2–6 entries, one per MEANINGFUL difference from reviewedTemplate (exercise choice, split, weekly sets per muscle, rep range, rest, effort, block length). change ≤ 200 chars says what differs; why ≤ 300 chars says why it fits this person (goals, priorities, schedule, equipment, history); evidence lists 1–3 guidance rule ids. Plain words, no medical advice. If you keep the template unchanged, say so in one entry.
+- rationale: 2–6 entries, one per MEANINGFUL difference from reviewedTemplate (exercise choice, split, weekly sets per muscle, rep range, rest, effort, block length). change is a short headline ≤ 80 chars (e.g. "Split squat instead of Bulgarian split squat"); why ≤ 220 chars, two short sentences at most, says why it fits this person (goals, priorities, schedule, equipment, history); evidence lists 1–3 guidance rule ids. Plain words, no medical advice. If you keep the template unchanged, say so in one entry.
 - Item keys: "<slotCode>.<n>".`;
 
 export interface ComposeResult {
