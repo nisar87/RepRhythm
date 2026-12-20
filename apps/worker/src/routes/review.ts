@@ -11,6 +11,7 @@ import { requireAccount, requireRole } from '../auth.js';
 import type { AppEnv, Env } from '../env.js';
 import { bumpCatalogRevision } from '../catalog.js';
 import { fail, newId, nowIso, parseBody, sha256Hex } from '../util.js';
+import { consume, dayWindow } from '../ratelimit.js';
 
 export const reviewRoutes = new Hono<AppEnv>();
 reviewRoutes.use('*', requireAccount, requireRole('reviewer', 'admin'));
@@ -56,11 +57,17 @@ reviewRoutes.get('/summary', async (c) => {
   return c.json({ byStatus: rows.results });
 });
 
+const QueueQuery = z.object({
+  status: z.enum(['pending', 'imported', 'draft', 'checked', 'approved', 'rejected', 'retired']).default('pending'),
+  setting: z.enum(['gym', 'home']).optional(),
+  limit: z.coerce.number().int().min(1).max(50).default(20),
+  offset: z.coerce.number().int().min(0).max(100_000).default(0),
+});
+
 reviewRoutes.get('/queue', async (c) => {
-  const status = c.req.query('status') ?? 'pending';
-  const setting = c.req.query('setting');
-  const limit = Math.min(50, Number(c.req.query('limit') ?? '20') || 20);
-  const offset = Math.max(0, Number(c.req.query('offset') ?? '0') || 0);
+  const q = QueueQuery.safeParse(c.req.query());
+  if (!q.success) fail(400, 'invalid_input', `query: ${q.error!.issues[0]?.path.join('.') ?? ''} ${q.error!.issues[0]?.message ?? 'invalid'}`);
+  const { status, setting, limit, offset } = q.data!;
   const statuses = status === 'pending' ? ['draft', 'checked'] : [status];
   const rows = await c.env.DB.prepare(
     `SELECT id, version, status, source, data, flagged, priority FROM catalog_exercises
@@ -201,12 +208,42 @@ devRoutes.use('*', async (c, next) => {
   await next();
 });
 
-/** Thin proxy so catalog tooling can use the Worker's Claude key. */
+/** Loose shape check for the proxy: a Messages request with a bounded output. */
+const DevClaudeBody = z
+  .object({
+    model: z.string().max(80).optional(),
+    max_tokens: z.number().int().min(1).max(64_000),
+    messages: z.array(z.unknown()).min(1).max(50),
+  })
+  .passthrough();
+
+export const DEV_CLAUDE_DAILY_CAP_DEFAULT = 30;
+
+/**
+ * Thin proxy so catalog tooling can use the Worker's Claude key. Staging only,
+ * and every call (paid or not) takes one slot of a small daily budget in D1.
+ * No automatic retries: a timed-out paid call is never replayed.
+ */
 devRoutes.post('/claude', async (c) => {
+  if (c.env.ENVIRONMENT !== 'staging') fail(404, 'not_found', 'Not found');
   if (!c.env.ANTHROPIC_API_KEY) fail(503, 'temporarily_unavailable', 'ANTHROPIC_API_KEY is not set on the Worker');
-  const body = (await c.req.json()) as Record<string, unknown>;
-  const client = new Anthropic({ apiKey: c.env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 280_000 });
-  const params = { ...body, model: (body.model as string) || c.env.CLAUDE_MODEL || 'claude-opus-5-5', betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } as unknown as Parameters<typeof client.beta.messages.stream>[0];
+  if (Number(c.req.header('content-length') ?? '0') > 1_000_000) fail(413, 'invalid_input', 'Request too large');
+  let raw: unknown;
+  try {
+    raw = await c.req.json();
+  } catch {
+    fail(400, 'invalid_input', 'Body must be JSON');
+  }
+  const parsed = DevClaudeBody.safeParse(raw);
+  if (!parsed.success) fail(400, 'invalid_input', `body: ${parsed.error!.issues[0]?.path.join('.') ?? ''} ${parsed.error!.issues[0]?.message ?? 'invalid'}`);
+  const body = parsed.data as Record<string, unknown>;
+  const model = (body.model as string | undefined) || c.env.CLAUDE_MODEL;
+  if (!model) fail(400, 'invalid_input', 'body.model is required when CLAUDE_MODEL is not set');
+  const capRaw = Number(c.env.DEV_CLAUDE_DAILY_CAP ?? DEV_CLAUDE_DAILY_CAP_DEFAULT);
+  const cap = Number.isFinite(capRaw) && capRaw >= 0 ? Math.floor(capRaw) : DEV_CLAUDE_DAILY_CAP_DEFAULT;
+  if (!(await consume(c.env.DB, 'rl:dev_claude', dayWindow(), cap))) fail(429, 'quota_exhausted', 'Daily limit for the dev Claude proxy reached', 3600);
+  const client = new Anthropic({ apiKey: c.env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 280_000 });
+  const params = { ...body, model, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } as unknown as Parameters<typeof client.beta.messages.stream>[0];
   const message = await client.beta.messages.stream(params).finalMessage();
   return c.json(message);
 });
@@ -217,17 +254,29 @@ const UpsertBody = z.object({
   overwriteReviewed: z.boolean().default(false),
 });
 
+/**
+ * Tooling can only ever add work for a human: an upserted record is stored as
+ * "checked" when the tool says it passed its automatic check, otherwise as
+ * "draft". Approval (and rejection/retirement) happens only in the review routes.
+ */
+export function upsertStatus(sent: Exercise['review']['status']): 'draft' | 'checked' {
+  return sent === 'checked' ? 'checked' : 'draft';
+}
+
 devRoutes.post('/catalog/upsert', async (c) => {
   const { items, overwriteReviewed } = await parseBody(c, UpsertBody);
   const now = nowIso();
   const guard = overwriteReviewed ? '' : " WHERE catalog_exercises.status NOT IN ('approved','rejected','retired')";
-  const stmts = items.map(({ exercise: e, flagged, priority }) =>
-    c.env.DB.prepare(
+  const stmts = items.map(({ exercise, flagged, priority }) => {
+    const status = upsertStatus(exercise.review.status);
+    // No reviewer or review date can arrive through tooling either.
+    const e: Exercise = { ...exercise, review: { ...exercise.review, status, reviewer: undefined, reviewedAt: undefined } };
+    return c.env.DB.prepare(
       `INSERT INTO catalog_exercises (id, version, status, source, data, flagged, priority, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(id) DO UPDATE SET version = excluded.version, status = excluded.status, source = excluded.source, data = excluded.data,
          flagged = excluded.flagged, priority = excluded.priority, updated_at = excluded.updated_at${guard}`,
-    ).bind(e.id, e.version, e.review.status, e.provenance.source, JSON.stringify(e), flagged ? 1 : 0, priority, now),
-  );
+    ).bind(e.id, e.version, status, e.provenance.source, JSON.stringify(e), flagged ? 1 : 0, priority, now);
+  });
   const res = await c.env.DB.batch([...stmts, await bumpCatalogRevision(c.env.DB)]);
   return c.json({ written: res.slice(0, -1).filter((r) => r.meta.changes).length, received: items.length });
 });

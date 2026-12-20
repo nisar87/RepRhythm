@@ -93,7 +93,9 @@ profileRoutes.post('/profile/priority-first', async (c) => {
 
 /** Add or change one place's equipment (the Gym/Home picker on Today). */
 profileRoutes.put('/equipment/:setting', async (c) => {
-  const setting = Setting.parse(c.req.param('setting'));
+  const parsed = Setting.safeParse(c.req.param('setting'));
+  if (!parsed.success) fail(400, 'invalid_input', 'Unknown setting');
+  const setting = parsed.data!;
   const body = await parseBody(c, EquipmentSetting.omit({ setting: true }));
   if (body.items.length === 0) fail(400, 'invalid_input', 'Pick at least one item (bodyweight counts)');
   const acc = c.get('account');

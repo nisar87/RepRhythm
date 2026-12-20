@@ -161,12 +161,20 @@ export interface ComposeResult {
   allowlist: Set<string>;
 }
 
-export async function composeWithClaude(env: Env, input: ComposeInput, review?: Review, onAllowlist?: (ids: Set<string>) => void): Promise<ComposeResult & { attempts: number; firstIssues: string[] }> {
+/**
+ * Called before each paid call with its 1-based number. The first call is
+ * already budgeted by the caller; returning false before a repair turn stops
+ * and keeps the first answer (which then fails the app's checks as it is).
+ */
+export type BeforeCall = (call: number) => Promise<boolean>;
+
+export async function composeWithClaude(env: Env, input: ComposeInput, review?: Review, onAllowlist?: (ids: Set<string>) => void, beforeCall?: BeforeCall): Promise<ComposeResult & { attempts: number; firstIssues: string[] }> {
   if (!env.ANTHROPIC_API_KEY) throw new Error('claude_unconfigured');
   const gym = shortlist(input.catalog, input.gymCtx);
   const home = shortlist(input.catalog, input.homeCtx);
   const modelId = env.CLAUDE_MODEL || DEFAULT_MODEL;
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 170_000 });
+  // No SDK retries: a call that timed out may still have been billed, so it is never replayed silently.
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 170_000 });
   const request = {
     person: {
       goals: input.goals,
@@ -199,6 +207,10 @@ export async function composeWithClaude(env: Env, input: ComposeInput, review?: 
   let attempts = 0;
   // One design, plus at most one repair turn when the app's checks find problems.
   for (attempts = 1; attempts <= 2; attempts++) {
+    if (beforeCall && !(await beforeCall(attempts))) {
+      attempts--;
+      break;
+    }
     const message = await client.beta.messages
       .stream({
         model: modelId,

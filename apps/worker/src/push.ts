@@ -76,12 +76,27 @@ export async function vapidAuthorization(endpoint: string, v: Vapid, now = Date.
 
 export type PushOutcome = 'sent' | 'gone' | 'failed';
 
-/** Only https push-service endpoints are accepted (checked at subscribe time too). `allowLocal` is for the local test environment only. */
+/** Web Push services of the browsers we support (FCM: Chrome/Android, Mozilla: Firefox, WNS: Edge, Apple: Safari). */
+const PUSH_HOSTS = new Set(['fcm.googleapis.com', 'updates.push.services.mozilla.com', 'web.push.apple.com']);
+const PUSH_HOST_SUFFIXES = ['.push.services.mozilla.com', '.notify.windows.com'];
+
+export function isPushServiceHost(hostname: string): boolean {
+  const h = hostname.toLowerCase();
+  return PUSH_HOSTS.has(h) || PUSH_HOST_SUFFIXES.some((s) => h.endsWith(s) && h.length > s.length && /^[a-z0-9.-]+$/.test(h));
+}
+
+/**
+ * Only https endpoints on a known push service are accepted (checked at
+ * subscribe time and again before every send), so a subscription can never
+ * make the Worker call an arbitrary host. `allowLocal` is for the local test
+ * environment only.
+ */
 export function isPushEndpoint(endpoint: string, allowLocal = false): boolean {
   try {
     const u = new URL(endpoint);
     if (allowLocal && u.protocol === 'http:' && u.hostname === '127.0.0.1') return true;
-    return u.protocol === 'https:' && !/^(localhost|127\.|10\.|192\.168\.|169\.254\.)/.test(u.hostname);
+    if (u.protocol !== 'https:' || u.username || u.password || (u.port && u.port !== '443')) return false;
+    return isPushServiceHost(u.hostname);
   } catch {
     return false;
   }
@@ -94,6 +109,8 @@ export async function sendPush(sub: PushSubscriptionKeys, payload: unknown, v: V
     method: 'POST',
     headers: { authorization: await vapidAuthorization(sub.endpoint, v), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: String(opts.ttlSeconds ?? 3 * 3600), urgency: 'normal' },
     body,
+    // Never follow a redirect: the next hop would not have been checked.
+    redirect: 'manual',
   });
   if (res.status === 404 || res.status === 410) return 'gone';
   return res.ok ? 'sent' : 'failed';
