@@ -96,6 +96,14 @@ catalog-r208, and the Worker is at https://reprhythm-pilot.reprhythm.workers.dev
    `npx wrangler secret delete BOOTSTRAP_CODE --env pilot`.
 7. Invite people from Settings → Invites.
 
+## Checking a deployed app
+
+`BASE=https://… OWNER=<owner number> node e2e/run-remote.mjs` runs the browser and API acceptance tests
+against staging or the pilot. Each test person is a new "E2E fix test" account that is deleted at the
+end. The owner only invites them; add `FEEDBACK=1` once the owner is onboarded to include the inbox
+test. Afterwards, sign the owner out of the test phones from Settings ("Sign out the other phones").
+Personal plans need `ANTHROPIC_API_KEY`; without it everyone keeps the starter plan.
+
 ## Watching it
 
 - Logs: `npx wrangler tail --env pilot` (logs never hold account numbers, tokens, notes or prompts).
