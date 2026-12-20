@@ -162,7 +162,9 @@ async function doFlush(): Promise<number> {
         await api('POST', `/me/workouts/${p.workoutId}/sets`, p.set);
         dropQueuedSet(p.set.id, p.account);
       } catch (e) {
-        if (e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 409 && e.status !== 429) dropQueuedSet(p.set.id, p.account);
+        // An exact replay is accepted by the server, so a 409 means this set id was
+        // saved with different values and retrying can never succeed: drop it too.
+        if (e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 429) dropQueuedSet(p.set.id, p.account);
         else break;
       }
     }
