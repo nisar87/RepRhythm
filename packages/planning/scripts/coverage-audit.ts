@@ -13,7 +13,7 @@ import { catalogView, composeFromTemplate, ineligibility, mainTargetsOf, weeklyC
 const root = new URL('../../../', import.meta.url);
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`content/catalog/starter/${f}.json`, root), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
 const batch = (f: string) => { const src = readFileSync(new URL(`content/catalog/reviews/${f}`, root), 'utf8'); return ['BATCH', 'REVISED'].flatMap((k) => { const part = src.split(`export const ${k} = [`)[1]; return part ? [...part.split('];')[0]!.matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]!) : []; }); };
-const APPROVED = new Set((process.env.APPROVED ?? 'starter-batch-1.mjs,starter-batch-2.mjs,starter-batch-3.mjs').split(',').flatMap(batch));
+const APPROVED = new Set((process.env.APPROVED ?? 'starter-batch-1.mjs,starter-batch-2.mjs,starter-batch-3.mjs,starter-batch-4.mjs').split(',').flatMap(batch));
 const all = [...load('gym'), ...load('home-bands')];
 const approvedView = catalogView(all.map((e) => (APPROVED.has(e.id) ? { ...e, review: { ...e.review, status: 'approved' as const } } : e)));
 const asIfApproved = (e: Exercise) => ({ ...e, review: { ...e.review, status: 'approved' as const } });

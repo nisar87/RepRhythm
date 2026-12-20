@@ -26,5 +26,7 @@ jobs:
         run: pnpm catalog:validate
       - name: Exercise illustrations validate
         run: pnpm --filter @reprhythm/mannequin exec tsx catalog-poses/tool.ts check
-      - name: Coverage report (advisory until review starts)
-        run: pnpm catalog:coverage
+      - name: Catalog release is approved, prescribable and matches its digest
+        run: pnpm --filter @reprhythm/catalog-tools exec sh -c 'for f in ../../content/releases/catalog-r*.json; do tsx src/release.ts check "$f"; done'
+      - name: Coverage gate (every P0 scenario passes on the latest release)
+        run: pnpm catalog:coverage -- --gate

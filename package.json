@@ -11,6 +11,7 @@
     "db:migrate:local": "pnpm --filter @reprhythm/worker db:migrate:local",
     "catalog:validate": "pnpm --filter @reprhythm/catalog-tools validate",
     "catalog:import": "pnpm --filter @reprhythm/catalog-tools import",
-    "catalog:coverage": "pnpm --filter @reprhythm/catalog-tools coverage"
+    "catalog:coverage": "pnpm --filter @reprhythm/catalog-tools coverage",
+    "catalog:release": "pnpm --filter @reprhythm/catalog-tools release"
   }
 }

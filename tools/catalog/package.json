@@ -11,7 +11,8 @@
     "coverage": "tsx src/coverage.ts",
     "dedupe": "tsx src/dedupe.ts",
     "draft-gaps": "tsx src/draft-gaps.ts",
-    "autocheck": "tsx src/autocheck.ts"
+    "autocheck": "tsx src/autocheck.ts",
+    "release": "tsx src/release.ts"
   },
   "dependencies": {
     "@reprhythm/contracts": "workspace:*",

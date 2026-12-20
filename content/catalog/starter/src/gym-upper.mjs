@@ -657,6 +657,34 @@ export default [
     ],
   }),
   E({
+    id: 'seated_single_arm_dumbbell_press', fam: 'dumbbell_shoulder_press', sim: 'overhead_press_free', name: 'Seated Single-Arm Dumbbell Press',
+    al: ['One-arm seated shoulder press', 'Seated unilateral DB press'],
+    d: 'Press one dumbbell overhead while seated with back support, the other hand resting on your thigh. Lighter loads per side; less bracing than pressing two heavy dumbbells.',
+    pat: ['vertical_push'], pt: ['front_delts', 'side_delts', 'triceps'], st: ['abs'],
+    eq: [['dumbbell'], ['adjustable_bench']], set: ['gym', 'home'], roles: ['primary', 'secondary'], lvl: 'beginner',
+    spr: 3, su: 30, load: 'dumbbell', lat: 'unilateral', ps: true,
+    tags: ['overhead_loading', 'spinal_axial_loading'],
+    setup: [
+      'Set an adjustable bench upright or one notch back from upright.',
+      'Sit with your back against the pad, feet flat, one dumbbell at shoulder height. Rest the free hand on your thigh.',
+    ],
+    cues: [
+      'Press up until the arm is straight, dumbbell over the shoulder.',
+      'Lower to about ear height. Keep breathing; exhale as you press.',
+      'Do all reps on one side, then switch.',
+    ],
+    mis: [
+      'Leaning away from the working arm.',
+      'Holding your breath through the set.',
+    ],
+    a0: 'Seated upright on a bench with back support, one dumbbell held at shoulder height, the other hand resting on the thigh.',
+    a1: 'Working arm pressed straight overhead, dumbbell above the shoulder, torso still upright against the pad.',
+    subs: [
+      s('seated_dumbbell_shoulder_press', 'Both arms together.', {}),
+      s('machine_shoulder_press', 'Same press on a guided machine.', {}),
+    ],
+  }),
+  E({
     id: 'machine_shoulder_press', fam: 'machine_shoulder_press', sim: 'overhead_press_machine', name: 'Machine Shoulder Press',
     al: ['Seated shoulder press machine'],
     d: 'Seated overhead press on a guided machine. Easy to load and stop safely.',

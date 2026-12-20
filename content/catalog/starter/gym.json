@@ -14277,6 +14277,188 @@
     }
   },
   {
+    "id": "seated_single_arm_dumbbell_press",
+    "version": 1,
+    "familyId": "dumbbell_shoulder_press",
+    "name": "Seated Single-Arm Dumbbell Press",
+    "aliases": [
+      "One-arm seated shoulder press",
+      "Seated unilateral DB press"
+    ],
+    "description": "Press one dumbbell overhead while seated with back support, the other hand resting on your thigh. Lighter loads per side; less bracing than pressing two heavy dumbbells.",
+    "patterns": [
+      "vertical_push"
+    ],
+    "primaryTargets": [
+      "front_delts",
+      "side_delts",
+      "triceps"
+    ],
+    "secondaryTargets": [
+      "abs"
+    ],
+    "equipment": [
+      [
+        "dumbbell"
+      ],
+      [
+        "adjustable_bench"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "overhead_loading",
+      "spinal_axial_loading"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "overhead_press_free",
+    "substitutions": [
+      {
+        "to": "seated_dumbbell_shoulder_press",
+        "why": "Both arms together."
+      },
+      {
+        "to": "machine_shoulder_press",
+        "why": "Same press on a guided machine."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Set an adjustable bench upright or one notch back from upright.",
+        "Sit with your back against the pad, feet flat, one dumbbell at shoulder height. Rest the free hand on your thigh."
+      ],
+      "cues": [
+        "Press up until the arm is straight, dumbbell over the shoulder.",
+        "Lower to about ear height. Keep breathing; exhale as you press.",
+        "Do all reps on one side, then switch."
+      ],
+      "mistakes": [
+        "Leaning away from the working arm.",
+        "Holding your breath through the set."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Seated upright on a bench with back support, one dumbbell held at shoulder height, the other hand resting on the thigh.",
+        "finish": "Working arm pressed straight overhead, dumbbell above the shoulder, torso still upright against the pad."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -6,
+          "head": -2,
+          "nearArm": {
+            "upper": 8,
+            "lower": 180,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 12,
+            "lower": 72
+          },
+          "nearLeg": {
+            "upper": 82.9,
+            "lower": 8.3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 82.9,
+            "lower": 8.3,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -6,
+          "head": -2,
+          "nearArm": {
+            "upper": 176,
+            "lower": 178
+          },
+          "farArm": {
+            "upper": 12,
+            "lower": 72
+          },
+          "nearLeg": {
+            "upper": 82.9,
+            "lower": 8.3,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 82.9,
+            "lower": 8.3,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "incline_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -8,
+              "y": 46
+            },
+            "angle": 8,
+            "length": 85
+          },
+          {
+            "type": "dumbbell",
+            "attach": "near_hand",
+            "angle": 90,
+            "size": 10
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Shoulders",
+          "finish": "Press"
+        },
+        "depth": 6,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
     "id": "seated_leg_curl",
     "version": 2,
     "familyId": "leg_curl",

@@ -28,6 +28,7 @@ import {
   type Exercise,
 } from '@reprhythm/contracts';
 import { allRecords, loadCatalog } from './catalog-io.js';
+import { latestRelease, overlay, readRelease } from './release.js';
 import { EQUIPMENT_FAMILIES, equipmentFamily, type EquipmentFamily } from './families.js';
 import { CATALOG_DIR, readJson, rel, writeJson } from './paths.js';
 
@@ -375,7 +376,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const s of file.scenarios) {
     if (!file.inventoryPresets[s.inventoryPreset]) throw new Error(`scenario ${s.id}: unknown inventory preset ${s.inventoryPreset}`);
   }
-  const records = allRecords(loadCatalog());
+  // Approvals live in the reviewed release (content/releases); repo files hold drafts.
+  const relPath = latestRelease();
+  const release = relPath ? readRelease(relPath) : null;
+  const records = overlay(allRecords(loadCatalog()), release);
   const report = buildReport(records, file);
   writeJson(join(CATALOG_DIR, 'coverage-report.json'), report);
   writeFileSync(join(CATALOG_DIR, 'COVERAGE.md'), renderMarkdown(report));
@@ -384,5 +388,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`  ${p}: ${s.passing}/${s.total} pass (needs review ${s.needsReview}, needs content ${s.needsContent})`);
   }
   console.log(`  gaps: ${report.gaps.total} (loop bands ${report.gaps.loopBandGaps.length})`);
+  console.log(`  release: ${release ? `${release.release} (${release.count} approved)` : 'none'}`);
+  // Release gate (B09): with --gate, every P0 scenario must pass on the approved release.
+  if (process.argv.includes('--gate')) {
+    const failing = report.scenarios.filter((s) => s.priority === 'P0' && s.diagnosis !== 'pass');
+    if (failing.length) {
+      console.error(`coverage gate: ${failing.length} P0 scenario(s) fail: ${failing.map((s) => s.id).join(', ')}`);
+      process.exit(1);
+    }
+    console.log('coverage gate: all P0 scenarios pass');
+  }
   console.log(`  → ${rel(join(CATALOG_DIR, 'coverage-report.json'))}, ${rel(join(CATALOG_DIR, 'COVERAGE.md'))}`);
 }
