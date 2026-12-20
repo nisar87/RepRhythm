@@ -3,7 +3,7 @@ import lower from './gym-lower.mjs';
 import upper from './gym-upper.mjs';
 import cardio from './gym-cardio.mjs';
 import home from './home.mjs';
-const out = '/home/user/RepRhythm/content/catalog/starter';
+const out = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 // Edge roles describe the slot being filled, so keep only roles the source itself holds; drop edges left with none.
 for (const e of [...lower, ...upper, ...cardio, ...home]) {
   e.substitutions = e.substitutions.filter((s) => {

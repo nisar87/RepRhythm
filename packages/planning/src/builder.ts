@@ -285,6 +285,11 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
     if (!fitsCap) explanation.push(`The shortest sound version is about ${Math.ceil(total() / 60)} min.`);
   }
 
+  for (const r of input.ctx.restrictions) {
+    const note = r.status === 'active' ? RESTRICTION_RULES[r.code].sessionNote : undefined;
+    if (note && !explanation.includes(note)) explanation.push(note);
+  }
+
   return {
     slotCode: slot.slotCode,
     title: slot.title,

@@ -17,6 +17,8 @@ export interface RestrictionRule {
   cue?: string;
   /** Fewest reps to keep in reserve; breath-holding strain climbs near failure. */
   minRir?: number;
+  /** Shown once per workout (not per exercise), for limits that don't remove exercises. */
+  sessionNote?: string;
 }
 
 // Tag-based limits only trust tags a reviewer has checked (every approved record
@@ -40,6 +42,9 @@ export const RESTRICTION_RULES: Record<RestrictionCode, RestrictionRule> = {
   // Pain/injury and other free-form restrictions act through specific
   // exercise/similarity-group blocks rather than generic tags.
   pain_injury: { blocks: [], requiresReviewedTags: false },
-  blood_sugar: { blocks: [], requiresReviewedTags: false },
-  other: { blocks: [], requiresReviewedTags: false },
+  // Exercise is recommended with diabetes; the practical precaution is low blood sugar
+  // during or after a session (ADA / ACSM joint guidance), not exercise choice.
+  blood_sugar: { blocks: [], requiresReviewedTags: false, sessionNote: 'Have a quick sugar source with you, and stop if you feel shaky, sweaty or dizzy.' },
+  // Free text the app can't interpret: it says so, and points to swap and the person's own advice.
+  other: { blocks: [], requiresReviewedTags: false, sessionNote: 'Your other limit isn’t checked automatically: follow your doctor’s or physio’s advice and swap anything that doesn’t suit it.' },
 };
