@@ -4,6 +4,7 @@
  * Increments are one step at most; exact bounds are pending review.
  */
 import type { Exercise, ProgramItem, SetLog } from '@reprhythm/contracts';
+import { daysBetween } from './dates.js';
 
 export interface ExerciseHistoryEntry {
   workoutId: string;
@@ -31,8 +32,48 @@ export function suggestNext(
   item: Pick<ProgramItem, 'repsMin' | 'repsMax' | 'durationSeconds' | 'progressionRuleId' | 'sets'>,
   history: readonly ExerciseHistoryEntry[],
   bandLevels: readonly string[] = [],
+  /** Today's local date; enables the return-from-break rule (D-25). */
+  today?: string,
 ): Suggestion {
   const last = history.find((h) => h.sets.length > 0);
+  const s = suggestProgression(exercise, item, last, bandLevels);
+  if (!last || !today) return s;
+  return afterBreak(s, exercise, last, today);
+}
+
+/**
+ * Return from a break (PLN-09, D-25). Strength holds for about three weeks without
+ * training and declines after that (Bosquet et al. 2013 detraining meta-analysis), so:
+ * 21–55 days away → no increase on the first session back; 56+ days → about 10% lighter.
+ */
+export const BREAK_HOLD_DAYS = 21;
+export const BREAK_LIGHTER_DAYS = 56;
+function afterBreak(s: Suggestion, exercise: Exercise, last: ExerciseHistoryEntry, today: string): Suggestion {
+  const away = daysBetween(last.localDate, today);
+  if (away < BREAK_HOLD_DAYS) return s;
+  const weeks = Math.floor(away / 7);
+  const loads = last.sets.map((x) => x.loadKg).filter((n): n is number => n !== null);
+  const lastLoad = loads.length ? Math.max(...loads) : null;
+  const lastBand = last.sets.map((x) => x.bandLevel).find((b): b is string => !!b) ?? null;
+  const summary = s.notes[0] ?? '';
+  if (away >= BREAK_LIGHTER_DAYS && lastLoad !== null) {
+    const step = exercise.load.increment > 0 ? exercise.load.increment : 0.5;
+    const lighter = Math.max(step, Math.round((lastLoad * 0.9) / step) * step);
+    return { loadKg: Math.round(lighter * 100) / 100, bandLevel: null, notes: [summary, `Back after ${weeks} weeks: start about 10% lighter (${fmtKg(lighter)}) and build up again.`] };
+  }
+  if (away >= BREAK_LIGHTER_DAYS && lastBand) {
+    return { loadKg: null, bandLevel: lastBand, notes: [summary, `Back after ${weeks} weeks: same band, stop 2–3 reps short this time.`] };
+  }
+  // 3–8 weeks: hold, never increase on the first session back.
+  return { loadKg: lastLoad ?? s.loadKg, bandLevel: lastBand ?? s.bandLevel, notes: [summary, `First session in ${weeks} weeks: same as last time; increase next time if it feels easy.`] };
+}
+
+function suggestProgression(
+  exercise: Exercise,
+  item: Pick<ProgramItem, 'repsMin' | 'repsMax' | 'durationSeconds' | 'progressionRuleId' | 'sets'>,
+  last: ExerciseHistoryEntry | undefined,
+  bandLevels: readonly string[],
+): Suggestion {
   if (!last) {
     const notes: string[] = [];
     if (exercise.load.type === 'external_kg' || exercise.load.type === 'machine_kg') {

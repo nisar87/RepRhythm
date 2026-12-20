@@ -339,7 +339,7 @@ export async function getOverride(env: Env, accountId: string, date: string): Pr
   return row ? { data: JSON.parse(row.data) as DayOverride, revision: row.revision } : { data: {}, revision: 0 };
 }
 
-export function buildForDay(env: Env, state: UserState, catalog: CatalogView, slotIndex: number, week: number, override: DayOverride): { built: BuiltWorkout; setting: Setting } | null {
+export function buildForDay(env: Env, state: UserState, catalog: CatalogView, slotIndex: number, week: number, override: DayOverride, date?: string): { built: BuiltWorkout; setting: Setting } | null {
   const p = state.profile!;
   const program = state.program!;
   let setting: Setting = override.setting ?? p.defaultSetting;
@@ -353,6 +353,7 @@ export function buildForDay(env: Env, state: UserState, catalog: CatalogView, sl
     program: program.body,
     slotIndex,
     week,
+    today: date,
     ctx,
     catalog,
     historyFor: historyLookup(state),
@@ -453,7 +454,7 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   if (day.kind === 'rest' && !ov.data.setting && !ov.data.minutesCap && !(ov.data as { trainAnyway?: boolean }).trainAnyway) {
     return { ...base, state: 'rest', program: programInfo, reconciliation, nextTraining };
   }
-  const b = buildForDay(env, state, catalog.view, day.slotIndex, day.week, ov.data);
+  const b = buildForDay(env, state, catalog.view, day.slotIndex, day.week, ov.data, date);
   if (!b) return { ...base, state: 'needs_onboarding' };
   if (b.built.items.length === 0) return { ...base, state: 'no_coverage', program: programInfo, nextTraining };
   return { ...base, state: 'workout', workout: plannedWorkout(state, date, tz, day.slotIndex, b.built, b.setting, ov.data.minutesCap ?? null), program: programInfo, reconciliation, nextTraining };

@@ -57,7 +57,7 @@ async function rebuildActive(env: Env, state: UserState, row: WorkoutRow, overri
   const current = workoutFromRow(row, state);
   const logged = new Set(current.sets.map((s) => s.itemKey));
   const week = blockPosition(state.program!.startDate, row.local_date, state.program!.body.blockWeeks).week;
-  const b = buildForDay(env, state, catalog.view, row.slot_index, week, override);
+  const b = buildForDay(env, state, catalog.view, row.slot_index, week, override, row.local_date);
   if (!b) fail(400, 'invalid_input', 'No equipment saved for that setting');
   const rebuilt = new Map(b!.built.items.map((i) => [i.key, i]));
   const items: WorkoutItem[] = [];
@@ -339,7 +339,7 @@ async function noteGaps(env: Env, state: UserState, slotIndex: number, date: str
   const catalog = await getCatalog(env);
   const ov = await getOverride(env, state.accountId, date);
   const week = blockPosition(state.program!.startDate, date, state.program!.body.blockWeeks).week;
-  const b = buildForDay(env, state, catalog.view, slotIndex, week, ov.data);
+  const b = buildForDay(env, state, catalog.view, slotIndex, week, ov.data, date);
   if (b) await recordGaps(env, state, b.built, b.setting, ov.data.minutesCap ?? state.profile!.sessionMinutes);
 }
 
@@ -432,7 +432,7 @@ workoutRoutes.post('/days/:date/record', async (c) => {
   const week = blockPosition(program.startDate, date, program.body.blockWeeks).week;
   const catalog = await getCatalog(c.env);
   const ov = await getOverride(c.env, acc.id, date);
-  const b = buildForDay(c.env, state, catalog.view, slotIndex, week, ov.data);
+  const b = buildForDay(c.env, state, catalog.view, slotIndex, week, ov.data, date);
   if (!b) fail(400, 'invalid_input', 'No equipment saved');
   const planned = plannedWorkout(state, date, tz, slotIndex, b!.built, b!.setting, ov.data.minutesCap ?? null);
   const id = newId('wkt_');

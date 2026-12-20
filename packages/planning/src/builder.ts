@@ -23,6 +23,8 @@ export interface BuildInput {
   program: ProgramBody;
   slotIndex: number;
   week: number;
+  /** Today's local date (enables the return-from-break rule). */
+  today?: string;
   ctx: PlanningContext;
   catalog: CatalogView;
   /** Newest-first history per exercise id. */
@@ -153,7 +155,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
   const gaps: GapEvent[] = [];
   const make = (item: ProgramItem, exercise: Exercise, substitutedFrom: string | null, standIn: boolean): WorkoutItem => {
     const p = standIn ? standInPrescription(item) : prescriptionFor(item, input.week, input.program.lighterWeek, readiness);
-    const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels));
+    const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels), input.today);
     const notes = [...suggestion.notes, ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];
     const rir = item.rirTarget === null ? null : Math.max(standIn ? 2 : 0, item.rirTarget);
     return {

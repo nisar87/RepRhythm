@@ -157,3 +157,32 @@ Exercise illustrations in the player and on Today's card paint the lift's main m
 - Status is real (GET /me/programs/status): personal / designing / starter (with reason and Try again) instead of a fixed "personalising" label. Today starts one design when none exists for the current plan inputs (first plan, or goals, priorities, experience, day count or session length changed). Shortening, swapping, moving a weekday, place or kit changes reuse the saved program.
 - A template version bump rebuilds only template plans; a saved Claude plan stays until its inputs change or one of its exercises leaves the approved catalog.
 - Why the owner's account showed "Starter plan · personalising": the label was printed for every template plan, whatever was happening. No design request was ever recorded for the account (D1 \`generation_requests\` had none). The setup-time request on 19 Dec most likely ran before the Worker had a Claude key, which records nothing, and nothing ever asked again: four later template rebuilds (template versions 2–4, profile edits) did not trigger a design.
+
+## D-25 Return from a break (2026-12-20)
+PLN-09 asks the plan to adapt after a break without doubling up. Strength holds for about three
+weeks without training and falls after that (Bosquet et al. 2013, Scand J Med Sci Sports,
+detraining meta-analysis). So the next-load suggestion, per exercise, uses the days since that
+exercise was last logged:
+- under 21 days: normal progression;
+- 21–55 days: no increase on the first session back ("same as last time");
+- 56 days or more: about 10% lighter, rounded to the exercise's increment (bands: same band,
+  stop 2–3 reps short).
+Missed sessions are never doubled; the slot sequence simply continues (scheduler). The rule only
+lowers or holds a suggestion and the person can always change the load.
+
+## D-26 Rest timer extras are opt-in (2026-12-20)
+WRK-02 asks for a quiet timer that starts on user action. Two settings go beyond that and both
+are off by default: starting the rest timer automatically after a logged set, and a short
+vibration when it reaches zero. No sound plays in either case.
+
+## D-27 Blocks repeat (2026-12-20)
+Spec §6 rule 7. After the last (lighter) week a new block starts at week 1 with the same plan;
+loads keep building from history. In the first week of a new block Today shows how many sessions
+the last block had. A new design is still only made when its inputs change or the person asks
+(D-24); nobody is left on a lighter week.
+
+## D-28 Approved catalog releases live in the repo (2026-12-20)
+D-04 promised snapshots. `content/releases/catalog-r<revision>.json` holds every approved record a
+database serves, with a digest. A new environment is seeded from the latest release; an earlier
+release with `--replace` rolls back. CI fails when a release is invalid or a P0 coverage
+scenario fails on the latest release.

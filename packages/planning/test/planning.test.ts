@@ -137,6 +137,16 @@ describe('progression', () => {
     expect(hard.loadKg).toBe(100);
     expect(suggestNext(squat, item, []).loadKg).toBeNull();
   });
+  it('after a break: no increase from 3 weeks, about 10% lighter from 8 weeks (D-25)', () => {
+    const top = [{ workoutId: 'w', localDate: '2026-10-01', effortFeedback: 'about_right' as const, sets: [set(12, 100, 0), set(12, 100, 1), set(12, 100, 2)] }];
+    expect(suggestNext(squat, item, top, [], '2026-10-15').loadKg).toBe(102.5); // 2 weeks: normal progression
+    const hold = suggestNext(squat, item, top, [], '2026-10-29'); // 4 weeks
+    expect(hold.loadKg).toBe(100);
+    expect(hold.notes.join(' ')).toMatch(/First session in 4 weeks/);
+    const light = suggestNext(squat, item, top, [], '2026-12-10'); // 10 weeks
+    expect(light.loadKg).toBe(90);
+    expect(light.notes.join(' ')).toMatch(/about 10% lighter/);
+  });
 });
 
 describe('program repair', () => {
