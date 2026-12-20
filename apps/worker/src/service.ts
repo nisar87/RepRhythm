@@ -532,8 +532,11 @@ function noCoverage(base: TodayView, state: UserState): TodayView {
   return { ...base, state: 'no_coverage' };
 }
 
-export async function deriveToday(env: Env, state: UserState, preferredName: string | null, isReviewer: boolean, tzParam: string | null): Promise<TodayView> {
-  const { date, tz } = todayFor(state, tzParam);
+export async function deriveToday(env: Env, state: UserState, preferredName: string | null, isReviewer: boolean, tzParam: string | null, asOf?: string): Promise<TodayView> {
+  const now = todayFor(state, tzParam);
+  // asOf: the view as it was on an earlier day (a start made offline before midnight).
+  const { tz } = now;
+  const date = asOf ?? now.date;
   const base: TodayView = { preferredName, units: state.profile?.units ?? 'metric', localDate: date, timeZone: tz, state: 'needs_onboarding', workout: null, nextTraining: null, reconciliation: null, program: null, checkIn: null, isReviewer };
   if (!preferredName) return { ...base, state: 'needs_name' };
   if (!state.profile) return base;

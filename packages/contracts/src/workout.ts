@@ -33,6 +33,8 @@ export const WorkoutItem = z.object({
   youtubeUrl: z.string().nullable(),
   /** Set when this item replaced the program's choice. */
   substitutedFrom: z.string().nullable().default(null),
+  /** Every exercise this item held earlier today (swaps), so sets logged before a later swap still fit. */
+  earlierExerciseIds: z.array(z.string()).default([]),
   /** Estimated seconds for this item including rest/setup. */
   estimatedSeconds: z.number().int(),
   /** Main working muscles, for the illustration highlight. */

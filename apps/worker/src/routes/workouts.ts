@@ -262,6 +262,7 @@ async function applySwap(env: Env, state: UserState, date: string, itemKey: stri
       alt: to.media.alt ?? null,
       youtubeUrl: to.media.youtube?.reviewed ? to.media.youtube.url : null,
       substitutedFrom: item!.exerciseId,
+      earlierExerciseIds: [...new Set([...(item!.earlierExerciseIds ?? []), ...(item!.substitutedFrom ? [item!.substitutedFrom] : []), item!.exerciseId])],
       estimatedSeconds: itemSeconds(to, item!),
       targets: to.primaryTargets,
       mainTargets: mainTargetsOf(to),
@@ -382,10 +383,13 @@ workoutRoutes.post('/days/:date/start', async (c) => {
   const acc = c.get('account');
   const body = await parseBody(c, StartBody);
   const state = await loadUserState(c.env, acc.id);
-  assertDate(date, state);
+  // A start made offline late in the evening may arrive after midnight: it still
+  // belongs to the day it was made, and that day's plan is frozen for it.
+  assertDate(date, state, body.clientWorkoutId ? 1 : 0);
   const existing = state.workouts.find((w) => w.local_date === date);
   if (existing) return c.json({ workoutId: existing.id, status: existing.status, revision: existing.revision });
-  const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
+  const today = todayFor(state).date;
+  const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null, date === today ? undefined : date);
   if (view.state !== 'workout' || !view.workout) fail(409, 'invalid_input', 'Nothing to start today');
   const w = view.workout!;
   const taken = body.clientWorkoutId ? await c.env.DB.prepare('SELECT 1 AS x FROM workouts WHERE id = ?').bind(body.clientWorkoutId).first() : null;
@@ -467,13 +471,13 @@ async function replayOutcome(env: Env, accountId: string, workoutId: string, b: 
 }
 
 /**
- * Does the set's exercise belong to its item? The current exercise, or the one
- * it replaced (a swap made on another device) fit. A dropped item keeps only
+ * Does the set's exercise belong to its item? The current exercise, or any one
+ * it held earlier today (swaps made on another device) fit. A dropped item keeps only
  * its key and name, so its set must at least name a catalog exercise.
  */
 async function exerciseFits(env: Env, snap: Workout, b: SetInput): Promise<boolean> {
   const item = snap.items.find((i) => i.key === b.itemKey);
-  if (item) return item.exerciseId === b.exerciseId || item.substitutedFrom === b.exerciseId;
+  if (item) return item.exerciseId === b.exerciseId || item.substitutedFrom === b.exerciseId || (item.earlierExerciseIds ?? []).includes(b.exerciseId);
   if (!snap.droppedItems.some((d) => d.key === b.itemKey)) return false;
   return !!(await getCatalog(env)).view.get(b.exerciseId);
 }
