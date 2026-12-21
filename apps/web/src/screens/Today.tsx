@@ -168,6 +168,13 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
           <h2 style={{ marginTop: 0 }}>{w.title}</h2>
           <p className="muted small" style={{ marginTop: -6 }}>{w.items.length} exercises · about {w.estimatedMinutes} min · {w.setting === 'gym' ? 'Gym' : 'Home'}</p>
           <ul className="preview">
+            <li className="pv-warm">
+              <div className="thumb warm-thumb" aria-hidden="true"><b>5</b><small>min</small></div>
+              <div className="pv-text">
+                <b>Warm-up</b>
+                <span className="muted small">Easy cardio, then 1–2 light sets of your first lift</span>
+              </div>
+            </li>
             {w.items.map((i) => (
               <li key={i.key}>
                 <div className="thumb"><ExerciseArt pose={i.pose} bg={TILE.lilac} frame="finish" title={i.name} /></div>

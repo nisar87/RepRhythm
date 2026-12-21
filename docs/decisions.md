@@ -228,3 +228,12 @@ Batches 10 and 11 (2026-12-21, catalog r352, 233 approved), from the independent
 ## D-37 · This week on Progress
 Progress shows the current week (Monday to today, local): working sets per main muscle against the plan's weekly sets, plus sessions done and left. Sets count exactly as on the finish card (main muscles of the exercise actually done, swaps included, warm-ups, cardio and unlogged sets left out); the plan side is the program's direct weekly sets for the major muscles and the person's priority areas. A missed day is not owed: the next session continues the plan sequence, so nothing doubles up (PLN-09). Read only; no Claude call.
 
+## D-38 · Owner-delegated calls (2026-12-21)
+
+The owner asked that every product decision be made by the builder and checked by testers in a real browser. Calls made:
+- Claude fat-loss plans get the person's real cardio dose. Claude is still told one shared dose, so the body-shape answer never leaves the Worker, and the saved plan is then set to the same minutes a starter plan would give (25, 20 or 10). Before, extra-weight Claude plans stayed at 20.
+- Restriction codes stay in Claude requests: without them Claude can't avoid unsafe exercises, and codes say nothing about who the person is. Names, notes, numbers and body shape stay out.
+- Catalog approval by separate author and reviewer agents, with every record checked against the spec rules, stays the process. A person can still review any batch in the Review screen.
+- The workout preview shows the 5-minute warm-up its time estimate already counted: easy cardio, then one or two light sets of the first lift.
+- Not built, on purpose: a years-trained input (the planner uses experience level, so it would change nothing); disabling an account (a new number already signs out every device and stops reminders); signing in again before export (an invite-only app on the person's own phone).
+

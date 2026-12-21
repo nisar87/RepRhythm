@@ -50,10 +50,14 @@ function cardioFor(p: Profile): typeof CLAUDE_CARDIO | null {
   return cardioDose(p.goals, p.startingPoint) ? CLAUDE_CARDIO : null;
 }
 /** Shortens conditioning in a Claude plan to the person's own dose when it is below the shared one. */
+/**
+ * Claude is told one shared fat-loss cardio dose (so the body-shape answer never leaves the Worker);
+ * the saved plan then gets this person's real dose, the same as their starter plan would (D-35).
+ */
 export function fitCardioDose<B extends { slots: { items: { role: string; durationSeconds: number | null }[] }[] }>(body: B, minutes: number | undefined): B {
-  if (!minutes || minutes >= CLAUDE_CARDIO.minutesPerSession) return body;
-  const cap = minutes * 60;
-  return { ...body, slots: body.slots.map((s) => ({ ...s, items: s.items.map((i) => (i.role === 'conditioning' && i.durationSeconds !== null && i.durationSeconds > cap ? { ...i, durationSeconds: cap } : i)) })) };
+  if (!minutes || minutes === CLAUDE_CARDIO.minutesPerSession) return body;
+  const dose = minutes * 60;
+  return { ...body, slots: body.slots.map((s) => ({ ...s, items: s.items.map((i) => (i.role === 'conditioning' && i.durationSeconds !== null ? { ...i, durationSeconds: dose } : i)) })) };
 }
 
 /** Inputs whose change makes the program itself stale (D2). Equipment and weekday moves are handled by the builder. */

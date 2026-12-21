@@ -89,3 +89,14 @@ describe('fat-loss cardio dose', () => {
     expect(sent).not.toContain('startingPoint');
   });
 });
+
+describe('Claude plans get the real cardio dose locally', () => {
+  it('raises or lowers conditioning to the person’s dose and leaves other items alone', async () => {
+    const { fitCardioDose } = await import('../src/service.js');
+    const body = { slots: [{ items: [{ role: 'conditioning', durationSeconds: 1200 }, { role: 'primary', durationSeconds: null }, { role: 'accessory', durationSeconds: 45 }] }] };
+    expect(fitCardioDose(body, 25).slots[0]!.items.map((i) => i.durationSeconds)).toEqual([1500, null, 45]);
+    expect(fitCardioDose(body, 10).slots[0]!.items.map((i) => i.durationSeconds)).toEqual([600, null, 45]);
+    expect(fitCardioDose(body, 20)).toBe(body);
+    expect(fitCardioDose(body, undefined)).toBe(body);
+  });
+});
