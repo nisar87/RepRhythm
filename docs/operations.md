@@ -73,6 +73,10 @@ BASE=https://reprhythm-staging.reprhythm.workers.dev OWN_FILE=/path/to/owner-num
 pnpm --filter @reprhythm/catalog-tools decisions generate
 pnpm -r test
 ```
+Add `--batch` to send the calls through the Message Batches API (half price; answers within hours)
+and `--budget <dollars>` to cap spend. Without API credit, `decisions prep --dir <dir>` writes work
+files that can be answered in a Claude Code session; `decisions check` validates an answer file and
+`decisions ingest --input X.json --answers X.review.json --proposed X.author.json` saves it.
 Answers are saved after each decision in `content/decisions/` (with the first proposal and the
 reviewer's fixes), so a stopped run resumes. To redo everything, delete those files first.
 `generate` refuses a pack that fails `checkPack`. Commit the JSON and the generated file together.
