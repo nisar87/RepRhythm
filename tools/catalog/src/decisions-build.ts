@@ -49,8 +49,8 @@ type SwapCtx = (typeof SWAP_CONTEXTS)[number];
 
 interface Meta { catalogRelease: string; model: string | null; promptVersion: string | null; guidanceVersion: string | null; updatedAt: string }
 interface Store<T> { meta: Meta; entries: Record<string, T> }
-interface SwapEntry { choices: SwapChoice[]; proposed: SwapChoice[]; issues: string[]; candidates: number; model: string }
-interface ProgEntry { decision: ProgressionDecision; proposed: ProgressionDecision; issues: string[]; model: string }
+interface SwapEntry { choices: SwapChoice[]; proposed: SwapChoice[]; issues: string[]; candidates: number; model: string; audit?: string[] }
+interface ProgEntry { decision: ProgressionDecision; proposed: ProgressionDecision; issues: string[]; model: string; audit?: string[] }
 
 const load = <T>(name: string): Store<T> => {
   const f = resolve(outDir, name);
@@ -198,6 +198,28 @@ async function buildProgression(store: Store<ProgEntry>, sc: (typeof PROGRESSION
   throw new Error(`${sc.key}: no valid answer after 3 tries`);
 }
 
+// ---- Audit: a fresh, independent reviewer re-checks every saved answer -------------
+
+async function auditSwap(store: Store<SwapEntry>, key: string) {
+  const e = store.entries[key]!;
+  const [ctxKey, fromId] = key.split('#') as [string, string];
+  const sc = SWAP_CONTEXTS.find((x) => x.key === ctxKey)!;
+  const from = byId.get(fromId)!;
+  if (e.choices.length === 0) { e.audit = []; return; }
+  const pool = candidates(from, sc);
+  const rev = await ask<{ result: { choices: SwapChoice[] }; issues: string[] }>({ task: 'swap_review', setting: sc.setting, codes: sc.codes, from: { ...compact(from), reviewedSubstitutes: from.substitutions }, candidates: pool.map(compact), proposal: e.choices });
+  const final = rev.output.result.choices.filter((c) => e.choices.some((x) => x.id === c.id));
+  if (checkSwapChoices(from.id, final, (id) => pool.some((x) => x.id === id)).length === 0) e.choices = final;
+  e.audit = rev.output.issues;
+}
+
+async function auditProgression(store: Store<ProgEntry>, sc: (typeof PROGRESSION_SCENARIOS)[number]) {
+  const e = store.entries[sc.key]!;
+  const rev = await ask<{ result: ProgressionDecision; issues: string[] }>({ task: 'progression_review', loadType: sc.loadType, situation: sc.situation, experience: sc.experience, role: sc.role, caution: sc.caution, proposal: e.decision });
+  if (checkProgressionDecision(sc.loadType, rev.output.result).length === 0) e.decision = rev.output.result;
+  e.audit = rev.output.issues;
+}
+
 // ---- Runner ---------------------------------------------------------------------------
 
 async function pool<T>(items: T[], work: (t: T) => Promise<void>, label: (t: T) => string, flush: () => void) {
@@ -256,6 +278,17 @@ async function main() {
   if (mode === 'generate') return generate();
   await signIn();
   try {
+    if (mode === 'audit') {
+      const prog = load<ProgEntry>('progression.json');
+      const pTodo = PROGRESSION_SCENARIOS.filter((sc) => prog.entries[sc.key] && !prog.entries[sc.key]!.audit).slice(0, LIMIT);
+      console.log(`audit progression: ${pTodo.length}`);
+      await pool(pTodo, (sc) => auditProgression(prog, sc), (sc) => sc.key, () => save('progression.json', prog));
+      const sw = load<SwapEntry>('swaps.json');
+      const sTodo = Object.keys(sw.entries).filter((k) => !sw.entries[k]!.audit).slice(0, LIMIT);
+      console.log(`audit swaps: ${sTodo.length}`);
+      await pool(sTodo, (k) => auditSwap(sw, k), (k) => k, () => save('swaps.json', sw));
+      return;
+    }
     if (mode === 'all' || mode === 'progression') {
       const store = load<ProgEntry>('progression.json');
       const todo = PROGRESSION_SCENARIOS.filter((sc) => !store.entries[sc.key]).slice(0, LIMIT);
