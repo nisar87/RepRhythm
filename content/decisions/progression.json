@@ -4,7 +4,7 @@
   "model": "claude-opus-5-5",
   "promptVersion": "decisions-v2",
   "guidanceVersion": "guidance-2026-12-22",
-  "updatedAt": "2026-12-21T02:00:01.482Z"
+  "updatedAt": "2026-12-21T02:01:56.836Z"
  },
  "entries": {
   "assisted_kg/below_range_twice/beginner/accessory": {
@@ -10496,6 +10496,33 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/below_range_twice/experienced/accessory/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 2,
+    "note": "Stop each set a couple of reps earlier and focus on smooth, controlled reps. Stop the exercise if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 2,
+    "note": "Stop each set a couple of reps earlier and focus on smooth, controlled reps. Stop the exercise if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-STALL",
+     "G-START"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from evidence: it applies to a stall of about three sessions, and this scenario covers only two sessions below range."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/below_range_twice/experienced/accessory/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -10946,6 +10973,32 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/below_range/beginner/accessory/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set a rep earlier and keep every rep smooth and controlled. Build back up gradually, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set a rep earlier and keep every rep smooth and controlled. Build back up gradually, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/below_range/beginner/accessory/strain": {
    "decision": {
     "action": "hold",
@@ -10995,6 +11048,32 @@
      "G-PROG",
      "G-RIR",
      "G-NOVICE"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/below_range/beginner/main/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and focus on smooth, controlled reps, stopping a couple short of your limit. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and focus on smooth, controlled reps, stopping a couple short of your limit. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
     ]
    },
    "issues": [],
@@ -11050,6 +11129,30 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/below_range/experienced/accessory/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and aim for one more smooth rep per set if it feels okay. Stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and aim for one more smooth rep per set if it feels okay. Stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/below_range/experienced/accessory/strain": {
    "decision": {
     "action": "hold",
@@ -11095,6 +11198,30 @@
      "G-AUTO",
      "G-PROG",
      "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/below_range/experienced/main/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and focus on smooth, controlled reps, leaving a few in the tank. Stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and focus on smooth, controlled reps, leaving a few in the tank. Stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
     ]
    },
    "issues": [],
@@ -11151,6 +11278,32 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/below_range/intermediate/accessory/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and add a rep only if it feels smooth and pain-free. Stop a few reps short, and stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and add a rep only if it feels smooth and pain-free. Stop a few reps short, and stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-START"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/below_range/intermediate/accessory/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -11201,6 +11354,33 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/below_range/intermediate/main/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set a rep earlier and keep every rep smooth and controlled. If anything hurts, end the set there.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set a rep earlier and keep every rep smooth and controlled. If anything hurts, end the set there.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-PROG from evidence: it supports adding reps or load, not backing off after a below-range session with a pain report."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/below_range/intermediate/main/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -11249,6 +11429,33 @@
     ]
    },
    "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/below_range/returning/accessory/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and aim for one more smooth, controlled rep per set, leaving some in the tank. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and aim for one more smooth, controlled rep per set, leaving some in the tank. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-NOVICE"
+    ]
+   },
+   "issues": [
+    "Removed G-NOVICE from evidence: the lifter is returning, not a beginner."
+   ],
    "model": "claude-opus-5-5"
   },
   "bodyweight/below_range/returning/accessory/strain": {
@@ -11306,6 +11513,33 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/below_range/returning/main/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and aim for smooth, controlled reps with a couple left in the tank. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and aim for smooth, controlled reps with a couple left in the tank. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-NOVICE"
+    ]
+   },
+   "issues": [
+    "Removed G-NOVICE from evidence: the user is a returning lifter, not a beginner, so that guidance does not apply."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/below_range/returning/main/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -11359,6 +11593,32 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/easy_twice/beginner/accessory/pain": {
+   "decision": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Nice work, those felt easy! Aim for one more rep per set next time with smooth control, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-NOVICE",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Nice work, those felt easy! Aim for one more rep per set next time with smooth control, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-NOVICE",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/easy_twice/beginner/accessory/strain": {
    "decision": {
     "action": "add_reps",
@@ -11401,6 +11661,32 @@
     "action": "add_reps",
     "amount": 2,
     "note": "Two easy sessions in a row, nice work! Aim for two more reps per set next time, stopping with a couple of good reps left.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/easy_twice/beginner/main/pain": {
+   "decision": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Nice work! Aim for one more rep per set next time, keeping a couple in the tank. Stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Nice work! Aim for one more rep per set next time, keeping a couple in the tank. Stop the set if anything hurts.",
     "evidence": [
      "G-AUTO",
      "G-PROG",
@@ -11461,6 +11747,30 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/easy_twice/experienced/accessory/pain": {
+   "decision": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Nice work, those felt easy! Aim for one extra rep per set next time, keep it smooth, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Nice work, those felt easy! Aim for one extra rep per set next time, keep it smooth, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/easy_twice/experienced/accessory/strain": {
    "decision": {
     "action": "add_reps",
@@ -11500,6 +11810,30 @@
     "action": "add_reps",
     "amount": 2,
     "note": "Your last two sessions felt easy, so aim for two extra reps per set next time, still stopping with a rep or two to spare.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/easy_twice/experienced/main/pain": {
+   "decision": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Nice work, it's feeling easy. Aim for one extra rep per set next time, keep reps smooth, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Nice work, it's feeling easy. Aim for one extra rep per set next time, keep reps smooth, and stop if anything hurts.",
     "evidence": [
      "G-AUTO",
      "G-PROG",
@@ -11557,6 +11891,30 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/easy_twice/intermediate/accessory/pain": {
+   "decision": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Feeling easy is great! Aim for one extra rep per set next time, keep it smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Feeling easy is great! Aim for one extra rep per set next time, keep it smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/easy_twice/intermediate/accessory/strain": {
    "decision": {
     "action": "add_reps",
@@ -11596,6 +11954,30 @@
     "action": "add_reps",
     "amount": 2,
     "note": "Sets have felt easy, so aim for two extra reps per set next session, still stopping a rep or two before failure.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/easy_twice/intermediate/main/pain": {
+   "decision": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Nice work! Aim for one extra rep per set next session. Keep every rep smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Nice work! Aim for one extra rep per set next session. Keep every rep smooth and controlled, and stop if anything hurts.",
     "evidence": [
      "G-AUTO",
      "G-PROG",
@@ -11655,6 +12037,33 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/easy_twice/returning/accessory/pain": {
+   "decision": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Two easy sessions, nice! Aim for one more rep per set with smooth control, and stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Two easy sessions, nice! Aim for one more rep per set with smooth control, and stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE"
+    ]
+   },
+   "issues": [
+    "Removed G-NOVICE from the evidence because it is a beginner rule and this person is a returning trainee."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/easy_twice/returning/accessory/strain": {
    "decision": {
     "action": "add_reps",
@@ -11709,6 +12118,33 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/easy_twice/returning/main/pain": {
+   "decision": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Sessions feel easy, so aim for one extra rep per set next time. Keep reps smooth and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Sessions feel easy, so aim for one extra rep per set next time. Keep reps smooth and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE"
+    ]
+   },
+   "issues": [
+    "Removed G-NOVICE from evidence: the person is returning, not a beginner, so the beginner guidance does not apply."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/easy_twice/returning/main/strain": {
    "decision": {
     "action": "add_reps",
@@ -11755,6 +12191,32 @@
      "G-PROG",
      "G-NOVICE",
      "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/in_range/beginner/accessory/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same setup next time and add a rep only if it feels smooth and comfortable. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same setup next time and add a rep only if it feels smooth and comfortable. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO"
     ]
    },
    "issues": [],
@@ -11810,6 +12272,32 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/in_range/beginner/main/pain": {
+   "decision": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Aim for one more rep per set with smooth, controlled form, leaving a couple in the tank. Stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "proposed": {
+    "action": "add_reps",
+    "amount": 1,
+    "note": "Aim for one more rep per set with smooth, controlled form, leaving a couple in the tank. Stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/in_range/beginner/main/strain": {
    "decision": {
     "action": "add_reps",
@@ -11860,6 +12348,30 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/in_range/experienced/accessory/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and add a rep only if it feels smooth and controlled. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and add a rep only if it feels smooth and controlled. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/in_range/experienced/accessory/strain": {
    "decision": {
     "action": "add_reps",
@@ -11900,6 +12412,32 @@
     "action": "add_reps",
     "amount": 1,
     "note": "Nice work staying in range. Next session, aim for one more rep per set, still stopping with a rep or two left in the tank.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/in_range/experienced/main/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same setup and add one rep only if it feels smooth and pain-free. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same setup and add one rep only if it feels smooth and pain-free. Stop the set if anything hurts.",
     "evidence": [
      "G-PROG",
      "G-AUTO",
@@ -11958,6 +12496,30 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/in_range/intermediate/accessory/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same setup and add one rep only if it feels smooth and pain-free. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same setup and add one rep only if it feels smooth and pain-free. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/in_range/intermediate/accessory/strain": {
    "decision": {
     "action": "add_reps",
@@ -12001,6 +12563,32 @@
      "G-PROG",
      "G-RIR",
      "G-AUTO"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/in_range/intermediate/main/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same version and add a rep only if it feels smooth, with a few left in the tank. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same version and add a rep only if it feels smooth, with a few left in the tank. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
     ]
    },
    "issues": [],
@@ -12059,6 +12647,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/in_range/returning/accessory/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and aim for one more rep only if it feels smooth and pain-free. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-RIR",
+     "G-AUTO",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same exercise and aim for one more rep only if it feels smooth and pain-free. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-RIR",
+     "G-AUTO",
+     "G-START"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/in_range/returning/accessory/strain": {
    "decision": {
     "action": "hold",
@@ -12104,6 +12718,32 @@
      "G-PROG",
      "G-RIR",
      "G-AUTO"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/in_range/returning/main/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Nice work staying in range. Keep the same setup and add one rep only if it feels smooth, and stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Nice work staying in range. Keep the same setup and add one rep only if it feels smooth, and stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
     ]
    },
    "issues": [],
@@ -12163,6 +12803,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/stalled_3/beginner/accessory/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier and keep every rep smooth and controlled, then build back up. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO",
+     "G-NOVICE"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier and keep every rep smooth and controlled, then build back up. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO",
+     "G-NOVICE"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/stalled_3/beginner/accessory/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -12209,6 +12875,32 @@
      "G-RIR",
      "G-NOVICE",
      "G-AUTO"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/stalled_3/beginner/main/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier and rebuild with smooth, controlled reps. Stop the exercise if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO",
+     "G-NOVICE"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier and rebuild with smooth, controlled reps. Stop the exercise if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO",
+     "G-NOVICE"
     ]
    },
    "issues": [],
@@ -12268,6 +12960,35 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/stalled_3/experienced/accessory/pain": {
+   "decision": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Same exercise; lower over about 3 seconds each rep for control. Stop 1–3 reps shy of your limit and back off if it hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Keep the same exercise but lower slowly on every rep for more control. Stay a few reps shy of your limit and stop if it hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "The note said only 'lower slowly'. It now gives the 3-second lowering cue so the tempo is clear.",
+    "The note now uses the 1–3 reps-in-reserve target from G-RIR instead of the vaguer 'a few reps shy'."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/stalled_3/experienced/accessory/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -12323,6 +13044,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/stalled_3/experienced/main/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier and rebuild with smooth, controlled reps. Stop the set if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier and rebuild with smooth, controlled reps. Stop the set if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/stalled_3/experienced/main/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -12373,6 +13120,32 @@
    "issues": [
     "Removed G-ROM and G-PROG from the evidence because the decision rests on the stall and tempo guidance, not on range of motion or adding reps."
    ],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/stalled_3/intermediate/accessory/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier with smooth, controlled reps, then build back up from there. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier with smooth, controlled reps, then build back up from there. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
    "model": "claude-opus-5-5"
   },
   "bodyweight/stalled_3/intermediate/accessory/strain": {
@@ -12431,6 +13204,33 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/stalled_3/intermediate/main/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier next session to ease off and rebuild steadily. Stop the exercise if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier next session to ease off and rebuild steadily. Stop the exercise if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-AUTO from evidence: the scenario gives no data on how hard the sets felt, so the effort-based rule does not support this decision."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/stalled_3/intermediate/main/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -12478,6 +13278,30 @@
      "G-RIR",
      "G-AUTO",
      "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/stalled_3/returning/accessory/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier and move with smooth control to rebuild. Stop the set if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier and move with smooth control to rebuild. Stop the set if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO"
     ]
    },
    "issues": [],
@@ -12532,6 +13356,33 @@
    },
    "issues": [
     "Swapped G-AUTO for G-PROG in the evidence. The scenario gives no information on how hard the sets feel, so G-AUTO isn't supported, while G-PROG backs the plan to rebuild the reps."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/stalled_3/returning/main/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier next time and rebuild with smooth, controlled reps. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier next time and rebuild with smooth, controlled reps. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-PROG from evidence: it supports adding reps or load, not the step back chosen for this stall."
    ],
    "model": "claude-opus-5-5"
   },
@@ -13195,6 +14046,36 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/top_of_range/beginner/accessory/pain": {
+   "decision": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Keep the same reps but lower over about 3 seconds with control, leave a couple in the tank, and stop if it hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Keep the same reps but lower slowly and with control, leave a couple in the tank, and stop if it hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-STALL",
+     "G-RIR",
+     "G-NOVICE",
+     "G-AUTO"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from the evidence: the exercise has not stalled; every set reached the top of the range.",
+    "Removed G-AUTO from the evidence: no reps-in-reserve or effort data was given to adjust from.",
+    "Made the note specific: lower over about 3 seconds, matching the slow_tempo definition."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/top_of_range/beginner/accessory/strain": {
    "decision": {
     "action": "slow_tempo",
@@ -13249,6 +14130,35 @@
    },
    "issues": [
     "Removed G-STALL from evidence: the lifter hit the top of the range, so there is no stall to justify it."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/top_of_range/beginner/main/pain": {
+   "decision": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Same reps, but lower slowly over about 3 seconds each rep for control. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE"
+    ]
+   },
+   "proposed": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Keep the same reps but lower slowly on each rep for more control. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-STALL",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL: the lift is at the top of its range, not stalled.",
+    "Removed G-AUTO: no reps-in-reserve or effort data was given to support it.",
+    "Note now says to lower over about 3 seconds, matching the slow_tempo definition."
    ],
    "model": "claude-opus-5-5"
   },
@@ -13309,6 +14219,34 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/top_of_range/experienced/accessory/pain": {
+   "decision": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work hitting every target! Next time lower over about 3 seconds each rep, keep 1–3 reps in hand, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "proposed": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work hitting every target! Next time lower slowly on each rep, keep a few reps in hand, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from the evidence: every set reached the top of the range, so the exercise has not stalled.",
+    "Made the note more specific: 'lower slowly' is now 'about 3 seconds', and 'a few reps in hand' is now '1–3 reps', matching the action and G-RIR."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/top_of_range/experienced/accessory/strain": {
    "decision": {
     "action": "slow_tempo",
@@ -13361,6 +14299,37 @@
    "issues": [
     "Removed G-STALL from evidence: the lift has not stalled; it reached the top of the range.",
     "Removed G-BANDS from evidence: it compares bands with weights and does not support a tempo progression."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/top_of_range/experienced/main/pain": {
+   "decision": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Keep the same reps and lower each rep slowly over about 3 seconds. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-ANCHOR",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Keep the same reps and lower each rep slowly over about 3 seconds. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from evidence: the scenario is top of range, not a stall.",
+    "Removed G-AUTO from evidence: no reps-in-reserve or effort data was given.",
+    "Added G-START to evidence: it supports choosing a safe option given the current pain report."
    ],
    "model": "claude-opus-5-5"
   },
@@ -13420,6 +14389,34 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/top_of_range/intermediate/accessory/pain": {
+   "decision": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Every set hit the top of your range. Next time lower each rep over about 3 seconds, and stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work hitting the top! Next time lower each rep slowly and under control, and stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-STALL"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from the evidence: it applies to a three-session stall, not to every set reaching the top of the range.",
+    "Removed G-AUTO from the evidence: there is no report that sets felt harder or easier than intended.",
+    "Made the note more precise. It now names the top of the target range and the roughly 3-second lowering cue, and keeps the pain-stop cue required by the injury limit."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/top_of_range/intermediate/accessory/strain": {
    "decision": {
     "action": "slow_tempo",
@@ -13473,6 +14470,34 @@
    "issues": [
     "Removed G-STALL from the evidence: the lift has not stalled, it reached the top of its range.",
     "Removed G-BANDS from the evidence: it covers equipment choice, not this progression decision."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/top_of_range/intermediate/main/pain": {
+   "decision": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Same reps, but lower slowly over about 3 seconds each rep. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Keep the same reps but lower slowly and with control on each rep. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from the evidence: the lift has not stalled, so the stall rule does not apply.",
+    "Removed G-AUTO from the evidence: there is no report on how hard the sets felt, only that they reached the top of the range.",
+    "Changed the note to say 'over about 3 seconds' so the tempo cue matches the defined slow_tempo action."
    ],
    "model": "claude-opus-5-5"
   },
@@ -13533,6 +14558,36 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/top_of_range/returning/accessory/pain": {
+   "decision": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Same reps, but lower slowly over about 3 seconds each rep, stopping short of failure. Stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Keep the same reps but lower slowly on each rep, stopping short of failure. Stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-STALL"
+    ]
+   },
+   "issues": [
+    "Removed G-NOVICE from the evidence: the lifter is returning, not a beginner.",
+    "Removed G-STALL from the evidence: the exercise has not stalled; the lifter reached the top of the range.",
+    "Added the 3-second lowering cue to the note so the tempo instruction is clear."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/top_of_range/returning/accessory/strain": {
    "decision": {
     "action": "slow_tempo",
@@ -13584,6 +14639,35 @@
    "issues": [
     "Removed G-STALL from evidence: the situation is top of range, not a stall of about three sessions.",
     "Removed G-AUTO from evidence: the scenario gives no data on how hard sets felt, so autoregulation does not support this decision."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/top_of_range/returning/main/pain": {
+   "decision": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Keep the same reps but lower over about 3 seconds each rep for control. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-ANCHOR"
+    ]
+   },
+   "proposed": {
+    "action": "slow_tempo",
+    "amount": null,
+    "note": "Great work! Keep the same reps but lower slowly on each rep for more control. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-STALL",
+     "G-RIR",
+     "G-AUTO",
+     "G-ANCHOR"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from evidence: every set reached the top of the range, so this is not a stall.",
+    "Removed G-RIR and G-AUTO from evidence: the scenario gives no reps-in-reserve or effort data to support them.",
+    "Note now gives the roughly 3-second lowering tempo so the cue is specific."
    ],
    "model": "claude-opus-5-5"
   },
@@ -13644,6 +14728,33 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/top_too_hard/beginner/accessory/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 2,
+    "note": "Stop each set two reps earlier so it feels manageable, and keep every rep smooth. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 2,
+    "note": "Stop each set two reps earlier so it feels manageable, and keep every rep smooth. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-PROG from evidence: it supports progressing once the top of the range is reached, which this decision deliberately does not do because the sets felt too hard and there is a pain report."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/top_too_hard/beginner/accessory/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -13692,6 +14803,33 @@
     ]
    },
    "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/top_too_hard/beginner/main/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Great work reaching the top! Next time stop each set a rep earlier so it feels manageable, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Great work reaching the top! Next time stop each set a rep earlier so it feels manageable, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-PROG from evidence: it supports adding reps or load once the top of the range is reached, not cutting reps, so it does not back this decision."
+   ],
    "model": "claude-opus-5-5"
   },
   "bodyweight/top_too_hard/beginner/main/strain": {
@@ -13745,6 +14883,31 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/top_too_hard/experienced/accessory/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Great work hitting every rep. Next time stop each set one rep earlier so it feels manageable, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Great work hitting every rep. Next time stop each set one rep earlier so it feels manageable, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-PROG from evidence: it supports progressing once the top of the range is reached, not easing off after sets felt too hard."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/top_too_hard/experienced/accessory/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -13792,6 +14955,31 @@
    },
    "issues": [
     "Removed G-PROG from evidence: it supports progressing after reaching the top of the range, not reducing reps when sets felt too hard."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/top_too_hard/experienced/main/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "That felt too hard, so stop each set a rep earlier next time and keep every rep smooth. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "That felt too hard, so stop each set a rep earlier next time and keep every rep smooth. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-PROG from the evidence. It covers moving forward once the top of the range is reached, but this decision backs off because sets felt too hard and pain was reported."
    ],
    "model": "claude-opus-5-5"
   },
@@ -13845,6 +15033,30 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/top_too_hard/intermediate/accessory/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Nice work hitting the top! Stop each set one rep earlier next time so it feels more manageable, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Nice work hitting the top! Stop each set one rep earlier next time so it feels more manageable, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/top_too_hard/intermediate/accessory/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -13893,6 +15105,30 @@
    "issues": [
     "Removed G-PROG from evidence: it supports progressing once the top of the range is reached, not easing off after a 'too hard' rating."
    ],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/top_too_hard/intermediate/main/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 2,
+    "note": "Stop each set a couple of reps earlier so it feels controlled, not a grind. Stop the exercise if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 2,
+    "note": "Stop each set a couple of reps earlier so it feels controlled, not a grind. Stop the exercise if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
    "model": "claude-opus-5-5"
   },
   "bodyweight/top_too_hard/intermediate/main/strain": {
@@ -13945,6 +15181,33 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "bodyweight/top_too_hard/returning/accessory/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 2,
+    "note": "Stop each set two reps earlier so you finish with some left in the tank, and keep every rep smooth. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 2,
+    "note": "Stop each set two reps earlier so you finish with some left in the tank, and keep every rep smooth. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-NOVICE from the evidence because the person is returning, not a beginner.",
+    "Removed G-PROG from the evidence because it covers moving up, not backing off when sets feel too hard."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "bodyweight/top_too_hard/returning/accessory/strain": {
    "decision": {
     "action": "fewer_reps",
@@ -13994,6 +15257,31 @@
     ]
    },
    "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "bodyweight/top_too_hard/returning/main/pain": {
+   "decision": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier next session so it feels more manageable. If anything hurts, stop the set.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "fewer_reps",
+    "amount": 1,
+    "note": "Stop each set one rep earlier next session so it feels more manageable. If anything hurts, stop the set.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-PROG from the evidence. It supports adding reps or load at the top of the range, not easing off after a 'too hard' rating."
+   ],
    "model": "claude-opus-5-5"
   },
   "bodyweight/top_too_hard/returning/main/strain": {
@@ -24179,6 +25467,33 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/below_range_twice/beginner/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "We've shortened your hold a little so you can finish every set with good form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "We've shortened your hold a little so you can finish every set with good form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-STALL"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from the evidence. It applies to a stall of about three sessions, but this case has only two sessions below range."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/below_range_twice/beginner/accessory/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -24237,6 +25552,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/below_range_twice/beginner/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your hold a little next session and keep each one smooth and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-STALL",
+     "G-RIR",
+     "G-NOVICE"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your hold a little next session and keep each one smooth and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-STALL",
+     "G-RIR",
+     "G-NOVICE"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/below_range_twice/beginner/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -24292,6 +25633,31 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/below_range_twice/experienced/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set stays in range with solid form. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set stays in range with solid form. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-STALL",
+     "G-RIR"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from evidence: it applies after about three stalled sessions, but this scenario covers only two."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/below_range_twice/experienced/accessory/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -24341,6 +25707,31 @@
    },
    "issues": [
     "Removed G-STALL from evidence: it covers a stall of about three sessions, but this case is two sessions below range, so G-AUTO is the right basis for the step back."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "none/below_range_twice/experienced/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set finishes with steady form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set finishes with steady form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-STALL",
+     "G-RIR"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from evidence: it applies to a stall of about three sessions, but this scenario covers two sessions below range."
    ],
    "model": "claude-opus-5-5"
   },
@@ -24397,6 +25788,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/below_range_twice/intermediate/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session and focus on steady, controlled form. Stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-STALL",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session and focus on steady, controlled form. Stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-STALL",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/below_range_twice/intermediate/accessory/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -24447,6 +25864,32 @@
    "issues": [
     "Removed G-STALL from the evidence. It applies after about three stalled sessions, and this scenario covers two sessions below range."
    ],
+   "model": "claude-opus-5-5"
+  },
+  "none/below_range_twice/intermediate/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your holds a little next session so every set reaches the target with good control, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-STALL",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your holds a little next session so every set reaches the target with good control, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-STALL",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
    "model": "claude-opus-5-5"
   },
   "none/below_range_twice/intermediate/main/strain": {
@@ -24503,6 +25946,31 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/below_range_twice/returning/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your holds a little next time so every set lands in range with good form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your holds a little next time so every set lands in range with good form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-STALL"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from the evidence. That rule applies after about three stalled sessions, and this scenario covers only two sessions below range."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/below_range_twice/returning/accessory/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -24545,6 +26013,30 @@
     "action": "reduce_seconds",
     "amount": 5,
     "note": "Shorten each hold a little next session so every set lands in range with good form, then build the time back up.",
+    "evidence": [
+     "G-AUTO",
+     "G-STALL",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/below_range_twice/returning/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set stays in range with steady form. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-STALL",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set stays in range with steady form. Stop if anything hurts.",
     "evidence": [
      "G-AUTO",
      "G-STALL",
@@ -24607,6 +26099,32 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/below_range/beginner/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Hold a little shorter next session so every set feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Hold a little shorter next session so every set feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/below_range/beginner/accessory/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -24649,6 +26167,32 @@
     "action": "reduce_seconds",
     "amount": 5,
     "note": "Next session, hold a little shorter so every set finishes with good form and some effort left. You'll build back up from there.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/below_range/beginner/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Ease the hold time slightly next session so every set feels controlled and comfortable. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Ease the hold time slightly next session so every set feels controlled and comfortable. Stop right away if anything hurts.",
     "evidence": [
      "G-AUTO",
      "G-RIR",
@@ -24709,6 +26253,31 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/below_range/experienced/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set feels controlled and steady. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set feels controlled and steady. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-PROG from the evidence. It covers adding reps or load, so it does not support shortening holds after a set fell below range."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/below_range/experienced/accessory/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -24763,6 +26332,33 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/below_range/experienced/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your holds a little next session and keep every second smooth and controlled. Stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your holds a little next session and keep every second smooth and controlled. Stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-START"
+    ]
+   },
+   "issues": [
+    "Removed G-PROG from the evidence: it covers adding reps or load, so it does not support shortening holds."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/below_range/experienced/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -24806,6 +26402,30 @@
      "G-AUTO",
      "G-PROG",
      "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/below_range/intermediate/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold slightly next session so every set feels steady and controlled. Stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold slightly next session so every set feels steady and controlled. Stop the set if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
     ]
    },
    "issues": [],
@@ -24861,6 +26481,33 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/below_range/intermediate/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set stays smooth and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set stays smooth and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-STALL",
+     "G-START"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from the evidence. It covers a stall of about three sessions, but this is a single session below range."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/below_range/intermediate/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -24910,6 +26557,32 @@
    "issues": [
     "Removed G-NOVICE from evidence: it covers beginners, and this person is returning to training, so it doesn't support the decision."
    ],
+   "model": "claude-opus-5-5"
+  },
+  "none/below_range/returning/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Ease the hold a little next session so every set feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Ease the hold a little next session so every set feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-START"
+    ]
+   },
+   "issues": [],
    "model": "claude-opus-5-5"
   },
   "none/below_range/returning/accessory/strain": {
@@ -24964,6 +26637,33 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/below_range/returning/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session so every set feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-START"
+    ]
+   },
+   "issues": [
+    "Removed G-PROG from evidence: it covers adding reps or load, not shortening holds after a below-range session."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/below_range/returning/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -25013,6 +26713,34 @@
     ]
    },
    "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/easy_twice/beginner/accessory/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice work! Add 5 seconds to each hold next time and keep it smooth and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-NOVICE",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice work! Add a few seconds to each hold next time and keep it smooth and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-NOVICE",
+     "G-RIR"
+    ]
+   },
+   "issues": [
+    "The note said 'a few seconds', which is vague and did not match the 5-second amount. It now states 5 seconds."
+   ],
    "model": "claude-opus-5-5"
   },
   "none/easy_twice/beginner/accessory/strain": {
@@ -25069,6 +26797,32 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/easy_twice/beginner/main/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice work! Hold each set a little longer next time. Keep it smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice work! Hold each set a little longer next time. Keep it smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/easy_twice/beginner/main/strain": {
    "decision": {
     "action": "add_seconds",
@@ -25110,6 +26864,30 @@
     "action": "add_seconds",
     "amount": 5,
     "note": "Your last two sessions felt easy, so hold each set a bit longer next time while keeping your form solid and controlled.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/easy_twice/experienced/accessory/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Two easy sessions, so hold a little longer next time. Keep it smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Two easy sessions, so hold a little longer next time. Keep it smooth and controlled, and stop if anything hurts.",
     "evidence": [
      "G-AUTO",
      "G-PROG",
@@ -25171,6 +26949,30 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/easy_twice/experienced/main/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "It's felt easy twice, so hold a little longer next session. Keep it smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "It's felt easy twice, so hold a little longer next session. Keep it smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/easy_twice/experienced/main/strain": {
    "decision": {
     "action": "add_seconds",
@@ -25219,6 +27021,32 @@
     ]
    },
    "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/easy_twice/intermediate/accessory/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice work, it's feeling easy! Add 5 seconds to each hold next time with steady form, and back off if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice work, it's feeling easy! Hold each set a little longer next time with steady form, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "issues": [
+    "The note said 'a little longer' without a figure. It now states the exact 5-second increase so it matches the amount."
+   ],
    "model": "claude-opus-5-5"
   },
   "none/easy_twice/intermediate/accessory/strain": {
@@ -25271,6 +27099,32 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/easy_twice/intermediate/main/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Two easy sessions, nice work! Add 5 seconds to each hold with steady control, and stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Two easy sessions, nice work! Hold a little longer next time with steady control, and stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "issues": [
+    "The note said 'a little longer' without giving the amount; it now states the 5-second increase."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/easy_twice/intermediate/main/strain": {
    "decision": {
     "action": "add_seconds",
@@ -25320,6 +27174,35 @@
    "issues": [
     "Removed G-NOVICE from the evidence because the person is returning, not a beginner.",
     "Changed the note to state the 5-second increase instead of the vague 'a little longer'."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "none/easy_twice/returning/accessory/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice work, two easy sessions! Hold 5 seconds longer next time with steady control, and back off right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice work, two easy sessions! Hold a little longer next time with steady control, and stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR",
+     "G-NOVICE"
+    ]
+   },
+   "issues": [
+    "Removed G-NOVICE from evidence: the person is returning, not a beginner.",
+    "Removed G-RIR from evidence: it is not directly relevant to adding hold time.",
+    "Note now states the 5-second step instead of the vague 'a little longer'.",
+    "Changed 'stop' to 'back off' to match the pain limit's wording."
    ],
    "model": "claude-opus-5-5"
   },
@@ -25376,6 +27259,34 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/easy_twice/returning/main/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Two easy sessions in a row, so hold 5 seconds longer next time. Stay smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Two easy sessions in a row, so hold a little longer next time. Stay smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-PROG",
+     "G-RIR",
+     "G-NOVICE"
+    ]
+   },
+   "issues": [
+    "Removed G-NOVICE from the evidence because it covers beginners and this person is returning.",
+    "Changed 'a little longer' to '5 seconds longer' so the note states the actual amount."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/easy_twice/returning/main/strain": {
    "decision": {
     "action": "add_seconds",
@@ -25423,6 +27334,34 @@
      "G-NOVICE",
      "G-RIR",
      "G-AUTO"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/in_range/beginner/accessory/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on steady, controlled form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on steady, controlled form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO",
+     "G-START"
     ]
    },
    "issues": [],
@@ -25482,6 +27421,34 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/in_range/beginner/main/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice steady work! Try holding 5 seconds longer next time with smooth control, and stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice steady work! Try holding a few seconds longer next time with smooth control, and stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "issues": [
+    "The note said 'a few seconds longer'; changed it to state the exact 5-second amount.",
+    "Removed G-AUTO from the evidence: no effort flag was raised and there is no load to adjust, so it does not support this decision."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/in_range/beginner/main/strain": {
    "decision": {
     "action": "hold",
@@ -25533,6 +27500,30 @@
     "The note said 'a little longer' instead of stating the 5-second amount.",
     "The note used 'a rep or two in reserve' for a timed hold, which doesn't fit. Reworded to 'stopping a little short of failure'."
    ],
+   "model": "claude-opus-5-5"
+  },
+  "none/in_range/experienced/accessory/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on smooth, steady control. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on smooth, steady control. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
    "model": "claude-opus-5-5"
   },
   "none/in_range/experienced/accessory/strain": {
@@ -25587,6 +27578,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/in_range/experienced/main/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on steady, controlled form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on steady, controlled form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/in_range/experienced/main/strain": {
    "decision": {
     "action": "hold",
@@ -25634,6 +27651,32 @@
      "G-PROG",
      "G-AUTO",
      "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/in_range/intermediate/accessory/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on steady, controlled form. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on steady, controlled form. Stop the set if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
     ]
    },
    "issues": [],
@@ -25694,6 +27737,35 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/in_range/intermediate/main/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time; extend it slightly only if control stays steady and pain-free. Back off at any sign of pain.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold and aim to stretch it a little with steady control. Stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
+    ]
+   },
+   "issues": [
+    "The note said to 'stretch' the hold, which could be read as a literal stretch. It now says to extend the hold time slightly, only if control stays steady and pain-free.",
+    "The pain instruction now uses the 'back off at any sign of pain' wording from the given limits."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/in_range/intermediate/main/strain": {
    "decision": {
     "action": "hold",
@@ -25747,6 +27819,32 @@
     "The note was vague about adding time 'only if' it feels smooth; it now gives a clear 5-second target.",
     "G-NOVICE was removed because the person is returning, not a beginner. G-RIR was removed because there was no effort flag."
    ],
+   "model": "claude-opus-5-5"
+  },
+  "none/in_range/returning/accessory/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on steady, controlled form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on steady, controlled form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "issues": [],
    "model": "claude-opus-5-5"
   },
   "none/in_range/returning/accessory/strain": {
@@ -25806,6 +27904,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/in_range/returning/main/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on smooth, steady control. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on smooth, steady control. Stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/in_range/returning/main/strain": {
    "decision": {
     "action": "hold",
@@ -25858,6 +27982,34 @@
     ]
    },
    "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/stalled_3/beginner/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold slightly next session and focus on smooth, steady form, then build back up. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold slightly next session and focus on smooth, steady form, then build back up. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-AUTO and G-RIR from the evidence because the scenario has no effort or reps-in-reserve data to support them."
+   ],
    "model": "claude-opus-5-5"
   },
   "none/stalled_3/beginner/accessory/strain": {
@@ -25916,6 +28068,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/stalled_3/beginner/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your hold a little next session and rebuild with steady, controlled form. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-NOVICE"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your hold a little next session and rebuild with steady, controlled form. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE"
+    ]
+   },
+   "issues": [
+    "Removed G-AUTO and G-RIR from the evidence. The scenario gives no data on how hard the sets felt or on reps in reserve, so those rules don't support this decision."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/stalled_3/beginner/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -25968,6 +28146,33 @@
    "issues": [
     "Removed G-AUTO and G-RIR from the evidence: the scenario gives no data on how hard the sets felt, so those rules do not support this decision.",
     "Changed 'slightly' in the note to the actual amount (5 seconds) so the instruction is precise."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "none/stalled_3/experienced/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold by 5 seconds next session and focus on smooth, solid form as you build back up. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your holds a little next session and focus on smooth, solid form as you build back up. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-AUTO and G-RIR from evidence because the scenario gives no data on how hard sets felt or on reps in reserve; G-STALL and G-PROG support the step-back-and-rebuild decision.",
+    "Made the note state the 5-second reduction instead of saying 'a little'."
    ],
    "model": "claude-opus-5-5"
   },
@@ -26026,6 +28231,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/stalled_3/experienced/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your hold a little next session and rebuild with smooth, steady control. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your hold a little next session and rebuild with smooth, steady control. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-AUTO and G-RIR from the evidence. The scenario reports no effort or reps-in-reserve data, so neither rule supports this decision. G-STALL (step back and rebuild) and G-PROG (rebuild through the range) are the relevant rules."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/stalled_3/experienced/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -26081,6 +28312,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/stalled_3/intermediate/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Hold a little shorter next time with steady, controlled form, then build back up. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Hold a little shorter next time with steady, controlled form, then build back up. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/stalled_3/intermediate/accessory/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -26132,6 +28389,32 @@
    },
    "issues": [
     "Removed G-AUTO and G-RIR from the evidence because the scenario gives no data on effort or reps in reserve. The step-back rests on G-STALL, and G-PROG supports the rebuild."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "none/stalled_3/intermediate/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your hold a little and rebuild with steady, controlled form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your hold a little and rebuild with steady, controlled form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-AUTO and G-RIR from evidence: the scenario gives no effort or reps-in-reserve information, so they don't support this decision."
    ],
    "model": "claude-opus-5-5"
   },
@@ -26190,6 +28473,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/stalled_3/returning/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Your hold has stalled, so shorten it slightly next time and rebuild with steady control. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Your hold has stalled, so shorten it slightly next time and rebuild with steady control. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-AUTO and G-RIR from the evidence: the scenario gives no effort or reps-in-reserve data, so these rules do not support this decision."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/stalled_3/returning/accessory/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -26240,6 +28549,32 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/stalled_3/returning/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your holds a little next session and rebuild with steady, controlled form. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your holds a little next session and rebuild with steady, controlled form. Stop if anything hurts.",
+    "evidence": [
+     "G-STALL",
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-AUTO and G-RIR from the evidence. The scenario reports no effort or reps-in-reserve data, so neither rule supports this decision. G-STALL (step back and rebuild) and G-PROG (rebuild through the range) are the relevant rules."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/stalled_3/returning/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -26282,6 +28617,32 @@
     "action": "reduce_seconds",
     "amount": 5,
     "note": "These holds have felt too hard twice, so we've shortened them a little. Keep good form and finish each set feeling you could do a bit more.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-START"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/too_hard_twice/beginner/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Shorten your hold next session so it feels steady and controlled, with good form. Stop straight away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Shorten your hold next session so it feels steady and controlled, with good form. Stop straight away if anything hurts.",
     "evidence": [
      "G-AUTO",
      "G-RIR",
@@ -26345,6 +28706,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/too_hard_twice/beginner/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Your holds felt too hard twice, so we've shortened them. Keep your form steady and stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Your holds felt too hard twice, so we've shortened them. Keep your form steady and stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-START"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/too_hard_twice/beginner/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -26396,6 +28783,32 @@
    },
    "issues": [
     "Removed G-STALL from the evidence. It covers a stall over about three sessions, not two sessions rated too hard; G-AUTO and G-RIR support the reduction."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "none/too_hard_twice/experienced/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold by 5 seconds next session and keep steady, controlled form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold a little next session and focus on steady, controlled form. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-STALL"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from the evidence: two sessions rated too hard is not a stall of about three sessions without progress.",
+    "Changed 'a little' in the note to the exact 5 seconds so it is clearer."
    ],
    "model": "claude-opus-5-5"
   },
@@ -26451,6 +28864,31 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/too_hard_twice/experienced/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Shorten your hold next session so it feels steady and controlled, not a grind. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Shorten your hold next session so it feels steady and controlled, not a grind. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-STALL"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from the evidence. It covers a stall of about three sessions, but this situation is two sessions rated too hard, which G-AUTO and G-RIR already cover."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/too_hard_twice/experienced/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -26501,6 +28939,31 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/too_hard_twice/intermediate/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Shorten your hold next session so it feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Shorten your hold next session so it feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-STALL"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from the evidence: the situation is two sessions rated too hard, not a stall of about three sessions, so that rule does not apply."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/too_hard_twice/intermediate/accessory/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -26549,6 +29012,31 @@
    },
    "issues": [
     "Removed G-STALL from the evidence: it covers a lift that has stalled for about three sessions, while this lift was rated too hard in two sessions. G-AUTO and G-RIR already support the reduction."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "none/too_hard_twice/intermediate/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your hold a little next session so it feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten your hold a little next session so it feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-STALL",
+     "G-RIR"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from the evidence: it covers a lift that has stalled for about three sessions, not two sessions rated too hard."
    ],
    "model": "claude-opus-5-5"
   },
@@ -26603,6 +29091,34 @@
     "Removed G-STALL from evidence: two sessions rated too hard is not a stall of about three sessions.",
     "Removed G-NOVICE from evidence: the person is returning, not a beginner.",
     "Changed the note to state the 10-second reduction instead of the vague 'a little'."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "none/too_hard_twice/returning/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Hold each set 10 seconds shorter next session so it feels steady and controlled; stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Shorten each hold next session so it feels steady and controlled, and stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-STALL",
+     "G-START"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from evidence: it covers a three-session stall, while this case is two sessions rated too hard.",
+    "Note now states the 10-second reduction so the instruction matches the amount."
    ],
    "model": "claude-opus-5-5"
   },
@@ -26661,6 +29177,34 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/too_hard_twice/returning/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Shorten each hold by 10 seconds next session so it feels steady and controlled; stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 10,
+    "note": "Shorten each hold next session so it feels steady and controlled, and stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-STALL",
+     "G-START"
+    ]
+   },
+   "issues": [
+    "Removed G-STALL from evidence: the situation is two sessions rated too hard, not a stall of about three sessions.",
+    "Note now states the 10-second reduction so the instruction is clear."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/too_hard_twice/returning/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -26711,6 +29255,34 @@
     ]
    },
    "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/top_of_range/beginner/accessory/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice work! Hold each set 5 seconds longer next time with steady control, and back off if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Nice work! Hold each set a little longer next time with steady control, and stop right away if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "issues": [
+    "The note said 'a little longer' without giving the amount. It now states the 5-second increase so it matches the action."
+   ],
    "model": "claude-opus-5-5"
   },
   "none/top_of_range/beginner/accessory/strain": {
@@ -26765,6 +29337,34 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/top_of_range/beginner/main/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Great work hitting the top on every set! Hold each set 5 seconds longer next time, keep it smooth, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Great work reaching the top on every set! Hold each set a little longer next time, keep it smooth, and stop if it hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-NOVICE",
+     "G-RIR",
+     "G-AUTO"
+    ]
+   },
+   "issues": [
+    "The note said 'a little longer' without matching the 5-second amount; it now states 5 seconds for clarity."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/top_of_range/beginner/main/strain": {
    "decision": {
     "action": "add_seconds",
@@ -26816,6 +29416,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/top_of_range/experienced/accessory/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Every set hit the top of the range. Add 5 seconds to each hold with steady form; back off if you feel any pain.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Great work hitting the top on every set! Hold a little longer next session with steady form, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "issues": [
+    "Note said 'a little longer' without the amount; it now states the 5-second increase.",
+    "Removed G-RIR from evidence because the scenario has no reps-in-reserve or failure information."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/top_of_range/experienced/accessory/strain": {
    "decision": {
     "action": "add_seconds",
@@ -26863,6 +29489,33 @@
    "issues": [
     "The note said 'a little longer' without a number; it now gives the 5-second increase.",
     "Removed G-RIR from the evidence because it does not directly support adding hold time after reaching the top of the range."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "none/top_of_range/experienced/main/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Every set hit the top of the range. Add 5 seconds to each hold with steady form, and back off if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-ANCHOR"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Great work reaching the top! Hold each set a little longer next time with steady form, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-ANCHOR"
+    ]
+   },
+   "issues": [
+    "The note said 'a little longer' without giving the amount. It now states 5 seconds so it matches the decision.",
+    "Removed G-AUTO and G-RIR from the evidence because the scenario gives no data on effort or reps in reserve. G-PROG and G-ANCHOR support a small, conservative step for a main lift with a pain report."
    ],
    "model": "claude-opus-5-5"
   },
@@ -26919,6 +29572,32 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/top_of_range/intermediate/accessory/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Every set hit the top of the range! Add 5 seconds to each hold with steady control, and back off if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Great work hitting every set! Hold each one a little longer next time with steady control, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "issues": [
+    "Removed G-RIR from the evidence because stopping short of failure does not support adding hold time.",
+    "Changed the note to state the exact 5-second increase instead of 'a little longer', and to use 'back off' to match the pain limit."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/top_of_range/intermediate/accessory/strain": {
    "decision": {
     "action": "add_seconds",
@@ -26966,6 +29645,31 @@
    },
    "issues": [
     "The note said 'a little longer' without giving the amount. It now states the 5-second increase so it matches the action."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "none/top_of_range/intermediate/main/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Great work hitting the top of the range! Hold each set 5 seconds longer next time with smooth control, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Great work hitting the top of the range! Hold each set a little longer next time with smooth control, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "issues": [
+    "The note said 'a little longer'; it now states the actual 5-second increase.",
+    "Removed G-AUTO and G-RIR from the evidence because the scenario gives no data on effort or reps in reserve. G-PROG supports progressing by the smallest step after the top of the range is reached, and the smallest step suits the pain report."
    ],
    "model": "claude-opus-5-5"
   },
@@ -27018,6 +29722,34 @@
    "issues": [
     "The note said 'a little longer' without a number; it now states the 5-second increase so it matches the action and amount.",
     "Removed G-NOVICE from the evidence because it covers beginners, and this person is returning to training."
+   ],
+   "model": "claude-opus-5-5"
+  },
+  "none/top_of_range/returning/accessory/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Every set hit the top of the range. Add 5 s to each hold next session with steady control; back off at any sign of pain.",
+    "evidence": [
+     "G-PROG",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Great work holding every set to the top. Add a little time next session with steady control, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE"
+    ]
+   },
+   "issues": [
+    "The note said only \"add a little time\". It now names the exact 5-second step so the instruction is clear.",
+    "Removed G-NOVICE from the evidence because the person is returning, not a beginner.",
+    "Removed G-AUTO from the evidence because no reps-in-reserve or effort data was given to justify it."
    ],
    "model": "claude-opus-5-5"
   },
@@ -27076,6 +29808,30 @@
    ],
    "model": "claude-opus-5-5"
   },
+  "none/top_of_range/returning/main/pain": {
+   "decision": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Great work hitting every hold! Add a little time next session, stay smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "add_seconds",
+    "amount": 5,
+    "note": "Great work hitting every hold! Add a little time next session, stay smooth and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-PROG",
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/top_of_range/returning/main/strain": {
    "decision": {
     "action": "add_seconds",
@@ -27118,6 +29874,32 @@
     "action": "hold",
     "amount": null,
     "note": "Keep the same hold time next session and focus on steady form, finishing with a little left in the tank. Lengthen it once it feels easier.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/top_too_hard/beginner/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Trim each hold a little next time so it feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Trim each hold a little next time so it feels steady and controlled. Stop right away if anything hurts.",
     "evidence": [
      "G-AUTO",
      "G-RIR",
@@ -27178,6 +29960,34 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/top_too_hard/beginner/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Nice work reaching the top! Hold each set 5 seconds shorter next time so it feels steady, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Great work reaching the top! Hold each set a bit shorter next time so it feels steady, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-NOVICE",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "The note said 'a bit shorter'; it now states the exact 5-second reduction so it matches the action and amount."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/top_too_hard/beginner/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -27230,6 +30040,31 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/top_too_hard/experienced/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Ease the hold a little next session so it feels steady and controlled, and stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Ease the hold a little next session so it feels steady and controlled, and stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [
+    "Removed G-PROG from the evidence. It supports progressing once every set reaches the top of the range, so it does not support reducing the hold here."
+   ],
+   "model": "claude-opus-5-5"
+  },
   "none/top_too_hard/experienced/accessory/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -27280,6 +30115,30 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/top_too_hard/experienced/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "That felt too hard, so hold a little shorter next time and focus on smooth, controlled form. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "That felt too hard, so hold a little shorter next time and focus on smooth, controlled form. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/top_too_hard/experienced/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -27320,6 +30179,30 @@
     "action": "hold",
     "amount": null,
     "note": "You hit every target, but it felt too hard. Keep the same hold time next session and aim to finish each set with a little left in the tank.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/top_too_hard/intermediate/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold slightly next session so it feels steady and controlled, not a struggle. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Shorten each hold slightly next session so it feels steady and controlled, not a struggle. Stop right away if anything hurts.",
     "evidence": [
      "G-AUTO",
      "G-RIR",
@@ -27377,6 +30260,30 @@
    "issues": [],
    "model": "claude-opus-5-5"
   },
+  "none/top_too_hard/intermediate/main/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Hold a little shorter next session so every set feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Hold a little shorter next session so every set feels steady and controlled. Stop right away if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
   "none/top_too_hard/intermediate/main/strain": {
    "decision": {
     "action": "reduce_seconds",
@@ -27420,6 +30327,32 @@
      "G-AUTO",
      "G-RIR",
      "G-PROG"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/top_too_hard/returning/accessory/pain": {
+   "decision": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Great work reaching the top! Hold a little shorter next time so it feels steady and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-START"
+    ]
+   },
+   "proposed": {
+    "action": "reduce_seconds",
+    "amount": 5,
+    "note": "Great work reaching the top! Hold a little shorter next time so it feels steady and controlled, and stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-START"
     ]
    },
    "issues": [],
@@ -27472,6 +30405,32 @@
      "G-RIR",
      "G-PROG",
      "G-START"
+    ]
+   },
+   "issues": [],
+   "model": "claude-opus-5-5"
+  },
+  "none/top_too_hard/returning/main/pain": {
+   "decision": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on smooth, steady control. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-ANCHOR"
+    ]
+   },
+   "proposed": {
+    "action": "hold",
+    "amount": null,
+    "note": "Keep the same hold time next session and focus on smooth, steady control. Stop if anything hurts.",
+    "evidence": [
+     "G-AUTO",
+     "G-RIR",
+     "G-PROG",
+     "G-ANCHOR"
     ]
    },
    "issues": [],

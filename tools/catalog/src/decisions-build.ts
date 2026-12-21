@@ -43,6 +43,9 @@ const opt = (name: string, d: number) => {
 };
 const LIMIT = opt('limit', Infinity);
 const CONCURRENCY = opt('concurrency', 8);
+/** Stop starting new work once this run has spent this many dollars (Opus list prices). */
+const BUDGET = opt('budget', 10);
+const spent = () => (tokensIn * 4 + tokensOut * 20) / 1e6;
 
 const SWAP_CONTEXTS = SWAP_SETTINGS.flatMap((setting) => SWAP_CODE_SETS.map((codes) => ({ setting, codes, key: swapContextKey(setting, codes) })));
 type SwapCtx = (typeof SWAP_CONTEXTS)[number];
@@ -87,6 +90,7 @@ let tokensIn = 0;
 let tokensOut = 0;
 let calls = 0;
 async function ask<T>(body: unknown): Promise<Answer<T>> {
+  if (spent() >= BUDGET) throw new Error(`budget $${BUDGET} reached`);
   for (let attempt = 1; ; attempt++) {
     try {
       const r = await fetch(`${BASE}/admin/decisions/ask`, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(240_000) });
@@ -179,6 +183,33 @@ async function buildSwap(store: Store<SwapEntry>, sc: SwapCtx, from: Exercise) {
   throw new Error(`${key}: no valid answer after 3 tries`);
 }
 
+// ---- Limit lists: adapt the reviewed no-limit list, several exercises per call ---------
+
+async function buildLimitBatch(store: Store<SwapEntry>, sc: SwapCtx, froms: Exercise[]) {
+  const items = froms.map((from) => {
+    const base = (store.entries[`${sc.setting}/none#${from.id}`]?.choices ?? []).filter((c) => byId.has(c.id) && !outOf(byId.get(c.id)!, sc.setting, sc.codes));
+    return { from, base };
+  });
+  const asked = items.filter((i) => i.base.length > 0);
+  for (const i of items.filter((x) => x.base.length === 0)) store.entries[`${sc.key}#${i.from.id}`] = { choices: [], proposed: [], issues: ['no sound option under this limit'], candidates: 0, model: 'none' };
+  if (!asked.length) return;
+  const a = await ask<{ lists: { from: string; choices: SwapChoice[] }[]; issues: string[] }>({
+    task: 'swap_limit_batch',
+    effort: 'medium',
+    setting: sc.setting,
+    code: sc.codes[0],
+    items: asked.map((i) => ({ from: compact(i.from), choices: i.base.map((c) => ({ ...c, exercise: { ...compact(byId.get(c.id)!), description: undefined } })) })),
+  });
+  for (const i of asked) {
+    const got = a.output.lists.find((l) => l.from === i.from.id);
+    const final = (got?.choices ?? []).filter((c) => i.base.some((b) => b.id === c.id));
+    const ok = got && checkSwapChoices(i.from.id, final, (id) => byId.has(id)).length === 0;
+    store.entries[`${sc.key}#${i.from.id}`] = ok
+      ? { choices: final, proposed: i.base, issues: a.output.issues, candidates: i.base.length, model: a.model }
+      : { choices: i.base, proposed: i.base, issues: ['kept the reviewed no-limit order'], candidates: i.base.length, model: a.model };
+  }
+}
+
 // ---- Progression ----------------------------------------------------------------------
 
 async function buildProgression(store: Store<ProgEntry>, sc: (typeof PROGRESSION_SCENARIOS)[number]) {
@@ -238,7 +269,7 @@ async function pool<T>(items: T[], work: (t: T) => Promise<void>, label: (t: T) 
         }
         done++;
         flush();
-        if (done % 10 === 0 || done === items.length) console.log(`  ${done}/${items.length}  calls ${calls}  tokens in ${tokensIn} out ${tokensOut}  ${Math.round((Date.now() - started) / 60000)} min`);
+        if (done % 10 === 0 || done === items.length) console.log(`  ${done}/${items.length}  calls ${calls}  $${spent().toFixed(2)}  tokens in ${tokensIn} out ${tokensOut}  ${Math.round((Date.now() - started) / 60000)} min`);
       }
     }),
   );
@@ -297,14 +328,26 @@ async function main() {
     }
     if (mode === 'all' || mode === 'swaps') {
       const store = load<SwapEntry>('swaps.json');
-      // Every exercise someone could have in a plan for that place and those limits.
-      const todo = SWAP_CONTEXTS.flatMap((sc) => approved.filter((e) => !outOf(e, sc.setting, sc.codes)).map((e) => ({ sc, e }))).filter(({ sc, e }) => !store.entries[`${sc.key}#${e.id}`]).slice(0, LIMIT);
+      // Every exercise someone could have in a plan for that place, with no limit.
+      const todo = SWAP_CONTEXTS.filter((sc) => sc.codes.length === 0).flatMap((sc) => approved.filter((e) => !outOf(e, sc.setting, sc.codes)).map((e) => ({ sc, e }))).filter(({ sc, e }) => !store.entries[`${sc.key}#${e.id}`]).slice(0, LIMIT);
       console.log(`swaps: ${todo.length} to build (${Object.keys(store.entries).length} saved)`);
       await pool(todo, ({ sc, e }) => buildSwap(store, sc, e), ({ sc, e }) => `${sc.key}#${e.id}`, () => save('swaps.json', store));
     }
+    if (mode === 'all' || mode === 'limits') {
+      const store = load<SwapEntry>('swaps.json');
+      const batches: { sc: SwapCtx; froms: Exercise[] }[] = [];
+      for (const sc of SWAP_CONTEXTS.filter((x) => x.codes.length > 0)) {
+        const froms = approved
+          .filter((e) => !outOf(e, sc.setting, sc.codes) && store.entries[`${sc.setting}/none#${e.id}`] && !store.entries[`${sc.key}#${e.id}`])
+          .sort((a, b) => a.patterns[0]!.localeCompare(b.patterns[0]!) || a.id.localeCompare(b.id));
+        for (let i = 0; i < froms.length; i += 8) batches.push({ sc, froms: froms.slice(i, i + 8) });
+      }
+      console.log(`limits: ${batches.length} batches`);
+      await pool(batches.slice(0, LIMIT), (b) => buildLimitBatch(store, b.sc, b.froms), (b) => `${b.sc.key}:${b.froms[0]!.id}`, () => save('swaps.json', store));
+    }
   } finally {
     await signOut();
-    console.log(`done: ${calls} calls, ${tokensIn} input tokens, ${tokensOut} output tokens`);
+    console.log(`done: ${calls} calls, ${tokensIn} input tokens, ${tokensOut} output tokens, about $${spent().toFixed(2)}`);
   }
 }
 

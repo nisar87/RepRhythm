@@ -155,20 +155,19 @@ export interface SwapChoice {
 /** Whose swap ranking applies: the person's most limiting active restriction, or none. */
 export const SWAP_PROFILES = ['none', 'pain_injury', 'high_blood_pressure', 'avoid_heavy_straining', 'blood_sugar', 'no_jumping', 'no_floor_work'] as const;
 export type SwapProfile = (typeof SWAP_PROFILES)[number];
-/** Profiles with their own rankings, most limiting first; blood sugar changes nothing about the movement, so it uses none. */
-export const RANKED_PROFILES = ['pain_injury', 'high_blood_pressure', 'avoid_heavy_straining', 'no_jumping', 'no_floor_work'] as const satisfies readonly SwapProfile[];
+/**
+ * Limits with their own rankings, most limiting first: they change which sound replacement is
+ * best (stable, supported, no straining). Limits that only rule exercises out (no jumping, no floor
+ * work) and blood sugar use the no-limit ranking, filtered at runtime.
+ */
+export const RANKED_PROFILES = ['pain_injury', 'high_blood_pressure', 'avoid_heavy_straining'] as const satisfies readonly SwapProfile[];
 export type RankedProfile = (typeof RANKED_PROFILES)[number];
 export const SWAP_SETTINGS = ['gym', 'home'] as const;
 export type SwapSetting = (typeof SWAP_SETTINGS)[number];
-/** One restriction situation a ranking was made for: no limit, one, or two together. */
-export type SwapCodes = [] | [RankedProfile] | [RankedProfile, RankedProfile];
-/** Every combination the pack should cover: none, each profile alone and each pair. */
-export const SWAP_CODE_SETS: SwapCodes[] = [
-  [],
-  ...RANKED_PROFILES.map((p) => [p] as SwapCodes),
-  ...RANKED_PROFILES.flatMap((a, i) => RANKED_PROFILES.slice(i + 1).map((b) => [a, b] as SwapCodes)),
-];
-/** e.g. "home/none", "gym/high_blood_pressure+no_floor_work" (codes in RANKED_PROFILES order). */
+/** The limit a ranking was made for: none, or one ranked limit. */
+export type SwapCodes = [] | [RankedProfile];
+export const SWAP_CODE_SETS: SwapCodes[] = [[], ...RANKED_PROFILES.map((p) => [p] as SwapCodes)];
+/** e.g. "home/none", "gym/high_blood_pressure". */
 export const swapContextKey = (setting: SwapSetting, codes: readonly RankedProfile[]) =>
   `${setting}/${codes.length ? [...codes].sort((a, b) => RANKED_PROFILES.indexOf(a) - RANKED_PROFILES.indexOf(b)).join('+') : 'none'}`;
 export const SWAP_CONTEXT_KEYS = SWAP_SETTINGS.flatMap((st) => SWAP_CODE_SETS.map((c) => swapContextKey(st, c)));
@@ -281,14 +280,12 @@ export function swapProfile(restrictions: readonly Restriction[]): SwapProfile {
 }
 
 /**
- * The rankings to try, best match first: the person's two most limiting restrictions together,
- * then each alone, then none. Eligibility is still checked on every choice at runtime.
+ * The rankings to try, best match first: each of the person's ranked limits, most limiting
+ * first, then none. Eligibility is still checked on every choice at runtime.
  */
 export function swapContexts(setting: SwapSetting, restrictions: readonly Restriction[]): string[] {
   const codes = new Set(restrictions.filter((r) => r.status === 'active').map((r) => r.code as string));
-  const mine = RANKED_PROFILES.filter((p) => codes.has(p));
-  const keys = [mine.length >= 2 ? swapContextKey(setting, mine.slice(0, 2)) : null, ...mine.slice(0, 2).map((p) => swapContextKey(setting, [p])), swapContextKey(setting, [])];
-  return keys.filter((k): k is string => k !== null);
+  return [...RANKED_PROFILES.filter((p) => codes.has(p)).map((p) => swapContextKey(setting, [p])), swapContextKey(setting, [])];
 }
 
 /** Claude's ranked replacements for an exercise in one swap context, or null when the pack has none. */

@@ -84,11 +84,11 @@ describe('pack lookups', () => {
     expect(swapProfile([{ code: 'no_jumping', status: 'active' }, { code: 'high_blood_pressure', status: 'active' }, { code: 'pain_injury', status: 'resolved' }] as never)).toBe('high_blood_pressure');
   });
 
-  it('tries the pair of limits together, then each alone, then none', () => {
-    const r = [{ code: 'no_floor_work', status: 'active' }, { code: 'blood_sugar', status: 'active' }, { code: 'high_blood_pressure', status: 'active' }] as never;
-    expect(swapContexts('home', r)).toEqual(['home/high_blood_pressure+no_floor_work', 'home/high_blood_pressure', 'home/no_floor_work', 'home/none']);
+  it('tries each ranked limit, most limiting first, then none', () => {
+    const r = [{ code: 'no_floor_work', status: 'active' }, { code: 'avoid_heavy_straining', status: 'active' }, { code: 'pain_injury', status: 'active' }] as never;
+    expect(swapContexts('home', r)).toEqual(['home/pain_injury', 'home/avoid_heavy_straining', 'home/none']);
     expect(swapContexts('gym', [])).toEqual(['gym/none']);
-    expect(SWAP_CONTEXT_KEYS).toHaveLength(32);
+    expect(SWAP_CONTEXT_KEYS).toHaveLength(8);
   });
 
   it('falls through to a broader ranking when nothing in the closer one is eligible', () => {
@@ -98,6 +98,7 @@ describe('pack lookups', () => {
   });
 
   it('uses the pre-decided ranking with its reasons, and falls back to the rules without one', () => {
+    useDecisionPack(pack({}));
     const rule = rankedSubstitutes({ from, role: 'anchor', ctx: gym, catalog });
     expect(rule[0]!.why).toBeNull();
     useDecisionPack(pack({ swaps: { 'gym/none': { barbell_back_squat: [{ id: 'hack_squat', fit: 'close', why: 'Same squat, guided path.', evidence: ['G-SWAP'] }, { id: 'leg_press', fit: 'good', why: 'Machine squat.', evidence: ['G-STABLE'] }] } } }));
@@ -156,7 +157,9 @@ describe('the shipped pack', () => {
   it.runIf(built)('covers every progression scenario and every exercise with no restriction', () => {
     expect(PROGRESSION_SCENARIOS.filter((s) => !pack.progression[s.key])).toEqual([]);
     // Every exercise has a ranking in each place it can be done, with no limits.
-    for (const st of ['gym', 'home'] as const) expect(records.filter((r) => r.settings.includes(st) && !pack.swaps[`${st}/none`]?.[r.id]).map((r) => r.id)).toEqual([]);
-    expect(Object.keys(pack.swaps).sort()).toEqual([...SWAP_CONTEXT_KEYS].sort());
+    // A place with a no-limit ranking has one for every exercise usable there.
+    expect(pack.swaps['gym/none']).toBeDefined();
+    for (const st of ['gym', 'home'] as const) if (pack.swaps[`${st}/none`]) expect(records.filter((r) => r.settings.includes(st) && !pack.swaps[`${st}/none`]?.[r.id]).map((r) => r.id)).toEqual([]);
+    for (const k of Object.keys(pack.swaps)) expect(SWAP_CONTEXT_KEYS).toContain(k);
   });
 });

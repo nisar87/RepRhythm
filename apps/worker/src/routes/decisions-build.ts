@@ -51,6 +51,13 @@ const SWAP_REVIEW_SYSTEM = `You are an independent exercise-science reviewer che
 - Correct the fit labels and evidence ids if needed.
 You may not add exercises that are not in the proposal. Return the final list and a short list of the issues you fixed (empty if none).`;
 
+const SWAP_LIMIT_SYSTEM = `You are an exercise-science reviewer adapting RepRhythm's pre-decided swap lists for one restriction. For each FROM exercise you get the replacement list already ranked and independently reviewed for someone with no limits, with each option's exercise data. Adapt each list for the restriction given, grounded in the guidance:
+- Remove any option that conflicts with the restriction (check its demands and movement).
+- Reorder so the options best suited to this restriction come first (for example stable, supported, machine or seated options when the restriction calls for them), keeping the same main muscle and movement as FROM.
+- Adjust fit labels and rewrite a reason where the restriction changes why it is a good choice (one plain sentence, at most 100 characters, no medical advice, no exercise IDs).
+- You may not add exercises that are not in that FROM's list.
+Return a list for every FROM, in the order given, and a short list of the issues you fixed (empty if none).`;
+
 const PROG_SYSTEM = `You are an experienced strength coach and exercise scientist building RepRhythm's pre-decided progression table. After each session the app looks up your decision for the situation and applies it instantly, so it must be what a good coach would advise, grounded in the guidance provided.
 
 Choose exactly one action from the allowed list for this scenario, with its amount when the action takes one, and write the note the person will see:
@@ -88,9 +95,16 @@ const decisionSchema = (actions: readonly string[]) => ({
 const withIssues = (inner: object): Record<string, unknown> => ({ type: 'object', additionalProperties: false, required: ['result', 'issues'], properties: { result: inner, issues: { type: 'array', items: { type: 'string' } } } });
 
 const Ex = z.object({}).passthrough();
+const Effort = z.enum(['low', 'medium', 'high']).default('high');
 const Body = z.discriminatedUnion('task', [
   z.object({ task: z.literal('swap_rank'), setting: z.enum(SWAP_SETTINGS), codes: z.array(z.enum(RANKED_PROFILES)).max(2), from: Ex, candidates: z.array(Ex.extend({ id: z.string() })).min(1).max(60) }),
   z.object({ task: z.literal('swap_review'), setting: z.enum(SWAP_SETTINGS), codes: z.array(z.enum(RANKED_PROFILES)).max(2), from: Ex, candidates: z.array(Ex.extend({ id: z.string() })).min(1).max(60), proposal: z.array(z.object({}).passthrough()).max(12) }),
+  z.object({
+    task: z.literal('swap_limit_batch'),
+    setting: z.enum(SWAP_SETTINGS),
+    code: z.enum(RANKED_PROFILES),
+    items: z.array(z.object({ from: Ex.extend({ id: z.string() }), choices: z.array(z.object({ id: z.string() }).passthrough()).min(1).max(12) })).min(1).max(12),
+  }),
   z.object({ task: z.literal('progression'), loadType: z.enum(LOAD_TYPES), situation: z.enum(SITUATIONS), experience: z.enum(EXPERIENCE), role: z.enum(ROLE_CLASSES), caution: z.enum(CAUTIONS).default('none') }),
   z.object({ task: z.literal('progression_review'), loadType: z.enum(LOAD_TYPES), situation: z.enum(SITUATIONS), experience: z.enum(EXPERIENCE), role: z.enum(ROLE_CLASSES), caution: z.enum(CAUTIONS).default('none'), proposal: z.object({}).passthrough() }),
 ]);
@@ -105,7 +119,23 @@ decisionBuildRoutes.post('/ask', async (c) => {
   let system: string;
   let schema: Record<string, unknown>;
   let request: unknown;
-  if (b.task === 'swap_rank' || b.task === 'swap_review') {
+  const effort = Effort.parse(((await c.req.json()) as { effort?: unknown }).effort);
+  if (b.task === 'swap_limit_batch') {
+    const fromIds = b.items.map((i) => i.from.id);
+    const ids = [...new Set(b.items.flatMap((i) => i.choices.map((x) => x.id)))];
+    system = SWAP_LIMIT_SYSTEM;
+    schema = {
+      type: 'object',
+      additionalProperties: false,
+      required: ['lists', 'issues'],
+      properties: {
+        lists: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['from', 'choices'], properties: { from: { type: 'string', enum: fromIds }, choices: { type: 'array', items: choiceSchema(ids) } } } },
+        issues: { type: 'array', items: { type: 'string' } },
+      },
+    };
+    const place = b.setting === 'gym' ? 'gym (machines, cables, free weights)' : 'home (bands, dumbbells or bodyweight, depending on the person)';
+    request = { trainingPlace: place, restriction: { code: b.code, meaning: PROFILE_TEXT[b.code] }, items: b.items, trainingGuidance: guidance() };
+  } else if (b.task === 'swap_rank' || b.task === 'swap_review') {
     const ids = b.candidates.map((x) => x.id);
     const list = { type: 'array', items: choiceSchema(ids) };
     const restrictions = b.codes.length ? b.codes.map((code) => ({ code, meaning: PROFILE_TEXT[code] })) : [{ code: 'none', meaning: PROFILE_TEXT.none }];
@@ -147,7 +177,7 @@ decisionBuildRoutes.post('/ask', async (c) => {
       max_tokens: 16000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
-      output_config: { effort: 'high', format: { type: 'json_schema', schema } },
+      output_config: { effort, format: { type: 'json_schema', schema } },
       system,
       messages: [{ role: 'user', content: JSON.stringify(request) }],
     })

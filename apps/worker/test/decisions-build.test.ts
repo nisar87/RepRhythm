@@ -46,3 +46,16 @@ describe('build-time decisions endpoint (D-36)', () => {
     expect(s).toContain('"enum":["b","c"]');
   });
 });
+
+describe('limit batch', () => {
+  it('adapts several reviewed lists in one call at the requested effort', async () => {
+    const h = harness({ ANTHROPIC_API_KEY: 'k' });
+    const admin = await addAccount(h, { role: 'admin' });
+    fake.replies.push(JSON.stringify({ lists: [], issues: [] }));
+    const body = { task: 'swap_limit_batch', effort: 'medium', setting: 'home', code: 'high_blood_pressure', items: [{ from: { id: 'a' }, choices: [{ id: 'b' }, { id: 'c' }] }, { from: { id: 'd' }, choices: [{ id: 'c' }] }] };
+    expect((await h.call('POST', '/v1/admin/decisions/ask', { token: admin.token, body })).status).toBe(200);
+    const sent = fake.calls.at(-1) as { output_config: { effort: string } };
+    expect(sent.output_config.effort).toBe('medium');
+    expect(JSON.stringify(sent)).toContain('"enum":["a","d"]');
+  });
+});
