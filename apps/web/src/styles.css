@@ -423,3 +423,7 @@ button.link { background: none; border: 0; padding: 12px 0; min-height: 44px; co
 .tile.navy .nut-kcal span { color: #fff; }
 .tile.navy .macro-bar, .tile.navy .macrobar { box-shadow: 0 0 0 2px rgba(255,255,255,.15); }
 .setchip.done { font-size: .74rem; line-height: 1.15; padding: 4px 6px; }
+.tile .v.v-fit { font-size: 1.2rem; font-stretch: 100%; }
+.note-soft button.ghost, .note-soft .ghost { color: #1648D6; }
+.tile.review-entry { display: flex; }
+.check input:disabled { opacity: 1; }

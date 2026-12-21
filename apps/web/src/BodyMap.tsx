@@ -2,8 +2,8 @@
 import type { Target } from '@reprhythm/contracts';
 import { MAX_PRIORITIES, PRIORITY_AREAS, type PriorityArea } from '@reprhythm/planning';
 
-const OFF = '#E9E1EE';
-const IDLE = '#DCCDE6';
+const OFF = '#EEF1F6';
+const IDLE = '#D5DDE8';
 const ON = '#0A1B33';
 const EDGE = '#9FB0C8';
 

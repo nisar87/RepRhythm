@@ -70,7 +70,7 @@ export function whySummary(lines: Line[]): SummaryRow[] {
   }
   const days = of('schedule')[0]?.title.split(' →')[0];
   const time = /\d+ min/.exec(of('time')[0]?.title ?? '')?.[0];
-  if (days || time) rows.push({ key: 'schedule', label: 'Schedule', value: [days, time].filter(Boolean).join(' · ') });
+  if (days || time) rows.push({ key: 'schedule', label: 'Schedule', value: [days, time?.replace(' ', '\u00a0')].filter(Boolean).join(' · ') });
   return rows;
 }
 

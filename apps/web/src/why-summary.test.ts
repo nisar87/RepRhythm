@@ -15,7 +15,7 @@ it('pulls priorities, limits, kit gaps and schedule to the top', () => {
     { key: 'focus', label: 'Priorities', value: 'Glutes · Shoulders', note: 'No extra sets for Shoulders' },
     { key: 'limits', label: 'Limits', value: 'Avoid heavy straining · No jumping' },
     { key: 'kit', label: 'Kit', value: 'Home · dumbbells', note: 'No direct work for lats or upper back' },
-    { key: 'schedule', label: 'Schedule', value: '7 days a week · 45 min' },
+    { key: 'schedule', label: 'Schedule', value: '7 days a week · 45\u00a0min' },
   ]);
 });
 

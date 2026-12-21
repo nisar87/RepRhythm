@@ -127,7 +127,7 @@ export const BothPicto = ({ size }: { size?: number }) => (
 );
 
 // ---------- Equipment ----------
-const BAND = '#C98BB9';
+const BAND = '#1F5BFF';
 /** Band strength: the loop gets thicker as it gets harder. */
 export function BandPicto({ kind, strength, size = 52 }: { kind: 'mini' | 'long'; strength?: 'light' | 'medium' | 'heavy' | 'unsure'; size?: number }) {
   const w = strength === 'light' ? 2.5 : strength === 'heavy' ? 8 : strength === 'unsure' ? 4 : 5;

@@ -122,7 +122,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
           </section>
           {view.nextTraining && (
             <div className="bento2">
-              <div className="tile white"><div className="k">Up next</div><div className="v">{view.nextTraining.title}</div><div className="s">{weekdayName(view.nextTraining.localDate)}</div></div>
+              <div className="tile white"><div className="k">Up next</div><div className="v v-fit">{view.nextTraining.title}</div><div className="s">{weekdayName(view.nextTraining.localDate)}</div></div>
               {!w && <button className="tile white" disabled={busy} onClick={() => adapt({ trainAnyway: true })}><div className="k">Feeling good?</div><div className="v">Train</div><div className="s">anyway</div></button>}
             </div>
           )}
