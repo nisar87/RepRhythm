@@ -115,7 +115,7 @@ export function rankedSubstitutes(q: SubstituteQuery): RankedSubstitute[] {
 }
 
 /** Reviewed edges, then same pattern with overlapping primary targets (the pre-D-36 order). */
-function ruleSubstitutes(q: SubstituteQuery): Exercise[] {
+export function ruleSubstitutes(q: SubstituteQuery): Exercise[] {
   const { from, role, ctx, catalog } = q;
   const limit = q.limit ?? 5;
   const exclude = new Set(ctx.exclude ?? []);

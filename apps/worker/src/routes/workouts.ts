@@ -5,7 +5,7 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { EquipmentId, LocalDate, Setting, TimeZone, type Restriction, type Workout, type WorkoutItem } from '@reprhythm/contracts';
-import { CORRECTION_WINDOW_DAYS, addDays, blockPosition, daysBetween, findSubstitutes, nextDueUtc, nextSlotIndex, resolveDay, type PlanningContext } from '@reprhythm/planning';
+import { CORRECTION_WINDOW_DAYS, addDays, blockPosition, daysBetween, findSubstitutes, nextDueUtc, rankedSubstitutes, ruleSubstitutes, nextSlotIndex, resolveDay, type PlanningContext } from '@reprhythm/planning';
 import type { AppEnv, Env } from '../env.js';
 import { getCatalog } from '../catalog.js';
 import { historyRecords, loadUserState, planningContext, type DayOverride, type UserState, type WorkoutRow } from '../state.js';
@@ -216,8 +216,8 @@ workoutRoutes.get('/days/:date/swap-options', async (c) => {
   const missing = new Set((missingRaw ?? '').split(',').filter((x) => uses.includes(x as EquipmentId)));
   const inventory = missing.size ? new Set([...ctx.inventory].filter((x) => !missing.has(x))) : ctx.inventory;
   const swappedAway = new Set([item!.exerciseId, ...w.items.map((i) => i.exerciseId)]);
-  const options = findSubstitutes({ from: from!, role: item!.role, ctx: { ...ctx, inventory, exclude: swappedAway }, catalog: catalog.view, limit: 4 });
-  return c.json({ itemKey, setting: w.setting, uses, options: options.map(exercisePreview) });
+  const options = rankedSubstitutes({ from: from!, role: item!.role, ctx: { ...ctx, inventory, exclude: swappedAway }, catalog: catalog.view, limit: 4 });
+  return c.json({ itemKey, setting: w.setting, uses, options: options.map((o) => ({ ...exercisePreview(o.exercise), why: o.why })) });
 });
 
 /** Equipment from the user's kit this exercise relies on (bodyweight and the floor don't count). */
@@ -242,7 +242,9 @@ async function applySwap(env: Env, state: UserState, date: string, itemKey: stri
   if (!item) fail(404, 'not_found', 'Exercise not in this workout');
   const ctx = await contextFor(env, state, w.setting);
   const from = catalog.view.get(item!.exerciseId)!;
-  const allowed = findSubstitutes({ from, role: item!.role, ctx: { ...ctx, exclude: new Set(w.items.map((i) => i.exerciseId)) }, catalog: catalog.view, limit: 20 });
+  // Offered lists come from the pre-decided ranking, or the rules when none of it fits today: accept either.
+  const q = { from, role: item!.role, ctx: { ...ctx, exclude: new Set(w.items.map((i) => i.exerciseId)) }, catalog: catalog.view, limit: 20 };
+  const allowed = [...findSubstitutes(q), ...ruleSubstitutes(q)];
   if (!allowed.some((e) => e.id === exerciseId)) fail(400, 'invalid_input', 'That exercise isn’t a suitable swap here');
   const row = activeRow(state, date);
   if (row) {
@@ -363,8 +365,8 @@ workoutRoutes.get('/days/:date/pain-options', async (c) => {
   const from = catalog.view.get(item!.exerciseId)!;
   const ctx = await contextFor(c.env, state, w.setting);
   const blocked: Restriction = { id: 'preview', code: 'pain_injury', status: 'active', duration: 'temporary', note: null, clinicianProvided: false, exerciseId: from.id, similarityGroup: from.similarityGroup, startedOn: date, resolvedOn: null };
-  const options = findSubstitutes({ from, role: item!.role, ctx: { ...ctx, restrictions: [...ctx.restrictions, blocked], exclude: new Set(w.items.map((i) => i.exerciseId)) }, catalog: catalog.view, limit: 3 });
-  return c.json({ itemKey, options: options.map(exercisePreview) });
+  const options = rankedSubstitutes({ from, role: item!.role, ctx: { ...ctx, restrictions: [...ctx.restrictions, blocked], exclude: new Set(w.items.map((i) => i.exerciseId)) }, catalog: catalog.view, limit: 3 });
+  return c.json({ itemKey, options: options.map((o) => ({ ...exercisePreview(o.exercise), why: o.why })) });
 });
 
 /** Start = freeze today's planned workout as a stable snapshot (idempotent per day). */

@@ -6,7 +6,7 @@ import { ExerciseArt, TILE, TargetsLabel, overlayTargets } from '../Art.js';
 import { ClockPicto, EquipPicto, LimitPicto } from '../Pictos.js';
 import { fmtLoad, fromShown, loadStep, loadUnit, localizeText, toShown } from '../units.js';
 
-interface Option { id: string; name: string; cues: string[]; alt: { start: string; finish: string } | null; status: string; pose: PoseSet | null; equipment: EquipmentId[][] }
+interface Option { id: string; name: string; cues: string[]; why?: string | null; alt: { start: string; finish: string } | null; status: string; pose: PoseSet | null; equipment: EquipmentId[][] }
 
 const REST_KEY = 'rr.restEnd';
 
@@ -362,7 +362,7 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
                 </span>
                 <span className="swap-text">
                   <b>{mode === 'pain' ? 'Replace with ' : ''}{o.name}</b>{o.status !== 'approved' && <span className="pill warn" style={{ marginLeft: 6 }}>not reviewed</span>}
-                  {o.cues[0] && <span className="muted small">{o.cues[0]}</span>}
+                  {(o.why ?? o.cues[0]) && <span className="muted small">{o.why ?? o.cues[0]}</span>}
                 </span>
               </button>
             ))}

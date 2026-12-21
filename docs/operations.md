@@ -64,6 +64,19 @@ Approved exercises are reviewed in staging and frozen as a release file in `cont
 - Roll back to an earlier release: generate with `--replace`. Records the release doesn't hold are
   retired, so plans built afterwards stop using them. Plans already built keep their snapshot.
 
+## Rebuilding the decision pack (D-36)
+Rebuild after a new catalog release, a guidance change or a prompt change. The calls go through the
+staging Worker's admin-only `/v1/admin/decisions/ask` (404 everywhere else), which uses its saved
+Claude key; sign-in uses the staging owner number from a private file.
+```bash
+BASE=https://reprhythm-staging.reprhythm.workers.dev OWN_FILE=/path/to/owner-number.txt pnpm --filter @reprhythm/catalog-tools decisions all
+pnpm --filter @reprhythm/catalog-tools decisions generate
+pnpm -r test
+```
+Answers are saved after each decision in `content/decisions/` (with the first proposal and the
+reviewer's fixes), so a stopped run resumes. To redo everything, delete those files first.
+`generate` refuses a pack that fails `checkPack`. Commit the JSON and the generated file together.
+
 ## Backups and restore
 
 D1 keeps 30 days of point-in-time history (Time Travel).

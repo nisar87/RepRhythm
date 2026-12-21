@@ -129,11 +129,13 @@ export function applyDecision(d: ProgressionDecision, exercise: Exercise, last: 
       break;
   }
   const changed = loadKg !== lastLoad || bandLevel !== lastBand;
-  const target = loadKg !== null && loadKg !== lastLoad ? ` (${fmtKg(loadKg)})` : bandLevel && bandLevel !== lastBand ? ` (${bandLevel} band)` : '';
+  const target = loadKg !== null && loadKg !== lastLoad ? ` Next: ${fmtKg(loadKg)}.` : bandLevel && bandLevel !== lastBand ? ` Next: ${bandLevel} band.` : '';
   // A band or load move that isn't possible here (no heavier band owned) keeps the same load and says so plainly.
-  const note = changed || !['increase_load', 'reduce_load', 'reduce_assist', 'increase_assist', 'next_band', 'previous_band'].includes(d.action)
+  const moves = ['increase_load', 'reduce_load', 'reduce_assist', 'increase_assist', 'next_band', 'previous_band'];
+  const easier = ['reduce_load', 'increase_assist', 'previous_band'].includes(d.action);
+  const note = changed || !moves.includes(d.action)
     ? `${d.note}${target}`
-    : 'Same load as last time; aim for one more rep.';
+    : easier ? 'Same load as last time; stop each set with a couple of reps left.' : 'Same load as last time; aim for one more rep.';
   return { loadKg, bandLevel, notes: [summary, note] };
 }
 

@@ -1,0 +1,271 @@
+/**
+ * D-36: builds the pre-decided swap and progression pack by asking Claude through the
+ * staging Worker's admin-only build endpoint (the key stays in the Worker's secrets).
+ * Every decision is made by one call and checked by an independent review call, then
+ * by the planning package's own checks. Progress is saved after every answer, so a run
+ * can stop and resume. Nothing about any person is sent: only catalog data, restriction
+ * codes and the training guidance.
+ *
+ *   BASE=https://… OWN_FILE=path pnpm --filter @reprhythm/catalog-tools decisions [swaps|progression|generate] [--limit N] [--concurrency N]
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { Exercise } from '@reprhythm/contracts';
+import {
+  checkPack,
+  checkProgressionDecision,
+  checkSwapChoices,
+  PROGRESSION_SCENARIOS,
+  RESTRICTION_RULES,
+  SWAP_PROFILES,
+  type DecisionPack,
+  type ProgressionDecision,
+  type SwapChoice,
+  type SwapProfile,
+} from '@reprhythm/planning';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+const outDir = resolve(root, 'content/decisions');
+const catalogFile = resolve(root, 'content/releases/catalog-r208.json');
+const catalog = JSON.parse(readFileSync(catalogFile, 'utf8')) as { release: string; records: Exercise[] };
+const approved = catalog.records.filter((r) => (r as unknown as { review?: { status?: string } }).review?.status === 'approved');
+const byId = new Map(approved.map((r) => [r.id, r]));
+
+const args = process.argv.slice(2);
+const mode = args.find((a) => !a.startsWith('--')) ?? 'all';
+const opt = (name: string, d: number) => {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 ? Number(args[i + 1]) : d;
+};
+const LIMIT = opt('limit', Infinity);
+const CONCURRENCY = opt('concurrency', 8);
+
+// Profiles whose candidate pool and advice are identical to "none" fall back to it at runtime.
+const BUILD_PROFILES: SwapProfile[] = SWAP_PROFILES.filter((p) => p !== 'blood_sugar');
+
+interface Meta { catalogRelease: string; model: string | null; promptVersion: string | null; guidanceVersion: string | null; updatedAt: string }
+interface Store<T> { meta: Meta; entries: Record<string, T> }
+interface SwapEntry { choices: SwapChoice[]; proposed: SwapChoice[]; issues: string[]; candidates: number; model: string }
+interface ProgEntry { decision: ProgressionDecision; proposed: ProgressionDecision; issues: string[]; model: string }
+
+const load = <T>(name: string): Store<T> => {
+  const f = resolve(outDir, name);
+  if (existsSync(f)) return JSON.parse(readFileSync(f, 'utf8')) as Store<T>;
+  return { meta: { catalogRelease: catalog.release, model: null, promptVersion: null, guidanceVersion: null, updatedAt: new Date().toISOString() }, entries: {} };
+};
+const save = <T>(name: string, s: Store<T>) => {
+  mkdirSync(outDir, { recursive: true });
+  s.meta.updatedAt = new Date().toISOString();
+  const sorted = Object.fromEntries(Object.entries(s.entries).sort(([a], [b]) => a.localeCompare(b)));
+  writeFileSync(resolve(outDir, name), JSON.stringify({ meta: s.meta, entries: sorted }, null, 1) + '\n');
+};
+
+// ---- Staging endpoint -----------------------------------------------------------
+
+const BASE = (process.env.BASE ?? 'https://reprhythm-staging.reprhythm.workers.dev') + '/v1';
+let token: string | null = null;
+async function signIn() {
+  const raw = readFileSync(process.env.OWN_FILE ?? '', 'utf8');
+  const number = raw.match(/\b\d{3} ?\d{3}\b/)?.[0];
+  if (!number) throw new Error('no owner number in OWN_FILE');
+  const r = await fetch(`${BASE}/auth/enter`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ number }) });
+  if (!r.ok) throw new Error(`sign-in failed: ${r.status}`);
+  token = ((await r.json()) as { token: string }).token;
+}
+async function signOut() {
+  if (!token) return;
+  await fetch(`${BASE}/me/sign-out`, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: '{}' }).catch(() => undefined);
+  token = null;
+}
+
+interface Answer<T> { output: T; model: string; promptVersion: string; guidanceVersion: string; inputTokens: number; outputTokens: number }
+let tokensIn = 0;
+let tokensOut = 0;
+let calls = 0;
+async function ask<T>(body: unknown): Promise<Answer<T>> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const r = await fetch(`${BASE}/admin/decisions/ask`, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(240_000) });
+      if (r.status === 401) { await signIn(); continue; }
+      if (r.ok) {
+        const a = (await r.json()) as Answer<T>;
+        calls++; tokensIn += a.inputTokens; tokensOut += a.outputTokens;
+        return a;
+      }
+      const text = (await r.text()).slice(0, 200);
+      if (r.status < 500 && r.status !== 429) throw new Error(`ask ${r.status}: ${text}`);
+      if (attempt >= 5) throw new Error(`ask ${r.status} after ${attempt} tries: ${text}`);
+    } catch (e) {
+      if (attempt >= 5 || String(e).includes('ask 4')) throw e;
+    }
+    await new Promise((res) => setTimeout(res, 5000 * 2 ** attempt));
+  }
+}
+
+// ---- Swaps ---------------------------------------------------------------------------
+
+const compact = (e: Exercise) => ({
+  id: e.id,
+  name: e.name,
+  patterns: e.patterns,
+  primaryTargets: e.primaryTargets,
+  secondaryTargets: e.secondaryTargets,
+  equipment: e.equipment,
+  settings: e.settings,
+  roles: e.roles,
+  level: e.level,
+  load: e.load.type,
+  mode: e.execution.mode,
+  laterality: e.execution.laterality,
+  demands: e.demandTags,
+  description: e.description,
+});
+
+const blockedFor = (e: Exercise, p: SwapProfile) => {
+  if (p === 'none') return false;
+  const rule = RESTRICTION_RULES[p];
+  return rule.blocks.some((t) => e.demandTags.includes(t)) || (rule.requiresReviewedTags && rule.blocks.length > 0 && !e.demandTagsReviewed);
+};
+
+/** Plausible replacements: shared pattern or main muscle, or a hand-reviewed edge, minus what the profile blocks. */
+function candidates(from: Exercise, p: SwapProfile): Exercise[] {
+  const edges = new Set(from.substitutions.map((s) => s.to));
+  const score = (e: Exercise) =>
+    (edges.has(e.id) ? 4 : 0) + 3 * e.primaryTargets.filter((t) => from.primaryTargets.includes(t)).length + 2 * e.patterns.filter((x) => from.patterns.includes(x)).length + e.secondaryTargets.filter((t) => from.primaryTargets.includes(t)).length;
+  return approved
+    .filter((e) => e.id !== from.id && !blockedFor(e, p))
+    .map((e) => ({ e, s: score(e) }))
+    .filter((x) => x.s >= 2)
+    .sort((a, b) => b.s - a.s || a.e.id.localeCompare(b.e.id))
+    .slice(0, 60)
+    .map((x) => x.e);
+}
+
+async function buildSwap(store: Store<SwapEntry>, p: SwapProfile, from: Exercise) {
+  const pool = candidates(from, p);
+  const key = `${p}/${from.id}`;
+  if (pool.length === 0) {
+    store.entries[key] = { choices: [], proposed: [], issues: ['no candidates'], candidates: 0, model: 'none' };
+    return;
+  }
+  const fromData = { ...compact(from), reviewedSubstitutes: from.substitutions };
+  const cands = pool.map(compact);
+  const known = (id: string) => pool.some((e) => e.id === id);
+  for (let tries = 1; tries <= 3; tries++) {
+    const rank = await ask<{ choices: SwapChoice[] }>({ task: 'swap_rank', profile: p, from: fromData, candidates: cands });
+    const proposed = rank.output.choices;
+    let final: SwapChoice[] = [];
+    let issues: string[] = [];
+    if (proposed.length > 0) {
+      const rev = await ask<{ result: { choices: SwapChoice[] }; issues: string[] }>({ task: 'swap_review', profile: p, from: fromData, candidates: cands, proposal: proposed });
+      final = rev.output.result.choices.filter((c) => proposed.some((x) => x.id === c.id)); // the reviewer may only remove or reorder
+      issues = rev.output.issues;
+    }
+    const problems = checkSwapChoices(from.id, final, known);
+    if (problems.length === 0) {
+      store.entries[key] = { choices: final, proposed, issues, candidates: pool.length, model: rank.model };
+      store.meta.model = rank.model; store.meta.promptVersion = rank.promptVersion; store.meta.guidanceVersion = rank.guidanceVersion;
+      return;
+    }
+    console.warn(`  ${key}: check failed (${problems.join('; ')}), retry ${tries}`);
+  }
+  throw new Error(`${key}: no valid answer after 3 tries`);
+}
+
+// ---- Progression ----------------------------------------------------------------------
+
+async function buildProgression(store: Store<ProgEntry>, sc: (typeof PROGRESSION_SCENARIOS)[number]) {
+  const base = { loadType: sc.loadType, situation: sc.situation, experience: sc.experience, role: sc.role };
+  for (let tries = 1; tries <= 3; tries++) {
+    const first = await ask<ProgressionDecision>({ task: 'progression', ...base });
+    const rev = await ask<{ result: ProgressionDecision; issues: string[] }>({ task: 'progression_review', ...base, proposal: first.output });
+    const d = rev.output.result;
+    const problems = checkProgressionDecision(sc.loadType, d);
+    if (problems.length === 0) {
+      store.entries[sc.key] = { decision: d, proposed: first.output, issues: rev.output.issues, model: first.model };
+      store.meta.model = first.model; store.meta.promptVersion = first.promptVersion; store.meta.guidanceVersion = first.guidanceVersion;
+      return;
+    }
+    console.warn(`  ${sc.key}: check failed (${problems.join('; ')}), retry ${tries}`);
+  }
+  throw new Error(`${sc.key}: no valid answer after 3 tries`);
+}
+
+// ---- Runner ---------------------------------------------------------------------------
+
+async function pool<T>(items: T[], work: (t: T) => Promise<void>, label: (t: T) => string, flush: () => void) {
+  let next = 0;
+  let done = 0;
+  const failed: string[] = [];
+  const started = Date.now();
+  await Promise.all(
+    Array.from({ length: Math.min(CONCURRENCY, items.length) }, async () => {
+      while (next < items.length) {
+        const item = items[next++]!;
+        try {
+          await work(item);
+        } catch (e) {
+          failed.push(`${label(item)}: ${String(e).slice(0, 160)}`);
+        }
+        done++;
+        flush();
+        if (done % 10 === 0 || done === items.length) console.log(`  ${done}/${items.length}  calls ${calls}  tokens in ${tokensIn} out ${tokensOut}  ${Math.round((Date.now() - started) / 60000)} min`);
+      }
+    }),
+  );
+  if (failed.length) console.warn(`  failed ${failed.length}:\n   ${failed.join('\n   ')}`);
+}
+
+function generate() {
+  const swaps = load<SwapEntry>('swaps.json');
+  const prog = load<ProgEntry>('progression.json');
+  const pack: DecisionPack = {
+    version: `${catalog.release}+${swaps.meta.promptVersion ?? prog.meta.promptVersion}+${(swaps.meta.updatedAt > prog.meta.updatedAt ? swaps.meta.updatedAt : prog.meta.updatedAt).slice(0, 10)}`,
+    catalogRelease: catalog.release,
+    guidanceVersion: swaps.meta.guidanceVersion ?? prog.meta.guidanceVersion,
+    model: swaps.meta.model ?? prog.meta.model,
+    swaps: {},
+    progression: {},
+  };
+  for (const [key, e] of Object.entries(swaps.entries)) {
+    const [p, from] = key.split('/') as [SwapProfile, string];
+    (pack.swaps[p] ??= {})[from] = e.choices.map(({ id, fit, why, evidence }) => ({ id, fit, why, evidence }));
+  }
+  for (const [key, e] of Object.entries(prog.entries)) {
+    const { action, amount, note, evidence } = e.decision;
+    pack.progression[key] = { action, amount, note, evidence };
+  }
+  const issues = checkPack(pack, (id) => byId.has(id));
+  if (issues.length) throw new Error(`pack check failed:\n${issues.slice(0, 20).join('\n')}`);
+  const file = resolve(root, 'packages/planning/src/decisions.generated.ts');
+  writeFileSync(
+    file,
+    `// Generated by tools/catalog/src/decisions-build.ts (D-36). Do not edit by hand: rebuild the pack.\nimport type { DecisionPack } from './decisions.js';\n\nexport const PACK: DecisionPack = ${JSON.stringify(pack)};\n`,
+  );
+  console.log(`generated pack ${pack.version}: ${Object.values(pack.swaps).reduce((n, m) => n + Object.keys(m ?? {}).length, 0)} swap lists, ${Object.keys(pack.progression).length} progression decisions`);
+}
+
+async function main() {
+  if (mode === 'generate') return generate();
+  await signIn();
+  try {
+    if (mode === 'all' || mode === 'progression') {
+      const store = load<ProgEntry>('progression.json');
+      const todo = PROGRESSION_SCENARIOS.filter((sc) => !store.entries[sc.key]).slice(0, LIMIT);
+      console.log(`progression: ${todo.length} to build (${Object.keys(store.entries).length} saved)`);
+      await pool(todo, (sc) => buildProgression(store, sc), (sc) => sc.key, () => save('progression.json', store));
+    }
+    if (mode === 'all' || mode === 'swaps') {
+      const store = load<SwapEntry>('swaps.json');
+      const todo = BUILD_PROFILES.flatMap((p) => approved.filter((e) => !blockedFor(e, p)).map((e) => ({ p, e }))).filter(({ p, e }) => !store.entries[`${p}/${e.id}`]).slice(0, LIMIT);
+      console.log(`swaps: ${todo.length} to build (${Object.keys(store.entries).length} saved)`);
+      await pool(todo, ({ p, e }) => buildSwap(store, p, e), ({ p, e }) => `${p}/${e.id}`, () => save('swaps.json', store));
+    }
+  } finally {
+    await signOut();
+    console.log(`done: ${calls} calls, ${tokensIn} input tokens, ${tokensOut} output tokens`);
+  }
+}
+
+await main();

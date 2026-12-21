@@ -12,11 +12,13 @@
     "dedupe": "tsx src/dedupe.ts",
     "draft-gaps": "tsx src/draft-gaps.ts",
     "autocheck": "tsx src/autocheck.ts",
-    "release": "tsx src/release.ts"
+    "release": "tsx src/release.ts",
+    "decisions": "tsx src/decisions-build.ts"
   },
   "dependencies": {
     "@reprhythm/contracts": "workspace:*",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "@reprhythm/planning": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

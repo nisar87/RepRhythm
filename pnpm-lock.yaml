@@ -163,6 +163,9 @@ importers:
       '@reprhythm/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@reprhythm/planning':
+        specifier: workspace:*
+        version: link:../../packages/planning
       zod:
         specifier: ^4.6.7
         version: 4.6.7
