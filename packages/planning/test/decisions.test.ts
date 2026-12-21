@@ -143,12 +143,12 @@ describe('pack lookups', () => {
   });
 });
 
-// Known catalog gaps: none as of r333. The half-kneeling band angled press closed the last two
+// Known catalog gaps: none as of r352. The half-kneeling band angled press closed the last two
 // (a pain report on a band overhead press with bands only). Add `kit:id` here only with a reason.
 const KNOWN_GAP_LIST: string[] = [];
 
 describe('the shipped pack', () => {
-  const release = JSON.parse(readFileSync(new URL('../../../content/releases/catalog-r333.json', import.meta.url), 'utf8')) as { release: string; records: unknown[] };
+  const release = JSON.parse(readFileSync(new URL('../../../content/releases/catalog-r352.json', import.meta.url), 'utf8')) as { release: string; records: unknown[] };
   const records = release.records.map((r) => Exercise.parse(r));
   const ids = new Set(records.map((r) => r.id));
   const pack = decisionPack();

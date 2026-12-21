@@ -79,7 +79,8 @@ export type LocalToday = TodayView & { offline?: boolean; syncPending?: boolean 
 
 export async function getToday(): Promise<LocalToday> {
   // A start made offline must reach the server before its fresh view replaces the cached one.
-  if (readStarts().length) await flushOutbox().catch(() => 0);
+  // Anything saved here while offline (a start, sets, a finish) goes first, so the fresh view includes it.
+  if (readStarts().length || readOutbox().length || readFinish().length) await flushOutbox().catch(() => 0);
   try {
     const v = await api<TodayView>('GET', `/me/today?tz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone)}`);
     localStorage.setItem(TODAY_KEY, JSON.stringify(v));
@@ -169,7 +170,7 @@ export async function finishWorkout(workoutId: string, body: PendingFinish['body
       const v = JSON.parse(cached) as TodayView;
       if (v.workout?.id === workoutId) {
         const now = new Date().toISOString();
-        cacheToday({ ...v, state: 'done', workout: { ...v.workout, status: body.status, finishedAt: now, sets: [...v.workout.sets, ...pendingSets(workoutId).filter((x) => !v.workout!.sets.some((y) => y.id === x.id))] } });
+        cacheToday({ ...v, state: 'done', workout: { ...v.workout, status: body.status, finishedAt: now, effortFeedback: (body.effort as TodayView['workout'] extends infer W ? (W extends { effortFeedback: infer F } ? F : never) : never) ?? v.workout.effortFeedback, sets: [...v.workout.sets, ...pendingSets(workoutId).filter((x) => !v.workout!.sets.some((y) => y.id === x.id))] } });
       }
     }
     return 'queued';
@@ -254,7 +255,11 @@ async function doFlush(): Promise<number> {
       } catch (e) {
         // An exact replay is accepted by the server, so a 409 means this set id was
         // saved with different values and retrying can never succeed: drop it too.
-        if (e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 429) dropQueuedSet(p.set.id, p.account);
+        if (e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 429) {
+          dropQueuedSet(p.set.id, p.account);
+          // Never lose a set quietly: the workout screen tells the person to log it again.
+          if (e.status !== 409) window.dispatchEvent(new CustomEvent('rr:set-rejected'));
+        }
         else break;
       }
     }
@@ -276,6 +281,8 @@ async function doFlush(): Promise<number> {
 
 window.addEventListener('online', () => void flushOutbox());
 setInterval(() => void flushOutbox(), 20_000);
+// Send what an earlier visit left queued as soon as the app opens, not 20 s later.
+setTimeout(() => void flushOutbox(), 0);
 
 export function newSetId(): string {
   const b = crypto.getRandomValues(new Uint8Array(12));

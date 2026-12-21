@@ -259,7 +259,7 @@ profileRoutes.delete('/account', async (c) => {
   // The last admin can't delete itself: nobody could create or replace numbers afterwards.
   if (c.get('account').role === 'admin') {
     const admins = await db.prepare("SELECT COUNT(*) AS n FROM accounts WHERE role = 'admin' AND status = 'active'").first<{ n: number }>();
-    if ((admins?.n ?? 0) <= 1) fail(409, 'conflict', 'This is the only admin account, so it can’t be deleted.');
+    if ((admins?.n ?? 0) <= 1) fail(409, 'forbidden', 'This is the only admin account, so it can’t be deleted.');
   }
   await db.prepare("UPDATE accounts SET status = 'deleting', updated_at = ? WHERE id = ?").bind(nowIso(), id).run();
   const tables = ['body_logs', 'reminder_dispatches', 'push_subscriptions', 'reminder_settings', 'feedback', 'nutrition_snapshots', 'set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions'];

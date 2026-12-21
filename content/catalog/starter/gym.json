@@ -3927,7 +3927,7 @@
   },
   {
     "id": "dumbbell_curl",
-    "version": 1,
+    "version": 2,
     "familyId": "dumbbell_curl",
     "name": "Dumbbell Biceps Curl (Alternating)",
     "aliases": [
@@ -3950,7 +3950,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "secondary",
@@ -4104,7 +4105,7 @@
   },
   {
     "id": "dumbbell_hammer_curl",
-    "version": 1,
+    "version": 2,
     "familyId": "hammer_curl",
     "name": "Dumbbell Hammer Curl",
     "aliases": [
@@ -4126,7 +4127,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "accessory"
@@ -4270,7 +4272,7 @@
   },
   {
     "id": "dumbbell_lateral_raise",
-    "version": 1,
+    "version": 2,
     "familyId": "lateral_raise",
     "name": "Dumbbell Lateral Raise",
     "aliases": [
@@ -4293,7 +4295,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "secondary",
@@ -4649,7 +4652,7 @@
   },
   {
     "id": "dumbbell_rear_delt_fly",
-    "version": 1,
+    "version": 2,
     "familyId": "rear_delt_fly",
     "name": "Chest-Supported Dumbbell Rear Delt Fly",
     "aliases": [
@@ -4675,7 +4678,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "accessory"
@@ -4845,7 +4849,7 @@
   },
   {
     "id": "dumbbell_reverse_lunge",
-    "version": 2,
+    "version": 3,
     "familyId": "reverse_lunge",
     "name": "Dumbbell Reverse Lunge",
     "aliases": [
@@ -4870,7 +4874,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "secondary",
@@ -5613,7 +5618,7 @@
   },
   {
     "id": "dumbbell_walking_lunge",
-    "version": 1,
+    "version": 2,
     "familyId": "walking_lunge",
     "name": "Dumbbell Walking Lunge",
     "aliases": [
@@ -5637,7 +5642,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "secondary",
@@ -6810,7 +6816,7 @@
   },
   {
     "id": "farmers_carry",
-    "version": 1,
+    "version": 2,
     "familyId": "farmers_carry",
     "name": "Farmer's Carry",
     "aliases": [
@@ -6836,7 +6842,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "accessory"
@@ -20811,6 +20818,399 @@
           "finish": "Press up"
         },
         "depth": 5,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "standing_dumbbell_shoulder_press",
+    "version": 1,
+    "familyId": "dumbbell_shoulder_press",
+    "name": "Standing Dumbbell Shoulder Press",
+    "aliases": [
+      "Standing DB press",
+      "Standing dumbbell overhead press"
+    ],
+    "description": "Stand and press dumbbells overhead from shoulder height. Needs no bench; the standing version also works the core to keep the body upright.",
+    "patterns": [
+      "vertical_push"
+    ],
+    "primaryTargets": [
+      "front_delts",
+      "side_delts",
+      "triceps"
+    ],
+    "secondaryTargets": [
+      "traps",
+      "abs"
+    ],
+    "equipment": [
+      [
+        "dumbbell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "overhead_loading",
+      "spinal_axial_loading",
+      "heavy_bracing",
+      "breath_hold_risk"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "overhead_press_free",
+    "substitutions": [
+      {
+        "to": "seated_dumbbell_shoulder_press",
+        "why": "Same press seated with back support; less bracing."
+      },
+      {
+        "to": "machine_shoulder_press",
+        "why": "Guided seated press."
+      },
+      {
+        "to": "barbell_overhead_press",
+        "roles": [
+          "primary"
+        ],
+        "why": "Standing barbell press; heavier, more bracing."
+      },
+      {
+        "to": "dumbbell_lateral_raise",
+        "roles": [
+          "secondary"
+        ],
+        "why": "Side-delt isolation without overhead loading."
+      },
+      {
+        "to": "long_band_overhead_press",
+        "settings": [
+          "home"
+        ],
+        "why": "Home standing band press; lighter."
+      },
+      {
+        "to": "pike_push_up",
+        "settings": [
+          "home"
+        ],
+        "why": "Home bodyweight overhead press.",
+        "roles": [
+          "secondary"
+        ]
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand with feet hip-width and a dumbbell in each hand.",
+        "Lift the dumbbells to shoulder height, palms forward, elbows under the wrists.",
+        "Squeeze your glutes and brace your stomach."
+      ],
+      "cues": [
+        "Press up until arms are straight, dumbbells over the shoulders.",
+        "Lower until dumbbells are about ear height.",
+        "Ribs down; stay upright without leaning back."
+      ],
+      "mistakes": [
+        "Leaning back and arching the lower back to press.",
+        "Bending the knees to drive the weight up.",
+        "Lowering only a few centimetres."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall, feet hip-width, dumbbells held at shoulder height, palms forward, elbows below the wrists.",
+        "finish": "Dumbbells pressed overhead with arms straight, dumbbells above the shoulders, body upright."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 180,
+            "projected": true
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 180,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 0,
+          "nearArm": {
+            "upper": 176,
+            "lower": 178
+          },
+          "farArm": {
+            "upper": 176,
+            "lower": 178
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "hands",
+            "angle": 90,
+            "size": 10
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Shoulders",
+          "finish": "Press"
+        },
+        "depth": 6,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "dumbbell_overhead_triceps_extension",
+    "version": 1,
+    "familyId": "dumbbell_triceps_extension",
+    "name": "Dumbbell Overhead Triceps Extension",
+    "aliases": [
+      "Dumbbell overhead extension",
+      "Two-hand dumbbell triceps extension"
+    ],
+    "description": "Hold one dumbbell in both hands behind your head and straighten the arms overhead. Works the triceps in a stretched position.",
+    "patterns": [
+      "elbow_extension"
+    ],
+    "primaryTargets": [
+      "triceps"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "dumbbell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "overhead_loading"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "overhead_triceps_extension",
+    "substitutions": [
+      {
+        "to": "overhead_cable_triceps_extension",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym overhead cable extension."
+      },
+      {
+        "to": "long_band_overhead_triceps_extension",
+        "settings": [
+          "home"
+        ],
+        "why": "Home band overhead extension."
+      },
+      {
+        "to": "rope_triceps_pushdown",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym pushdown; arms stay down, not overhead."
+      },
+      {
+        "to": "close_grip_push_up",
+        "settings": [
+          "home"
+        ],
+        "why": "Bodyweight triceps push."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand with feet hip-width; sitting tall on a chair or bench is fine.",
+        "Hold one dumbbell with both hands under the top end and press it overhead."
+      ],
+      "cues": [
+        "Bend the elbows to lower the dumbbell behind your head.",
+        "Elbows point up and stay close to the head.",
+        "Straighten the arms overhead; ribs down."
+      ],
+      "mistakes": [
+        "Elbows flaring out wide.",
+        "Arching the lower back.",
+        "Dropping the dumbbell too fast into the stretch."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall, one dumbbell held in both hands behind the head, elbows bent and pointing up beside the head.",
+        "finish": "Arms straight overhead holding the dumbbell, elbows near the ears, body upright."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 6,
+          "nearArm": {
+            "upper": 158,
+            "lower": 305
+          },
+          "farArm": {
+            "upper": 158,
+            "lower": 305
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "head": 6,
+          "nearArm": {
+            "upper": 172,
+            "lower": 176
+          },
+          "farArm": {
+            "upper": 172,
+            "lower": 176
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "dumbbell",
+            "attach": "near_hand",
+            "at": {
+              "x": 0,
+              "y": -10
+            },
+            "angle": 0,
+            "size": 11
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Behind head",
+          "finish": "Extend"
+        },
+        "depth": 0,
         "motion": "hands"
       }
     },

@@ -453,6 +453,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     const usedGym = new Set<string>();
     const usedHome = new Set<string>();
     const items: ProgramItem[] = [];
+    const omitted: { pattern: MovementPattern; role: Role }[] = [];
     defs.forEach((d0, i) => {
       let d = d0;
       const pick = (t: TemplateItem) => ({
@@ -501,6 +502,9 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
             sets: Math.min(5, Math.min(3, schemeFor(d.role, input.experience, input.primaryGoal).sets) + (boost.get(i) ?? 0)), repsMin: timed ? null : 10, repsMax: timed ? null : 15, durationSeconds: timed ? 45 : null,
             effort: 'moderate', rirTarget: timed ? null : 2, restSeconds: 60, progressionRuleId: progressionRule(alt),
           });
+        } else if (i < def.items.length) {
+          // Nothing here can train this movement or its muscles: say so instead of shortening the day silently.
+          omitted.push({ pattern: d.pattern, role: d.role });
         }
         return;
       }
@@ -528,7 +532,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
         progressionRuleId: progressionRule(ref),
       });
     });
-    return { slotCode: code, title: def.title, focus: def.focus, items };
+    return { slotCode: code, title: def.title, focus: def.focus, items, ...(omitted.length ? { omitted } : {}) };
   });
   if (input.sessionMinutes) fitWeek(slots, input, protectedKeys, extraKeys, baseCov, venue, areas, (cardio?.minMinutesPerSession ?? 10) * 60);
 

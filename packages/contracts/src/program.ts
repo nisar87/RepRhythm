@@ -50,6 +50,8 @@ export const ProgramSlot = z.object({
   title: z.string().min(2).max(40),
   focus: z.enum(['full_body', 'upper', 'lower', 'push', 'pull', 'legs', 'glutes_lower', 'conditioning']),
   items: z.array(ProgramItem).min(2).max(10),
+  /** Template movements nothing in this kit could fill under the user's limits (shown, never silent). */
+  omitted: z.array(z.object({ pattern: MovementPattern, role: Role })).max(12).optional(),
 });
 export type ProgramSlot = z.infer<typeof ProgramSlot>;
 

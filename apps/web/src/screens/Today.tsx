@@ -275,7 +275,7 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
         <div className="tile white" style={{ marginTop: 10 }}>
           <div className="k">How did it feel?</div>
           <div style={{ marginTop: 8 }}>
-            <Chips value={effort} onChange={(e) => { setEffort(e); void api('POST', `/me/workouts/${w.id}/effort`, { effort: e }).then(onChanged); }} options={[{ value: 'easy', label: 'Easy' }, { value: 'about_right', label: 'About right' }, { value: 'too_hard', label: 'Too hard' }]} />
+            <Chips value={effort} onChange={(e) => { setEffort(e); api('POST', `/me/workouts/${w.id}/effort`, { effort: e }).then(onChanged, () => setEffort(null)); }} options={[{ value: 'easy', label: 'Easy' }, { value: 'about_right', label: 'About right' }, { value: 'too_hard', label: 'Too hard' }]} />
           </div>
         </div>
       )}

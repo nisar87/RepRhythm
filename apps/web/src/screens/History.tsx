@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { ErrorNote, shortDate } from '../ui.js';
 import { BodySection } from './BodyLog.js';
-import { fmtLoad, loadUnit, toShown } from '../units.js';
+import { fmtLoad, getUnits, loadUnit, setUnits as savePrefUnits, toShown, type Units } from '../units.js';
 import { muscleName } from '../Art.js';
 import type { Target } from '@reprhythm/contracts';
 
@@ -38,7 +38,7 @@ export function HistoryScreen() {
   useEffect(() => {
     void load(null);
     api<{ weeks: Week[] }>('GET', '/me/consistency').then((r) => setWeeks(r.weeks)).catch(() => undefined);
-    api<{ profile: { units?: 'metric' | 'imperial' } | null }>('GET', '/me/profile').then((r) => setUnits(r.profile?.units ?? 'metric')).catch(() => undefined);
+    api<{ profile: { units?: 'metric' | 'imperial' } | null }>('GET', '/me/profile').then((r) => { const u = r.profile?.units ?? 'metric'; savePrefUnits(u); setUnits(u); }).catch(() => undefined);
     api<{ exercises: StrengthEx[] }>('GET', '/me/strength').then((r) => setStrength(r.exercises)).catch(() => undefined);
     api<WeekCoverage>('GET', '/me/week').then(setWeek).catch(() => undefined);
   }, []);
@@ -86,7 +86,7 @@ export function HistoryScreen() {
         <>
           <h2 style={{ margin: '18px 0 8px' }}>Strength</h2>
           <div className="bento2" style={{ marginTop: 0 }}>
-            {strength.slice(0, 6).map((x) => <StrengthTile key={x.exerciseId} ex={x} />)}
+            {strength.slice(0, 6).map((x) => <StrengthTile key={x.exerciseId} ex={x} units={units ?? getUnits()} />)}
           </div>
         </>
       )}
@@ -113,7 +113,7 @@ export function HistoryScreen() {
 }
 
 /** Best set per session for one exercise, with a small trend line. */
-function StrengthTile({ ex }: { ex: StrengthEx }) {
+function StrengthTile({ ex, units: u }: { ex: StrengthEx; units: Units }) {
   const pts = ex.sessions.map((s) => s.e1rm);
   const first = ex.sessions[0]!;
   const last = ex.sessions.at(-1)!;
@@ -124,13 +124,13 @@ function StrengthTile({ ex }: { ex: StrengthEx }) {
   const xy = pts.map((p, i) => `${pts.length === 1 ? W / 2 : (i / (pts.length - 1)) * W},${hi === lo ? H / 2 : H - ((p - lo) / (hi - lo)) * H}`).join(' ');
   const change = Math.round((last.e1rm - first.e1rm) * 10) / 10;
   return (
-    <div className="tile sage" aria-label={`${ex.name}: best set ${fmtLoad(last.loadKg)} for ${last.reps}`}>
+    <div className="tile sage" aria-label={`${ex.name}: best set ${fmtLoad(last.loadKg, u)} for ${last.reps}`}>
       <div className="k" style={{ textTransform: 'none', letterSpacing: 0, fontSize: '.85rem' }}>{ex.name}</div>
-      <div className="v" style={{ fontSize: '1.4rem' }}>{toShown(last.loadKg)}<span style={{ fontSize: '.85rem' }}> {loadUnit()} × {last.reps}</span></div>
+      <div className="v" style={{ fontSize: '1.4rem' }}>{toShown(last.loadKg, u)}<span style={{ fontSize: '.85rem' }}> {loadUnit(u)} × {last.reps}</span></div>
       <svg viewBox={`-4 -4 ${W + 8} ${H + 8}`} width="100%" height="38" aria-hidden="true" style={{ display: 'block', margin: '4px 0' }}>
         {pts.length > 1 ? <polyline points={xy} fill="none" stroke="var(--plum)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /> : <circle cx={W / 2} cy={H / 2} r="4" fill="var(--plum)" />}
       </svg>
-      <div className="s">{ex.sessions.length < 2 ? 'first session logged' : change > 0 ? `+${fmtLoad(change)} est. max since ${shortDate(first.localDate)}` : change < 0 ? `−${fmtLoad(-change)} est. max since ${shortDate(first.localDate)}` : 'holding steady'}</div>
+      <div className="s">{ex.sessions.length < 2 ? 'first session logged' : change > 0 ? `+${fmtLoad(change, u)} est. max since ${shortDate(first.localDate)}` : change < 0 ? `−${fmtLoad(-change, u)} est. max since ${shortDate(first.localDate)}` : 'holding steady'}</div>
     </div>
   );
 }

@@ -148,8 +148,10 @@ function InputsSheet({ view, onClose, onSaved }: { view: View; onClose: () => vo
   const [imperial, setImperial] = useState(b.units === 'imperial');
   const [cm, setCm] = useState<string>(b.heightCm ? String(b.heightCm) : '');
   const [kg, setKg] = useState<string>(b.weightKg ? String(b.weightKg) : '');
-  const [ft, setFt] = useState<string>(b.heightCm ? String(Math.floor(b.heightCm / 30.48)) : '');
-  const [inch, setInch] = useState<string>(b.heightCm ? String(Math.round((b.heightCm / 2.54) % 12)) : '');
+  // Round to whole inches first, so 182.8 cm reads 6 ft 0 in, never 5 ft 12 in.
+  const totalIn = b.heightCm ? Math.round(b.heightCm / 2.54) : null;
+  const [ft, setFt] = useState<string>(totalIn !== null ? String(Math.floor(totalIn / 12)) : '');
+  const [inch, setInch] = useState<string>(totalIn !== null ? String(totalIn % 12) : '');
   const [lb, setLb] = useState<string>(b.weightKg ? String(Math.round(b.weightKg * 2.20462)) : '');
   const [sex, setSex] = useState(b.equationSex);
   const [activity, setActivity] = useState(b.baselineActivity);

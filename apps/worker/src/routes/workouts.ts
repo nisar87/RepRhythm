@@ -63,6 +63,21 @@ workoutRoutes.get('/today', async (c) => {
   return c.json(await today(c.env, c.get('account').id, tz || null));
 });
 
+/** Exercises already in today's workout, plus any swapped out of it today: never offered again as a replacement. */
+function usedToday(items: WorkoutItem[]): Set<string> {
+  return new Set(items.flatMap((i) => [i.exerciseId, ...(i.substitutedFrom ? [i.substitutedFrom] : []), ...(i.earlierExerciseIds ?? [])]));
+}
+
+/** Planned minutes for the part of a workout that was done (a partial session is not credited in full). */
+function plannedDone(s: Workout, logged: Set<string>): number {
+  const work = s.items.filter((i) => i.role !== 'warmup');
+  const done = work.filter((i) => logged.has(i.key));
+  if (!work.length || done.length >= work.length) return s.estimatedMinutes;
+  const secs = (xs: WorkoutItem[]) => xs.reduce((n, i) => n + (i.estimatedSeconds ?? 0), 0);
+  const share = secs(work) > 0 ? secs(done) / secs(work) : done.length / work.length;
+  return Math.round(s.estimatedMinutes * share);
+}
+
 function assertDate(date: string, state: UserState, allowPastDays = 0): void {
   if (!LocalDate.safeParse(date).success) fail(400, 'invalid_input', 'Bad date');
   const { date: t } = todayFor(state);
@@ -109,20 +124,33 @@ async function rebuildActive(env: Env, state: UserState, row: WorkoutRow, overri
 export async function applyLimitsToActive(env: Env, accountId: string): Promise<boolean> {
   const state = await loadUserState(env, accountId);
   const row = state.workouts.find((w) => w.status === 'active');
-  if (!row || !state.program || row.slot_index >= state.program.body.slots.length) return false;
+  if (!row || !state.program) return false;
   const catalog = await getCatalog(env);
   const current = workoutFromRow(row, state);
   const ctx = planningContext(state, current.setting);
   if (!ctx) return false;
   const logged = new Set(current.sets.map((x) => x.itemKey));
-  const unfit = current.items.some((i) => {
-    if (logged.has(i.key)) return false;
-    const e = catalog.view.get(i.exerciseId);
-    return !e || !isEligible(e, ctx);
-  });
-  if (!unfit) return false;
-  const ov = await getOverride(env, accountId, row.local_date);
-  await rebuildActive(env, state, row, ov.data, row.revision);
+  const fits = (id: string) => { const e = catalog.view.get(id); return !!e && isEligible(e, ctx); };
+  if (current.items.every((i) => logged.has(i.key) || fits(i.exerciseId))) return false;
+  // Item by item, so nothing disappears: each unstarted exercise that no longer fits gets the best
+  // fitting swap for its role, or is left out with a reason. The program may have changed shape
+  // (new days), so this never rebuilds the session from it.
+  const inWorkout = new Set(current.items.map((i) => i.exerciseId));
+  const items: WorkoutItem[] = [];
+  const dropped = [...current.droppedItems];
+  for (const it of current.items) {
+    if (logged.has(it.key) || fits(it.exerciseId)) { items.push(it); continue; }
+    const from = catalog.view.get(it.exerciseId);
+    const best = from ? rankedSubstitutes({ from, role: it.role, ctx: { ...ctx, exclude: inWorkout }, catalog: catalog.view, limit: 1 })[0] : undefined;
+    if (best) {
+      inWorkout.add(best.exercise.id);
+      items.push(swappedItem(it, best.exercise, 'Swapped in after your setup changed. Choose a weight that leaves about 2 reps in reserve.'));
+    } else {
+      dropped.push({ key: it.key, name: it.name, reason: 'Doesn’t fit your updated limits or equipment' });
+    }
+  }
+  const snapshot: Workout = { ...current, items, droppedItems: dropped, estimatedMinutes: Math.max(5, Math.round(items.reduce((s, i) => s + i.estimatedSeconds, 0) / 60) + 5), sets: [] };
+  await updateSnapshot(env, state.accountId, row.id, snapshot, row.revision);
   return true;
 }
 
@@ -215,8 +243,7 @@ workoutRoutes.get('/days/:date/swap-options', async (c) => {
   const uses = usedEquipment(from!, ctx.inventory);
   const missing = new Set((missingRaw ?? '').split(',').filter((x) => uses.includes(x as EquipmentId)));
   const inventory = missing.size ? new Set([...ctx.inventory].filter((x) => !missing.has(x))) : ctx.inventory;
-  const swappedAway = new Set([item!.exerciseId, ...w.items.map((i) => i.exerciseId)]);
-  const options = rankedSubstitutes({ from: from!, role: item!.role, ctx: { ...ctx, inventory, exclude: swappedAway }, catalog: catalog.view, limit: 4 });
+  const options = rankedSubstitutes({ from: from!, role: item!.role, ctx: { ...ctx, inventory, exclude: usedToday(w.items) }, catalog: catalog.view, limit: 4 });
   return c.json({ itemKey, setting: w.setting, uses, options: options.map((o) => ({ ...exercisePreview(o.exercise), why: o.why })) });
 });
 
@@ -234,6 +261,31 @@ const SwapBody = z.object({
   removeEquipment: z.array(EquipmentId).max(10).optional(),
 });
 
+/** The item with another exercise in its place: same slot, sets and reps; load starts fresh. */
+function swappedItem(item: WorkoutItem, to: import('@reprhythm/contracts').Exercise, note: string): WorkoutItem {
+  return {
+    ...item,
+    exerciseId: to.id,
+    exerciseVersion: to.version,
+    name: to.name,
+    loadType: to.load.type,
+    suggestedLoadKg: null,
+    suggestedBandLevel: null,
+    notes: [note],
+    setup: to.instructions.setup,
+    cues: to.instructions.cues,
+    pose: to.media.pose ?? null,
+    alt: to.media.alt ?? null,
+    youtubeUrl: to.media.youtube?.reviewed ? to.media.youtube.url : null,
+    substitutedFrom: item.exerciseId,
+    earlierMainTargets: { ...(item.earlierMainTargets ?? {}), [item.exerciseId]: item.mainTargets ?? [] },
+    earlierExerciseIds: [...new Set([...(item.earlierExerciseIds ?? []), ...(item.substitutedFrom ? [item.substitutedFrom] : []), item.exerciseId])],
+    estimatedSeconds: itemSeconds(to, item),
+    targets: to.primaryTargets,
+    mainTargets: mainTargetsOf(to),
+    };
+}
+
 async function applySwap(env: Env, state: UserState, date: string, itemKey: string, exerciseId: string, expectedRevision: number) {
   const catalog = await getCatalog(env);
   const view = await deriveToday(env, state, INTERNAL_NAME, false, null);
@@ -243,33 +295,13 @@ async function applySwap(env: Env, state: UserState, date: string, itemKey: stri
   const ctx = await contextFor(env, state, w.setting);
   const from = catalog.view.get(item!.exerciseId)!;
   // Offered lists come from the pre-decided ranking, or the rules when none of it fits today: accept either.
-  const q = { from, role: item!.role, ctx: { ...ctx, exclude: new Set(w.items.map((i) => i.exerciseId)) }, catalog: catalog.view, limit: 20 };
+  const q = { from, role: item!.role, ctx: { ...ctx, exclude: usedToday(w.items) }, catalog: catalog.view, limit: 20 };
   const allowed = [...findSubstitutes(q), ...ruleSubstitutes(q)];
   if (!allowed.some((e) => e.id === exerciseId)) fail(400, 'invalid_input', 'That exercise isn’t a suitable swap here');
   const row = activeRow(state, date);
   if (row) {
     const to = catalog.view.get(exerciseId)!;
-    const replaced: WorkoutItem = {
-      ...item!,
-      exerciseId: to.id,
-      exerciseVersion: to.version,
-      name: to.name,
-      loadType: to.load.type,
-      suggestedLoadKg: null,
-      suggestedBandLevel: null,
-      notes: ['Swapped in today. Choose a weight that leaves about 2 reps in reserve.'],
-      setup: to.instructions.setup,
-      cues: to.instructions.cues,
-      pose: to.media.pose ?? null,
-      alt: to.media.alt ?? null,
-      youtubeUrl: to.media.youtube?.reviewed ? to.media.youtube.url : null,
-      substitutedFrom: item!.exerciseId,
-      earlierMainTargets: { ...(item!.earlierMainTargets ?? {}), [item!.exerciseId]: item!.mainTargets ?? [] },
-      earlierExerciseIds: [...new Set([...(item!.earlierExerciseIds ?? []), ...(item!.substitutedFrom ? [item!.substitutedFrom] : []), item!.exerciseId])],
-      estimatedSeconds: itemSeconds(to, item!),
-      targets: to.primaryTargets,
-      mainTargets: mainTargetsOf(to),
-    };
+    const replaced = swappedItem(item!, to, 'Swapped in today. Choose a weight that leaves about 2 reps in reserve.');
     const snapshot = { ...w, items: w.items.map((i) => (i.key === itemKey ? replaced : i)) };
     snapshot.estimatedMinutes = Math.max(5, Math.round(snapshot.items.reduce((s, i) => s + i.estimatedSeconds, 0) / 60) + 5);
     await updateSnapshot(env, state.accountId, row.id, snapshot, expectedRevision);
@@ -365,7 +397,7 @@ workoutRoutes.get('/days/:date/pain-options', async (c) => {
   const from = catalog.view.get(item!.exerciseId)!;
   const ctx = await contextFor(c.env, state, w.setting);
   const blocked: Restriction = { id: 'preview', code: 'pain_injury', status: 'active', duration: 'temporary', note: null, clinicianProvided: false, exerciseId: from.id, similarityGroup: from.similarityGroup, startedOn: date, resolvedOn: null };
-  const options = rankedSubstitutes({ from, role: item!.role, ctx: { ...ctx, restrictions: [...ctx.restrictions, blocked], exclude: new Set(w.items.map((i) => i.exerciseId)) }, catalog: catalog.view, limit: 3 });
+  const options = rankedSubstitutes({ from, role: item!.role, ctx: { ...ctx, restrictions: [...ctx.restrictions, blocked], exclude: usedToday(w.items) }, catalog: catalog.view, limit: 3 });
   return c.json({ itemKey, options: options.map((o) => ({ ...exercisePreview(o.exercise), why: o.why })) });
 });
 
@@ -593,6 +625,7 @@ workoutRoutes.post('/days/:date/record', async (c) => {
   const state = await loadUserState(c.env, acc.id);
   assertDate(date, state, CORRECTION_WINDOW_DAYS);
   if (!state.program || !state.profile) fail(409, 'invalid_input', 'Finish setup first');
+  if (date < state.program!.startDate) fail(400, 'invalid_input', 'That day is before your plan started');
   const existing = state.workouts.find((w) => w.local_date === date);
   const setCount = existing ? state.sets.filter((s) => s.workoutId === existing.id).length : 0;
   const plan = planRecord(existing, status, setCount, expectedRevision);
@@ -673,7 +706,7 @@ workoutRoutes.get('/history', async (c) => {
     const exercises = s.items.filter((i) => logged.has(i.key)).map((i) => i.name);
     // Energy only for real sessions with recorded work; one-tap or skipped days get none.
     const actual = r.started_at && r.finished_at ? (Date.parse(r.finished_at) - Date.parse(r.started_at)) / 60000 : null;
-    const energy = r.status !== 'skipped' && r.set_count > 0 ? (actual && actual >= 5 && actual <= 240 ? sessionEnergyRange(weightKg, actual, 'actual') : sessionEnergyRange(weightKg, s.estimatedMinutes, 'planned')) : null;
+    const energy = r.status !== 'skipped' && r.set_count > 0 ? (actual && actual >= 5 && actual <= 240 ? sessionEnergyRange(weightKg, actual, 'actual') : sessionEnergyRange(weightKg, plannedDone(s, logged), 'planned')) : null;
     return { id: r.id, localDate: r.local_date, status: r.status, oneTap: r.one_tap === 1, effort: r.effort_feedback, title: s.title, setting: s.setting, setCount: r.set_count, exercises, energy };
   });
   return c.json({ items, nextBefore: items.length === limit ? items[items.length - 1]!.localDate : null });

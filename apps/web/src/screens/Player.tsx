@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { EquipmentId, PoseSet, SetLog, TodayView, WorkoutItem } from '@reprhythm/contracts';
 import { api, dropQueuedSet, finishWorkout, newSetId, pendingCount, pendingSets, prefs, queueSet } from '../api.js';
 import { Chips, ErrorNote, Sheet, Stepper, humanize, useNow } from '../ui.js';
@@ -22,6 +22,13 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
   const [sheet, setSheet] = useState<null | 'swap' | 'pain' | 'finish' | 'info'>(null);
   const [error, setError] = useState<unknown>(null);
   const [extra, setExtra] = useState(false);
+
+  // The server refused a queued set (impossible numbers): drop its chip and say so.
+  useEffect(() => {
+    const onRejected = () => { setLocal(pendingSets(w.id)); setError(new Error('A set couldn’t be saved: its numbers were out of range. Please log it again.')); };
+    window.addEventListener('rr:set-rejected', onRejected);
+    return () => window.removeEventListener('rr:set-rejected', onRejected);
+  }, [w.id]);
 
   const setRestEnd = (t: number | null) => {
     if (t) localStorage.setItem(REST_KEY, String(t));
@@ -196,6 +203,10 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
   const [secs, setSecs] = useState<number | null>(last?.durationSeconds ?? item.durationSeconds);
   const kg = item.loadType === 'external_kg' || item.loadType === 'machine_kg' || item.loadType === 'assisted_kg';
   const over = setNumber > total;
+  // One log per tap: a double tap fires twice before this form is replaced.
+  const sent = useRef(false);
+  const kgVal = load ?? 0;
+  const badNumbers = (timed ? !secs || secs < 1 || secs > 7200 || !Number.isInteger(secs) : reps === null || reps < 1 || reps > 200 || !Number.isInteger(reps)) || kgVal < 0 || kgVal > 1000;
   // A weighted lift needs its weight, or progress has nothing to go on (assist can be none).
   const needsLoad = (item.loadType === 'external_kg' || item.loadType === 'machine_kg') && (load === null || load <= 0);
   return (
@@ -224,10 +235,10 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
       </div>
       <button
         className="primary"
-        disabled={timed ? !secs : reps === null || needsLoad}
-        onClick={() => onLog({ reps: timed ? null : reps, loadKg: kg ? load : null, bandLevel: item.loadType === 'band_level' ? band || null : null, durationSeconds: timed ? secs : null, rir: null })}
+        disabled={badNumbers || needsLoad}
+        onClick={() => { if (sent.current) return; sent.current = true; onLog({ reps: timed ? null : reps, loadKg: kg ? load : null, bandLevel: item.loadType === 'band_level' ? band || null : null, durationSeconds: timed ? secs : null, rir: null }); }}
       >
-        {needsLoad ? 'Add the weight to log' : over ? `Log extra set` : `Log set ${setNumber} of ${total}`}
+        {badNumbers ? 'Check the numbers' : needsLoad ? 'Add the weight to log' : over ? `Log extra set` : `Log set ${setNumber} of ${total}`}
       </button>
     </>
   );

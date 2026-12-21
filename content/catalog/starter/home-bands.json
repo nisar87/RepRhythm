@@ -4308,7 +4308,7 @@
   },
   {
     "id": "long_band_overhead_triceps_extension",
-    "version": 1,
+    "version": 2,
     "familyId": "band_triceps_extension",
     "name": "Long Band Overhead Triceps Extension",
     "aliases": [
@@ -4350,7 +4350,7 @@
       "overhead_loading"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "triceps_overhead",
+    "similarityGroup": "overhead_triceps_extension",
     "substitutions": [
       {
         "to": "close_grip_push_up",

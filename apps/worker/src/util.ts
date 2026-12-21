@@ -58,7 +58,18 @@ export function canonical(v: unknown): string {
   return JSON.stringify(v);
 }
 
-export async function parseBody<T>(c: Context<AppEnv>, schema: { safeParse(v: unknown): { success: true; data: T } | { success: false; error: { issues: { path: PropertyKey[]; message: string }[] } } }): Promise<T> {
+/** Plain words for the fields people type; anything else gets a general note (no schema text reaches the app). */
+const FIELD_LABELS: Record<string, string> = {
+  weightKg: 'weight', waistCm: 'waist', heightCm: 'height', ageYears: 'age', name: 'name', preferredName: 'name', number: 'number',
+  reps: 'reps', loadKg: 'weight', durationSeconds: 'time', bandLevel: 'band', note: 'note', notes: 'notes', sessionMinutes: 'session length',
+  weekdays: 'training days', yearsTrained: 'years of training', youtubeUrl: 'video link', reason: 'reason',
+};
+export function friendlyIssue(path: readonly PropertyKey[]): string {
+  const field = [...path].reverse().find((p): p is string => typeof p === 'string' && p in FIELD_LABELS);
+  return field ? `Check the ${FIELD_LABELS[field]} and try again.` : 'Something in that didn’t look right. Check it and try again.';
+}
+
+export async function parseBody<T>(c: Context<AppEnv>, schema: { safeParse(v: unknown): { success: true; data: T } | { success: false; error: { issues: { path: PropertyKey[]; message: string }[] } } }, opts: { detail?: boolean } = {}): Promise<T> {
   const len = Number(c.req.header('content-length') ?? '0');
   if (len > 64_000) fail(413, 'invalid_input', 'Request too large');
   // Content-Length can be absent (chunked), so check the body itself too.
@@ -73,7 +84,9 @@ export async function parseBody<T>(c: Context<AppEnv>, schema: { safeParse(v: un
   const r = schema.safeParse(raw);
   if (!r.success) {
     const first = r.error.issues[0];
-    return fail(400, 'invalid_input', first ? `${first.path.map(String).join('.') || 'body'}: ${first.message}` : 'Invalid input');
+    // Reviewers editing catalog records get the exact field; everyone else gets plain words.
+    if (opts.detail && first) return fail(400, 'invalid_input', `${first.path.map(String).join('.') || 'body'}: ${first.message}`);
+    return fail(400, 'invalid_input', friendlyIssue(first?.path ?? []));
   }
   return r.data;
 }

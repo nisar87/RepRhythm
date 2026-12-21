@@ -122,7 +122,7 @@ reviewRoutes.post('/exercises/:id/decision', async (c) => {
 
 /** Edits create a new version and return the record to "draft" for approval. */
 reviewRoutes.put('/exercises/:id', async (c) => {
-  const { exercise, version } = await parseBody(c, z.object({ exercise: Exercise, version: z.number().int().min(1) }));
+  const { exercise, version } = await parseBody(c, z.object({ exercise: Exercise, version: z.number().int().min(1) }), { detail: true });
   const id = c.req.param('id');
   if (exercise.id !== id) fail(400, 'invalid_input', 'Id cannot change');
   const next: Exercise = { ...exercise, version: version + 1, provenance: { ...exercise.provenance }, review: { ...exercise.review, status: 'draft', autoCheck: undefined } };
@@ -264,7 +264,7 @@ export function upsertStatus(sent: Exercise['review']['status']): 'draft' | 'che
 }
 
 devRoutes.post('/catalog/upsert', async (c) => {
-  const { items, overwriteReviewed } = await parseBody(c, UpsertBody);
+  const { items, overwriteReviewed } = await parseBody(c, UpsertBody, { detail: true });
   const now = nowIso();
   const guard = overwriteReviewed ? '' : " WHERE catalog_exercises.status NOT IN ('approved','rejected','retired')";
   const stmts = items.map(({ exercise, flagged, priority }) => {

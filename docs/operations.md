@@ -57,8 +57,8 @@ Approved exercises are reviewed in staging and frozen as a release file in `cont
   `npx wrangler d1 execute DB --remote --env staging --json --command "SELECT id, version, data FROM catalog_exercises WHERE status='approved' ORDER BY id; SELECT value FROM catalog_meta WHERE key='revision'" > approved.json`
   (from `apps/worker`; keep only the JSON array part of the output)
   then `pnpm catalog:release export approved.json` (writes `content/releases/catalog-r<revision>.json`).
-- Check one: `pnpm catalog:release check "$PWD/content/releases/catalog-r333.json"` (give an absolute path: the command runs inside `tools/catalog`) (CI checks all of them).
-- Load into a database: `pnpm -s catalog:release sql "$PWD/content/releases/catalog-r333.json" > /tmp/seed.sql`
+- Check one: `pnpm catalog:release check "$PWD/content/releases/catalog-r352.json"` (give an absolute path: the command runs inside `tools/catalog`) (CI checks all of them).
+- Load into a database: `pnpm -s catalog:release sql "$PWD/content/releases/catalog-r352.json" > /tmp/seed.sql`
   then `npx wrangler d1 execute DB --remote --env pilot --file /tmp/seed.sql`. Loading is an upsert
   and never lowers a record's version.
 - Roll back to an earlier release: generate with `--replace`. Records the release doesn't hold are
@@ -101,7 +101,7 @@ export as well: `npx wrangler d1 export DB --remote --env pilot --output backup.
 ## First pilot deploy
 
 Done on 2026-12-20: database `reprhythm-pilot` (APAC location, nearest to Pakistan); it now holds release
-catalog-r333 (loaded 2026-12-21), and the Worker is at https://reprhythm-pilot.reprhythm.workers.dev. The steps, for a rebuild:
+catalog-r352 (loaded 2026-12-21), and the Worker is at https://reprhythm-pilot.reprhythm.workers.dev. The steps, for a rebuild:
 
 
 1. `cd apps/worker && npx wrangler d1 create reprhythm-pilot --location apac`, and put the printed id in place of

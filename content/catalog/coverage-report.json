@@ -1,12 +1,12 @@
 {
   "records": {
-    "total": 1119,
+    "total": 1121,
     "byStatus": {
       "imported": 887,
-      "approved": 231,
+      "approved": 233,
       "draft": 1
     },
-    "prescribable": 231
+    "prescribable": 233
   },
   "scenarioSummary": {
     "P0": {
@@ -443,11 +443,11 @@
         "imported": 50,
         "draft": 0,
         "checked": 0,
-        "approved": 5
+        "approved": 6
       },
-      "matchingAnyStatus": 55,
+      "matchingAnyStatus": 56,
       "distinctSimilarityGroups": 25,
-      "eligibleApprovedPrescribable": 5,
+      "eligibleApprovedPrescribable": 6,
       "passes": true,
       "diagnosis": "pass",
       "sampleIds": [
@@ -1259,11 +1259,11 @@
         "imported": 35,
         "draft": 0,
         "checked": 0,
-        "approved": 8
+        "approved": 9
       },
-      "matchingAnyStatus": 43,
+      "matchingAnyStatus": 44,
       "distinctSimilarityGroups": 17,
-      "eligibleApprovedPrescribable": 8,
+      "eligibleApprovedPrescribable": 9,
       "passes": true,
       "diagnosis": "pass",
       "sampleIds": [
@@ -1541,7 +1541,7 @@
       "trap_bar": 0,
       "ez_bar": 5,
       "smith": 1,
-      "dumbbell": 16,
+      "dumbbell": 17,
       "kettlebell": 2,
       "machine": 1,
       "cable": 16,
@@ -1845,7 +1845,7 @@
       "trap_bar": 0,
       "ez_bar": 0,
       "smith": 1,
-      "dumbbell": 12,
+      "dumbbell": 13,
       "kettlebell": 18,
       "machine": 4,
       "cable": 4,

@@ -53,4 +53,29 @@ describe('editing limits from Settings', () => {
     expect(after.state).toBe('active');
     expect(after.workout.items.map((i: { exerciseId: string }) => i.exerciseId)).not.toContain(target.exerciseId);
   });
+
+  it('a setup change mid-workout (new days and a limit) never makes exercises vanish', async () => {
+    const h = harness();
+    const acc = await onboarded(h);
+    const today = (await h.call('GET', '/v1/me/today', { token: acc.token })).json;
+    const start = (await h.call('POST', `/v1/me/days/${today.localDate}/start`, { token: acc.token, body: {} })).json;
+    const items = today.workout.items as { key: string; exerciseId: string; role: string }[];
+    const first = items.find((i) => i.role !== 'warmup')!;
+    await h.call('POST', `/v1/me/workouts/${start.workoutId}/sets`, { token: acc.token, body: { id: 'set_mid_0000000001x', itemKey: first.key, exerciseId: first.exerciseId, setIndex: 1, reps: 8, loadKg: 20, bandLevel: null, durationSeconds: null, rir: 2, loggedAt: new Date().toISOString() } });
+    const target = items[items.length - 1]!;
+    const data = catalogRow(h, target.exerciseId);
+    data.demandTags = [...data.demandTags, 'jumping'];
+    h.db.sqlite.prepare('UPDATE catalog_exercises SET data = ? WHERE id = ?').run(JSON.stringify(data), target.exerciseId);
+    h.db.sqlite.exec("UPDATE catalog_meta SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT) WHERE key = 'revision'");
+    const { _resetCatalogCacheForTests } = await import('../src/catalog.js');
+    _resetCatalogCacheForTests();
+    const prof = (await h.call('GET', '/v1/me/profile', { token: acc.token })).json;
+    const body = { ...PROFILE, expectedRevision: prof.revision, profile: { ...PROFILE.profile, weekdays: [0, 2, 4] }, restrictions: [{ code: 'no_jumping', duration: 'temporary', note: null, clinicianProvided: false }] };
+    expect((await h.call('PUT', '/v1/me/profile', { token: acc.token, body })).status).toBe(200);
+    const after = (await h.call('GET', '/v1/me/today', { token: acc.token })).json;
+    const keys = new Set([...after.workout.items.map((i: { key: string }) => i.key), ...after.workout.droppedItems.map((d: { key: string }) => d.key)]);
+    for (const it of items) expect(keys.has(it.key)).toBe(true);
+    expect(after.workout.items.map((i: { exerciseId: string }) => i.exerciseId)).not.toContain(target.exerciseId);
+    expect(after.workout.items.find((i: { key: string }) => i.key === first.key).exerciseId).toBe(first.exerciseId);
+  });
 });

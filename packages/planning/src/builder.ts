@@ -148,6 +148,16 @@ const REASON_TEXT: Record<string, string> = {
   not_prescribable: 'not yet reviewed',
 };
 
+/** Plain names for template movements the plan could not fill (shown in the day's notes). */
+const PATTERN_TEXT: Partial<Record<string, string>> = {
+  squat: 'Squat', hinge: 'Hip hinge', lunge: 'Lunge', step_up: 'Step-up', hip_extension: 'Hip extension', hip_abduction: 'Hip abduction',
+  hip_adduction: 'Hip adduction', knee_flexion: 'Leg curl', knee_extension: 'Leg extension', calf_raise: 'Calf raise',
+  horizontal_push: 'Chest press', vertical_push: 'Overhead press', horizontal_pull: 'Row', vertical_pull: 'Pulldown',
+  elbow_flexion: 'Biceps', elbow_extension: 'Triceps', shoulder_raise: 'Shoulder raise', rear_delt: 'Rear delts',
+  shoulder_rotation: 'Shoulder rotation', scapular: 'Shoulder blades', core_anti_extension: 'Core', core_flexion: 'Core',
+  core_rotation: 'Core', core_anti_rotation: 'Core', core_lateral: 'Core', carry: 'Carry', conditioning: 'Cardio', mobility: 'Mobility',
+};
+
 export function buildWorkout(input: BuildInput): BuiltWorkout {
   const slot = input.program.slots[input.slotIndex % input.program.slots.length]!;
   const readiness = input.readiness ?? 'normal';
@@ -156,6 +166,11 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
   const items: WorkoutItem[] = [];
 
   const unfilled: { item: ProgramItem; name: string; substitutedFrom: string | null; at: number; reason: string | null }[] = [];
+  // Movements the plan itself could not fill with this kit and these limits: listed, never silent.
+  for (const [n, o] of (slot.omitted ?? []).entries()) {
+    const name = PATTERN_TEXT[o.pattern] ?? o.pattern;
+    dropped.push({ key: `${slot.slotCode}.omitted${n + 1}`, name, reason: 'Not possible with this equipment and your limits' });
+  }
   const gaps: GapEvent[] = [];
   const make = (item: ProgramItem, exercise: Exercise, substitutedFrom: string | null, standIn: boolean): WorkoutItem => {
     const p = standIn ? standInPrescription(item) : prescriptionFor(item, input.week, input.program.lighterWeek, readiness);
