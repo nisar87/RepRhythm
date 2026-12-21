@@ -202,6 +202,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       substitutedFrom,
       earlierExerciseIds: [],
       earlierMainTargets: {},
+      earlierNames: {},
       estimatedSeconds: itemSeconds(exercise, p),
       targets: exercise.primaryTargets,
       mainTargets: mainTargetsOf(exercise),

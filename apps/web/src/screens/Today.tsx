@@ -265,7 +265,7 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
             {w.items.filter((i) => w.sets.some((x) => x.itemKey === i.key)).flatMap((i) => {
               // Sets logged before a swap belong to the exercise actually done, as History records them.
               const all = w.sets.filter((x) => x.itemKey === i.key).sort((a, b) => a.setIndex - b.setIndex);
-              return [...new Set(all.map((x) => x.exerciseId))].map((exId) => ({ i, exId, ss: all.filter((x) => x.exerciseId === exId), name: exId === i.exerciseId ? i.name : humanize(exId) }));
+              return [...new Set(all.map((x) => x.exerciseId))].map((exId) => ({ i, exId, ss: all.filter((x) => x.exerciseId === exId), name: exId === i.exerciseId ? i.name : i.earlierNames?.[exId] ?? humanize(exId) }));
             }).map(({ i, exId, ss, name }) => {
               return (
                 <li key={`${i.key}:${exId}`}>

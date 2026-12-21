@@ -39,4 +39,23 @@ describe('QA round 2 fixes', () => {
       expect((s.omitted ?? []).map((o) => o.pattern), s.title).not.toContain('vertical_pull');
     }
   });
+
+  it('sets logged before a swap keep the earlier exercise name in History', async () => {
+    const h = harness();
+    const acc = await onboarded(h);
+    const call = (m: string, p: string, body?: unknown) => h.call(m, p, { token: acc.token, body });
+    const today = (await call('GET', '/v1/me/today')).json;
+    const start = (await call('POST', `/v1/me/days/${today.localDate}/start`, {})).json;
+    const w = (await call('GET', '/v1/me/today')).json.workout;
+    const it0 = w.items[0];
+    expect((await call('POST', `/v1/me/workouts/${start.workoutId}/sets`, { id: 'set_qa2_000010', itemKey: it0.key, exerciseId: it0.exerciseId, setIndex: 0, reps: 8, loadKg: 40, bandLevel: null, durationSeconds: null, rir: null, loggedAt: new Date().toISOString() })).status).toBe(200);
+    const opts = (await call('GET', `/v1/me/days/${today.localDate}/swap-options?itemKey=${encodeURIComponent(it0.key)}`)).json;
+    const swapped = (await call('POST', `/v1/me/days/${today.localDate}/swap`, { itemKey: it0.key, exerciseId: opts.options[0].id, expectedRevision: w.revision }));
+    expect(swapped.status).toBe(200);
+    const after = swapped.json.workout.items[0];
+    expect(after.earlierNames[it0.exerciseId]).toBe(it0.name);
+    expect((await call('POST', `/v1/me/workouts/${start.workoutId}/sets`, { id: 'set_qa2_000011', itemKey: it0.key, exerciseId: after.exerciseId, setIndex: 1, reps: 8, loadKg: 40, bandLevel: null, durationSeconds: null, rir: null, loggedAt: new Date().toISOString() })).status).toBe(200);
+    const hist = (await call('GET', '/v1/me/history')).json;
+    expect(hist.items[0].exercises).toEqual([it0.name, after.name]);
+  });
 });

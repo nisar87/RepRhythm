@@ -279,6 +279,7 @@ function swappedItem(item: WorkoutItem, to: import('@reprhythm/contracts').Exerc
     youtubeUrl: to.media.youtube?.reviewed ? to.media.youtube.url : null,
     substitutedFrom: item.exerciseId,
     earlierMainTargets: { ...(item.earlierMainTargets ?? {}), [item.exerciseId]: item.mainTargets ?? [] },
+    earlierNames: { ...(item.earlierNames ?? {}), [item.exerciseId]: item.name },
     earlierExerciseIds: [...new Set([...(item.earlierExerciseIds ?? []), ...(item.substitutedFrom ? [item.substitutedFrom] : []), item.exerciseId])],
     estimatedSeconds: itemSeconds(to, item),
     targets: to.primaryTargets,
@@ -693,17 +694,20 @@ workoutRoutes.get('/history', async (c) => {
   const rows = await c.env.DB.prepare(
     `SELECT w.id, w.local_date, w.status, w.one_tap, w.effort_feedback, w.snapshot, w.started_at, w.finished_at,
             (SELECT COUNT(*) FROM set_logs s WHERE s.workout_id = w.id AND s.deleted_at IS NULL) AS set_count,
-            (SELECT group_concat(DISTINCT s.item_key) FROM set_logs s WHERE s.workout_id = w.id AND s.deleted_at IS NULL) AS logged_keys
+            (SELECT group_concat(DISTINCT s.item_key) FROM set_logs s WHERE s.workout_id = w.id AND s.deleted_at IS NULL) AS logged_keys,
+            (SELECT group_concat(DISTINCT s.item_key || '|' || s.exercise_id) FROM set_logs s WHERE s.workout_id = w.id AND s.deleted_at IS NULL) AS logged_ex
        FROM workouts w WHERE w.account_id = ? AND (? IS NULL OR w.local_date < ?)
       ORDER BY w.local_date DESC LIMIT ?`,
-  ).bind(acc.id, before ?? null, before ?? null, limit).all<{ id: string; local_date: string; status: string; one_tap: number; effort_feedback: string | null; snapshot: string; set_count: number; logged_keys: string | null; started_at: string | null; finished_at: string | null }>();
+  ).bind(acc.id, before ?? null, before ?? null, limit).all<{ id: string; local_date: string; status: string; one_tap: number; effort_feedback: string | null; snapshot: string; set_count: number; logged_keys: string | null; logged_ex: string | null; started_at: string | null; finished_at: string | null }>();
   const prof = await c.env.DB.prepare('SELECT data FROM profiles WHERE account_id = ?').bind(acc.id).first<{ data: string }>();
   const weightKg = prof ? ((JSON.parse(prof.data) as { weightKg?: number | null }).weightKg ?? null) : null;
   const items = rows.results.map((r) => {
     const s = JSON.parse(r.snapshot) as Workout;
     // Only exercises with logged sets; the snapshot holds any swaps made during the workout.
     const logged = new Set((r.logged_keys ?? '').split(',').filter(Boolean));
-    const exercises = s.items.filter((i) => logged.has(i.key)).map((i) => i.name);
+    // Each exercise actually done, in plan order: sets logged before a swap keep the earlier exercise's name.
+    const exercises = s.items.filter((i) => logged.has(i.key)).flatMap((i) => [...new Set((r.logged_ex ?? '').split(',').filter((k) => k.startsWith(`${i.key}|`)).map((k) => k.slice(i.key.length + 1)))]
+      .map((id) => (id === i.exerciseId ? i.name : i.earlierNames?.[id] ?? i.name)));
     // Energy only for real sessions with recorded work; one-tap or skipped days get none.
     const actual = r.started_at && r.finished_at ? (Date.parse(r.finished_at) - Date.parse(r.started_at)) / 60000 : null;
     const energy = r.status !== 'skipped' && r.set_count > 0 ? (actual && actual >= 5 && actual <= 240 ? sessionEnergyRange(weightKg, actual, 'actual') : sessionEnergyRange(weightKg, plannedDone(s, logged), 'planned')) : null;
