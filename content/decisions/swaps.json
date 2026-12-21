@@ -1,0 +1,261 @@
+{
+ "meta": {
+  "catalogRelease": "catalog-r208",
+  "model": "claude-opus-5-5",
+  "promptVersion": "decisions-v2",
+  "guidanceVersion": "guidance-2026-12-22",
+  "updatedAt": "2026-12-21T01:49:02.613Z"
+ },
+ "entries": {
+  "gym/none#ab_wheel_rollout": {
+   "choices": [
+    {
+     "id": "front_plank",
+     "fit": "good",
+     "why": "Same anti-extension demand on the abs, held statically instead of rolling out.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "dead_bug",
+     "fit": "good",
+     "why": "Dynamic anti-extension work for the abs with long arm and leg reaches.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "incline_plank",
+     "fit": "acceptable",
+     "why": "Anti-extension abs hold on a bench; easier, so hold longer to keep effort high.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-RIR"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "front_plank",
+     "fit": "good",
+     "why": "Same anti-extension demand on the abs, held statically instead of rolling out.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "dead_bug",
+     "fit": "good",
+     "why": "Dynamic anti-extension work for the abs with long arm and leg reaches.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "incline_plank",
+     "fit": "acceptable",
+     "why": "Anti-extension abs hold on a bench; easier, so hold longer to keep effort high.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "pallof_press",
+     "fit": "acceptable",
+     "why": "Cable core bracing for abs and obliques with no kneeling, though it resists rotation.",
+     "evidence": [
+      "G-START",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "issues": [
+    "Removed pallof_press: it is an anti-rotation movement led by the obliques, not anti-extension like the rollout, and there is no kneeling restriction to justify it.",
+    "Removed G-STABLE from front_plank: a floor plank is not a machine or supported version.",
+    "Removed G-ROM from dead_bug: it does not load the abs in a lengthened range the way a rollout does."
+   ],
+   "candidates": 6,
+   "model": "claude-opus-5-5"
+  },
+  "gym/none#back_extension": {
+   "choices": [
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "close",
+     "why": "Standing hip hinge loading glutes, hamstrings and lower back through a long stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "cable_pull_through",
+     "fit": "close",
+     "why": "Cable hinge that keeps tension on the glutes and hamstrings with little spinal load.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "barbell_romanian_deadlift",
+     "fit": "good",
+     "why": "Same hinge pattern and targets with a barbell, through a deep hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "good",
+     "why": "Band-loaded hinge with the torso moving like a back extension for glutes and hamstrings.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "good",
+     "why": "One-leg hinge for glutes and hamstrings with a full stretch at light loads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Staggered hinge keeps the RDL stretch with easier balance than a full single-leg version.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Equipment-free hinge for glutes and hamstrings, though lighter and balance-limited.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "machine_hip_thrust",
+     "fit": "acceptable",
+     "why": "Machine hip extension for the glutes, with less hamstring stretch and lower-back work.",
+     "evidence": [
+      "G-STABLE",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "close",
+     "why": "Standing hip hinge loading glutes, hamstrings and lower back through a long stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "cable_pull_through",
+     "fit": "close",
+     "why": "Cable hinge that keeps tension on the glutes and hamstrings with little spinal load.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "barbell_romanian_deadlift",
+     "fit": "good",
+     "why": "Same hinge pattern and targets with a barbell, through a deep hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "good",
+     "why": "Band-loaded hinge with the torso moving like a back extension for glutes and hamstrings.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "good",
+     "why": "One-leg hinge for glutes and hamstrings with a full stretch at light loads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Staggered hinge keeps the RDL stretch with easier balance than a full single-leg version.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Equipment-free hinge for glutes and hamstrings, though lighter and balance-limited.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "machine_hip_thrust",
+     "fit": "acceptable",
+     "why": "Machine hip extension for the glutes, with less hamstring stretch and lower-back work.",
+     "evidence": [
+      "G-STABLE",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "barbell_hip_thrust",
+     "fit": "acceptable",
+     "why": "Strong glute hip extension, though it shortens the stretched range of the hinge.",
+     "evidence": [
+      "G-SWAP",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "issues": [
+    "Removed barbell_hip_thrust: a heavier, braced, floor-based duplicate of the machine hip thrust with a shorter stretched range, so it is a weaker choice for a beginner bodyweight back extension.",
+    "Removed G-STABLE from kickstand_dumbbell_rdl: it is a free-weight staggered stance, not a machine or supported version."
+   ],
+   "candidates": 33,
+   "model": "claude-opus-5-5"
+  }
+ }
+}
