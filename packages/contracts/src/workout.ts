@@ -80,6 +80,8 @@ export const Workout = z.object({
   finishedAt: z.string().nullable(),
   oneTap: z.boolean().default(false),
   effortFeedback: z.enum(['easy', 'about_right', 'too_hard']).nullable(),
+  /** Finished workouts: muscles trained directly, with logged working sets each (warm-ups and cardio left out). */
+  musclesTrained: z.array(z.object({ target: Target, sets: z.number().int() })).default([]),
 });
 export type Workout = z.infer<typeof Workout>;
 

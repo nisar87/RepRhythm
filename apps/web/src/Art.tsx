@@ -16,7 +16,9 @@ const NAME: Partial<Record<Target, string>> = {
   chest: 'Chest', front_delts: 'Front delts', side_delts: 'Side delts', rear_delts: 'Rear delts', triceps: 'Triceps', biceps: 'Biceps',
   lats: 'Lats', upper_back: 'Upper back', traps: 'Traps', glutes: 'Glutes', glute_med: 'Side glutes', quads: 'Front thighs',
   hamstrings: 'Back of thighs', calves: 'Calves', abs: 'Abs', obliques: 'Obliques',
+  adductors: 'Inner thighs', lower_back: 'Lower back', forearms: 'Forearms', hip_flexors: 'Hip flexors',
 };
+export const muscleName = (t: Target) => NAME[t] ?? t.replace(/_/g, ' ');
 
 /** Main muscles for the overlay; older saved workouts only have the full primary list. */
 export const overlayTargets = (i: { targets: readonly Target[]; mainTargets?: readonly Target[] }) => (i.mainTargets?.length ? i.mainTargets : i.targets);

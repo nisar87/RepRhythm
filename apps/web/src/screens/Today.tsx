@@ -3,7 +3,8 @@ import type { TodayView, Workout } from '@reprhythm/contracts';
 import { greeting } from '@reprhythm/planning';
 import { api, getToday, startWorkout } from '../api.js';
 import { WhySheet } from './WhySheet.js';
-import { ExerciseArt, TILE, TargetsLabel, overlayTargets } from '../Art.js';
+import { ExerciseArt, TILE, TargetsLabel, muscleName, overlayTargets } from '../Art.js';
+import { TrainedMap } from '../BodyMap.js';
 import { FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/contracts';
 import { Chips, ErrorNote, Sheet, shortDate, weekdayName } from '../ui.js';
 import { EquipmentPicker, HOME_BASE, kitPayload, type PlaceKit } from '../EquipmentPicker.js';
@@ -242,6 +243,7 @@ function Finished({ view, workout: w, onChanged }: { view: TodayView; workout: W
           <div className="tile white"><div className="k">Best set</div><div className="v">{topReps}<span style={{ fontSize: '.9rem' }}> reps</span></div><div className="s">{topRepsName}</div></div>
         )}
       </div>
+      {w.musclesTrained.length > 0 && <MusclesTrained muscles={w.musclesTrained} />}
       {w.sets.length > 0 && (
         <>
           <h2 style={{ margin: '18px 0 0' }}>What you logged</h2>
@@ -277,6 +279,21 @@ function Finished({ view, workout: w, onChanged }: { view: TodayView; workout: W
         </div>
       )}
     </>
+  );
+}
+
+/** Finished workout: the muscles trained directly, on the body map, with logged working sets each. */
+function MusclesTrained({ muscles }: { muscles: Workout['musclesTrained'] }) {
+  return (
+    <section className="tile white trained" aria-label="Muscles trained">
+      <div className="k">Muscles trained</div>
+      <TrainedMap targets={muscles.map((m) => m.target)} />
+      <ul className="trained-list">
+        {muscles.map((m) => (
+          <li key={m.target}><span className="dot" aria-hidden="true" />{muscleName(m.target)}<b>{m.sets} {m.sets === 1 ? 'set' : 'sets'}</b></li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

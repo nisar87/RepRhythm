@@ -351,3 +351,11 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .wk-actions label { margin-top: 2px; }
 .wk-actions .skip { display: block; margin-top: 10px; padding-left: 0; color: var(--muted); }
 .edited-note button { white-space: nowrap; flex: none; }
+/* Finished workout: Muscles trained (read-only body map, plum = trained directly) */
+.trained { margin-top: 10px; }
+.bodymap.compact { gap: 26px; margin: 8px 0 4px; }
+.bodymap.compact .bodymap-fig svg { width: 76px; height: 152px; }
+.trained-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.trained-list li { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: .92rem; min-width: 0; }
+.trained-list li b { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.trained-list .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--plum); flex: none; }

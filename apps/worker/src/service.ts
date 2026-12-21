@@ -25,6 +25,8 @@ import { repairProgram,
   type BuiltWorkout,
   type CatalogView,
   cleanRationale,
+  musclesTrained,
+  mainTargetsOf,
 } from '@reprhythm/planning';
 import type { Env } from './env.js';
 import { getCatalog } from './catalog.js';
@@ -526,6 +528,7 @@ export function workoutFromRow(row: WorkoutRow, state: UserState): Workout {
     finishedAt: row.finished_at,
     oneTap: row.one_tap === 1,
     effortFeedback: (row.effort_feedback as Workout['effortFeedback']) ?? null,
+    musclesTrained: [],
     sets: state.sets.filter((s) => s.workoutId === row.id).sort((a, b) => (a.itemKey === b.itemKey ? a.setIndex - b.setIndex : 0)),
   };
 }
@@ -552,6 +555,7 @@ export function plannedWorkout(state: UserState, date: string, tz: string, slotI
     finishedAt: null,
     oneTap: false,
     effortFeedback: null,
+    musclesTrained: [],
   };
 }
 
@@ -601,8 +605,9 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   const carried = state.workouts.find((w) => w.status === 'active' && w.local_date < date);
   if (carried) return { ...base, state: 'active', workout: workoutFromRow(carried, state), program: programInfo, reconciliation: null, nextTraining };
   if (row) {
-    const w = workoutFromRow(row, state);
     const st = row.status === 'active' ? 'active' : row.status === 'skipped' ? 'rest' : 'done';
+    const w0 = workoutFromRow(row, state);
+    const w = st === 'done' ? { ...w0, musclesTrained: musclesTrained(w0.items, w0.sets, (id) => { const e = catalog.view.get(id); return e ? mainTargetsOf(e) : undefined; }) } : w0;
     return { ...base, state: st, workout: w, program: programInfo, reconciliation, nextTraining };
   }
   const ov = await getOverride(env, state.accountId, date);

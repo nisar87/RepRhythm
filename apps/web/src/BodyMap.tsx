@@ -1,4 +1,5 @@
 /** Front and back body you can tap to pick priority areas. */
+import type { Target } from '@reprhythm/contracts';
 import { MAX_PRIORITIES, PRIORITY_AREAS, type PriorityArea } from '@reprhythm/planning';
 
 const OFF = '#E9E1EE';
@@ -37,10 +38,10 @@ const BACK: Shape[] = [
   R('calves', 39, 151, 9, 37, 4.5), R('calves', 52, 151, 9, 37, 4.5),
 ];
 
-function Figure({ shapes, side, value, onToggle }: { shapes: Shape[]; side: string; value: PriorityArea[]; onToggle: (a: PriorityArea) => void }) {
+function Figure({ shapes, side, value, onToggle }: { shapes: Shape[]; side: string; value: PriorityArea[]; onToggle?: (a: PriorityArea) => void }) {
   return (
     <figure className="bodymap-fig">
-      <svg viewBox="0 0 100 200" role="group" aria-label={`${side} of body`}>
+      <svg viewBox="0 0 100 200" role={onToggle ? 'group' : 'img'} aria-label={`${side} of body`}>
         {shapes.map((s, i) => {
           const on = !!s.area && value.includes(s.area);
           const props = {
@@ -49,11 +50,11 @@ function Figure({ shapes, side, value, onToggle }: { shapes: Shape[]; side: stri
             fill: s.area ? (on ? ON : IDLE) : OFF,
             stroke: s.area ? (on ? ON : EDGE) : 'none',
             strokeWidth: 1.2,
-            className: s.area ? 'bm-area' : undefined,
-            onClick: s.area ? () => onToggle(s.area!) : undefined,
+            className: s.area && onToggle ? 'bm-area' : undefined,
+            onClick: s.area && onToggle ? () => onToggle(s.area!) : undefined,
           };
           const El = s.el;
-          return s.area ? <El {...props}><title>{PRIORITY_AREAS[s.area].label}</title></El> : <El {...props} />;
+          return s.area && onToggle ? <El {...props}><title>{PRIORITY_AREAS[s.area].label}</title></El> : <El {...props} />;
         })}
       </svg>
       <figcaption>{side}</figcaption>
@@ -81,6 +82,25 @@ export function BodyMap({ value, onChange, max = MAX_PRIORITIES }: { value: Prio
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** Where each muscle sits on the map. Hip flexors have no area of their own; they stay in the list only. */
+export const MAP_AREA: Partial<Record<Target, PriorityArea>> = {
+  chest: 'chest', front_delts: 'shoulders', side_delts: 'shoulders', rear_delts: 'shoulders',
+  biceps: 'arms', triceps: 'arms', forearms: 'arms', abs: 'core', obliques: 'core',
+  lats: 'back', upper_back: 'back', traps: 'back', lower_back: 'back',
+  glutes: 'glutes', glute_med: 'glutes', quads: 'legs', adductors: 'legs', hamstrings: 'hamstrings', calves: 'calves',
+};
+
+/** Read-only front and back views with the given areas filled in plum. */
+export function TrainedMap({ targets }: { targets: readonly Target[] }) {
+  const on = [...new Set(targets.map((t) => MAP_AREA[t]).filter((a): a is PriorityArea => !!a))];
+  return (
+    <div className="bodymap compact" aria-hidden="true">
+      <Figure shapes={FRONT} side="Front" value={on} />
+      <Figure shapes={BACK} side="Back" value={on} />
     </div>
   );
 }
