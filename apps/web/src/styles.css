@@ -359,4 +359,4 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .trained-list li { display: flex; align-items: center; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: .95rem; }
 .trained-list li:last-child { border-bottom: 0; }
 .trained-list li b { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.trained-list .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--plum); flex: none; }
+.trained-list .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--plum); flex: none; margin: 0; }
