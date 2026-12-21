@@ -167,7 +167,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
         <Sheet onClose={() => setPrivacy(false)}>
           <h2 style={{ marginTop: 0 }}>How your data is used</h2>
           <ul className="privacy-list">
-            <li><b>Stored for you.</b> Your profile, equipment, limits, workouts, body log and food notes are kept in your account so the app can plan and show progress. Only you see them.</li>
+            <li><b>Stored for you.</b> Your profile, equipment, limits, workouts, body log and nutrition settings are kept in your account so the app can plan and show progress. Only you see them.</li>
             <li><b>Designing your plan.</b> Claude, an AI model, sees only your goals, priority areas, experience level, days and session length, limit types (for example “high blood pressure”), the exercises that fit your kit and a short summary of recent lifts. Never your name, number, dates, notes or body measurements. Everyday use (today’s workout, swaps, shortening) never calls it.</li>
             <li><b>Pictures.</b> Exercise pictures are drawings made by the app. Nothing is filmed or uploaded.</li>
             <li><b>Reminders.</b> Off until you turn them on; the lock screen shows only a short generic line.</li>

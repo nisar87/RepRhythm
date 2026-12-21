@@ -3,7 +3,7 @@ import { formatAccountNumber, normalizeAccountNumber } from '@reprhythm/contract
 import { api } from '../api.js';
 import { ErrorNote } from '../ui.js';
 
-export function EnterNumber({ onEntered }: { onEntered: (token: string, number: string) => void }) {
+export function EnterNumber({ onEntered }: { onEntered: (token: string, accountRef: string, number: string) => void }) {
   const [value, setValue] = useState('');
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
@@ -14,8 +14,8 @@ export function EnterNumber({ onEntered }: { onEntered: (token: string, number: 
     setBusy(true);
     setError(null);
     try {
-      const res = await api<{ token: string }>('POST', '/auth/enter', { number: digits });
-      onEntered(res.token, digits);
+      const res = await api<{ token: string; accountRef: string }>('POST', '/auth/enter', { number: digits });
+      onEntered(res.token, res.accountRef, digits);
     } catch (err) {
       setError(err);
     } finally {

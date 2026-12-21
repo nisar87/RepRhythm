@@ -58,7 +58,8 @@ export function createApp(): Hono<AppEnv> {
   app.onError((err, c) => {
     if (err instanceof ApiFailure) return errorResponse(c, err);
     // Log the type and request id only; never bodies, numbers or tokens.
-    console.error(JSON.stringify({ requestId: c.get('requestId'), error: err.name, message: err.message.slice(0, 200) }));
+    // The message is left out: a future error could carry a value from the request.
+    console.error(JSON.stringify({ requestId: c.get('requestId'), error: err.name }));
     return c.json({ error: { code: 'internal', message: 'Something went wrong. Please try again.', requestId: c.get('requestId') } }, 500);
   });
   return app;

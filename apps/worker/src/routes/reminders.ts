@@ -45,10 +45,12 @@ reminderRoutes.post('/push/subscriptions', async (c) => {
   const acc = c.get('account');
   const n = await c.env.DB.prepare('SELECT COUNT(*) AS n FROM push_subscriptions WHERE account_id = ?').bind(acc.id).first<{ n: number }>();
   if ((n?.n ?? 0) >= 5) await c.env.DB.prepare('DELETE FROM push_subscriptions WHERE id = (SELECT id FROM push_subscriptions WHERE account_id = ? ORDER BY created_at LIMIT 1)').bind(acc.id).run();
-  // A phone signed into another account hands its subscription to whoever is signed in now.
+  // A phone signed into another account hands its subscription to whoever is signed in now. It proves it is
+  // the same browser by sending the same auth secret; knowing the endpoint alone moves nothing.
   await c.env.DB.prepare(
     `INSERT INTO push_subscriptions (id, account_id, endpoint, p256dh, auth, created_at) VALUES (?, ?, ?, ?, ?, ?)
-     ON CONFLICT(endpoint) DO UPDATE SET account_id = excluded.account_id, p256dh = excluded.p256dh, auth = excluded.auth, fail_count = 0`,
+     ON CONFLICT(endpoint) DO UPDATE SET account_id = excluded.account_id, p256dh = excluded.p256dh, auth = excluded.auth, fail_count = 0
+     WHERE push_subscriptions.auth = excluded.auth OR push_subscriptions.account_id = excluded.account_id`,
   ).bind(newId('psh_'), acc.id, body.endpoint, body.keys.p256dh, body.keys.auth, nowIso()).run();
   return c.json({ ok: true });
 });

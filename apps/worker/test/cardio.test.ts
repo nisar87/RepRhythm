@@ -68,7 +68,7 @@ describe('fat-loss cardio dose', () => {
     expect(fake.calls).toHaveLength(0);
   });
 
-  it('Claude gets the minutes and impact, never the body-shape choice', async () => {
+  it('Claude gets one shared cardio dose, so the body-shape choice cannot be inferred', async () => {
     const h = harness({ ANTHROPIC_API_KEY: 'test-key' });
     const acc = await onboarded(h);
     await h.call('GET', '/v1/me/today', { token: acc.token });
@@ -78,7 +78,13 @@ describe('fat-loss cardio dose', () => {
     await personaliseProgram(h.env, withShape, { force: true });
     expect(fake.calls).toHaveLength(1);
     const sent = JSON.stringify(fake.calls[0]);
-    expect(sent).toContain('\\"cardio\\":{\\"minutesPerSession\\":25,\\"minMinutesPerSession\\":10,\\"lowImpactOnly\\":true}');
+    // The same dose for every fat-loss starting point (extra weight gets 25 minutes in its own plan).
+    expect(sent).toContain('\\"cardio\\":{\\"minutesPerSession\\":20,\\"minMinutesPerSession\\":10,\\"lowImpactOnly\\":true}');
+    const lean = { ...withShape, profile: { ...withShape.profile, startingPoint: 'lean' as never } };
+    fake.replies.push(JSON.stringify(state.program!.body));
+    await personaliseProgram(h.env, lean, { force: true });
+    const sentLean = JSON.stringify(fake.calls[1]);
+    expect(sentLean.match(/cardio\\":\{[^}]*\}/)?.[0]).toBe(sent.match(/cardio\\":\{[^}]*\}/)?.[0]);
     expect(sent).not.toContain('extra_weight');
     expect(sent).not.toContain('startingPoint');
   });

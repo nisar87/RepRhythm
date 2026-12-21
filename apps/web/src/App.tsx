@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { api, clearDevice, getToken, setSession, setSignedOutHandler } from './api.js';
-import { accountTag } from './local.js';
+import { api, clearDevice, flushOutbox, getToken, pendingCount, setSession, setSignedOutHandler } from './api.js';
+import { adoptAccountRef, legacyAccountTag, retagPending } from './local.js';
 import { unsubscribeThisDevice } from './push.js';
 import { EnterNumber, NameStep } from './screens/Enter.js';
 import { Onboarding } from './screens/Onboarding.js';
@@ -32,7 +32,9 @@ export function App() {
       return;
     }
     try {
-      setMe(await api<Me>('GET', '/me'));
+      const m = await api<Me & { accountRef?: string }>('GET', '/me');
+      if (m.accountRef) adoptAccountRef(m.accountRef);
+      setMe(m);
     } catch {
       // Offline with a saved session: assume set up; Today will show the error.
       setMe((m) => m ?? { preferredName: null, role: 'user', needsName: false, needsOnboarding: false });
@@ -50,8 +52,10 @@ export function App() {
   if (!me) {
     return (
       <EnterNumber
-        onEntered={async (token, number) => {
-          setSession(token, await accountTag(number));
+        onEntered={async (token, ref, number) => {
+          // Queued writes from an older build carry the number-hash tag: move them to the opaque one.
+          retagPending(await legacyAccountTag(number), ref);
+          setSession(token, ref);
           setLoading(true);
           await loadMe();
         }}
@@ -62,6 +66,10 @@ export function App() {
   if (me.needsOnboarding) return <Onboarding name={me.preferredName ?? ''} onDone={() => setMe({ ...me, needsOnboarding: false })} />;
 
   const signOut = async () => {
+    // Send anything logged offline first; if it still can't go, say so before it is deleted.
+    await flushOutbox().catch(() => 0);
+    const left = pendingCount();
+    if (left > 0 && !window.confirm(`${left === 1 ? 'One workout change hasn’t' : `${left} workout changes haven’t`} synced yet. Signing out now deletes ${left === 1 ? 'it' : 'them'} from this phone. Sign out anyway?`)) return;
     await unsubscribeThisDevice();
     await api('POST', '/me/sign-out').catch(() => undefined);
     clearDevice();

@@ -25,11 +25,31 @@ interface Owned { account?: string | null }
 
 export const currentAccount = (): string | null => localStorage.getItem(KEYS.account);
 
-/** Stable, non-reversible tag for an account number (the number itself is a credential, so it is never stored). */
-export async function accountTag(number: string): Promise<string> {
+/**
+ * Tag older builds stored: a hash of the number. Only 10^6 inputs, so it can be
+ * reversed; used once to move queued writes to the server's opaque tag, then gone.
+ */
+export async function legacyAccountTag(number: string): Promise<string> {
   const digits = number.replace(/\D/g, '');
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`rr-account:${digits}`));
   return 'acct_' + [...new Uint8Array(hash)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** Moves queued writes tagged `from` to `to` (same account, new tag). */
+export function retagPending(from: string, to: string) {
+  if (from === to) return;
+  for (const k of PENDING_KEYS) {
+    const list = readList<Owned>(k);
+    if (list.some((x) => x.account === from)) writeList(k, list.map((x) => (x.account === from ? { ...x, account: to } : x)));
+  }
+}
+
+/** The server confirmed which account this session is: switch the stored tag to its opaque one. */
+export function adoptAccountRef(ref: string) {
+  const cur = currentAccount();
+  if (!localStorage.getItem(KEYS.token) || cur === ref) return;
+  if (cur) retagPending(cur, ref);
+  localStorage.setItem(KEYS.account, ref);
 }
 
 function readList<T>(key: string): T[] {

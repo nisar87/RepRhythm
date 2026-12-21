@@ -37,6 +37,15 @@ export async function numberHash(env: Env, digits: string): Promise<string> {
   return hmacHex(env.ACCOUNT_PEPPER, `rr-account-v2:${digits}`);
 }
 
+/**
+ * Opaque, stable device tag for an account: phones use it to keep one account's
+ * queued writes apart from another's. It reveals neither the number nor the id.
+ */
+export async function accountRef(env: Env, accountId: string): Promise<string> {
+  if (!env.ACCOUNT_PEPPER || env.ACCOUNT_PEPPER.length < 32) fail(503, 'temporarily_unavailable', 'Sign-in is not configured');
+  return 'acct_' + (await hmacHex(env.ACCOUNT_PEPPER, `rr-ref-v1:${accountId}`)).slice(0, 32);
+}
+
 async function issueSession(db: D1Database, accountId: string): Promise<string> {
   const token = randomToken();
   const now = nowIso();
@@ -69,6 +78,8 @@ export async function replaceNumber(env: Env, accountId: string): Promise<string
   const res = await env.DB.batch([
     env.DB.prepare("UPDATE accounts SET number_hash = ?, number_hint = ?, updated_at = ? WHERE id = ? AND status = 'active'").bind(await numberHash(env, number), '', now, accountId),
     env.DB.prepare('UPDATE device_sessions SET revoked_at = ? WHERE account_id = ? AND revoked_at IS NULL').bind(now, accountId),
+    // A new number means the old phones are out: they stop getting reminders too.
+    env.DB.prepare('DELETE FROM push_subscriptions WHERE account_id = ?').bind(accountId),
   ]);
   if (!res[0]?.meta.changes) fail(404, 'not_found', 'Account not found');
   return formatAccountNumber(number);
@@ -127,6 +138,8 @@ authRoutes.post('/enter', async (c) => {
   const ipBucket = `ip:${ipHash.slice(0, 32)}`;
   const [ipFails, globalFails] = await Promise.all([failureCount(c.env.DB, ipBucket), failureCount(c.env.DB, 'global')]);
   if (ipFails >= MAX_FAILURES_PER_IP_HOUR || globalFails >= MAX_FAILURES_GLOBAL_HOUR) {
+    // One line the owner can find in the logs when new sign-ins are paused (no IPs, no numbers).
+    if (globalFails >= MAX_FAILURES_GLOBAL_HOUR) console.warn(JSON.stringify({ event: 'auth_global_lock' }));
     return fail(429, 'rate_limited', 'Too many attempts. Please wait an hour and try again.', 3600);
   }
   const account = await c.env.DB.prepare("SELECT id, preferred_name, onboarded_at FROM accounts WHERE number_hash = ? AND status = 'active'")
@@ -137,15 +150,15 @@ authRoutes.post('/enter', async (c) => {
     return fail(401, 'invalid_auth', 'We couldn’t find that number. Check it with the person who gave it to you.');
   }
   const token = await issueSession(c.env.DB, account.id);
-  return c.json({ token, needsName: !account.preferred_name, needsOnboarding: !account.onboarded_at });
+  return c.json({ token, accountRef: await accountRef(c.env, account.id), needsName: !account.preferred_name, needsOnboarding: !account.onboarded_at });
 });
 
 export const sessionRoutes = new Hono<AppEnv>();
 
 
-sessionRoutes.get('/', (c) => {
+sessionRoutes.get('/', async (c) => {
   const a = c.get('account');
-  return c.json({ preferredName: a.preferredName, role: a.role, needsName: !a.preferredName, needsOnboarding: !a.onboardedAt });
+  return c.json({ preferredName: a.preferredName, role: a.role, accountRef: await accountRef(c.env, a.id), needsName: !a.preferredName, needsOnboarding: !a.onboardedAt });
 });
 
 sessionRoutes.post('/name', async (c) => {

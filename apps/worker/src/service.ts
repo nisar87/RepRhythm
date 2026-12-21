@@ -40,10 +40,20 @@ function cardioLevel(p: Profile): 'moderate' | 'high' | null {
   const level = cardioDose(p.goals, p.startingPoint)?.level;
   return level === 'moderate' || level === 'high' ? level : null;
 }
-/** What Claude gets about cardio: minutes and impact only, never the body-shape choice. */
-function cardioFor(p: Profile): { minutesPerSession: number; minMinutesPerSession: number; lowImpactOnly: boolean } | null {
-  const d = cardioDose(p.goals, p.startingPoint);
-  return d ? { minutesPerSession: d.minutesPerSession, minMinutesPerSession: d.minMinutesPerSession, lowImpactOnly: d.lowImpactOnly } : null;
+/**
+ * What Claude gets about cardio: the same dose for everyone with a fat-loss goal (already sent as a goal),
+ * so nothing about the body-shape choice can be inferred from it. Low impact for all is safe for all;
+ * a lighter real dose is applied to the returned plan by `fitCardioDose`.
+ */
+export const CLAUDE_CARDIO = { minutesPerSession: 20, minMinutesPerSession: 10, lowImpactOnly: true } as const;
+function cardioFor(p: Profile): typeof CLAUDE_CARDIO | null {
+  return cardioDose(p.goals, p.startingPoint) ? CLAUDE_CARDIO : null;
+}
+/** Shortens conditioning in a Claude plan to the person's own dose when it is below the shared one. */
+export function fitCardioDose<B extends { slots: { items: { role: string; durationSeconds: number | null }[] }[] }>(body: B, minutes: number | undefined): B {
+  if (!minutes || minutes >= CLAUDE_CARDIO.minutesPerSession) return body;
+  const cap = minutes * 60;
+  return { ...body, slots: body.slots.map((s) => ({ ...s, items: s.items.map((i) => (i.role === 'conditioning' && i.durationSeconds !== null && i.durationSeconds > cap ? { ...i, durationSeconds: cap } : i)) })) };
 }
 
 /** Inputs whose change makes the program itself stale (D2). Equipment and weekday moves are handled by the builder. */
@@ -402,7 +412,8 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
     const impact = cardioDose(p.goals, p.startingPoint)?.lowImpactOnly ? impactfulCardio(checked.body, catalog.view) : [];
     if (impact.length) report.push({ code: 'cardio_impact', detail: `conditioning must be low-impact (walking, bike or elliptical); replace ${impact.join(', ')}` } as (typeof report)[number]);
     // Store the explanation without number claims; the app shows numbers from the plan itself.
-    const body = checked.body.rationale ? { ...checked.body, rationale: cleanRationale(checked.body.rationale, checked.body) } : checked.body;
+    const fitted = fitCardioDose(checked.body, cardioDose(p.goals, p.startingPoint)?.minutesPerSession);
+    const body = fitted.rationale ? { ...fitted, rationale: cleanRationale(fitted.rationale, fitted) } : fitted;
     return { body: report.length ? null : body, problems: report.map((r) => r.detail), codes: report.length ? [`quality:${report.map((r) => r.code).join(',')}`] : [] };
   };
   try {

@@ -61,9 +61,12 @@ export function canonical(v: unknown): string {
 export async function parseBody<T>(c: Context<AppEnv>, schema: { safeParse(v: unknown): { success: true; data: T } | { success: false; error: { issues: { path: PropertyKey[]; message: string }[] } } }): Promise<T> {
   const len = Number(c.req.header('content-length') ?? '0');
   if (len > 64_000) fail(413, 'invalid_input', 'Request too large');
+  // Content-Length can be absent (chunked), so check the body itself too.
+  const text = await c.req.text();
+  if (text.length > 64_000) fail(413, 'invalid_input', 'Request too large');
   let raw: unknown;
   try {
-    raw = await c.req.json();
+    raw = JSON.parse(text);
   } catch {
     return fail(400, 'invalid_input', 'Body must be JSON');
   }

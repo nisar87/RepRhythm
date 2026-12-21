@@ -367,3 +367,7 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: var
 .week-list .bar { height: 8px; border-radius: 4px; background: rgba(91,42,99,.14); overflow: hidden; }
 .week-list .bar > span { display: block; height: 100%; background: var(--plum); border-radius: 4px; }
 .week-list b { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.fix-days ul { margin: 0; }
+.fix-days li { padding: 8px 0; border-top: 1px solid var(--line); gap: 8px; }
+.fix-days li .row { gap: 6px; flex-shrink: 0; }
+.fix-days li button { min-height: 44px; padding: 0 14px; }

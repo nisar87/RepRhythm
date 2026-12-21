@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SetLog } from '@reprhythm/contracts';
-import { KEYS, accountTag, beginSession, endSession, migrateLocal, wipePrivate } from './local.js';
+import { KEYS, adoptAccountRef, beginSession, endSession, legacyAccountTag, migrateLocal, retagPending, wipePrivate } from './local.js';
 
 const A = 'acct_a';
 const B = 'acct_b';
@@ -103,12 +103,22 @@ describe('migrateLocal', () => {
   });
 });
 
-describe('accountTag', () => {
-  it('is stable, ignores formatting and does not contain the number', async () => {
-    const t = await accountTag('123 456');
-    expect(t).toBe(await accountTag('123456'));
-    expect(t).not.toContain('123456');
-    expect(t).not.toBe(await accountTag('654321'));
+describe('account tags', () => {
+  it('moves queued writes from the old number-hash tag to the opaque one', async () => {
+    const old = await legacyAccountTag('123 456');
+    expect(old).toBe(await legacyAccountTag('123456'));
+    localStorage.setItem(KEYS.outbox, JSON.stringify([{ account: old, workoutId: 'w1' }, { account: B, workoutId: 'w2' }]));
+    retagPending(old, 'acct_ref');
+    expect(list(KEYS.outbox).map((x) => x.account)).toEqual(['acct_ref', B]);
+  });
+
+  it('adopts the server tag for a signed-in phone and keeps its queued writes', () => {
+    localStorage.setItem(KEYS.token, 'tok-a');
+    localStorage.setItem(KEYS.account, A);
+    localStorage.setItem(KEYS.finish, JSON.stringify([{ account: A, workoutId: 'w1' }]));
+    adoptAccountRef('acct_ref');
+    expect(localStorage.getItem(KEYS.account)).toBe('acct_ref');
+    expect(list(KEYS.finish)[0]!.account).toBe('acct_ref');
   });
 });
 

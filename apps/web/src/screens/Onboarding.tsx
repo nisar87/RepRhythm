@@ -376,6 +376,7 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0 }: { 
           </>
         )}
         {step === 'summary' && !valid.summary && <p className="muted small center">Add your age to finish.</p>}
+        {step === 'summary' && !editing && <p className="muted small center">Claude, an AI model, helps design your plan from your goals, days, kit and limit types. Never your name, number, notes or body sizes.</p>}
       </div>
     </div>
   );

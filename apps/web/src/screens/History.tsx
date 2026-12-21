@@ -90,6 +90,7 @@ export function HistoryScreen() {
           </div>
         </>
       )}
+      <FixDays onChanged={() => { void load(null); api<WeekCoverage>('GET', '/me/week').then(setWeek).catch(() => undefined); }} />
       <BodySection units={units} />
       {items.length > 0 && <h2 style={{ margin: '18px 0 8px' }}>Workouts</h2>}
       <ul className="plain">
@@ -159,5 +160,52 @@ function ThisWeek({ week }: { week: WeekCoverage }) {
         {left > 0 ? `${left} ${left === 1 ? 'session' : 'sessions'} left this week. ` : ''}Missed a day? Your next session picks up where you left off; nothing doubles up.
       </p>
     </section>
+  );
+}
+
+type FixDay = { localDate: string; status: 'completed' | 'partial' | 'skipped' | null; revision: number };
+
+/**
+ * Past days still open to correction (the last 7): training days with nothing recorded, and days
+ * marked done or skipped without logged sets. Nothing here asks Claude.
+ */
+function FixDays({ onChanged }: { onChanged: () => void }) {
+  const [days, setDays] = useState<FixDay[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const load = () => api<{ days: FixDay[] }>('GET', '/me/corrections').then((r) => setDays(r.days)).catch(() => undefined);
+  useEffect(() => { void load(); }, []);
+  if (!days.length) return null;
+  const record = async (d: FixDay, status: 'completed' | 'skipped') => {
+    setBusy(true);
+    setError(null);
+    try {
+      await api('POST', `/me/days/${d.localDate}/record`, { status, expectedRevision: d.revision });
+      await load();
+      onChanged();
+    } catch (e) {
+      setError(e);
+      void load();
+    } finally {
+      setBusy(false);
+    }
+  };
+  const open = days.filter((d) => d.status === null).length;
+  return (
+    <details className="why-more fix-days">
+      <summary><b>Fix a past day</b><span className="muted small">{open ? `${open} not recorded` : 'Last 7 days'}</span></summary>
+      <ul className="plain">
+        {days.map((d) => (
+          <li key={d.localDate} className="spread">
+            <span>{shortDate(d.localDate)} <span className="muted small">· {d.status === null ? 'not recorded' : STATUS[d.status]}</span></span>
+            <span className="row">
+              {d.status !== 'completed' && <button disabled={busy} onClick={() => void record(d, 'completed')}>Done</button>}
+              {d.status !== 'skipped' && <button className="ghost" disabled={busy} onClick={() => void record(d, 'skipped')}>Skipped</button>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <ErrorNote error={error} />
+    </details>
   );
 }

@@ -100,8 +100,8 @@ export as well: `npx wrangler d1 export DB --remote --env pilot --output backup.
 
 ## First pilot deploy
 
-Done on 2026-12-20: database `reprhythm-pilot` (APAC location, nearest to Pakistan) holds release
-catalog-r208, and the Worker is at https://reprhythm-pilot.reprhythm.workers.dev. The steps, for a rebuild:
+Done on 2026-12-20: database `reprhythm-pilot` (APAC location, nearest to Pakistan); it now holds release
+catalog-r333 (loaded 2026-12-21), and the Worker is at https://reprhythm-pilot.reprhythm.workers.dev. The steps, for a rebuild:
 
 
 1. `cd apps/worker && npx wrangler d1 create reprhythm-pilot --location apac`, and put the printed id in place of
@@ -125,9 +125,9 @@ Personal plans need `ANTHROPIC_API_KEY`; without it everyone keeps the starter p
 
 ## Watching it
 
-- Logs: `npx wrangler tail --env pilot` (logs never hold account numbers, tokens, notes or prompts).
+- Logs: `npx wrangler tail --env pilot` (logs never hold account numbers, tokens, notes or prompts). Per-request invocation logs are off, so request headers are never stored; only the Worker's own log lines are kept. A line `auth_global_lock` means new sign-ins are paused for the hour after too many wrong numbers.
 - Claude spend: `SELECT status, COUNT(*), SUM(calls) FROM generation_requests WHERE created_at >= date('now','start of month') GROUP BY status`.
-- Stuck generation: rows left `running` over 10 minutes become `uncertain` on the next cron run.
+- Stuck generation: rows left `running` over 10 minutes become `uncertain` the next time that person's plan design runs (it checks before starting).
 - If Claude is down or over budget, people keep the starter plan; nothing else depends on Claude.
 
 ## Incidents

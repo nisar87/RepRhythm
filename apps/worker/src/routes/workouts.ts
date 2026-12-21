@@ -435,7 +435,7 @@ const SetBody = z.object({
   bandLevel: z.string().max(24).nullable(),
   durationSeconds: z.number().int().min(0).max(7200).nullable(),
   rir: z.number().int().min(0).max(10).nullable(),
-  loggedAt: z.string().max(40),
+  loggedAt: z.string().max(40).pipe(z.iso.datetime({ offset: true })),
 });
 
 async function ownedWorkout(env: Env, accountId: string, id: string) {
@@ -628,6 +628,30 @@ workoutRoutes.post('/days/:date/record', async (c) => {
   ).bind(id, acc.id, program.id, date, tz, slotIndex, status, JSON.stringify(snap), status === 'skipped' ? 0 : 1, status === 'skipped' ? null : now, now, now).run();
   if (!inserted.meta.changes) fail(409, 'revision_conflict', 'This day changed on another device. Reloading…');
   return c.json(await today(c.env, acc.id, null));
+});
+
+/**
+ * Days in the correction window the person can still fix from History: planned training days with no
+ * record, and recorded days with no logged sets (done or skipped by tap). Today is left to Today.
+ */
+workoutRoutes.get('/corrections', async (c) => {
+  const state = await loadUserState(c.env, c.get('account').id);
+  if (!state.program || !state.profile) return c.json({ days: [] });
+  const { date: today } = todayFor(state);
+  const days: { localDate: string; status: 'completed' | 'partial' | 'skipped' | null; revision: number }[] = [];
+  for (let d = 1; d <= CORRECTION_WINDOW_DAYS; d++) {
+    const date = addDays(today, -d);
+    if (date < state.program.startDate) break;
+    const w = state.workouts.find((x) => x.local_date === date);
+    if (!w) {
+      if (state.profile.weekdays.includes(isoWeekday(date))) days.push({ localDate: date, status: null, revision: 0 });
+      continue;
+    }
+    if (w.status === 'active') continue;
+    if (state.sets.some((s) => s.workoutId === w.id)) continue;
+    days.push({ localDate: date, status: w.status, revision: w.revision });
+  }
+  return c.json({ days });
 });
 
 workoutRoutes.get('/history', async (c) => {

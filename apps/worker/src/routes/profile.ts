@@ -35,12 +35,8 @@ profileRoutes.put('/profile', async (c) => {
   const today = localDateInZone(new Date(), body.profile.timeZone);
   const settings = new Set(body.equipment.map((e) => e.setting));
   if (!settings.has(body.profile.defaultSetting)) fail(400, 'invalid_input', 'Usual setting needs equipment');
-  // The setup form doesn't edit the optional nutrition inputs (Nutrition tab does), so keep them.
-  const prev = body.expectedRevision > 0 ? (await loadUserState(c.env, acc.id)).profile : null;
-  if (prev) {
-    for (const k of ['heightCm', 'weightKg', 'equationSex', 'baselineActivity'] as const) if (body.profile[k] == null) (body.profile as Record<string, unknown>)[k] = prev[k];
-    body.profile.units = prev.units;
-  }
+  // The setup form loads and edits units and the optional body inputs too, so what it sends is saved
+  // as is: a changed unit sticks and a cleared height stays cleared.
   const stmts: D1PreparedStatement[] = [];
   if (body.expectedRevision === 0) {
     stmts.push(db.prepare('INSERT INTO profiles (account_id, revision, data, updated_at) VALUES (?, 1, ?, ?)').bind(acc.id, JSON.stringify(body.profile), now));
@@ -256,9 +252,18 @@ profileRoutes.delete('/account', async (c) => {
   const digits = normalizeAccountNumber(number);
   const owner = digits ? await db.prepare('SELECT 1 AS ok FROM accounts WHERE id = ? AND number_hash = ?').bind(id, await numberHash(c.env, digits)).first() : null;
   if (!owner) fail(403, 'invalid_auth', 'That number doesn’t match this account');
+  // The last admin can't delete itself: nobody could create or replace numbers afterwards.
+  if (c.get('account').role === 'admin') {
+    const admins = await db.prepare("SELECT COUNT(*) AS n FROM accounts WHERE role = 'admin' AND status = 'active'").first<{ n: number }>();
+    if ((admins?.n ?? 0) <= 1) fail(409, 'conflict', 'This is the only admin account, so it can’t be deleted.');
+  }
   await db.prepare("UPDATE accounts SET status = 'deleting', updated_at = ? WHERE id = ?").bind(nowIso(), id).run();
   const tables = ['body_logs', 'reminder_dispatches', 'push_subscriptions', 'reminder_settings', 'feedback', 'nutrition_snapshots', 'set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions'];
-  await db.batch([...tables.map((t) => db.prepare(`DELETE FROM ${t} WHERE account_id = ?`).bind(id)), db.prepare('DELETE FROM accounts WHERE id = ?').bind(id)]);
+  await db.batch([
+    ...tables.map((t) => db.prepare(`DELETE FROM ${t} WHERE account_id = ?`).bind(id)),
+    db.prepare("UPDATE catalog_reviews SET reviewer_account_id = 'deleted' WHERE reviewer_account_id = ?").bind(id),
+    db.prepare('DELETE FROM accounts WHERE id = ?').bind(id),
+  ]);
   const left = await db.prepare('SELECT (SELECT COUNT(*) FROM workouts WHERE account_id = ?) + (SELECT COUNT(*) FROM accounts WHERE id = ?) AS n').bind(id, id).first<{ n: number }>();
   if (left?.n) fail(503, 'temporarily_unavailable', 'Deletion is still in progress. Try again.');
   return c.json({ deleted: true });

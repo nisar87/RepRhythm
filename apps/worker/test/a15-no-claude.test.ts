@@ -17,6 +17,9 @@ describe('A15 zero Claude calls in routine flows', () => {
   it('only service.ts (and the staging-only D-36 build route) imports the Claude client', () => {
     expect(all.filter((f) => /from '\.\.?\/claude\.js'/.test(read(f))).sort()).toEqual(['routes/decisions-build.ts', 'service.ts']);
   });
+  it('only the Claude client and the staging-only dev and build routes import the Anthropic SDK', () => {
+    expect(all.filter((f) => /from '@anthropic-ai\/sdk'/.test(read(f))).sort()).toEqual(['claude.ts', 'routes/decisions-build.ts', 'routes/review.ts']);
+  });
   it('only the prepare route and the runner reach personaliseProgram', () => {
     expect(all.filter((f) => f !== 'service.ts' && /personaliseProgram\(/.test(read(f))).sort()).toEqual(['routes/profile.ts', 'runner.ts']);
   });

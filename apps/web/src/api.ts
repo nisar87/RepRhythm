@@ -1,5 +1,5 @@
 import type { SetLog, TodayView } from '@reprhythm/contracts';
-import { KEYS, beginSession, currentAccount, endSession, migrateLocal } from './local.js';
+import { KEYS, beginSession, currentAccount, endSession, migrateLocal, wipePrivate } from './local.js';
 
 const TOKEN_KEY = KEYS.token;
 const OUTBOX_KEY = KEYS.outbox;
@@ -15,10 +15,9 @@ export const getToken = () => localStorage.getItem(TOKEN_KEY);
 /** Starts a session for `account` (see local.ts): another account's data on this phone is wiped first. */
 export const setSession = (token: string, account: string) => beginSession(token, account);
 
-/** Removes everything this app stored on the device. */
+/** Removes everything private this app stored on the device; device preferences stay. */
 export function clearDevice() {
-  localStorage.clear();
-  sessionStorage.clear();
+  wipePrivate();
 }
 
 let onSignedOut: (() => void) | null = null;
