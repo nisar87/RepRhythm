@@ -16,6 +16,7 @@ import {
   checkPack,
   checkProgressionDecision,
   checkSwapChoices,
+  fitsRole,
   PROGRESSION_SCENARIOS,
   RESTRICTION_RULES,
   SWAP_CODE_SETS,
@@ -32,7 +33,7 @@ import {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const outDir = resolve(root, 'content/decisions');
-const catalogFile = resolve(root, 'content/releases/catalog-r208.json');
+const catalogFile = resolve(root, 'content/releases/catalog-r210.json');
 const catalog = JSON.parse(readFileSync(catalogFile, 'utf8')) as { release: string; records: Exercise[] };
 const approved = catalog.records.filter((r) => (r as unknown as { review?: { status?: string } }).review?.status === 'approved');
 const byId = new Map(approved.map((r) => [r.id, r]));
@@ -207,13 +208,24 @@ const outOf = (e: Exercise, setting: SwapSetting, codes: SwapCodes) =>
     return rule.blocks.some((t) => e.demandTags.includes(t)) || (rule.requiresReviewedTags && rule.blocks.length > 0 && !e.demandTagsReviewed);
   });
 
-/** Plausible replacements: shared pattern or main muscle, or a hand-reviewed edge, minus what the profile blocks. */
+/**
+ * Pain lists are ranked from scratch, not filtered from the no-limit list: a pain report blocks the
+ * painful exercise's whole similarity group at runtime, so its close variants are never offered.
+ */
+const ranked = (sc: SwapCtx) => sc.codes.length === 0 || sc.codes[0] === 'pain_injury';
+
+/**
+ * Plausible replacements: shared pattern or main muscle, or a hand-reviewed edge, minus what the
+ * profile blocks, what can never fill one of its roles, and (for pain) its own similarity group.
+ */
 function candidates(from: Exercise, sc: SwapCtx): Exercise[] {
   const edges = new Set(from.substitutions.map((s) => s.to));
   const score = (e: Exercise) =>
     (edges.has(e.id) ? 4 : 0) + 3 * e.primaryTargets.filter((t) => from.primaryTargets.includes(t)).length + 2 * e.patterns.filter((x) => from.patterns.includes(x)).length + e.secondaryTargets.filter((t) => from.primaryTargets.includes(t)).length;
   return approved
     .filter((e) => e.id !== from.id && !outOf(e, sc.setting, sc.codes))
+    .filter((e) => from.roles.some((r) => fitsRole(e, r)))
+    .filter((e) => !(sc.codes[0] === 'pain_injury' && e.similarityGroup === from.similarityGroup))
     .map((e) => ({ e, s: score(e) }))
     .filter((x) => x.s >= 2)
     .sort((a, b) => b.s - a.s || a.e.id.localeCompare(b.e.id))
@@ -386,14 +398,14 @@ function prep(dir: string) {
   const store = load<SwapEntry>('swaps.json');
   const files: string[] = [];
   for (const sc of SWAP_CONTEXTS) {
-    if (sc.codes.length === 0) {
+    if (ranked(sc)) {
       const froms = approved.filter((e) => !outOf(e, sc.setting, sc.codes) && !store.entries[`${sc.key}#${e.id}`]).sort((a, b) => a.patterns[0]!.localeCompare(b.patterns[0]!) || a.id.localeCompare(b.id));
       for (let i = 0; i < froms.length; i += 10) {
         const part = froms.slice(i, i + 10);
         const items = part.map((f) => ({ from: { ...compact(f), reviewedSubstitutes: f.substitutions }, candidateIds: candidates(f, sc).map((e) => e.id) }));
         const ids = [...new Set(items.flatMap((x) => x.candidateIds))];
-        const f = `${dir}/${sc.setting}-none-${String(i / 10).padStart(2, '0')}.json`;
-        writeFileSync(f, JSON.stringify({ kind: 'rank', context: sc.key, trainingPlace: sc.setting, restrictions: [], items, exercises: Object.fromEntries(ids.map((id) => [id, compact(byId.get(id)!)])), trainingGuidance: guidanceDoc() }, null, 1));
+        const f = `${dir}/${sc.setting}-${sc.codes[0] ?? 'none'}-${String(i / 10).padStart(2, '0')}.json`;
+        writeFileSync(f, JSON.stringify({ kind: 'rank', context: sc.key, trainingPlace: sc.setting, restrictions: [...sc.codes], items, exercises: Object.fromEntries(ids.map((id) => [id, compact(byId.get(id)!)])), trainingGuidance: guidanceDoc() }, null, 1));
         files.push(f);
       }
     } else {
@@ -462,14 +474,14 @@ async function main() {
     if (mode === 'all' || mode === 'swaps') {
       const store = load<SwapEntry>('swaps.json');
       // Every exercise someone could have in a plan for that place, with no limit.
-      const todo = SWAP_CONTEXTS.filter((sc) => sc.codes.length === 0).flatMap((sc) => approved.filter((e) => !outOf(e, sc.setting, sc.codes)).map((e) => ({ sc, e }))).filter(({ sc, e }) => !store.entries[`${sc.key}#${e.id}`]).slice(0, LIMIT);
+      const todo = SWAP_CONTEXTS.filter(ranked).flatMap((sc) => approved.filter((e) => !outOf(e, sc.setting, sc.codes)).map((e) => ({ sc, e }))).filter(({ sc, e }) => !store.entries[`${sc.key}#${e.id}`]).slice(0, LIMIT);
       console.log(`swaps: ${todo.length} to build (${Object.keys(store.entries).length} saved)`);
       await pool(todo, ({ sc, e }) => buildSwap(store, sc, e), ({ sc, e }) => `${sc.key}#${e.id}`, () => save('swaps.json', store));
     }
     if (mode === 'all' || mode === 'limits') {
       const store = load<SwapEntry>('swaps.json');
       const batches: { sc: SwapCtx; froms: Exercise[] }[] = [];
-      for (const sc of SWAP_CONTEXTS.filter((x) => x.codes.length > 0)) {
+      for (const sc of SWAP_CONTEXTS.filter((x) => !ranked(x))) {
         const froms = approved
           .filter((e) => !outOf(e, sc.setting, sc.codes) && store.entries[`${sc.setting}/none#${e.id}`] && !store.entries[`${sc.key}#${e.id}`])
           .sort((a, b) => a.patterns[0]!.localeCompare(b.patterns[0]!) || a.id.localeCompare(b.id));

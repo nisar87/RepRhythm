@@ -29,7 +29,7 @@ describe('build-time decisions endpoint (D-36)', () => {
     const r = await h.call('POST', '/v1/admin/decisions/ask', { token: admin.token, body: prog });
     expect(r.status).toBe(200);
     expect(r.json.output.action).toBe('increase_load');
-    expect(r.json.promptVersion).toBe('decisions-v3');
+    expect(r.json.promptVersion).toBe('decisions-v4');
     const sent = JSON.stringify(fake.calls.at(-1));
     expect(sent).not.toContain('Alex');
     const fmt = (fake.calls.at(-1) as { output_config: { format: { schema: { properties: { action: { enum: string[] } } } } } }).output_config.format.schema;

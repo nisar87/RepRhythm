@@ -17,13 +17,13 @@ import { requireAccount, requireRole } from '../auth.js';
 import { DEFAULT_MODEL } from '../claude.js';
 import { fail, parseBody } from '../util.js';
 
-export const DECISION_PROMPT_VERSION = 'decisions-v3';
+export const DECISION_PROMPT_VERSION = 'decisions-v4';
 
 const guidance = () => ({ version: GUIDANCE_VERSION, rules: TRAINING_GUIDANCE.map((g) => ({ id: g.id, rule: g.rule, cite: g.cite })) });
 
 const PROFILE_TEXT: Record<(typeof SWAP_PROFILES)[number], string> = {
   none: 'No restriction.',
-  pain_injury: 'The person reported pain or an injury. Prefer stable, supported, controllable options with a predictable path (machines, cables, supported or seated versions) and moderate loads; avoid options that add balance or impact demands.',
+  pain_injury: 'The person reported pain or an injury doing this exercise, so its close variants are already excluded. Prefer stable, supported, controllable options with a predictable path (machines, cables, supported or seated versions) and moderate loads; avoid options that add balance or impact demands.',
   high_blood_pressure: 'High blood pressure. Prefer options that do not need heavy bracing or breath holding: supported machines, cables, seated or single-limb work; avoid heavy axial loading.',
   avoid_heavy_straining: 'Must avoid heavy straining. Prefer supported machines, cables and single-limb or seated work that is easy to stop short of failure; avoid heavy bracing and breath holding.',
   blood_sugar: 'Blood sugar condition. Prefer steady, controllable options; nothing special about the movement itself beyond the usual.',

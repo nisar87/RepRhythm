@@ -92,7 +92,7 @@ export interface RankedSubstitute {
 }
 
 /** A replacement can fill the slot: same role, or the same kind of role (main lift for main lift, accessory for accessory). */
-const fitsRole = (e: Exercise, role: Role) =>
+export const fitsRole = (e: Exercise, role: Role) =>
   e.roles.includes(role) || (role !== 'warmup' && role !== 'conditioning' && e.roles.some((r) => r !== 'warmup' && r !== 'conditioning' && roleClass(r) === roleClass(role)));
 
 /**

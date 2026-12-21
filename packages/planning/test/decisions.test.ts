@@ -144,7 +144,7 @@ describe('pack lookups', () => {
 });
 
 describe('the shipped pack', () => {
-  const release = JSON.parse(readFileSync(new URL('../../../content/releases/catalog-r208.json', import.meta.url), 'utf8')) as { release: string; records: unknown[] };
+  const release = JSON.parse(readFileSync(new URL('../../../content/releases/catalog-r210.json', import.meta.url), 'utf8')) as { release: string; records: unknown[] };
   const records = release.records.map((r) => Exercise.parse(r));
   const ids = new Set(records.map((r) => r.id));
   const pack = decisionPack();
@@ -161,5 +161,31 @@ describe('the shipped pack', () => {
     expect(pack.swaps['gym/none']).toBeDefined();
     for (const st of ['gym', 'home'] as const) if (pack.swaps[`${st}/none`]) expect(records.filter((r) => r.settings.includes(st) && !pack.swaps[`${st}/none`]?.[r.id]).map((r) => r.id)).toEqual([]);
     for (const k of Object.keys(pack.swaps)) expect(SWAP_CONTEXT_KEYS).toContain(k);
+  });
+  // A pain report blocks the exercise's whole similarity group, so a pain list naming one of its
+  // close variants is offering something that will never show.
+  it.runIf(built)('pain lists never name a variant the pain report blocks', () => {
+    const byId = new Map(records.map((r) => [r.id, r]));
+    const bad: string[] = [];
+    for (const st of ['gym', 'home'] as const)
+      for (const [from, choices] of Object.entries(pack.swaps[`${st}/pain_injury`] ?? {}))
+        for (const c of choices) if (byId.get(c.id)?.similarityGroup === byId.get(from)?.similarityGroup) bad.push(`${st} ${from} → ${c.id}`);
+    expect(bad).toEqual([]);
+  });
+  // Pilot finding: a pain report on a dumbbell press left only Push-Up. With a full kit, every main
+  // lift keeps at least two pre-decided options with reasons after a pain report.
+  it.runIf(built)('every main lift keeps two reasoned options after a pain report', () => {
+    const catalog = catalogView(records);
+    const short: string[] = [];
+    for (const setting of ['gym', 'home'] as const) {
+      const inventory = new Set(records.flatMap((r) => r.equipment.flat()));
+      for (const e of records.filter((r) => r.settings.includes(setting) && r.roles.some((x) => x === 'anchor' || x === 'primary'))) {
+        const role = e.roles.includes('anchor') ? ('anchor' as const) : ('primary' as const);
+        const pain = { id: 'p', code: 'pain_injury' as const, status: 'active' as const, duration: 'temporary' as const, note: null, clinicianProvided: false, exerciseId: e.id, similarityGroup: e.similarityGroup, startedOn: '2026-12-21', resolvedOn: null };
+        const got = rankedSubstitutes({ from: e, role, ctx: { setting, inventory, restrictions: [pain], hidden: [] }, catalog, limit: 3 });
+        if (got.length < 2 || got.some((g) => !g.why)) short.push(`${setting} ${e.id}: ${got.map((g) => g.exercise.id).join(', ') || 'none'}`);
+      }
+    }
+    expect(short).toEqual([]);
   });
 });
