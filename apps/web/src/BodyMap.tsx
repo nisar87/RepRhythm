@@ -94,13 +94,17 @@ export const MAP_AREA: Partial<Record<Target, PriorityArea>> = {
   glutes: 'glutes', glute_med: 'glutes', quads: 'legs', adductors: 'legs', hamstrings: 'hamstrings', calves: 'calves',
 };
 
-/** Read-only front and back views with the given areas filled in plum. */
+/** Muscles seen only from one side: front delts, biceps and abs light the front view; rear delts, triceps and the back muscles the back view. */
+const FRONT_ONLY = new Set<Target>(['front_delts', 'biceps', 'abs', 'obliques', 'quads', 'adductors', 'chest']);
+const BACK_ONLY = new Set<Target>(['rear_delts', 'triceps', 'lats', 'upper_back', 'traps', 'lower_back', 'glutes', 'glute_med', 'hamstrings']);
+
+/** Read-only front and back views with the given muscles' areas filled in plum. */
 export function TrainedMap({ targets }: { targets: readonly Target[] }) {
-  const on = [...new Set(targets.map((t) => MAP_AREA[t]).filter((a): a is PriorityArea => !!a))];
+  const areas = (skip: Set<Target>) => [...new Set(targets.filter((t) => !skip.has(t)).map((t) => MAP_AREA[t]).filter((a): a is PriorityArea => !!a))];
   return (
     <div className="bodymap compact" aria-hidden="true">
-      <Figure shapes={FRONT} side="Front" value={on} />
-      <Figure shapes={BACK} side="Back" value={on} />
+      <Figure shapes={FRONT} side="Front" value={areas(BACK_ONLY)} />
+      <Figure shapes={BACK} side="Back" value={areas(FRONT_ONLY)} />
     </div>
   );
 }
