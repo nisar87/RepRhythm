@@ -29,7 +29,7 @@ describe('build-time decisions endpoint (D-36)', () => {
     const r = await h.call('POST', '/v1/admin/decisions/ask', { token: admin.token, body: prog });
     expect(r.status).toBe(200);
     expect(r.json.output.action).toBe('increase_load');
-    expect(r.json.promptVersion).toBe('decisions-v1');
+    expect(r.json.promptVersion).toBe('decisions-v2');
     const sent = JSON.stringify(fake.calls.at(-1));
     expect(sent).not.toContain('Alex');
     const fmt = (fake.calls.at(-1) as { output_config: { format: { schema: { properties: { action: { enum: string[] } } } } } }).output_config.format.schema;
@@ -40,7 +40,7 @@ describe('build-time decisions endpoint (D-36)', () => {
     const h = harness({ ANTHROPIC_API_KEY: 'k' });
     const admin = await addAccount(h, { role: 'admin' });
     fake.replies.push(JSON.stringify({ choices: [] }));
-    const body = { task: 'swap_rank', profile: 'none', from: { id: 'a', name: 'A' }, candidates: [{ id: 'b' }, { id: 'c' }] };
+    const body = { task: 'swap_rank', setting: 'gym', codes: [], from: { id: 'a', name: 'A' }, candidates: [{ id: 'b' }, { id: 'c' }] };
     expect((await h.call('POST', '/v1/admin/decisions/ask', { token: admin.token, body })).status).toBe(200);
     const s = JSON.stringify(fake.calls.at(-1));
     expect(s).toContain('"enum":["b","c"]');

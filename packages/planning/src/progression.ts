@@ -5,7 +5,7 @@
  */
 import type { Exercise, Experience, ProgramItem, Role, SetLog } from '@reprhythm/contracts';
 import { daysBetween } from './dates.js';
-import { detectSituation, progressionDecision, roleClass, type ProgressionDecision } from './decisions.js';
+import { detectSituation, progressionDecision, roleClass, type Caution, type ProgressionDecision } from './decisions.js';
 
 export interface ExerciseHistoryEntry {
   workoutId: string;
@@ -36,7 +36,7 @@ export function suggestNext(
   /** Today's local date; enables the return-from-break rule (D-25). */
   today?: string,
   /** Who and what: picks the pre-decided step (D-36). Without it the built-in rules apply. */
-  who?: { experience: Experience; role: Role },
+  who?: { experience: Experience; role: Role; caution?: Caution },
 ): Suggestion {
   const last = history.find((h) => h.sets.length > 0);
   const s = (who && decided(exercise, item, history, bandLevels, who)) || suggestProgression(exercise, item, last, bandLevels);
@@ -81,12 +81,12 @@ function decided(
   item: Pick<ProgramItem, 'repsMin' | 'repsMax' | 'durationSeconds' | 'sets'>,
   history: readonly ExerciseHistoryEntry[],
   bandLevels: readonly string[],
-  who: { experience: Experience; role: Role },
+  who: { experience: Experience; role: Role; caution?: Caution },
 ): Suggestion | null {
   if (who.role === 'warmup' || who.role === 'conditioning') return null;
   const situation = detectSituation(history, item);
   if (!situation) return null;
-  const d = progressionDecision(exercise.load.type, situation, who.experience, roleClass(who.role));
+  const d = progressionDecision(exercise.load.type, situation, who.experience, roleClass(who.role), who.caution);
   if (!d) return null;
   const last = history.find((h) => h.sets.some((x) => (x.reps ?? 0) > 0 || (x.durationSeconds ?? 0) > 0))!;
   return applyDecision(d, exercise, last, bandLevels);

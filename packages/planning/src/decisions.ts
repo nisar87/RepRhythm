@@ -155,6 +155,23 @@ export interface SwapChoice {
 /** Whose swap ranking applies: the person's most limiting active restriction, or none. */
 export const SWAP_PROFILES = ['none', 'pain_injury', 'high_blood_pressure', 'avoid_heavy_straining', 'blood_sugar', 'no_jumping', 'no_floor_work'] as const;
 export type SwapProfile = (typeof SWAP_PROFILES)[number];
+/** Profiles with their own rankings, most limiting first; blood sugar changes nothing about the movement, so it uses none. */
+export const RANKED_PROFILES = ['pain_injury', 'high_blood_pressure', 'avoid_heavy_straining', 'no_jumping', 'no_floor_work'] as const satisfies readonly SwapProfile[];
+export type RankedProfile = (typeof RANKED_PROFILES)[number];
+export const SWAP_SETTINGS = ['gym', 'home'] as const;
+export type SwapSetting = (typeof SWAP_SETTINGS)[number];
+/** One restriction situation a ranking was made for: no limit, one, or two together. */
+export type SwapCodes = [] | [RankedProfile] | [RankedProfile, RankedProfile];
+/** Every combination the pack should cover: none, each profile alone and each pair. */
+export const SWAP_CODE_SETS: SwapCodes[] = [
+  [],
+  ...RANKED_PROFILES.map((p) => [p] as SwapCodes),
+  ...RANKED_PROFILES.flatMap((a, i) => RANKED_PROFILES.slice(i + 1).map((b) => [a, b] as SwapCodes)),
+];
+/** e.g. "home/none", "gym/high_blood_pressure+no_floor_work" (codes in RANKED_PROFILES order). */
+export const swapContextKey = (setting: SwapSetting, codes: readonly RankedProfile[]) =>
+  `${setting}/${codes.length ? [...codes].sort((a, b) => RANKED_PROFILES.indexOf(a) - RANKED_PROFILES.indexOf(b)).join('+') : 'none'}`;
+export const SWAP_CONTEXT_KEYS = SWAP_SETTINGS.flatMap((st) => SWAP_CODE_SETS.map((c) => swapContextKey(st, c)));
 
 /** Main lifts (anchor, primary) progress differently from accessories. */
 export const ROLE_CLASSES = ['main', 'accessory'] as const;
@@ -162,17 +179,38 @@ export type RoleClass = (typeof ROLE_CLASSES)[number];
 export const roleClass = (r: Role): RoleClass => (r === 'anchor' || r === 'primary' ? 'main' : 'accessory');
 
 /** Progression key: load type / situation / experience / role class. */
-export const progressionKey = (lt: LoadType, sit: Situation, exp: Experience, rc: RoleClass) => `${lt}/${sit}/${exp}/${rc}`;
+export const progressionKey = (lt: LoadType, sit: Situation, exp: Experience, rc: RoleClass, caution: Caution = 'none') =>
+  `${lt}/${sit}/${exp}/${rc}${caution === 'none' ? '' : `/${caution}`}`;
+/**
+ * Limits that change how hard to push: strain (high blood pressure, avoid heavy straining: stay
+ * further from failure, no breath holding) and pain (a current pain or injury report).
+ */
+export const CAUTIONS = ['none', 'strain', 'pain'] as const;
+export type Caution = (typeof CAUTIONS)[number];
+export const CAUTION_TEXT: Record<Caution, string> = {
+  none: 'No limit that changes how hard to push.',
+  strain: 'High blood pressure or must avoid heavy straining: keep 2 or more reps in reserve, no breath holding, progress conservatively.',
+  pain: 'A current pain or injury report: progress conservatively, prefer reps or control over load, back off at any sign of pain.',
+};
+/** Pain outranks strain. */
+export function cautionFor(restrictions: readonly Restriction[]): Caution {
+  const codes = new Set(restrictions.filter((r) => r.status === 'active').map((r) => r.code as string));
+  if (codes.has('pain_injury')) return 'pain';
+  if (codes.has('high_blood_pressure') || codes.has('avoid_heavy_straining')) return 'strain';
+  return 'none';
+}
 /** Every progression scenario the pack should cover. */
-export const PROGRESSION_SCENARIOS = LOAD_TYPES.flatMap((lt) => SITUATIONS.flatMap((sit) => EXPERIENCE.flatMap((exp) => ROLE_CLASSES.map((rc) => ({ loadType: lt, situation: sit, experience: exp, role: rc, key: progressionKey(lt, sit, exp, rc) })))));
+export const PROGRESSION_SCENARIOS = CAUTIONS.flatMap((caution) =>
+  LOAD_TYPES.flatMap((lt) => SITUATIONS.flatMap((sit) => EXPERIENCE.flatMap((exp) => ROLE_CLASSES.map((rc) => ({ loadType: lt, situation: sit, experience: exp, role: rc, caution, key: progressionKey(lt, sit, exp, rc, caution) }))))),
+);
 
 export interface DecisionPack {
   version: string;
   catalogRelease: string | null;
   guidanceVersion: string | null;
   model: string | null;
-  /** profile → exercise id → ranked replacements. */
-  swaps: Partial<Record<SwapProfile, Record<string, SwapChoice[]>>>;
+  /** swap context (see swapContextKey) → exercise id → ranked replacements. */
+  swaps: Record<string, Record<string, SwapChoice[]>>;
   /** progressionKey → decision. */
   progression: Record<string, ProgressionDecision>;
 }
@@ -210,7 +248,7 @@ export function checkSwapChoices(fromId: string, choices: readonly SwapChoice[],
 export function checkPack(pack: DecisionPack, known: (id: string) => boolean): string[] {
   const issues: string[] = [];
   for (const [profile, byFrom] of Object.entries(pack.swaps)) {
-    if (!(SWAP_PROFILES as readonly string[]).includes(profile)) { issues.push(`unknown swap profile ${profile}`); continue; }
+    if (!SWAP_CONTEXT_KEYS.includes(profile)) { issues.push(`unknown swap context ${profile}`); continue; }
     for (const [from, list] of Object.entries(byFrom ?? {})) {
       if (!known(from)) issues.push(`unknown exercise ${from}`);
       issues.push(...checkSwapChoices(from, list, known).map((x) => `${profile}: ${x}`));
@@ -242,13 +280,24 @@ export function swapProfile(restrictions: readonly Restriction[]): SwapProfile {
   return SWAP_PROFILES.find((p) => p !== 'none' && codes.has(p as Restriction['code'])) ?? 'none';
 }
 
-/** Claude's ranked replacements for an exercise under a restriction profile (falling back to none), or null when the pack has none. */
-export function swapChoices(fromId: string, profile: SwapProfile = 'none'): readonly SwapChoice[] | null {
-  return active.swaps[profile]?.[fromId] ?? active.swaps.none?.[fromId] ?? null;
+/**
+ * The rankings to try, best match first: the person's two most limiting restrictions together,
+ * then each alone, then none. Eligibility is still checked on every choice at runtime.
+ */
+export function swapContexts(setting: SwapSetting, restrictions: readonly Restriction[]): string[] {
+  const codes = new Set(restrictions.filter((r) => r.status === 'active').map((r) => r.code as string));
+  const mine = RANKED_PROFILES.filter((p) => codes.has(p));
+  const keys = [mine.length >= 2 ? swapContextKey(setting, mine.slice(0, 2)) : null, ...mine.slice(0, 2).map((p) => swapContextKey(setting, [p])), swapContextKey(setting, [])];
+  return keys.filter((k): k is string => k !== null);
+}
+
+/** Claude's ranked replacements for an exercise in one swap context, or null when the pack has none. */
+export function swapChoices(fromId: string, context: string): readonly SwapChoice[] | null {
+  return active.swaps[context]?.[fromId] ?? null;
 }
 
 /** The pre-decided next step for a scenario, or null when the pack has none (or it fails the checks). */
-export function progressionDecision(loadType: LoadType, situation: Situation, experience: Experience, role: RoleClass): ProgressionDecision | null {
-  const d = active.progression[progressionKey(loadType, situation, experience, role)];
+export function progressionDecision(loadType: LoadType, situation: Situation, experience: Experience, role: RoleClass, caution: Caution = 'none'): ProgressionDecision | null {
+  const d = active.progression[progressionKey(loadType, situation, experience, role, caution)] ?? (caution === 'none' ? undefined : active.progression[progressionKey(loadType, situation, experience, role)]);
   return d && checkProgressionDecision(loadType, d).length === 0 ? d : null;
 }

@@ -11,13 +11,13 @@ import Anthropic from '@anthropic-ai/sdk';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { LOAD_TYPES, EXPERIENCE } from '@reprhythm/contracts';
-import { ACTION_LIMITS, ACTION_TEXT, ACTIONS_FOR, GUIDANCE_IDS, GUIDANCE_VERSION, ROLE_CLASSES, SITUATIONS, SITUATION_TEXT, SWAP_PROFILES, TRAINING_GUIDANCE } from '@reprhythm/planning';
+import { ACTION_LIMITS, ACTION_TEXT, ACTIONS_FOR, CAUTIONS, CAUTION_TEXT, GUIDANCE_IDS, GUIDANCE_VERSION, RANKED_PROFILES, ROLE_CLASSES, SITUATIONS, SITUATION_TEXT, SWAP_PROFILES, SWAP_SETTINGS, TRAINING_GUIDANCE } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
 import { requireAccount, requireRole } from '../auth.js';
 import { DEFAULT_MODEL } from '../claude.js';
 import { fail, parseBody } from '../util.js';
 
-export const DECISION_PROMPT_VERSION = 'decisions-v1';
+export const DECISION_PROMPT_VERSION = 'decisions-v2';
 
 const guidance = () => ({ version: GUIDANCE_VERSION, rules: TRAINING_GUIDANCE.map((g) => ({ id: g.id, rule: g.rule, cite: g.cite })) });
 
@@ -33,19 +33,19 @@ const PROFILE_TEXT: Record<(typeof SWAP_PROFILES)[number], string> = {
 
 const SWAP_SYSTEM = `You are an experienced strength coach and exercise scientist building RepRhythm's pre-decided swap table. When someone can't do an exercise today, the app instantly offers the replacements you rank here, so they must be choices a good coach would make, grounded in the guidance provided, not merely "related" exercises.
 
-Rank up to 8 candidates as replacements for FROM, best first:
+Rank up to 10 candidates as replacements for FROM, best first:
 - Keep the movement pattern and the same prime mover (G-SWAP). An exercise whose main muscle differs is not a replacement: leave it out.
 - Prefer a similar range of motion, especially through the stretched position (G-ROM), and a similar resistance profile.
 - Machine, cable, supported or band versions of the same movement are fair swaps (G-STABLE, G-BANDS).
-- Apply the restriction profile given: prefer what it says, and leave out what clearly conflicts with it.
-- Include gym and home options when they genuinely fit; the app later keeps only what the person can do in their place, with their equipment and restrictions.
+- Apply every restriction given (there may be two at once): prefer what they say, and leave out what clearly conflicts with any of them.
+- All candidates suit the training place given (gym or home). Equipment varies from person to person and the app later drops what someone doesn't own, so when sound options exist with different equipment (machine, cable, dumbbell, band, bodyweight), include a spread of them rather than several near-identical ones.
 - fit: "close" = same movement and muscle, a near like-for-like; "good" = same muscle and pattern with a different implement or stance; "acceptable" = trains the same main muscle but differs noticeably.
 - why: one plain sentence, at most 100 characters, saying why it is a good replacement (no medical advice, no exercise IDs).
 - evidence: the guidance rule ids that justify it.
-Leave out every candidate that would not be a sound replacement. Return fewer than 8, or none, rather than a weak choice.`;
+Leave out every candidate that would not be a sound replacement. Return fewer than 10, or none, rather than a weak choice.`;
 
-const SWAP_REVIEW_SYSTEM = `You are an independent exercise-science reviewer checking another coach's swap ranking for RepRhythm before it ships in the app. Check each proposed replacement against the guidance and the restriction profile:
-- Remove any that trains a different main muscle, uses a clearly different movement, conflicts with the restriction profile, or is a weak choice compared with the others.
+const SWAP_REVIEW_SYSTEM = `You are an independent exercise-science reviewer checking another coach's swap ranking for RepRhythm before it ships in the app. Check each proposed replacement against the guidance, the training place and every restriction given:
+- Remove any that trains a different main muscle, uses a clearly different movement, conflicts with any restriction, or is a weak choice compared with the others. Keep a sound spread of equipment.
 - Reorder so the closest like-for-like replacements come first.
 - Rewrite a reason if it is inaccurate, vague, longer than 100 characters, or gives medical advice.
 - Correct the fit labels and evidence ids if needed.
@@ -56,11 +56,12 @@ const PROG_SYSTEM = `You are an experienced strength coach and exercise scientis
 Choose exactly one action from the allowed list for this scenario, with its amount when the action takes one, and write the note the person will see:
 - Progress by reps within the range, then the smallest load step once every set reaches the top (G-PROG); adjust to how hard sets feel (G-AUTO); stop most sets 1–3 reps short of failure (G-RIR); step back and rebuild after a stall (G-STALL).
 - Consider experience: beginners and people returning after time off progress conservatively and should not chase failure; experienced lifters may need a load step back sooner after a stall.
+- When limits are given, they come first: with strain limits keep sets well short of failure and avoid sudden load jumps; with pain prefer holding or easing the load, adding reps or control before load, and remind them to stop if it hurts.
 - Main lifts (anchor or primary) are the measured lifts and progress by load; accessories can progress by reps, tempo or range first.
 - note: one or two plain, encouraging sentences, at most 140 characters, telling the person what to do next session. No medical advice, no numbers for the new load (the app adds it), no jargon like "RIR" or "1RM".
 - evidence: the guidance rule ids that justify the choice.`;
 
-const PROG_REVIEW_SYSTEM = `You are an independent exercise-science reviewer checking another coach's progression decision for RepRhythm before it ships. Check that the action fits the scenario, experience and role and the guidance; that the amount is within the allowed values; and that the note is accurate, clear, at most 140 characters, and gives no medical advice. Return the final decision (unchanged if it is sound, corrected if not) and a short list of the issues you fixed (empty if none).`;
+const PROG_REVIEW_SYSTEM = `You are an independent exercise-science reviewer checking another coach's progression decision for RepRhythm before it ships. Check that the action fits the scenario, experience, role, any limits given and the guidance; that the amount is within the allowed values; and that the note is accurate, clear, at most 140 characters, and gives no medical advice. Return the final decision (unchanged if it is sound, corrected if not) and a short list of the issues you fixed (empty if none).`;
 
 const choiceSchema = (ids: string[]) => ({
   type: 'object',
@@ -88,10 +89,10 @@ const withIssues = (inner: object): Record<string, unknown> => ({ type: 'object'
 
 const Ex = z.object({}).passthrough();
 const Body = z.discriminatedUnion('task', [
-  z.object({ task: z.literal('swap_rank'), profile: z.enum(SWAP_PROFILES), from: Ex, candidates: z.array(Ex.extend({ id: z.string() })).min(1).max(60) }),
-  z.object({ task: z.literal('swap_review'), profile: z.enum(SWAP_PROFILES), from: Ex, candidates: z.array(Ex.extend({ id: z.string() })).min(1).max(60), proposal: z.array(z.object({}).passthrough()).max(10) }),
-  z.object({ task: z.literal('progression'), loadType: z.enum(LOAD_TYPES), situation: z.enum(SITUATIONS), experience: z.enum(EXPERIENCE), role: z.enum(ROLE_CLASSES) }),
-  z.object({ task: z.literal('progression_review'), loadType: z.enum(LOAD_TYPES), situation: z.enum(SITUATIONS), experience: z.enum(EXPERIENCE), role: z.enum(ROLE_CLASSES), proposal: z.object({}).passthrough() }),
+  z.object({ task: z.literal('swap_rank'), setting: z.enum(SWAP_SETTINGS), codes: z.array(z.enum(RANKED_PROFILES)).max(2), from: Ex, candidates: z.array(Ex.extend({ id: z.string() })).min(1).max(60) }),
+  z.object({ task: z.literal('swap_review'), setting: z.enum(SWAP_SETTINGS), codes: z.array(z.enum(RANKED_PROFILES)).max(2), from: Ex, candidates: z.array(Ex.extend({ id: z.string() })).min(1).max(60), proposal: z.array(z.object({}).passthrough()).max(12) }),
+  z.object({ task: z.literal('progression'), loadType: z.enum(LOAD_TYPES), situation: z.enum(SITUATIONS), experience: z.enum(EXPERIENCE), role: z.enum(ROLE_CLASSES), caution: z.enum(CAUTIONS).default('none') }),
+  z.object({ task: z.literal('progression_review'), loadType: z.enum(LOAD_TYPES), situation: z.enum(SITUATIONS), experience: z.enum(EXPERIENCE), role: z.enum(ROLE_CLASSES), caution: z.enum(CAUTIONS).default('none'), proposal: z.object({}).passthrough() }),
 ]);
 
 export const decisionBuildRoutes = new Hono<AppEnv>();
@@ -107,7 +108,9 @@ decisionBuildRoutes.post('/ask', async (c) => {
   if (b.task === 'swap_rank' || b.task === 'swap_review') {
     const ids = b.candidates.map((x) => x.id);
     const list = { type: 'array', items: choiceSchema(ids) };
-    const base = { restrictionProfile: { code: b.profile, meaning: PROFILE_TEXT[b.profile] }, from: b.from, candidates: b.candidates, trainingGuidance: guidance() };
+    const restrictions = b.codes.length ? b.codes.map((code) => ({ code, meaning: PROFILE_TEXT[code] })) : [{ code: 'none', meaning: PROFILE_TEXT.none }];
+    const place = b.setting === 'gym' ? 'gym (machines, cables, free weights)' : 'home (bands, dumbbells or bodyweight, depending on the person)';
+    const base = { trainingPlace: place, restrictions, from: b.from, candidates: b.candidates, trainingGuidance: guidance() };
     if (b.task === 'swap_rank') {
       system = SWAP_SYSTEM;
       schema = { type: 'object', additionalProperties: false, required: ['choices'], properties: { choices: list } };
@@ -124,6 +127,7 @@ decisionBuildRoutes.post('/ask', async (c) => {
       situation: { code: b.situation, meaning: SITUATION_TEXT[b.situation] },
       experience: b.experience,
       role: b.role === 'main' ? 'main lift (anchor or primary)' : 'accessory (secondary or accessory)',
+      ...(b.caution === 'none' ? {} : { limits: CAUTION_TEXT[b.caution] }),
       allowedActions: actions.map((a) => ({ action: a, meaning: ACTION_TEXT[a], amounts: ACTION_LIMITS[a] ?? null })),
     };
     if (b.task === 'progression') {

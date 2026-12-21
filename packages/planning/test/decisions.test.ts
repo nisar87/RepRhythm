@@ -11,8 +11,11 @@ import {
   progressionKey,
   rankedSubstitutes,
   suggestNext,
+  swapContexts,
+  cautionFor,
+  progressionDecision,
+  SWAP_CONTEXT_KEYS,
   swapProfile,
-  SWAP_PROFILES,
   useDecisionPack,
   type DecisionPack,
   type PlanningContext,
@@ -81,10 +84,23 @@ describe('pack lookups', () => {
     expect(swapProfile([{ code: 'no_jumping', status: 'active' }, { code: 'high_blood_pressure', status: 'active' }, { code: 'pain_injury', status: 'resolved' }] as never)).toBe('high_blood_pressure');
   });
 
+  it('tries the pair of limits together, then each alone, then none', () => {
+    const r = [{ code: 'no_floor_work', status: 'active' }, { code: 'blood_sugar', status: 'active' }, { code: 'high_blood_pressure', status: 'active' }] as never;
+    expect(swapContexts('home', r)).toEqual(['home/high_blood_pressure+no_floor_work', 'home/high_blood_pressure', 'home/no_floor_work', 'home/none']);
+    expect(swapContexts('gym', [])).toEqual(['gym/none']);
+    expect(SWAP_CONTEXT_KEYS).toHaveLength(32);
+  });
+
+  it('falls through to a broader ranking when nothing in the closer one is eligible', () => {
+    const hbp = [{ id: 'r', code: 'high_blood_pressure', status: 'active', duration: 'ongoing', note: null, clinicianProvided: false, startedOn: '2026-01-01', resolvedOn: null }] as never;
+    useDecisionPack(pack({ swaps: { 'gym/high_blood_pressure': { barbell_back_squat: [{ id: 'not_in_catalog', fit: 'close', why: 'x', evidence: ['G-SWAP'] }] }, 'gym/none': { barbell_back_squat: [{ id: 'leg_press', fit: 'good', why: 'Machine squat.', evidence: ['G-STABLE'] }] } } }));
+    expect(rankedSubstitutes({ from, role: 'anchor', ctx: { ...gym, restrictions: hbp }, catalog }).map((x) => x.exercise.id)).toEqual(['leg_press']);
+  });
+
   it('uses the pre-decided ranking with its reasons, and falls back to the rules without one', () => {
     const rule = rankedSubstitutes({ from, role: 'anchor', ctx: gym, catalog });
     expect(rule[0]!.why).toBeNull();
-    useDecisionPack(pack({ swaps: { none: { barbell_back_squat: [{ id: 'hack_squat', fit: 'close', why: 'Same squat, guided path.', evidence: ['G-SWAP'] }, { id: 'leg_press', fit: 'good', why: 'Machine squat.', evidence: ['G-STABLE'] }] } } }));
+    useDecisionPack(pack({ swaps: { 'gym/none': { barbell_back_squat: [{ id: 'hack_squat', fit: 'close', why: 'Same squat, guided path.', evidence: ['G-SWAP'] }, { id: 'leg_press', fit: 'good', why: 'Machine squat.', evidence: ['G-STABLE'] }] } } }));
     const r = rankedSubstitutes({ from, role: 'anchor', ctx: gym, catalog });
     expect(r.map((x) => [x.exercise.id, x.why])).toEqual([['hack_squat', 'Same squat, guided path.'], ['leg_press', 'Machine squat.']]);
   });
@@ -98,9 +114,23 @@ describe('pack lookups', () => {
     expect(suggestNext(bar, item, hist, [], undefined, { experience: 'experienced', role: 'anchor' }).loadKg).toBe(62.5); // no entry: built-in rule
   });
 
+  it('limits pick a cautious decision, falling back to the general one', () => {
+    const r = (code: string, status = 'active') => ({ code, status }) as never;
+    expect(cautionFor([])).toBe('none');
+    expect(cautionFor([r('high_blood_pressure')])).toBe('strain');
+    expect(cautionFor([r('avoid_heavy_straining'), r('pain_injury')])).toBe('pain');
+    expect(cautionFor([r('pain_injury', 'resolved')])).toBe('none');
+    const general = { action: 'increase_load', amount: null, note: 'Add a step.', evidence: ['G-PROG'] } as const;
+    const careful = { action: 'hold', amount: null, note: 'Hold the weight; keep reps in reserve.', evidence: ['G-RIR'] } as const;
+    useDecisionPack(pack({ progression: { [progressionKey('external_kg', 'top_of_range', 'beginner', 'main')]: { ...general, evidence: [...general.evidence] }, [progressionKey('external_kg', 'top_of_range', 'beginner', 'main', 'strain')]: { ...careful, evidence: [...careful.evidence] } } }));
+    expect(progressionDecision('external_kg', 'top_of_range', 'beginner', 'main', 'strain')!.action).toBe('hold');
+    expect(progressionDecision('external_kg', 'top_of_range', 'beginner', 'main', 'pain')!.action).toBe('increase_load');
+    expect(PROGRESSION_SCENARIOS).toHaveLength(1152);
+  });
+
   it('checkPack rejects unknown ids, bad amounts and long text', () => {
     const bad = pack({
-      swaps: { none: { barbell_back_squat: [{ id: 'nope', fit: 'close', why: 'x'.repeat(101), evidence: ['G-X'] }] } },
+      swaps: { 'gym/none': { barbell_back_squat: [{ id: 'nope', fit: 'close', why: 'x'.repeat(101), evidence: ['G-X'] }] } },
       progression: { [progressionKey('band_level', 'in_range', 'beginner', 'main')]: { action: 'increase_load', amount: null, note: 'n', evidence: ['G-PROG'] }, [progressionKey('external_kg', 'stalled_3', 'beginner', 'main')]: { action: 'reduce_load', amount: 30, note: 'n', evidence: ['G-STALL'] } },
     });
     const issues = checkPack(bad, (id) => !!catalog.get(id));
@@ -125,7 +155,8 @@ describe('the shipped pack', () => {
   });
   it.runIf(built)('covers every progression scenario and every exercise with no restriction', () => {
     expect(PROGRESSION_SCENARIOS.filter((s) => !pack.progression[s.key])).toEqual([]);
-    expect(records.filter((r) => !pack.swaps.none?.[r.id]).map((r) => r.id)).toEqual([]);
-    for (const p of Object.keys(pack.swaps)) expect(SWAP_PROFILES).toContain(p);
+    // Every exercise has a ranking in each place it can be done, with no limits.
+    for (const st of ['gym', 'home'] as const) expect(records.filter((r) => r.settings.includes(st) && !pack.swaps[`${st}/none`]?.[r.id]).map((r) => r.id)).toEqual([]);
+    expect(Object.keys(pack.swaps).sort()).toEqual([...SWAP_CONTEXT_KEYS].sort());
   });
 });

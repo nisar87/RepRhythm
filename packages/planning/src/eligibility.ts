@@ -9,7 +9,7 @@ import {
   type Target,
 } from '@reprhythm/contracts';
 import { RESTRICTION_RULES } from './policy.js';
-import { roleClass, swapChoices, swapProfile, type SwapChoice } from './decisions.js';
+import { roleClass, swapChoices, swapContexts, type SwapChoice } from './decisions.js';
 
 export interface PlanningContext {
   setting: Setting;
@@ -106,11 +106,13 @@ export function rankedSubstitutes(q: SubstituteQuery): RankedSubstitute[] {
   const exclude = new Set(ctx.exclude ?? []);
   exclude.add(from.id);
   const c: PlanningContext = { ...ctx, exclude };
-  const decided = (swapChoices(from.id, swapProfile(ctx.restrictions)) ?? [])
-    .map((ch) => ({ ch, e: catalog.get(ch.id) }))
-    .filter((x): x is { ch: SwapChoice; e: Exercise } => !!x.e && fitsRole(x.e, role) && isEligible(x.e, c))
-    .map((x) => ({ exercise: x.e, why: x.ch.why, fit: x.ch.fit }));
-  if (decided.length) return decided.slice(0, limit);
+  for (const key of swapContexts(ctx.setting, ctx.restrictions)) {
+    const decided = (swapChoices(from.id, key) ?? [])
+      .map((ch) => ({ ch, e: catalog.get(ch.id) }))
+      .filter((x): x is { ch: SwapChoice; e: Exercise } => !!x.e && fitsRole(x.e, role) && isEligible(x.e, c))
+      .map((x) => ({ exercise: x.e, why: x.ch.why, fit: x.ch.fit }));
+    if (decided.length) return decided.slice(0, limit);
+  }
   return ruleSubstitutes(q).map((exercise) => ({ exercise, why: null, fit: null }));
 }
 

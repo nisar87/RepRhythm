@@ -18,11 +18,14 @@ import {
   checkSwapChoices,
   PROGRESSION_SCENARIOS,
   RESTRICTION_RULES,
-  SWAP_PROFILES,
+  SWAP_CODE_SETS,
+  SWAP_SETTINGS,
+  swapContextKey,
+  type SwapCodes,
+  type SwapSetting,
   type DecisionPack,
   type ProgressionDecision,
   type SwapChoice,
-  type SwapProfile,
 } from '@reprhythm/planning';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -41,8 +44,8 @@ const opt = (name: string, d: number) => {
 const LIMIT = opt('limit', Infinity);
 const CONCURRENCY = opt('concurrency', 8);
 
-// Profiles whose candidate pool and advice are identical to "none" fall back to it at runtime.
-const BUILD_PROFILES: SwapProfile[] = SWAP_PROFILES.filter((p) => p !== 'blood_sugar');
+const SWAP_CONTEXTS = SWAP_SETTINGS.flatMap((setting) => SWAP_CODE_SETS.map((codes) => ({ setting, codes, key: swapContextKey(setting, codes) })));
+type SwapCtx = (typeof SWAP_CONTEXTS)[number];
 
 interface Meta { catalogRelease: string; model: string | null; promptVersion: string | null; guidanceVersion: string | null; updatedAt: string }
 interface Store<T> { meta: Meta; entries: Record<string, T> }
@@ -122,19 +125,21 @@ const compact = (e: Exercise) => ({
   description: e.description,
 });
 
-const blockedFor = (e: Exercise, p: SwapProfile) => {
-  if (p === 'none') return false;
-  const rule = RESTRICTION_RULES[p];
-  return rule.blocks.some((t) => e.demandTags.includes(t)) || (rule.requiresReviewedTags && rule.blocks.length > 0 && !e.demandTagsReviewed);
-};
+/** Not usable in this context: wrong place, or blocked by one of its restrictions. */
+const outOf = (e: Exercise, setting: SwapSetting, codes: SwapCodes) =>
+  !e.settings.includes(setting) ||
+  codes.some((p) => {
+    const rule = RESTRICTION_RULES[p];
+    return rule.blocks.some((t) => e.demandTags.includes(t)) || (rule.requiresReviewedTags && rule.blocks.length > 0 && !e.demandTagsReviewed);
+  });
 
 /** Plausible replacements: shared pattern or main muscle, or a hand-reviewed edge, minus what the profile blocks. */
-function candidates(from: Exercise, p: SwapProfile): Exercise[] {
+function candidates(from: Exercise, sc: SwapCtx): Exercise[] {
   const edges = new Set(from.substitutions.map((s) => s.to));
   const score = (e: Exercise) =>
     (edges.has(e.id) ? 4 : 0) + 3 * e.primaryTargets.filter((t) => from.primaryTargets.includes(t)).length + 2 * e.patterns.filter((x) => from.patterns.includes(x)).length + e.secondaryTargets.filter((t) => from.primaryTargets.includes(t)).length;
   return approved
-    .filter((e) => e.id !== from.id && !blockedFor(e, p))
+    .filter((e) => e.id !== from.id && !outOf(e, sc.setting, sc.codes))
     .map((e) => ({ e, s: score(e) }))
     .filter((x) => x.s >= 2)
     .sort((a, b) => b.s - a.s || a.e.id.localeCompare(b.e.id))
@@ -142,9 +147,10 @@ function candidates(from: Exercise, p: SwapProfile): Exercise[] {
     .map((x) => x.e);
 }
 
-async function buildSwap(store: Store<SwapEntry>, p: SwapProfile, from: Exercise) {
-  const pool = candidates(from, p);
-  const key = `${p}/${from.id}`;
+async function buildSwap(store: Store<SwapEntry>, sc: SwapCtx, from: Exercise) {
+  const pool = candidates(from, sc);
+  const key = `${sc.key}#${from.id}`;
+  const ask0 = { setting: sc.setting, codes: sc.codes };
   if (pool.length === 0) {
     store.entries[key] = { choices: [], proposed: [], issues: ['no candidates'], candidates: 0, model: 'none' };
     return;
@@ -153,12 +159,12 @@ async function buildSwap(store: Store<SwapEntry>, p: SwapProfile, from: Exercise
   const cands = pool.map(compact);
   const known = (id: string) => pool.some((e) => e.id === id);
   for (let tries = 1; tries <= 3; tries++) {
-    const rank = await ask<{ choices: SwapChoice[] }>({ task: 'swap_rank', profile: p, from: fromData, candidates: cands });
+    const rank = await ask<{ choices: SwapChoice[] }>({ task: 'swap_rank', ...ask0, from: fromData, candidates: cands });
     const proposed = rank.output.choices;
     let final: SwapChoice[] = [];
     let issues: string[] = [];
     if (proposed.length > 0) {
-      const rev = await ask<{ result: { choices: SwapChoice[] }; issues: string[] }>({ task: 'swap_review', profile: p, from: fromData, candidates: cands, proposal: proposed });
+      const rev = await ask<{ result: { choices: SwapChoice[] }; issues: string[] }>({ task: 'swap_review', ...ask0, from: fromData, candidates: cands, proposal: proposed });
       final = rev.output.result.choices.filter((c) => proposed.some((x) => x.id === c.id)); // the reviewer may only remove or reorder
       issues = rev.output.issues;
     }
@@ -176,7 +182,7 @@ async function buildSwap(store: Store<SwapEntry>, p: SwapProfile, from: Exercise
 // ---- Progression ----------------------------------------------------------------------
 
 async function buildProgression(store: Store<ProgEntry>, sc: (typeof PROGRESSION_SCENARIOS)[number]) {
-  const base = { loadType: sc.loadType, situation: sc.situation, experience: sc.experience, role: sc.role };
+  const base = { loadType: sc.loadType, situation: sc.situation, experience: sc.experience, role: sc.role, caution: sc.caution };
   for (let tries = 1; tries <= 3; tries++) {
     const first = await ask<ProgressionDecision>({ task: 'progression', ...base });
     const rev = await ask<{ result: ProgressionDecision; issues: string[] }>({ task: 'progression_review', ...base, proposal: first.output });
@@ -229,8 +235,8 @@ function generate() {
     progression: {},
   };
   for (const [key, e] of Object.entries(swaps.entries)) {
-    const [p, from] = key.split('/') as [SwapProfile, string];
-    (pack.swaps[p] ??= {})[from] = e.choices.map(({ id, fit, why, evidence }) => ({ id, fit, why, evidence }));
+    const [ctx, from] = key.split('#') as [string, string];
+    (pack.swaps[ctx] ??= {})[from] = e.choices.map(({ id, fit, why, evidence }) => ({ id, fit, why, evidence }));
   }
   for (const [key, e] of Object.entries(prog.entries)) {
     const { action, amount, note, evidence } = e.decision;
@@ -258,9 +264,10 @@ async function main() {
     }
     if (mode === 'all' || mode === 'swaps') {
       const store = load<SwapEntry>('swaps.json');
-      const todo = BUILD_PROFILES.flatMap((p) => approved.filter((e) => !blockedFor(e, p)).map((e) => ({ p, e }))).filter(({ p, e }) => !store.entries[`${p}/${e.id}`]).slice(0, LIMIT);
+      // Every exercise someone could have in a plan for that place and those limits.
+      const todo = SWAP_CONTEXTS.flatMap((sc) => approved.filter((e) => !outOf(e, sc.setting, sc.codes)).map((e) => ({ sc, e }))).filter(({ sc, e }) => !store.entries[`${sc.key}#${e.id}`]).slice(0, LIMIT);
       console.log(`swaps: ${todo.length} to build (${Object.keys(store.entries).length} saved)`);
-      await pool(todo, ({ p, e }) => buildSwap(store, p, e), ({ p, e }) => `${p}/${e.id}`, () => save('swaps.json', store));
+      await pool(todo, ({ sc, e }) => buildSwap(store, sc, e), ({ sc, e }) => `${sc.key}#${e.id}`, () => save('swaps.json', store));
     }
   } finally {
     await signOut();

@@ -14,6 +14,7 @@ import {
 import { findSubstitutes, ineligibility, isEligible, lighterStandIn, type CatalogView, type PlanningContext } from './eligibility.js';
 import { GENERIC_WARMUP_SECONDS, itemSeconds, type Prescription } from './duration.js';
 import { suggestNext, type ExerciseHistoryEntry } from './progression.js';
+import { cautionFor } from './decisions.js';
 import { RESTRICTION_RULES } from './policy.js';
 import { patternAccepts } from './templates.js';
 import { muscleContribution } from './priority.js';
@@ -158,7 +159,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
   const gaps: GapEvent[] = [];
   const make = (item: ProgramItem, exercise: Exercise, substitutedFrom: string | null, standIn: boolean): WorkoutItem => {
     const p = standIn ? standInPrescription(item) : prescriptionFor(item, input.week, input.program.lighterWeek, readiness);
-    const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels), input.today, input.experience ? { experience: input.experience, role: item.role } : undefined);
+    const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels), input.today, input.experience ? { experience: input.experience, role: item.role, caution: cautionFor(input.ctx.restrictions) } : undefined);
     const notes = [...suggestion.notes, ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];
     const rir = item.rirTarget === null ? null : Math.max(standIn ? 2 : 0, item.rirTarget);
     return {
