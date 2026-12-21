@@ -102,6 +102,17 @@ function withLocal(v: TodayView): LocalToday {
   return { ...v, workout, ...(unsent.length || fin ? { syncPending: true } : {}) };
 }
 export const cacheToday = (v: TodayView) => localStorage.setItem(TODAY_KEY, JSON.stringify(v));
+/**
+ * A set the server has confirmed leaves the outbox, so the phone's copy of today must keep it:
+ * otherwise a later offline read shows fewer sets than were logged.
+ */
+function rememberSent(workoutId: string, set: SetLog) {
+  const cached = localStorage.getItem(TODAY_KEY);
+  if (!cached) return;
+  const v = JSON.parse(cached) as TodayView;
+  if (v.workout?.id !== workoutId || v.workout.sets.some((x) => x.id === set.id)) return;
+  cacheToday({ ...v, workout: { ...v.workout, sets: [...v.workout.sets, set] } });
+}
 
 // ---- Set outbox: a logged set is saved locally first, then synced. The set id
 // is the server's idempotency key, so retries never duplicate.
@@ -239,6 +250,7 @@ async function doFlush(): Promise<number> {
       if (p.account !== currentAccount()) break;
       try {
         await api('POST', `/me/workouts/${p.workoutId}/sets`, p.set);
+        rememberSent(p.workoutId, p.set);
         dropQueuedSet(p.set.id, p.account);
       } catch (e) {
         // An exact replay is accepted by the server, so a 409 means this set id was

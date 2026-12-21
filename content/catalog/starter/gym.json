@@ -7745,6 +7745,205 @@
     }
   },
   {
+    "id": "high_incline_dumbbell_press",
+    "version": 1,
+    "familyId": "high_incline_dumbbell_press",
+    "name": "High-Incline Dumbbell Press",
+    "aliases": [
+      "Steep incline dumbbell press",
+      "60-degree incline dumbbell press"
+    ],
+    "description": "Press dumbbells from a bench set to about 60 degrees, up and slightly back. Sits between an incline press and a seated overhead press and works mostly the front shoulders, with less reach overhead than a shoulder press.",
+    "patterns": [
+      "vertical_push"
+    ],
+    "primaryTargets": [
+      "front_delts",
+      "chest",
+      "triceps"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "dumbbell"
+      ],
+      [
+        "adjustable_bench"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "high_incline_press",
+    "substitutions": [
+      {
+        "to": "incline_dumbbell_press",
+        "why": "Lower bench angle, more chest."
+      },
+      {
+        "to": "seated_dumbbell_shoulder_press",
+        "why": "Full overhead press, if pressing overhead feels fine."
+      },
+      {
+        "to": "machine_incline_chest_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Guided incline press."
+      },
+      {
+        "to": "long_band_incline_press",
+        "settings": [
+          "home"
+        ],
+        "why": "Home band press upward at an angle."
+      },
+      {
+        "to": "pike_push_up",
+        "settings": [
+          "home"
+        ],
+        "why": "Home bodyweight shoulder-focused press."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Set an adjustable bench to about 60 degrees, a notch or two below upright.",
+        "Sit with dumbbells on your thighs, then lean back and bring them to shoulder level.",
+        "Feet flat, back and head against the pad."
+      ],
+      "cues": [
+        "Palms facing in or slightly turned in, dumbbells beside the shoulders.",
+        "Press up and slightly back until the arms are straight above the upper chest.",
+        "Lower slowly back to the shoulders, exhaling as you press."
+      ],
+      "mistakes": [
+        "Bench set fully upright, turning it into an overhead press.",
+        "Arching the lower back off the pad to finish the press.",
+        "Flaring the elbows straight out to the sides."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Sitting back on a bench set to about 60 degrees, feet flat, dumbbells beside the shoulders with elbows bent below them.",
+        "finish": "Dumbbells pressed up and slightly back to straight arms, above the upper chest and in front of the face."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -30,
+          "head": -20,
+          "nearArm": {
+            "upper": 22.6,
+            "lower": 172.4
+          },
+          "farArm": {
+            "upper": 22.6,
+            "lower": 172.4
+          },
+          "nearLeg": {
+            "upper": 81.1,
+            "lower": 16.5,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 81.1,
+            "lower": 16.5,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -30,
+          "head": -20,
+          "nearArm": {
+            "upper": 165.2,
+            "lower": 179.5
+          },
+          "farArm": {
+            "upper": 165.2,
+            "lower": 179.5
+          },
+          "nearLeg": {
+            "upper": 81.1,
+            "lower": 16.5,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 81.1,
+            "lower": 16.5,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "incline_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -6,
+              "y": 46
+            },
+            "angle": 30,
+            "length": 85
+          },
+          {
+            "type": "dumbbell",
+            "attach": "hands",
+            "angle": 90,
+            "size": 10
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Shoulders",
+          "finish": "Press"
+        },
+        "depth": 8,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
     "id": "incline_dumbbell_row",
     "version": 2,
     "familyId": "chest_supported_row",

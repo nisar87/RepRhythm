@@ -10,9 +10,9 @@ import type { AppEnv, Env } from '../env.js';
 import { getCatalog } from '../catalog.js';
 import { historyRecords, loadUserState, planningContext, type DayOverride, type UserState, type WorkoutRow } from '../state.js';
 import { recordGaps } from '../gaps.js';
-import { buildForDay, deriveToday, ensureTemplateProgram, getOverride, plannedWorkout, todayFor, workoutFromRow } from '../service.js';
+import { buildForDay, deriveToday, ensureTemplateProgram, getOverride, plannedWorkout, todayFor, trainedFor, workoutFromRow } from '../service.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
-import { isEligible, itemSeconds, mainTargetsOf, sessionEnergyRange } from '@reprhythm/planning';
+import { AREA_TARGET, MAJOR_MUSCLES, isEligible, isoWeekday, itemSeconds, mainTargetsOf, priorityAreas, sessionEnergyRange, weeklyCoverage } from '@reprhythm/planning';
 
 /** Internal lookups need the day's workout, not the name prompt. */
 const INTERNAL_NAME = '_';
@@ -693,6 +693,41 @@ workoutRoutes.get('/strength', async (c) => {
   });
   exercises.sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : b.sessions.length - a.sessions.length));
   return c.json({ exercises: exercises.slice(0, 20) });
+});
+
+/**
+ * This week so far (Monday to today, local): working sets logged per major muscle against the plan's
+ * weekly sets, counted the same way as the finish card (main muscles of the exercise actually done).
+ * Missed days are not "owed": the next session picks up the sequence, so nothing doubles up (PLN-09).
+ */
+workoutRoutes.get('/week', async (c) => {
+  const acc = c.get('account');
+  const state = await loadUserState(c.env, acc.id);
+  if (!state.profile || !state.program) return c.json({ weekStart: null, sessions: { done: 0, planned: 0, left: 0 }, muscles: [] });
+  const { date } = todayFor(state);
+  const weekStart = addDays(date, -isoWeekday(date));
+  const catalog = await getCatalog(c.env);
+  const venue = state.profile.defaultSetting;
+  const cov = weeklyCoverage(state.program.body, catalog.view, venue);
+  const focus = priorityAreas(state.profile.focusAreas).map((a) => AREA_TARGET[a]);
+  const keys = [...new Set([...focus, ...MAJOR_MUSCLES])];
+  const done = new Map<string, number>();
+  let sessionsDone = 0;
+  for (const row of state.workouts.filter((w) => w.local_date >= weekStart && w.local_date <= date && (w.status === 'completed' || w.status === 'partial'))) {
+    sessionsDone++;
+    for (const m of await trainedFor(c.env, workoutFromRow(row, state), catalog.view)) done.set(m.target, (done.get(m.target) ?? 0) + m.sets);
+  }
+  let planned = 0, left = 0;
+  for (let d = 0; d < 7; d++) {
+    const day = addDays(weekStart, d);
+    if (day < state.program.startDate || !state.profile.weekdays.includes(isoWeekday(day))) continue;
+    planned++;
+    if (day > date || (day === date && !state.workouts.some((w) => w.local_date === day && w.status !== 'active'))) left++;
+  }
+  const muscles = keys
+    .map((t) => ({ target: t, done: done.get(t) ?? 0, planned: Math.round(cov[t]?.direct ?? 0), priority: focus.includes(t) }))
+    .filter((m) => m.planned > 0 || m.done > 0);
+  return c.json({ weekStart, sessions: { done: sessionsDone, planned, left }, muscles });
 });
 
 workoutRoutes.get('/consistency', async (c) => {

@@ -3,9 +3,12 @@ import { api } from '../api.js';
 import { ErrorNote, shortDate } from '../ui.js';
 import { BodySection } from './BodyLog.js';
 import { fmtLoad, loadUnit, toShown } from '../units.js';
+import { muscleName } from '../Art.js';
+import type { Target } from '@reprhythm/contracts';
 
 interface Item { id: string; localDate: string; status: string; oneTap: boolean; effort: string | null; title: string; setting: string; setCount: number; exercises: string[]; energy: { lowKcal: number; highKcal: number; minutes: number; basis: 'actual' | 'planned' } | null }
 interface StrengthEx { exerciseId: string; name: string; sessions: { localDate: string; loadKg: number; reps: number; e1rm: number }[] }
+interface WeekCoverage { weekStart: string | null; sessions: { done: number; planned: number; left: number }; muscles: { target: Target; done: number; planned: number; priority: boolean }[] }
 interface Week { weekStart: string; planned: number; done: number; partial: number; skipped: number }
 
 const STATUS: Record<string, string> = { completed: 'Done', partial: 'Partly done', skipped: 'Skipped', active: 'In progress' };
@@ -17,6 +20,7 @@ export function HistoryScreen() {
   const [error, setError] = useState<unknown>(null);
   const [loaded, setLoaded] = useState(false);
   const [strength, setStrength] = useState<StrengthEx[]>([]);
+  const [week, setWeek] = useState<WeekCoverage | null>(null);
   // null until the profile loads, so the body log never opens in the wrong units.
   const [units, setUnits] = useState<'metric' | 'imperial' | null>(null);
 
@@ -36,6 +40,7 @@ export function HistoryScreen() {
     api<{ weeks: Week[] }>('GET', '/me/consistency').then((r) => setWeeks(r.weeks)).catch(() => undefined);
     api<{ profile: { units?: 'metric' | 'imperial' } | null }>('GET', '/me/profile').then((r) => setUnits(r.profile?.units ?? 'metric')).catch(() => undefined);
     api<{ exercises: StrengthEx[] }>('GET', '/me/strength').then((r) => setStrength(r.exercises)).catch(() => undefined);
+    api<WeekCoverage>('GET', '/me/week').then(setWeek).catch(() => undefined);
   }, []);
 
   // Only chart weeks from the first one with any record, and only once there are two or more such weeks.
@@ -57,6 +62,7 @@ export function HistoryScreen() {
           <p className="muted">Finish your first workout and it shows up here. After a couple of weeks you’ll see your consistency and strength trends.</p>
         </div>
       )}
+      {week && week.muscles.length > 0 && !empty && <ThisWeek week={week} />}
       {showChart && (
         <div className="tile lilac">
           <div className="k">Consistency</div>
@@ -125,5 +131,33 @@ function StrengthTile({ ex }: { ex: StrengthEx }) {
       </svg>
       <div className="s">{ex.sessions.length < 2 ? 'first session logged' : change > 0 ? `+${fmtLoad(change)} est. max since ${shortDate(first.localDate)}` : change < 0 ? `−${fmtLoad(-change)} est. max since ${shortDate(first.localDate)}` : 'holding steady'}</div>
     </div>
+  );
+}
+
+/**
+ * This week so far: working sets per main muscle against the plan's weekly sets. A missed day is not
+ * owed: the next session continues the plan, so nothing doubles up.
+ */
+function ThisWeek({ week }: { week: WeekCoverage }) {
+  const { done, planned, left } = week.sessions;
+  return (
+    <section className="tile white week-cov" aria-label="This week">
+      <div className="spread"><div className="k">This week</div><span className="pill">{done} of {planned} sessions</span></div>
+      <ul className="week-list">
+        {week.muscles.map((m) => {
+          const pct = m.planned ? Math.min(1, m.done / m.planned) : 1;
+          return (
+            <li key={m.target} aria-label={`${muscleName(m.target)}: ${m.done} of ${m.planned} sets`}>
+              <span className="name">{muscleName(m.target)}{m.priority && <small className="muted"> · priority</small>}</span>
+              <span className="bar" aria-hidden="true"><span style={{ width: `${Math.round(pct * 100)}%` }} /></span>
+              <b>{m.done}/{m.planned}</b>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="muted small" style={{ margin: '8px 0 0' }}>
+        {left > 0 ? `${left} ${left === 1 ? 'session' : 'sessions'} left this week. ` : ''}Missed a day? Your next session picks up where you left off; nothing doubles up.
+      </p>
+    </section>
   );
 }

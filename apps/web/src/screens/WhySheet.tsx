@@ -8,6 +8,8 @@ import { ErrorNote, Sheet } from '../ui.js';
 interface Line { kind: string; title: string; detail: string }
 interface Cov { key: string; label: string; sets: number; balanced: number; sessions: number; priority: boolean; helper?: number; parts?: { key: string; label: string; sets: number; balanced: number }[] }
 interface Fact { key: string; label: string; sets: number; sessions: number; starterSets: number; starterSessions: number }
+/** A chip with no sets now and none in the starter week says nothing, so it is not shown. */
+const hasFact = (f: Fact) => f.sets > 0 || f.starterSets > 0;
 interface Reason { change: string; why: string; evidence: string[]; facts: Fact[]; exercises: { id: string; name: string; pose: PoseSet | null; mainTargets: Target[] }[] }
 interface Why { source?: string; rationale?: Reason[]; guidanceVersion?: string | null; venue: 'gym' | 'home'; profileRevision: number; firstChoices: { key: string; label: string }[]; program: { id: string; revision: number }; lines: Line[]; coverage: Cov[]; minutes: { min: number; max: number; cap: number }; sessions: { title: string; minutes: number; exercises: number; sets: number }[] }
 
@@ -141,9 +143,9 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
                   <Icon kind="goal" />
                   <div>
                     <b>{r.change}</b>
-                    {r.facts.length > 0 && (
+                    {r.facts.some(hasFact) && (
                       <span className="why-facts">
-                        {r.facts.map((f) => (
+                        {r.facts.filter(hasFact).map((f) => (
                           <span key={f.key} className="fact" aria-label={`${f.label}: ${f.sets} sets a week on ${f.sessions} days; starter week ${f.starterSets} on ${f.starterSessions}`}>
                             {f.label} <b>{f.sets}</b> sets · {f.sessions} {f.sessions === 1 ? 'day' : 'days'}
                             {(f.sets !== f.starterSets || f.sessions !== f.starterSessions) && <small> (starter {f.starterSets} · {f.starterSessions})</small>}

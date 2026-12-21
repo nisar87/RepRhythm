@@ -20567,6 +20567,190 @@
     }
   },
   {
+    "id": "long_band_incline_press",
+    "version": 1,
+    "familyId": "band_incline_press",
+    "name": "Split-Stance Long-Band Incline Press",
+    "aliases": [
+      "Banded incline press",
+      "Standing band incline press"
+    ],
+    "description": "Stand in a split stance on a long band and press both hands up and forward at about 45 degrees from chest height. A home press for the upper chest and front shoulders with no bench or anchor.",
+    "patterns": [
+      "horizontal_push"
+    ],
+    "primaryTargets": [
+      "chest",
+      "front_delts",
+      "triceps"
+    ],
+    "secondaryTargets": [
+      "abs"
+    ],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "band_incline_press",
+    "substitutions": [
+      {
+        "to": "long_band_chest_press",
+        "why": "Same band, pressed straight forward."
+      },
+      {
+        "to": "long_band_push_up",
+        "why": "Band-loaded press from the floor."
+      },
+      {
+        "to": "incline_push_up",
+        "why": "Bodyweight press with hands raised."
+      },
+      {
+        "to": "incline_dumbbell_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym incline press with dumbbells."
+      },
+      {
+        "to": "machine_incline_chest_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym guided incline press."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand in a split stance and step the back foot onto the middle of a long band.",
+        "Run the band up behind you and hold one side in each hand.",
+        "Bring the hands to the front of the shoulders, elbows down and slightly out."
+      ],
+      "cues": [
+        "Press both hands up and forward at about 45 degrees, ending around eye height.",
+        "Keep ribs down and weight spread over both feet.",
+        "Lower the hands back to chest height slowly."
+      ],
+      "mistakes": [
+        "Leaning back to press straight overhead instead of up and forward.",
+        "Band slipping out from under the foot.",
+        "Shrugging the shoulders up at the top."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing in a split stance, long band under the back foot, hands at chest height with elbows bent.",
+        "finish": "Arms pressed up and forward at about 45 degrees, band taut from the back foot to the hands."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 4,
+          "nearArm": {
+            "upper": -24.3,
+            "lower": 116.8
+          },
+          "farArm": {
+            "upper": -24.3,
+            "lower": 116.8
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": -6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -30,
+            "lower": -40,
+            "end": 60
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 4,
+          "nearArm": {
+            "upper": 121.8,
+            "lower": 146.7
+          },
+          "farArm": {
+            "upper": 121.8,
+            "lower": 146.7
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": -6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -30,
+            "lower": -40,
+            "end": 60
+          }
+        },
+        "props": [
+          {
+            "type": "long_loop_band",
+            "attach": "hands",
+            "anchor": {
+              "x": -48,
+              "y": 1
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hands at chest",
+          "finish": "Press up"
+        },
+        "depth": 8,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
     "id": "dumbbell_floor_press",
     "version": 1,
     "familyId": "dumbbell_floor_press",

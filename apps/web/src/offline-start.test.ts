@@ -71,3 +71,22 @@ describe('starting a workout without signal', () => {
     expect(api.pendingCount()).toBe(2);
   });
 });
+
+describe('recap after losing signal mid-workout', () => {
+  it('keeps sets the server already confirmed when today is read offline', async () => {
+    const api = await import('./api.js');
+    online = true;
+    const active = { ...view, state: 'active', workout: { ...view.workout!, id: 'wkt_1', status: 'active', revision: 1, startedAt: '2026-12-20T08:00:00Z' } } as TodayView;
+    api.cacheToday(active);
+    api.queueSet('wkt_1', set('s1'));
+    api.queueSet('wkt_1', set('s2'));
+    await api.flushOutbox();
+    await api.flushOutbox();
+    expect(api.pendingSets('wkt_1')).toEqual([]);
+    online = false;
+    api.queueSet('wkt_1', set('s3'));
+    const v = await api.getToday();
+    expect(v.offline).toBe(true);
+    expect(v.workout!.sets.map((x) => x.id)).toEqual(['s1', 's2', 's3']);
+  });
+});

@@ -523,7 +523,7 @@ export function buildForDay(env: Env, state: UserState, catalog: CatalogView, sl
  * in the workout fall back to the catalog, retired records included, so retiring one later
  * doesn't take credit away from sets already logged.
  */
-async function trainedFor(env: Env, w: Workout, view: CatalogView) {
+export async function trainedFor(env: Env, w: Workout, view: CatalogView) {
   const missing = [...new Set(w.sets.map((s) => s.exerciseId))].filter((id) => !view.get(id) && !w.items.some((i) => i.exerciseId === id || (i.earlierMainTargets ?? {})[id]));
   const extra = missing.length ? await exercisesByIdAnyStatus(env, missing) : new Map();
   return musclesTrained(w.items, w.sets, (id) => {
