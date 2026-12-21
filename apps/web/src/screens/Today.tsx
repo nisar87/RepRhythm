@@ -6,7 +6,7 @@ import { WhySheet } from './WhySheet.js';
 import { ExerciseArt, TILE, TargetsLabel, muscleName, overlayTargets } from '../Art.js';
 import { TrainedMap } from '../BodyMap.js';
 import { FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/contracts';
-import { Chips, ErrorNote, OfflineNote, Sheet, shortDate, weekdayName } from '../ui.js';
+import { Chips, ErrorNote, OfflineNote, Sheet, humanize, shortDate, weekdayName } from '../ui.js';
 import { EquipmentPicker, HOME_BASE, kitPayload, type PlaceKit } from '../EquipmentPicker.js';
 import { Player } from './Player.js';
 import { fmtLoad, loadUnit, setUnits, toShown } from '../units.js';
@@ -262,13 +262,16 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
         <>
           <h2 style={{ margin: '18px 0 0' }}>What you logged</h2>
           <ul className="recap">
-            {w.items.filter((i) => w.sets.some((x) => x.itemKey === i.key)).map((i) => {
-              const ss = w.sets.filter((x) => x.itemKey === i.key).sort((a, b) => a.setIndex - b.setIndex);
+            {w.items.filter((i) => w.sets.some((x) => x.itemKey === i.key)).flatMap((i) => {
+              // Sets logged before a swap belong to the exercise actually done, as History records them.
+              const all = w.sets.filter((x) => x.itemKey === i.key).sort((a, b) => a.setIndex - b.setIndex);
+              return [...new Set(all.map((x) => x.exerciseId))].map((exId) => ({ i, exId, ss: all.filter((x) => x.exerciseId === exId), name: exId === i.exerciseId ? i.name : humanize(exId) }));
+            }).map(({ i, exId, ss, name }) => {
               return (
-                <li key={i.key}>
-                  <div className="thumb"><ExerciseArt pose={i.pose} bg={TILE.lilac} frame="finish" title={i.name} /></div>
+                <li key={`${i.key}:${exId}`}>
+                  <div className="thumb">{exId === i.exerciseId ? <ExerciseArt pose={i.pose} bg={TILE.lilac} frame="finish" title={name} /> : <span className="muted small" aria-hidden="true">⇄</span>}</div>
                   <div style={{ minWidth: 0 }}>
-                    <b>{i.name}</b>
+                    <b>{name}</b>
                     <div className="sets">{ss.map((x) => <span key={x.id}>{recapSet(x)}</span>)}</div>
                   </div>
                 </li>

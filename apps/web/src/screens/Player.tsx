@@ -339,7 +339,9 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
       .catch((e) => { setError(e); setOptions([]); });
   }, [mode, view.localDate, item.key, reason === 'missing' ? missingKey : '']); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const [picked, setPicked] = useState<string | null>(null);
   const choose = async (exerciseId: string | null) => {
+    setPicked(exerciseId ?? 'skip');
     setBusy(true);
     try {
       if (mode === 'swap' && reason === 'dislike') await api('POST', '/me/hidden', { exerciseId: item.exerciseId });
@@ -408,7 +410,7 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
                 </span>
                 <span className="swap-text">
                   <b>{mode === 'pain' ? 'Replace with ' : ''}{o.name}</b>{o.status !== 'approved' && <span className="pill warn" style={{ marginLeft: 6 }}>not reviewed</span>}
-                  {(o.why ?? o.cues[0]) && <span className="muted small">{o.why ?? o.cues[0]}</span>}
+                  {busy && picked === o.id ? <span className="small" role="status"><b>{mode === 'pain' ? 'Replacing…' : 'Swapping…'}</b></span> : (o.why ?? o.cues[0]) && <span className="muted small">{o.why ?? o.cues[0]}</span>}
                 </span>
               </button>
             ))}
@@ -416,7 +418,7 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
           {options?.length === 0 && mode === 'swap' && <p className="muted">No suitable swap available here.</p>}
         </>
       )}
-      {mode === 'pain' && <button className="danger full" disabled={busy} onClick={() => void choose(null)}>{busy ? 'Skipping…' : 'Skip it for now'}</button>}
+      {mode === 'pain' && <button className="danger full" disabled={busy} onClick={() => void choose(null)}>{busy && picked === 'skip' ? 'Skipping…' : 'Skip it for now'}</button>}
       <ErrorNote error={error} />
       <button className="ghost full" onClick={onClose}>Cancel</button>
     </Sheet>
