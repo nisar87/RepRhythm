@@ -270,6 +270,8 @@ export const GAP_DECISIONS: Record<string, { outcome: 'not_applicable' | 'accept
   'scapular/traps/mini_band': { outcome: 'not_applicable', reason: 'A mini loop gives shrugs or retraction no useful load; Prone Y-Raise needs no kit.' },
   'knee_flexion/hamstrings/dumbbell': { outcome: 'not_applicable', reason: 'A dumbbell held between the feet is not secure; Dumbbell Romanian Deadlift trains hamstrings.' },
   'horizontal_pull/lats/bodyweight': { outcome: 'not_applicable', reason: 'A row needs a fixture (bar, rings, suspension trainer, or a long band and anchor); those are listed as equipment.' },
+  'carry/traps/dumbbell': { outcome: 'accepted', reason: "Farmer's Carry takes dumbbells or kettlebells; the suitcase carry is reviewed as an obliques move." },
+  'carry/full_body/dumbbell': { outcome: 'accepted', reason: "Farmer's Carry takes dumbbells or kettlebells; a second dumbbell carry would be a near-duplicate." },
   'lunge/glutes/barbell': { outcome: 'accepted', reason: 'Dumbbell and kettlebell lunges cover the movement with less balance risk.' },
   'step_up/glutes/barbell': { outcome: 'accepted', reason: 'Dumbbell and kettlebell step-ups cover the movement with less balance risk.' },
   'hip_adduction/adductors/bodyweight': { outcome: 'accepted', reason: 'Side-lying adduction covers it; a Copenhagen plank needs a bench and is advanced.' },

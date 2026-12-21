@@ -456,7 +456,7 @@
     "instructions": {
       "setup": [
         "Attach a straight bar or V-bar at the top pulley.",
-        "Grip it overhand, elbows tucked at your sides."
+        "Grip a straight bar overhand or a V-bar with palms angled in, elbows tucked at your sides."
       ],
       "cues": [
         "Push the bar down to your thighs until arms are straight.",
@@ -470,8 +470,8 @@
     },
     "media": {
       "alt": {
-        "start": "Standing at a high cable, elbows tucked, forearms about parallel to the floor holding a bar overhand.",
-        "finish": "Arms fully straight with the bar at the front of the thighs, elbows by the sides."
+        "start": "Standing upright at a high cable with elbows tucked at the sides and forearms about parallel to the floor, both hands on a V-bar with palms angled in.",
+        "finish": "Arms straight down with the V-bar in front of the thighs and the elbows still tucked at the sides."
       },
       "pose": {
         "schemaVersion": 1,
@@ -1979,8 +1979,7 @@
     "equipment": [
       [
         "cable_station",
-        "dual_cable_crossover",
-        "lat_pulldown"
+        "dual_cable_crossover"
       ]
     ],
     "settings": [
@@ -2003,7 +2002,8 @@
     },
     "demandTags": [
       "kneeling",
-      "floor_transition"
+      "floor_transition",
+      "head_below_heart"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "loaded_crunch",
@@ -2549,7 +2549,11 @@
     ],
     "equipment": [
       [
-        "cable_station"
+        "cable_station",
+        "dual_cable_crossover"
+      ],
+      [
+        "ankle_cuff"
       ]
     ],
     "settings": [
@@ -3327,6 +3331,11 @@
       [
         "bench_press_station",
         "squat_rack"
+      ],
+      [
+        "bench_press_station",
+        "flat_bench",
+        "adjustable_bench"
       ]
     ],
     "settings": [
@@ -3350,7 +3359,8 @@
     },
     "demandTags": [
       "breath_hold_risk",
-      "lying_supine"
+      "lying_supine",
+      "heavy_bracing"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "bench_press_barbell",
@@ -5027,7 +5037,7 @@
       "Box step-up",
       "Bench step-up"
     ],
-    "description": "Step up onto a box or bench with dumbbells in hand. Single-leg glute and quad work with little knee stress.",
+    "description": "Step up onto a box or bench with dumbbells in hand. Single-leg glute and quad work, easy to scale by box height and load.",
     "patterns": [
       "step_up"
     ],
@@ -5048,7 +5058,8 @@
       ]
     ],
     "settings": [
-      "gym"
+      "gym",
+      "home"
     ],
     "roles": [
       "secondary",
@@ -5067,7 +5078,8 @@
       "increment": 2
     },
     "demandTags": [
-      "balance_demanding"
+      "balance_demanding",
+      "grip_intensive"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "step_up",
@@ -5224,7 +5236,7 @@
     "name": "Dumbbell Sumo Squat",
     "aliases": [
       "Plié squat",
-      "Wide-stance goblet squat"
+      "Dumbbell plié squat"
     ],
     "description": "Wide-stance squat holding one dumbbell hanging between the legs. More inner-thigh and glute emphasis than a regular squat.",
     "patterns": [
@@ -5263,7 +5275,8 @@
       "increment": 2
     },
     "demandTags": [
-      "deep_hip_flexion"
+      "deep_hip_flexion",
+      "deep_knee_flexion"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "squat_free_weight",
@@ -5290,7 +5303,7 @@
     "instructions": {
       "setup": [
         "Stand with feet about twice shoulder-width, toes turned out about 30–45 degrees.",
-        "Hold one dumbbell vertically by the top end with both hands, arms long, weight between your legs."
+        "Hold one dumbbell vertically by the top end (or a kettlebell by the handle) with both hands, arms long, weight between your legs."
       ],
       "cues": [
         "Push your knees out in line with your toes as you sit down.",
@@ -5452,7 +5465,8 @@
     "demandTags": [
       "balance_demanding",
       "needs_space",
-      "grip_intensive"
+      "grip_intensive",
+      "deep_knee_flexion"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "split_squat_lunge",
@@ -5484,7 +5498,7 @@
         "Keep your torso tall and your eyes forward."
       ],
       "mistakes": [
-        "Short choppy steps that push the front knee far over the toes.",
+        "Short, choppy steps that make the front heel lift.",
         "Feet on one line, causing wobbling."
       ]
     },
@@ -6011,7 +6025,7 @@
     "aliases": [
       "Preacher curl"
     ],
-    "description": "Curl an EZ bar with the upper arms resting on a preacher pad. Strict biceps work; cheating is impossible.",
+    "description": "Curl an EZ bar with the upper arms resting on a preacher pad. Strict biceps work that is hard to cheat.",
     "patterns": [
       "elbow_flexion"
     ],
@@ -6021,8 +6035,7 @@
     "secondaryTargets": [],
     "equipment": [
       [
-        "ez_bar",
-        "dumbbell"
+        "ez_bar"
       ],
       [
         "preacher_bench"
@@ -6048,7 +6061,7 @@
     },
     "demandTags": [],
     "demandTagsReviewed": false,
-    "similarityGroup": "biceps_curl",
+    "similarityGroup": "preacher_curl",
     "substitutions": [
       {
         "to": "ez_bar_curl",
@@ -6231,7 +6244,7 @@
     "aliases": [
       "Lying triceps extension"
     ],
-    "description": "Lying on a bench, lower an EZ bar toward the top of the head by bending the elbows, then extend. Triceps builder.",
+    "description": "Lying on a bench, lower an EZ bar to just behind the top of the head by bending the elbows, then extend. Triceps builder.",
     "patterns": [
       "elbow_extension"
     ],
@@ -6241,8 +6254,7 @@
     "secondaryTargets": [],
     "equipment": [
       [
-        "ez_bar",
-        "dumbbell"
+        "ez_bar"
       ],
       [
         "flat_bench",
@@ -6627,16 +6639,14 @@
     "equipment": [
       [
         "dumbbell",
-        "kettlebell",
-        "trap_bar"
+        "kettlebell"
       ]
     ],
     "settings": [
       "gym"
     ],
     "roles": [
-      "accessory",
-      "conditioning"
+      "accessory"
     ],
     "level": "beginner",
     "execution": {
@@ -6653,7 +6663,8 @@
     "demandTags": [
       "grip_intensive",
       "spinal_axial_loading",
-      "needs_space"
+      "needs_space",
+      "heavy_bracing"
     ],
     "demandTagsReviewed": false,
     "similarityGroup": "loaded_carry",
@@ -6676,7 +6687,7 @@
     "instructions": {
       "setup": [
         "Clear a walking lane.",
-        "Deadlift a dumbbell up in each hand with a flat back."
+        "Deadlift a dumbbell or kettlebell up in each hand with a flat back."
       ],
       "cues": [
         "Stand tall, shoulders down and back.",
@@ -7389,7 +7400,7 @@
     "name": "Hip Hinge Drill",
     "aliases": [
       "Wall hip hinge",
-      "Bodyweight good morning"
+      "Hip hinge wall tap"
     ],
     "description": "Unloaded hinge practice: push the hips back to touch a wall, then stand. A warm-up that grooves the deadlift and RDL pattern.",
     "patterns": [
@@ -7401,7 +7412,11 @@
       "glutes"
     ],
     "secondaryTargets": [],
-    "equipment": [],
+    "equipment": [
+      [
+        "wall"
+      ]
+    ],
     "settings": [
       "gym",
       "home"
@@ -7759,10 +7774,11 @@
     ],
     "primaryTargets": [
       "front_delts",
-      "chest",
       "triceps"
     ],
-    "secondaryTargets": [],
+    "secondaryTargets": [
+      "chest"
+    ],
     "equipment": [
       [
         "dumbbell"
@@ -7791,7 +7807,10 @@
       "type": "external_kg",
       "increment": 2
     },
-    "demandTags": [],
+    "demandTags": [
+      "overhead_loading",
+      "spinal_axial_loading"
+    ],
     "demandTagsReviewed": false,
     "similarityGroup": "high_incline_press",
     "substitutions": [
@@ -7816,13 +7835,6 @@
           "home"
         ],
         "why": "Home band press upward at an angle."
-      },
-      {
-        "to": "pike_push_up",
-        "settings": [
-          "home"
-        ],
-        "why": "Home bodyweight shoulder-focused press."
       }
     ],
     "instructions": {
@@ -8158,11 +8170,10 @@
     ],
     "equipment": [
       [
-        "landmine",
         "barbell"
       ],
       [
-        "barbell"
+        "landmine"
       ]
     ],
     "settings": [
@@ -8218,7 +8229,7 @@
     ],
     "instructions": {
       "setup": [
-        "Load a barbell end in a landmine (or wedge it into a corner) and straddle it facing the plates.",
+        "Load one end of a barbell in a landmine and straddle the bar, facing the plates.",
         "Hook a close-grip V-handle under the bar just behind the plates.",
         "Hinge to about 45 degrees with soft knees and a flat back."
       ],
@@ -8821,9 +8832,7 @@
     ],
     "equipment": [
       [
-        "stationary_bike",
-        "elliptical",
-        "treadmill"
+        "stationary_bike"
       ]
     ],
     "settings": [
@@ -8866,7 +8875,7 @@
     ],
     "instructions": {
       "setup": [
-        "Set the saddle so your knee is slightly bent at the bottom of the stroke (or use an elliptical or treadmill)."
+        "Set the saddle so your knee is slightly bent at the bottom of the stroke."
       ],
       "cues": [
         "Easy effort: breathing slightly faster, able to hold a conversation.",
@@ -10949,6 +10958,17 @@
           "home"
         ],
         "why": "Home wide-stance squat."
+      },
+      {
+        "to": "low_cable_standing_hip_adduction",
+        "why": "Standing cable adduction, one leg at a time."
+      },
+      {
+        "to": "bodyweight_side_lying_hip_adduction",
+        "settings": [
+          "home"
+        ],
+        "why": "Home adductor isolation."
       }
     ],
     "instructions": {
@@ -13332,7 +13352,7 @@
     ],
     "instructions": {
       "setup": [
-        "Grip the bars and jump or step up to straight arms.",
+        "Grip the bars and step up to straight arms.",
         "Lean slightly forward and bend your knees with ankles crossed."
       ],
       "cues": [
@@ -13841,8 +13861,11 @@
       "full_body"
     ],
     "secondaryTargets": [
+      "quads",
+      "glutes",
+      "hamstrings",
       "upper_back",
-      "quads"
+      "lats"
     ],
     "equipment": [
       [
@@ -13867,7 +13890,10 @@
       "type": "none",
       "increment": 0
     },
-    "demandTags": [],
+    "demandTags": [
+      "deep_knee_flexion",
+      "deep_hip_flexion"
+    ],
     "demandTagsReviewed": false,
     "similarityGroup": "rowing_machine",
     "substitutions": [
@@ -15956,11 +15982,11 @@
         "why": "Compound lat work with a neutral grip."
       },
       {
-        "to": "long_band_anchored_row",
+        "to": "long_band_anchored_lat_pulldown",
         "settings": [
           "home"
         ],
-        "why": "Home band pulling."
+        "why": "Home band lat work."
       }
     ],
     "instructions": {
@@ -16943,7 +16969,7 @@
     "roles": [
       "accessory"
     ],
-    "level": "intermediate",
+    "level": "beginner",
     "execution": {
       "laterality": "unilateral",
       "mode": "reps",
@@ -16959,7 +16985,7 @@
       "lying_prone"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "prone_machine_curl_unilateral",
+    "similarityGroup": "leg_curl",
     "substitutions": [
       {
         "to": "seated_leg_curl",
@@ -16972,14 +16998,17 @@
     ],
     "instructions": {
       "setup": [
-        "Check that the machine permits unilateral use. Align the working knee with the pivot and position the pad above the heel."
+        "Lie face down with your knees just off the edge of the pad.",
+        "Set the ankle pad just above the heels and hold the handles."
       ],
       "cues": [
-        "Curl the working heel toward the hips while staying against the bench.",
-        "Lower in control, keeping the other leg clear of the moving pad."
+        "Curl the working heel toward your hips, hips pressed into the bench.",
+        "Lower slowly over about three seconds.",
+        "Keep the other leg long and clear of the moving pad."
       ],
       "mistakes": [
-        "Lifting the hips or swinging the pad."
+        "Lifting the hips or swinging the pad.",
+        "Twisting the hips toward the working side."
       ]
     },
     "media": {
@@ -17278,10 +17307,14 @@
       "quads",
       "glutes"
     ],
-    "secondaryTargets": [],
+    "secondaryTargets": [
+      "adductors",
+      "hamstrings"
+    ],
     "equipment": [
       [
-        "cable_station"
+        "cable_station",
+        "dual_cable_crossover"
       ]
     ],
     "settings": [
@@ -17309,7 +17342,7 @@
       "balance_demanding"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "cable_reverse_lunge",
+    "similarityGroup": "split_squat_lunge",
     "substitutions": [
       {
         "to": "cable_split_squat",
@@ -17326,9 +17359,13 @@
       ],
       "cues": [
         "Step back while the front foot stays planted.",
+        "Lower until the back knee is just above the floor.",
         "Return to standing without being pulled forward by the cable."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Stepping back in a tightrope line and losing balance.",
+        "Letting the cable pull the chest forward over the front knee."
+      ]
     },
     "media": {
       "alt": {
@@ -17446,10 +17483,13 @@
       "quads",
       "glutes"
     ],
-    "secondaryTargets": [],
+    "secondaryTargets": [
+      "adductors"
+    ],
     "equipment": [
       [
-        "cable_station"
+        "cable_station",
+        "dual_cable_crossover"
       ]
     ],
     "settings": [
@@ -17477,11 +17517,15 @@
       "balance_demanding"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "cable_split_squat",
+    "similarityGroup": "split_squat_lunge",
     "substitutions": [
       {
         "to": "cable_reverse_lunge",
         "why": "Stepping variation with the same cable."
+      },
+      {
+        "to": "dumbbell_reverse_lunge",
+        "why": "Free-weight lunge pattern."
       }
     ],
     "instructions": {
@@ -17490,9 +17534,13 @@
       ],
       "cues": [
         "Bend both knees while keeping the feet in place.",
+        "Lower until the back knee is just above the floor.",
         "Rise through the front foot without the cable pulling you forward."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Stance too short, so the front heel lifts.",
+        "Back knee dropping hard to the floor."
+      ]
     },
     "media": {
       "alt": {
@@ -17610,10 +17658,14 @@
       "hamstrings",
       "glutes"
     ],
-    "secondaryTargets": [],
+    "secondaryTargets": [
+      "lower_back",
+      "forearms"
+    ],
     "equipment": [
       [
-        "cable_station"
+        "cable_station",
+        "dual_cable_crossover"
       ]
     ],
     "settings": [
@@ -17641,7 +17693,7 @@
       "grip_intensive"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "low_cable_romanian_deadlift",
+    "similarityGroup": "hinge_rdl",
     "substitutions": [
       {
         "to": "cable_pull_through",
@@ -17656,7 +17708,10 @@
         "Send the hips back as your arms remain long.",
         "Stand without pulling the handle upward with the arms."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Rounding the lower back to reach lower.",
+        "Bending the knees into a squat."
+      ]
     },
     "media": {
       "alt": {
@@ -17774,7 +17829,10 @@
       "quads",
       "glutes"
     ],
-    "secondaryTargets": [],
+    "secondaryTargets": [
+      "adductors",
+      "hamstrings"
+    ],
     "equipment": [
       [
         "barbell"
@@ -17790,7 +17848,7 @@
       "primary",
       "secondary"
     ],
-    "level": "advanced",
+    "level": "intermediate",
     "execution": {
       "laterality": "unilateral",
       "mode": "reps",
@@ -17808,15 +17866,18 @@
       "balance_demanding",
       "heavy_bracing",
       "breath_hold_risk",
-      "grip_intensive",
       "spinal_axial_loading"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "barbell_reverse_lunge",
+    "similarityGroup": "split_squat_lunge",
     "substitutions": [
       {
         "to": "dumbbell_reverse_lunge",
         "why": "Use dumbbells at the sides instead."
+      },
+      {
+        "to": "cable_reverse_lunge",
+        "why": "Lunge with a cable instead of a bar on the back."
       }
     ],
     "instructions": {
@@ -17827,7 +17888,10 @@
         "Step back into a controlled lunge.",
         "Return through the front foot without turning. Re-rack after the set."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Stepping back in a tightrope line and losing balance.",
+        "Back knee dropping hard to the floor."
+      ]
     },
     "media": {
       "alt": {
@@ -17935,7 +17999,10 @@
       "quads",
       "glutes"
     ],
-    "secondaryTargets": [],
+    "secondaryTargets": [
+      "hamstrings",
+      "adductors"
+    ],
     "equipment": [
       [
         "barbell"
@@ -17969,12 +18036,11 @@
     "demandTags": [
       "heavy_bracing",
       "breath_hold_risk",
-      "grip_intensive",
       "spinal_axial_loading",
       "balance_demanding"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "barbell_forward_step_up",
+    "similarityGroup": "step_up",
     "substitutions": [
       {
         "to": "dumbbell_step_up",
@@ -17989,7 +18055,10 @@
         "Stand through the foot on the platform without hopping.",
         "Step down slowly and re-rack the bar when finished."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Pushing off the back foot to get up.",
+        "Using a box so high the hip drops below the knee."
+      ]
     },
     "media": {
       "alt": {
@@ -18107,7 +18176,9 @@
       "upper_back"
     ],
     "secondaryTargets": [
-      "biceps"
+      "biceps",
+      "rear_delts",
+      "lower_back"
     ],
     "equipment": [
       [
@@ -18139,11 +18210,15 @@
       "grip_intensive"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "barbell_bent_over_row",
+    "similarityGroup": "row_bent_over",
     "substitutions": [
       {
         "to": "bent_over_dumbbell_row",
         "why": "Same hinge and row with two dumbbells."
+      },
+      {
+        "to": "machine_chest_supported_row",
+        "why": "Supported row without the hinge."
       }
     ],
     "instructions": {
@@ -18154,7 +18229,10 @@
         "Pull the bar toward the lower ribs without rising out of the hinge.",
         "Lower under control before starting the next repetition."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Standing up more each rep to heave the bar.",
+        "Rounding the lower back."
+      ]
     },
     "media": {
       "alt": {
@@ -18262,7 +18340,8 @@
     "secondaryTargets": [],
     "equipment": [
       [
-        "cable_station"
+        "cable_station",
+        "dual_cable_crossover"
       ]
     ],
     "settings": [
@@ -18287,7 +18366,7 @@
       "balance_demanding"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "split_stance_cable_pallof",
+    "similarityGroup": "pallof_press",
     "substitutions": [
       {
         "to": "pallof_press",
@@ -18302,7 +18381,10 @@
         "Press the hands forward without letting the torso rotate.",
         "Return to the chest slowly. Change sides after the set."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Standing too close so there is no tension.",
+        "Rotating toward the stack."
+      ]
     },
     "media": {
       "alt": {
@@ -18410,7 +18492,7 @@
     "familyId": "standing_hip_adduction",
     "name": "Low-Cable Standing Hip Adduction",
     "aliases": [],
-    "description": "Standing Hip Adduction with a cuff and a low cable pulley.",
+    "description": "Standing hip adduction with an ankle cuff on a low cable pulley.",
     "patterns": [
       "hip_adduction"
     ],
@@ -18420,13 +18502,11 @@
     "secondaryTargets": [],
     "equipment": [
       [
-        "cable_station"
+        "cable_station",
+        "dual_cable_crossover"
       ],
       [
         "ankle_cuff"
-      ],
-      [
-        "chair"
       ]
     ],
     "settings": [
@@ -18451,23 +18531,38 @@
       "balance_demanding"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "low_cable_standing_hip_adduction",
-    "substitutions": [],
+    "similarityGroup": "hip_adduction_standing",
+    "substitutions": [
+      {
+        "to": "machine_hip_adduction",
+        "why": "Seated machine adduction."
+      },
+      {
+        "to": "long_band_standing_hip_adduction",
+        "settings": [
+          "home"
+        ],
+        "why": "Same standing adduction with a band."
+      }
+    ],
     "instructions": {
       "setup": [
         "Use a low pulley and a compatible ankle cuff. Check the clip before loading it.",
-        "Stand side-on to the low attachment with the cuff on the nearer leg. Hold a stable chair for balance."
+        "Stand side-on to the low attachment with the cuff on the nearer leg. Hold the cable column or a stable chair for balance."
       ],
       "cues": [
         "Draw the cuffed leg toward and slightly across the standing leg.",
         "Return in control without turning your pelvis."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Leaning the torso to swing the leg across.",
+        "Letting the stack pull the leg out fast."
+      ]
     },
     "media": {
       "alt": {
-        "start": "Standing side-on holding a chair, with the ankle nearest the anchor cuffed and slightly out.",
-        "finish": "Cuffed leg drawn in front of the standing leg toward the center."
+        "start": "Standing side-on to a low cable with one hand on a chair, the ankle nearest the stack in a cuff and that leg drawn out toward the pulley.",
+        "finish": "The cuffed leg pulled across in front of the standing leg, torso upright and the hand still on the chair."
       },
       "pose": {
         "schemaVersion": 1,
@@ -18580,7 +18675,7 @@
     "familyId": "seated_knee_extension",
     "name": "Low-Cable Seated Knee Extension",
     "aliases": [],
-    "description": "Seated Knee Extension with a cuff and a low cable pulley.",
+    "description": "Straighten one knee against a low cable cuffed above the ankle while seated.",
     "patterns": [
       "knee_extension"
     ],
@@ -18596,7 +18691,8 @@
         "ankle_cuff"
       ],
       [
-        "chair"
+        "chair",
+        "flat_bench"
       ]
     ],
     "settings": [
@@ -18621,18 +18717,32 @@
       "deep_knee_flexion"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "low_cable_seated_knee_extension",
-    "substitutions": [],
+    "similarityGroup": "leg_extension_machine_unilateral",
+    "substitutions": [
+      {
+        "to": "leg_extension",
+        "settings": [
+          "gym"
+        ],
+        "why": "Same movement on the leg extension machine."
+      },
+      {
+        "to": "seated_unloaded_knee_extension",
+        "why": "Same movement without load."
+      }
+    ],
     "instructions": {
       "setup": [
         "Use a low pulley and a compatible ankle cuff. Check the clip before loading it.",
-        "Sit on a stable chair facing away from the low attachment. Keep your thigh supported and connect the cuff above the ankle."
+        "Sit on a stable chair or bench facing away from the low attachment. Keep your thigh supported and connect the cuff above the ankle."
       ],
       "cues": [
         "Straighten the working knee while the thigh remains still.",
         "Lower slowly and keep the chair from moving."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Lifting the thigh or leaning back to finish the rep."
+      ]
     },
     "media": {
       "alt": {
@@ -18759,16 +18869,15 @@
     "primaryTargets": [
       "hamstrings"
     ],
-    "secondaryTargets": [],
+    "secondaryTargets": [
+      "calves"
+    ],
     "equipment": [
       [
         "cable_station"
       ],
       [
         "ankle_cuff"
-      ],
-      [
-        "chair"
       ]
     ],
     "settings": [
@@ -18793,7 +18902,7 @@
       "balance_demanding"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "low_cable_standing_leg_curl",
+    "similarityGroup": "mini_band_standing_leg_curl",
     "substitutions": [
       {
         "to": "seated_leg_curl",
@@ -18801,18 +18910,27 @@
           "gym"
         ],
         "why": "Use a seated curl machine if available."
+      },
+      {
+        "to": "lying_leg_curl",
+        "settings": [
+          "gym"
+        ],
+        "why": "Machine leg curl lying face down."
       }
     ],
     "instructions": {
       "setup": [
         "Use a low pulley and a compatible ankle cuff. Check the clip before loading it.",
-        "Face the low attachment with the cuff fitted above one ankle. Hold a stable chair for balance."
+        "Face the low attachment with the cuff fitted above one ankle. Hold the cable frame or another stable support for balance."
       ],
       "cues": [
         "Bend the working knee to bring the heel back without moving the thigh.",
         "Lower with control and repeat on the other side."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Swinging the thigh forward and back to move the weight."
+      ]
     },
     "media": {
       "alt": {
@@ -18972,11 +19090,18 @@
       "grip_intensive"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "machine_assisted_chin_up",
+    "similarityGroup": "supinated_bar_pull",
     "substitutions": [
       {
         "to": "machine_assisted_pull_up",
         "why": "Overhand alternative on the same machine."
+      },
+      {
+        "to": "close_grip_lat_pulldown",
+        "settings": [
+          "gym"
+        ],
+        "why": "Seated vertical pull on the pulldown."
       }
     ],
     "instructions": {
@@ -18987,7 +19112,10 @@
         "Pull your elbows down until the chin is near handle height.",
         "Lower in control while keeping the knee pad beneath you."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Dropping quickly out of the top.",
+        "Choosing so little assistance that the reps turn into jerks."
+      ]
     },
     "media": {
       "alt": {
@@ -19142,8 +19270,13 @@
       "grip_intensive"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "low_cable_shrug",
-    "substitutions": [],
+    "similarityGroup": "shrug",
+    "substitutions": [
+      {
+        "to": "dumbbell_shrug",
+        "why": "Same shrug with dumbbells."
+      }
+    ],
     "instructions": {
       "setup": [
         "Stand tall and hold a low-cable handle in both hands with arms long."
@@ -19152,7 +19285,9 @@
         "Lift the shoulders toward the ears without bending the elbows.",
         "Lower smoothly without rolling the shoulders."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Rolling the shoulders in circles."
+      ]
     },
     "media": {
       "alt": {
@@ -19294,7 +19429,7 @@
     },
     "demandTags": [],
     "demandTagsReviewed": false,
-    "similarityGroup": "machine_single_arm_lateral_raise",
+    "similarityGroup": "lateral_raise",
     "substitutions": [
       {
         "to": "machine_lateral_raise",
@@ -19433,7 +19568,10 @@
     "primaryTargets": [
       "abs"
     ],
-    "secondaryTargets": [],
+    "secondaryTargets": [
+      "obliques",
+      "hip_flexors"
+    ],
     "equipment": [
       [
         "cable_station"
@@ -19447,10 +19585,10 @@
     ],
     "level": "intermediate",
     "execution": {
-      "laterality": "unilateral",
+      "laterality": "alternating",
       "mode": "reps",
-      "secondsPerRep": 3,
-      "perSide": true,
+      "secondsPerRep": 6,
+      "perSide": false,
       "setupSeconds": 30
     },
     "load": {
@@ -19462,7 +19600,7 @@
       "lying_supine"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "cable_dead_bug_hold",
+    "similarityGroup": "dead_bug",
     "substitutions": [
       {
         "to": "dead_bug",
@@ -19478,7 +19616,10 @@
         "Reach one leg away while keeping the arms still and the ribs and pelvis steady.",
         "Return before the lower back arches, then alternate legs."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Letting the lower back arch off the floor.",
+        "Letting the cable pull the arms back toward the head."
+      ]
     },
     "media": {
       "alt": {
@@ -19604,7 +19745,9 @@
     "primaryTargets": [
       "hamstrings"
     ],
-    "secondaryTargets": [],
+    "secondaryTargets": [
+      "calves"
+    ],
     "equipment": [
       [
         "cable_station"
@@ -19636,7 +19779,7 @@
       "floor_transition"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "low_cable_prone_leg_curl",
+    "similarityGroup": "mini_band_prone_leg_curl",
     "substitutions": [
       {
         "to": "single_leg_lying_leg_curl",
@@ -19644,11 +19787,18 @@
           "gym"
         ],
         "why": "Machine variation when compatible equipment is available."
+      },
+      {
+        "to": "lying_leg_curl",
+        "settings": [
+          "gym"
+        ],
+        "why": "Same curl on the lying machine."
       }
     ],
     "instructions": {
       "setup": [
-        "Lie face down and set the cuff clipped to a low pulley beyond the feet. Check the band or cable and the connection before moving."
+        "Lie face down with your feet toward a low pulley, far enough away that the cable is taut. Clip the cuff above one ankle and check the clip before moving."
       ],
       "cues": [
         "Bend the working knee without lifting your thigh or rotating the hips.",
@@ -19775,7 +19925,9 @@
     "primaryTargets": [
       "glute_med"
     ],
-    "secondaryTargets": [],
+    "secondaryTargets": [
+      "glutes"
+    ],
     "equipment": [
       [
         "cable_station"
@@ -19806,7 +19958,7 @@
       "floor_transition"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "low_cable_side_lying_hip_abduction",
+    "similarityGroup": "hip_abduction_seated",
     "substitutions": [
       {
         "to": "unloaded_side_lying_hip_abduction",
@@ -19815,13 +19967,15 @@
     ],
     "instructions": {
       "setup": [
-        "Attach the cuff to a secure low anchor or compatible low pulley. Lie on your side with the cuff on the upper ankle and the pull directed toward the feet."
+        "Lie on your side with your feet toward a low pulley. Clip the cuff to the upper ankle so the cable runs toward the feet, and check the clip first."
       ],
       "cues": [
         "Lift the top leg without rolling backward.",
         "Lower slowly while keeping the bottom leg and pelvis still."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Rolling the hips back so the front of the thigh leads."
+      ]
     },
     "media": {
       "alt": {
@@ -19947,7 +20101,10 @@
     "primaryTargets": [
       "abs"
     ],
-    "secondaryTargets": [],
+    "secondaryTargets": [
+      "obliques",
+      "hip_flexors"
+    ],
     "equipment": [
       [
         "cable_station"
@@ -19961,10 +20118,10 @@
     ],
     "level": "beginner",
     "execution": {
-      "laterality": "unilateral",
+      "laterality": "alternating",
       "mode": "reps",
-      "secondsPerRep": 3,
-      "perSide": true,
+      "secondsPerRep": 6,
+      "perSide": false,
       "setupSeconds": 30
     },
     "load": {
@@ -19976,7 +20133,7 @@
       "lying_supine"
     ],
     "demandTagsReviewed": false,
-    "similarityGroup": "cable_dead_bug_heel_tap",
+    "similarityGroup": "dead_bug",
     "substitutions": [
       {
         "to": "dead_bug",
@@ -19985,13 +20142,15 @@
     ],
     "instructions": {
       "setup": [
-        "Lie on your back in tabletop. Hold light resistance from a secure low attachment behind you, keeping its path clear of your face."
+        "Lie on your back in tabletop with your head toward a low pulley. Hold the handle above your chest, keeping the cable clear of your face."
       ],
       "cues": [
         "Lower one heel with the knee bent and both hands steady.",
         "Bring the leg back before the lower back arches and alternate sides."
       ],
-      "mistakes": []
+      "mistakes": [
+        "Letting the lower back arch as the heel lowers."
+      ]
     },
     "media": {
       "alt": {

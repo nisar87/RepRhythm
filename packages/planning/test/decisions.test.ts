@@ -143,18 +143,15 @@ describe('pack lookups', () => {
   });
 });
 
-// Catalog gaps (2026-12-21, r210): every sound option is a blocked variant or needs kit this setup
-// lacks. Closing one needs a new approved exercise (e.g. a band chest press, a dumbbell floor press,
-// a landmine press, a supported dumbbell row variant), not a longer list.
+// Catalog gaps (2026-12-21, r327): with bands only, a pain report on a band overhead press leaves one
+// sound vertical-press option (the band incline press); the other band presses are blocked variants.
+// Closing one needs a new approved band press, not a longer list.
 const KNOWN_GAP_LIST = [
-  'homeDb:incline_dumbbell_row', 'homeDb:one_arm_dumbbell_row',
-  'homeDb:seated_dumbbell_shoulder_press', 'homeDb:seated_single_arm_dumbbell_press',
-  'homeBands:push_up', 'homeBands:knee_push_up', 'homeBands:long_band_push_up',
   'homeBands:long_band_overhead_press', 'homeBands:long_band_single_arm_overhead_press',
 ];
 
 describe('the shipped pack', () => {
-  const release = JSON.parse(readFileSync(new URL('../../../content/releases/catalog-r217.json', import.meta.url), 'utf8')) as { release: string; records: unknown[] };
+  const release = JSON.parse(readFileSync(new URL('../../../content/releases/catalog-r327.json', import.meta.url), 'utf8')) as { release: string; records: unknown[] };
   const records = release.records.map((r) => Exercise.parse(r));
   const ids = new Set(records.map((r) => r.id));
   const pack = decisionPack();
