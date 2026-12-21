@@ -98,7 +98,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
               <div className="v">{w.setting === 'gym' ? 'Gym' : 'Home'}</div>
               <div className="s">{view.state === 'active' ? 'In progress' : busy ? 'Updating…' : 'Change'}</div>
             </button>
-            <button className="tile peach clip" disabled={view.state === 'active'} onClick={() => setSheet('time')} aria-label={`About ${w.estimatedMinutes} minutes. Change time.`}>
+            <button className="tile white clip" disabled={view.state === 'active'} onClick={() => setSheet('time')} aria-label={`About ${w.estimatedMinutes} minutes. Change time.`}>
               <div className="k">Time</div>
               <div className="v">{w.estimatedMinutes}<span style={{ fontSize: '.9rem' }}> min</span></div>
               <div className="s">{w.minutesCap ? 'Shortened' : 'Shorten'}</div>
@@ -123,7 +123,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
           {view.nextTraining && (
             <div className="bento2">
               <div className="tile white"><div className="k">Up next</div><div className="v">{view.nextTraining.title}</div><div className="s">{weekdayName(view.nextTraining.localDate)}</div></div>
-              {!w && <button className="tile peach" disabled={busy} onClick={() => adapt({ trainAnyway: true })}><div className="k">Feeling good?</div><div className="v">Train</div><div className="s">anyway</div></button>}
+              {!w && <button className="tile white" disabled={busy} onClick={() => adapt({ trainAnyway: true })}><div className="k">Feeling good?</div><div className="v">Train</div><div className="s">anyway</div></button>}
             </div>
           )}
         </>
@@ -243,7 +243,7 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
       </section>
       <div className="bento2">
         <div className="tile lilac"><div className="k">Sets</div><div className="v">{w.sets.length}</div><div className="s">{done} of {w.items.length} planned</div></div>
-        <div className="tile peach"><div className="k">Time</div><div className="v">{minutes ?? '—'}<span style={{ fontSize: '.9rem' }}> min</span></div><div className="s">{w.setting === 'gym' ? 'at the gym' : 'at home'}</div></div>
+        <div className="tile white"><div className="k">Time</div><div className="v">{minutes ?? '—'}<span style={{ fontSize: '.9rem' }}> min</span></div><div className="s">{w.setting === 'gym' ? 'at the gym' : 'at home'}</div></div>
         {volume > 0 ? (
           <div className="tile sage"><div className="k">Volume</div><div className="v">{Math.round(toShown(volume)).toLocaleString()}<span style={{ fontSize: '.9rem' }}> {loadUnit()}</span></div><div className="s">reps × weight</div></div>
         ) : (

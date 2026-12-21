@@ -45,7 +45,7 @@ export function NutritionScreen() {
 
       {t.available ? (
         <>
-          <div className="tile peach">
+          <div className="tile white">
             <div className="k">Daily target · starting estimate</div>
             <div className="nut-kcal"><span>{t.kcal.toLocaleString()}</span> kcal</div>
             <MacroBar t={t} />
@@ -62,7 +62,7 @@ export function NutritionScreen() {
           </div>
         </>
       ) : (
-        <div className="tile peach">
+        <div className="tile white">
           <div className="k">Daily target</div>
           <div className="v" style={{ fontSize: '1.2rem' }}>Add a few details to see your calories and protein</div>
           <div className="s" style={{ fontSize: '.9rem' }}>Optional. Your workouts work the same without them.</div>
@@ -78,7 +78,7 @@ export function NutritionScreen() {
           <div className="v">{r.sleep.minHours}–{r.sleep.maxHours} h</div>
           <div className="s">a night</div>
         </div>
-        <div className="tile sage">
+        <div className="tile lilac">
           <DropIcon />
           <div className="k">Drinks</div>
           <div className="v">{r.fluids.litresLow === r.fluids.litresHigh ? r.fluids.litresLow : `${r.fluids.litresLow}–${r.fluids.litresHigh}`} L</div>
@@ -87,7 +87,7 @@ export function NutritionScreen() {
         </div>
       </div>
       <button className="ghost full" style={{ marginTop: 6 }} onClick={() => setRecDetails(true)}>Sleep and drinks details</button>
-      <p className="note" style={{ marginTop: 8 }}>General estimates, not medical advice. Nothing here needs logging.</p>
+      <p className="note-soft" style={{ marginTop: 8 }}>General estimates, not medical advice. Nothing here needs logging.</p>
 
       {recDetails && (
         <Sheet onClose={() => setRecDetails(false)}>

@@ -137,7 +137,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview, onEditingChange }:
       <Reminders />
 
       <div className="card">
-        <div className="spread"><span><b>Feedback</b><br /><span className="muted small">Something wrong, missing or confusing?</span></span><button onClick={() => setFeedback(true)}>Send feedback</button></div>
+        <div className="spread"><span><b>Feedback</b><br /><span className="muted small">Something wrong, missing or confusing?</span></span><button className="feedback-btn" onClick={() => setFeedback(true)}>Send feedback</button></div>
       </div>
 
       {onOpenReview && (

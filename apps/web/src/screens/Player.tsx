@@ -85,7 +85,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
   return (
     <div className="player">
       <div className="topbar">
-        <button className="ghost" style={{ minWidth: 44, minHeight: 44 }} onClick={() => onExit()} aria-label="Back to Today">✕</button>
+        <button className="xbtn" onClick={() => onExit()} aria-label="Back to Today">✕</button>
         <div className="dots" aria-label={`Exercise ${idx + 1} of ${w.items.length}`}>
           {w.items.map((i, n) => (
             <span key={i.key} className={n === idx ? 'cur' : allSets.some((s) => s.itemKey === i.key) ? 'done' : ''} />
@@ -131,7 +131,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
                       {describeSet(s, item, true)}
                     </button>
                   ) : (
-                    <span key={n} className="setchip">Set {n + 1}</span>
+                    <span key={n} className={n === itemSets.length ? 'setchip cur' : 'setchip'}>Set {n + 1}</span>
                   );
                 })}
               </div>
@@ -152,7 +152,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
                       {describeSet(s, item, true)}
                     </button>
                   ) : (
-                    <span key={n} className="setchip">Set {n + 1}</span>
+                    <span key={n} className={n === itemSets.length ? 'setchip cur' : 'setchip'}>Set {n + 1}</span>
                   );
                 })}
               </div>

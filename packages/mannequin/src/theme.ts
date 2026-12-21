@@ -89,7 +89,7 @@ export function tileTheme(background: string): Theme {
     loadDetail: '#0A1B33',
     equipment: '#7D8AA0',
     equipmentFill: '#FFFFFF',
-    band: '#2E8C83',
+    band: '#1F5BFF',
     mat: '#FFFFFF',
     floor: '#C9D2DF',
     text: '#55627A',
