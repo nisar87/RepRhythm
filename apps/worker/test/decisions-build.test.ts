@@ -29,7 +29,7 @@ describe('build-time decisions endpoint (D-36)', () => {
     const r = await h.call('POST', '/v1/admin/decisions/ask', { token: admin.token, body: prog });
     expect(r.status).toBe(200);
     expect(r.json.output.action).toBe('increase_load');
-    expect(r.json.promptVersion).toBe('decisions-v2');
+    expect(r.json.promptVersion).toBe('decisions-v3');
     const sent = JSON.stringify(fake.calls.at(-1));
     expect(sent).not.toContain('Alex');
     const fmt = (fake.calls.at(-1) as { output_config: { format: { schema: { properties: { action: { enum: string[] } } } } } }).output_config.format.schema;
@@ -57,5 +57,36 @@ describe('limit batch', () => {
     const sent = fake.calls.at(-1) as { output_config: { effort: string } };
     expect(sent.output_config.effort).toBe('medium');
     expect(JSON.stringify(sent)).toContain('"enum":["a","d"]');
+  });
+});
+
+describe('batch (half price)', () => {
+  it('submits many decisions, reports progress, then returns parsed answers with cached-token counts', async () => {
+    const h = harness({ ANTHROPIC_API_KEY: 'k' });
+    const admin = await addAccount(h, { role: 'admin' });
+    const bad = await h.call('POST', '/v1/admin/decisions/batch', { token: admin.token, body: { requests: [{ id: 'x', body: { task: 'nope' } }] } });
+    expect(bad.status).toBe(400);
+    const sub = await h.call('POST', '/v1/admin/decisions/batch', { token: admin.token, body: { requests: [{ id: 'p1', body: prog }, { id: 'p2', effort: 'medium', body: { ...prog, caution: 'strain' } }] } });
+    expect(sub.status).toBe(200);
+    const sent = fake.batches!.at(-1)!;
+    expect(sent.requests.map((r) => r.custom_id)).toEqual(['p1', 'p2']);
+    const sys = sent.requests[0]!.params.system as { text: string; cache_control?: unknown }[];
+    expect(sys[1]!.cache_control).toEqual({ type: 'ephemeral' });
+    expect(sys[1]!.text).toContain('G-PROG');
+    expect((sent.requests[1]!.params.output_config as { effort: string }).effort).toBe('medium');
+    expect('fallbacks' in sent.requests[0]!.params).toBe(false);
+    const id = sub.json.batchId as string;
+    expect((await h.call('GET', `/v1/admin/decisions/batch/${id}`, { token: admin.token })).json.status).toBe('in_progress');
+    sent.ended = true;
+    fake.replies.push(JSON.stringify({ action: 'hold', amount: null, note: 'Hold.', evidence: ['G-RIR'] }), 'not json');
+    const done = (await h.call('GET', `/v1/admin/decisions/batch/${id}`, { token: admin.token })).json;
+    expect(done.results[0]).toMatchObject({ id: 'p1', output: { action: 'hold' }, cacheReadTokens: 5 });
+    expect(done.results[1]).toMatchObject({ id: 'p2', error: 'claude_bad_json' });
+  });
+
+  it('is not served outside staging', async () => {
+    const h = harness({ ENVIRONMENT: 'pilot', ANTHROPIC_API_KEY: 'k' });
+    const admin = await addAccount(h, { role: 'admin' });
+    expect((await h.call('POST', '/v1/admin/decisions/batch', { token: admin.token, body: { requests: [{ id: 'p1', body: prog }] } })).status).toBe(404);
   });
 });

@@ -4,9 +4,1114 @@
   "model": "claude-opus-5-5",
   "promptVersion": "decisions-v2",
   "guidanceVersion": "guidance-2026-12-22",
-  "updatedAt": "2026-12-21T02:10:11.828Z"
+  "updatedAt": "2026-12-21T02:22:00.489Z"
  },
  "entries": {
+  "gym/avoid_heavy_straining#bodyweight_squat": {
+   "choices": [
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "good",
+     "why": "Unloaded deep squat with a wider stance; easy to stop and needs no bracing.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "close",
+     "why": "Same squat with a light dumbbell at the chest; load stays modest and easy to control.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Bodyweight single-leg squat for quads and glutes; no load to brace against.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Unloaded single-leg squat for quads and glutes; demanding, so stop sets well short of failure.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat with light dumbbells for quads and glutes; keep the load modest.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-PROG"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "good",
+     "why": "Unloaded deep squat with a wider stance; easy to stop and needs no bracing.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "close",
+     "why": "Same squat with a light dumbbell at the chest; load stays modest and easy to control.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-PROG"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Bodyweight single-leg squat for quads and glutes; no load to brace against.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Harder single-leg squat with no weights; one leg at a time keeps effort manageable.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat with light dumbbells for quads and glutes; keep the load modest.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-PROG"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 5,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#bodyweight_step_up": {
+   "choices": [
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "close",
+     "why": "Single-leg bodyweight work for quads and glutes, easy to stop with no load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "close",
+     "why": "Single-leg glute and quad work with bodyweight only, no step needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Harder single-leg squat with no weights and a deep stretch for glutes and quads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-PROG"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Simple unloaded quad and glute work, but on both legs.",
+     "evidence": [
+      "G-START",
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Easy-to-learn squat with a light dumbbell for quads and glutes, though on both legs.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_reverse_lunge",
+     "fit": "good",
+     "why": "Single-leg lunge with light dumbbells for the same glutes and quads.",
+     "evidence": [
+      "G-SWAP",
+      "G-PROG",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Single-leg squat with light dumbbells, training glutes and quads through full depth.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "close",
+     "why": "Single-leg bodyweight work for quads and glutes, easy to stop with no load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "close",
+     "why": "Single-leg glute and quad work with bodyweight only, no step needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Harder single-leg squat with no weights and a deep stretch for glutes and quads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-PROG"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Simple unloaded quad and glute work, but on both legs.",
+     "evidence": [
+      "G-START",
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Easy-to-learn squat with a light dumbbell for quads and glutes, though on both legs.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_reverse_lunge",
+     "fit": "good",
+     "why": "Single-leg lunge with light dumbbells for the same glutes and quads.",
+     "evidence": [
+      "G-SWAP",
+      "G-PROG",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Single-leg squat with light dumbbells, training glutes and quads through full depth.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 7,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#bodyweight_sumo_squat": {
+   "choices": [
+    {
+     "id": "bodyweight_squat",
+     "fit": "close",
+     "why": "Same unloaded squat with a narrower stance; easy to stop with no bracing.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "close",
+     "why": "Upright deep squat, wide stance optional, with a light dumbbell held at the chest.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Split-stance bodyweight squat for quads and glutes with no load to brace against.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Harder single-leg squat with no weights, working quads and glutes through a long range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat with light dumbbells; deep knee and hip bend, keep the load modest.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-PROG"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "bodyweight_squat",
+     "fit": "close",
+     "why": "Same unloaded squat with a narrower stance; easy to stop with no bracing.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "close",
+     "why": "Upright deep squat, wide stance optional, with a light dumbbell held at the chest.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-PROG"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Split-stance bodyweight squat for quads and glutes with no load to brace against.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Harder single-leg squat with no weights, working quads and glutes through a long range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat with light dumbbells; deep knee and hip bend, keep the load modest.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-PROG"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 5,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#close_grip_lat_pulldown": {
+   "choices": [
+    {
+     "id": "wide_grip_lat_pulldown",
+     "fit": "close",
+     "why": "Same seated pulldown for the lats with a wider grip; easy to set and stop.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "machine_assisted_pull_up",
+     "fit": "good",
+     "why": "Vertical pull for the lats with adjustable assistance, so effort stays moderate.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_cable_row",
+     "fit": "acceptable",
+     "why": "Seated cable pull for lats and upper back, at a horizontal rather than vertical angle.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Supported one-arm row with a long lat stretch; a horizontal pull, not vertical.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "wide_grip_lat_pulldown",
+     "fit": "close",
+     "why": "Same seated pulldown for the lats with a wider grip; easy to set and stop.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "machine_assisted_pull_up",
+     "fit": "good",
+     "why": "Vertical pull for the lats with adjustable assistance, so effort stays moderate.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_cable_row",
+     "fit": "acceptable",
+     "why": "Seated cable pull for lats and upper back, at a horizontal rather than vertical angle.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Supported one-arm row with a long lat stretch; a horizontal pull, not vertical.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 5,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#dumbbell_lateral_raise": {
+   "choices": [
+    {
+     "id": "machine_lateral_raise",
+     "fit": "close",
+     "why": "Same side-delt raise on a supported machine, easy to stop well before straining.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "cable_lateral_raise",
+     "fit": "close",
+     "why": "Light one-arm cable raise for the side delts, with smooth tension and easy load steps.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "machine_lateral_raise",
+     "fit": "close",
+     "why": "Same side-delt raise on a supported machine, easy to stop well before straining.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "cable_lateral_raise",
+     "fit": "close",
+     "why": "Light one-arm cable raise for the side delts, with smooth tension and easy load steps.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 2,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#goblet_squat": {
+   "choices": [
+    {
+     "id": "bodyweight_squat",
+     "fit": "good",
+     "why": "Same squat movement without load; higher reps keep effort high without heavy bracing.",
+     "evidence": [
+      "G-SWAP",
+      "G-START",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "good",
+     "why": "Upright full-depth squat with a wider stance; unloaded, so use higher reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat with no weights; hard on quads and glutes without heavy loads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat with light dumbbells, so each leg works hard with modest loads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_reverse_lunge",
+     "fit": "acceptable",
+     "why": "Lunge with light dumbbells for quads and glutes through a deep knee bend.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "bodyweight_squat",
+     "fit": "good",
+     "why": "Same squat movement without load; higher reps keep effort high without heavy bracing.",
+     "evidence": [
+      "G-SWAP",
+      "G-START",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "good",
+     "why": "Upright full-depth squat with a wider stance; unloaded, so use higher reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat with no weights; hard on quads and glutes without heavy loads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat with light dumbbells, so each leg works hard with modest loads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_reverse_lunge",
+     "fit": "acceptable",
+     "why": "Lunge with light dumbbells for quads and glutes through a deep knee bend.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 5,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#machine_assisted_pull_up": {
+   "choices": [
+    {
+     "id": "close_grip_lat_pulldown",
+     "fit": "close",
+     "why": "Seated neutral-grip vertical pull with a long lat stretch and load you can set.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "wide_grip_lat_pulldown",
+     "fit": "close",
+     "why": "Seated vertical pull for the lats with adjustable load, easy to stop short.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_cable_row",
+     "fit": "acceptable",
+     "why": "Seated cable row for lats and upper back with easy load steps; not a vertical pull.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Supported one-arm row with a deep lat stretch; a fallback when no pulldown is free.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "close_grip_lat_pulldown",
+     "fit": "close",
+     "why": "Seated neutral-grip vertical pull with a long lat stretch and load you can set.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "wide_grip_lat_pulldown",
+     "fit": "close",
+     "why": "Seated vertical pull for the lats with adjustable load, easy to stop short.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_cable_row",
+     "fit": "acceptable",
+     "why": "Seated cable row for lats and upper back with easy load steps; not a vertical pull.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Supported one-arm row with a deep lat stretch; a fallback when no pulldown is free.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 5,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#machine_lateral_raise": {
+   "choices": [
+    {
+     "id": "cable_lateral_raise",
+     "fit": "close",
+     "why": "One-arm cable raise for the side delts; light, smooth and easy to stop short.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_lateral_raise",
+     "fit": "good",
+     "why": "Same lateral raise with light dumbbells; small loads need no heavy bracing.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "cable_lateral_raise",
+     "fit": "close",
+     "why": "One-arm cable raise for the side delts; light, smooth and easy to stop short.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_lateral_raise",
+     "fit": "good",
+     "why": "Same lateral raise with light dumbbells; small loads need no heavy bracing.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 2,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#machine_shoulder_press": {
+   "choices": [
+    {
+     "id": "seated_single_arm_dumbbell_press",
+     "fit": "good",
+     "why": "Seated, back-supported press one arm at a time; lighter loads need less bracing.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_dumbbell_shoulder_press",
+     "fit": "close",
+     "why": "Same seated, back-supported overhead press with moderate dumbbells.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "seated_single_arm_dumbbell_press",
+     "fit": "good",
+     "why": "Seated, back-supported press one arm at a time; lighter loads need less bracing.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_dumbbell_shoulder_press",
+     "fit": "close",
+     "why": "Same seated, back-supported overhead press with moderate dumbbells.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 3,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#pike_push_up": {
+   "choices": [
+    {
+     "id": "machine_shoulder_press",
+     "fit": "close",
+     "why": "Seated guided overhead press for the same muscles; load is easy to set and stop.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_single_arm_dumbbell_press",
+     "fit": "good",
+     "why": "Seated, back-supported press one arm at a time, with lighter loads per side.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_dumbbell_shoulder_press",
+     "fit": "close",
+     "why": "Seated, back-supported overhead press for front delts and triceps through a full range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "machine_shoulder_press",
+     "fit": "close",
+     "why": "Seated guided overhead press for the same muscles; load is easy to set and stop.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_single_arm_dumbbell_press",
+     "fit": "good",
+     "why": "Seated, back-supported press one arm at a time, with lighter loads per side.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_dumbbell_shoulder_press",
+     "fit": "close",
+     "why": "Seated, back-supported overhead press for front delts and triceps through a full range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 3,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#pull_up": {
+   "choices": [
+    {
+     "id": "machine_assisted_pull_up",
+     "fit": "close",
+     "why": "Same pull-up movement with adjustable assistance, so sets stay well short of straining.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "wide_grip_lat_pulldown",
+     "fit": "close",
+     "why": "Seated overhand vertical pull with a full overhead stretch and load you can set.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "close_grip_lat_pulldown",
+     "fit": "good",
+     "why": "Seated neutral-grip vertical pull with a long range for the lats.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "machine_assisted_pull_up",
+     "fit": "close",
+     "why": "Same pull-up movement with adjustable assistance, so sets stay well short of straining.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "wide_grip_lat_pulldown",
+     "fit": "close",
+     "why": "Seated overhand vertical pull with a full overhead stretch and load you can set.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "close_grip_lat_pulldown",
+     "fit": "good",
+     "why": "Seated neutral-grip vertical pull with a long range for the lats.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 3,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#seated_dumbbell_shoulder_press": {
+   "choices": [
+    {
+     "id": "machine_shoulder_press",
+     "fit": "close",
+     "why": "Same seated press on a guided machine; easy to load lightly and stop safely.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_single_arm_dumbbell_press",
+     "fit": "close",
+     "why": "Same supported dumbbell press one arm at a time, with less bracing per rep.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "machine_shoulder_press",
+     "fit": "close",
+     "why": "Same seated press on a guided machine; easy to load lightly and stop safely.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_single_arm_dumbbell_press",
+     "fit": "close",
+     "why": "Same supported dumbbell press one arm at a time, with less bracing per rep.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 3,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#seated_single_arm_dumbbell_press": {
+   "choices": [
+    {
+     "id": "machine_shoulder_press",
+     "fit": "close",
+     "why": "Seated overhead press on a guided machine, easy to load lightly and stop safely.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_dumbbell_shoulder_press",
+     "fit": "good",
+     "why": "Same seated, back-supported dumbbell press with both arms; keep the dumbbells moderate.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "machine_shoulder_press",
+     "fit": "close",
+     "why": "Seated overhead press on a guided machine, easy to load lightly and stop safely.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "seated_dumbbell_shoulder_press",
+     "fit": "good",
+     "why": "Same seated, back-supported dumbbell press with both arms; keep the dumbbells moderate.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 3,
+   "model": "claude-code-session"
+  },
+  "gym/avoid_heavy_straining#wide_grip_lat_pulldown": {
+   "choices": [
+    {
+     "id": "close_grip_lat_pulldown",
+     "fit": "close",
+     "why": "Same seated pulldown for the lats, with a longer pull through the stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "machine_assisted_pull_up",
+     "fit": "close",
+     "why": "Vertical pull for the lats with adjustable assistance, so effort stays easy to manage.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "close_grip_lat_pulldown",
+     "fit": "close",
+     "why": "Same seated pulldown for the lats, with a longer pull through the stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "machine_assisted_pull_up",
+     "fit": "close",
+     "why": "Vertical pull for the lats with adjustable assistance, so effort stays easy to manage.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-ROM"
+     ]
+    }
+   ],
+   "issues": [
+    "Rewrote the Bulgarian split squat reason under bodyweight squat: one leg at a time does not make it easier.",
+    "Corrected evidence ids: G-NOVICE on the step-up split squat and G-PROG on goblet squat replaced with rules that apply."
+   ],
+   "candidates": 3,
+   "model": "claude-code-session"
+  },
   "gym/none#ab_wheel_rollout": {
    "choices": [
     {
@@ -13227,6 +14332,5271 @@
    ],
    "candidates": 3,
    "model": "claude-opus-5-5"
+  },
+  "home/none#bent_over_dumbbell_row": {
+   "choices": [
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "close",
+     "why": "Same dumbbell row one arm at a time, with the other hand supported.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "good",
+     "why": "Chest-supported dumbbell row that takes the lower back out of it.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_bent_over_row",
+     "fit": "good",
+     "why": "Same bent-over row using a long band instead of dumbbells.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "good",
+     "why": "Supported one-arm band row for the same back muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "close",
+     "why": "Same dumbbell row one arm at a time, with the other hand supported.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "good",
+     "why": "Chest-supported dumbbell row that takes the lower back out of it.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_bent_over_row",
+     "fit": "good",
+     "why": "Same bent-over row using a long band instead of dumbbells.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "good",
+     "why": "Supported one-arm band row for the same back muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "issues": [
+    "bodyweight_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "bodyweight_glute_bridge: single-leg bridge fit close -> good (different stance, harder per side)",
+    "mini_band_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "mini_band_hip_thrust: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)"
+   ],
+   "candidates": 12,
+   "model": "claude-code-session"
+  },
+  "home/none#bird_dog": {
+   "choices": [
+    {
+     "id": "dead_bug",
+     "fit": "good",
+     "why": "Same opposite arm and leg reach with a still trunk, done on your back.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "front_plank",
+     "fit": "acceptable",
+     "why": "Holds the trunk steady against gravity; less back and limb work.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "incline_plank",
+     "fit": "acceptable",
+     "why": "Easier trunk hold with hands raised; less back and limb work.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "dead_bug",
+     "fit": "good",
+     "why": "Same opposite arm and leg reach with a still trunk, done on your back.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "front_plank",
+     "fit": "acceptable",
+     "why": "Holds the trunk steady against gravity; less back and limb work.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "incline_plank",
+     "fit": "acceptable",
+     "why": "Easier trunk hold with hands raised; less back and limb work.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 7,
+   "model": "claude-code-session"
+  },
+  "home/none#bodyweight_bulgarian_split_squat": {
+   "choices": [
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "close",
+     "why": "Same rear-foot-elevated split squat, with dumbbells for added load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "close",
+     "why": "Same single-leg split squat on the floor, a little easier to balance.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "good",
+     "why": "Single-leg lunge that loads the quads and glutes through a deep knee bend.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "good",
+     "why": "One leg at a time for the quads and glutes, with a step instead of a split stance.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Deep loaded squat for the same quads and glutes on both legs at once.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band squat for the quads and glutes when only a long band is at hand.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Same quads and glutes on two legs; easier, so use more reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "close",
+     "why": "Same rear-foot-elevated split squat, with dumbbells for added load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "close",
+     "why": "Same single-leg split squat on the floor, a little easier to balance.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "good",
+     "why": "Single-leg lunge that loads the quads and glutes through a deep knee bend.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Deep loaded squat for the same quads and glutes on both legs at once.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "good",
+     "why": "One leg at a time for the quads and glutes, with a step instead of a split stance.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band squat for the quads and glutes when only a long band is at hand.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Same quads and glutes on two legs; easier, so use more reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [
+    "Bulgarian split squat (bodyweight): moved the single-leg step-up ahead of the two-leg goblet squat.",
+    "Mini-band external rotation: kept the prone T raise as acceptable (same rear-shoulder target) and made the reason say it is less direct rotator-cuff work."
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#bodyweight_calf_raise": {
+   "choices": [],
+   "proposed": [],
+   "issues": [],
+   "candidates": 0,
+   "model": "claude-code-session"
+  },
+  "home/none#bodyweight_glute_bridge": {
+   "choices": [
+    {
+     "id": "mini_band_glute_bridge",
+     "fit": "close",
+     "why": "The same bridge with a band above the knees for extra glute work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "good",
+     "why": "Same bridge on one leg, doubling the load per side with no kit.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "mini_band_hip_thrust",
+     "fit": "good",
+     "why": "Shoulders-up bridge with a longer range and band for the glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Hip hinge that loads the glutes from a stretch, no equipment needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that works the glutes and hamstrings together.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Loaded hip hinge for glutes and hamstrings through a long range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_glute_bridge",
+     "fit": "close",
+     "why": "The same bridge with a band above the knees for extra glute work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "close",
+     "why": "Same bridge on one leg, doubling the load per side with no kit.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "mini_band_hip_thrust",
+     "fit": "good",
+     "why": "Shoulders-up bridge with a longer range and band for the glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Hip hinge that loads the glutes from a stretch, no equipment needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that works the glutes and hamstrings together.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Loaded hip hinge for glutes and hamstrings through a long range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "issues": [
+    "bodyweight_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "bodyweight_glute_bridge: single-leg bridge fit close -> good (different stance, harder per side)",
+    "mini_band_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "mini_band_hip_thrust: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)"
+   ],
+   "candidates": 22,
+   "model": "claude-code-session"
+  },
+  "home/none#bodyweight_reverse_lunge": {
+   "choices": [
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "close",
+     "why": "Same split-stance knee bend for the glutes and quads, without stepping back.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Rear foot raised makes the same single-leg work harder and deeper.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Loaded single-leg split squat for the same glutes and quads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "good",
+     "why": "Single-leg glute and quad work with a step instead of a lunge.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Deep loaded squat for the same muscles, on both legs instead of one.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band squat for the glutes and quads when only a long band is at hand.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Same glutes and quads on two legs with no equipment; use more reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "close",
+     "why": "Same split-stance knee bend for the glutes and quads, without stepping back.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Rear foot raised makes the same single-leg work harder and deeper.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Loaded single-leg split squat for the same glutes and quads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "good",
+     "why": "Single-leg glute and quad work with a step instead of a lunge.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Deep loaded squat for the same muscles, on both legs instead of one.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band squat for the glutes and quads when only a long band is at hand.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Same glutes and quads on two legs with no equipment; use more reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [
+    "Bulgarian split squat (bodyweight): moved the single-leg step-up ahead of the two-leg goblet squat.",
+    "Mini-band external rotation: kept the prone T raise as acceptable (same rear-shoulder target) and made the reason say it is less direct rotator-cuff work."
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#bodyweight_single_leg_rdl": {
+   "choices": [
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "close",
+     "why": "Same one-leg hinge with a dumbbell for more load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "One-side-biased hinge with the back toes helping balance.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "good",
+     "why": "Band hinge for glutes and hamstrings without the balance demand.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "good",
+     "why": "Two-leg dumbbell hinge through a full hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "acceptable",
+     "why": "Band hip hinge for glutes and hamstrings with the load on the back.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "acceptable",
+     "why": "One-leg hip extension for the glutes, with less hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "close",
+     "why": "Same one-leg hinge with a dumbbell for more load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "good",
+     "why": "Band hinge for glutes and hamstrings without the balance demand.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "One-side-biased hinge with the back toes helping balance.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "good",
+     "why": "Two-leg dumbbell hinge through a full hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "acceptable",
+     "why": "Band hip hinge for glutes and hamstrings with the load on the back.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "acceptable",
+     "why": "One-leg hip extension for the glutes, with less hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [
+    "long_band_hammer_curl: palms-up band curl relabelled good (grip change), matching the reverse swap",
+    "kickstand_dumbbell_rdl: two-leg dumbbell RDL moved first and marked close, as the nearest like-for-like",
+    "bodyweight_single_leg_rdl: kickstand RDL moved ahead of the two-leg options as the closer one-side hinge"
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#bodyweight_split_squat": {
+   "choices": [
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "close",
+     "why": "Same split-stance knee bend for the quads and glutes, stepping back each rep.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Same split squat with the rear foot raised for a deeper, harder rep.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Loaded rear-foot-raised split squat for the same quads and glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "good",
+     "why": "Single-leg quad and glute work using a step instead of a split stance.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Deep loaded squat for the same muscles, on both legs instead of one.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band squat for the quads and glutes when only a long band is at hand.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Same quads and glutes on two legs with no equipment; use more reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "close",
+     "why": "Same split-stance knee bend for the quads and glutes, stepping back each rep.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Same split squat with the rear foot raised for a deeper, harder rep.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Loaded rear-foot-raised split squat for the same quads and glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "good",
+     "why": "Single-leg quad and glute work using a step instead of a split stance.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Deep loaded squat for the same muscles, on both legs instead of one.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band squat for the quads and glutes when only a long band is at hand.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Same quads and glutes on two legs with no equipment; use more reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [
+    "Bulgarian split squat (bodyweight): moved the single-leg step-up ahead of the two-leg goblet squat.",
+    "Mini-band external rotation: kept the prone T raise as acceptable (same rear-shoulder target) and made the reason say it is less direct rotator-cuff work."
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#bodyweight_squat": {
+   "choices": [
+    {
+     "id": "mini_band_squat",
+     "fit": "close",
+     "why": "Same bodyweight squat with a band above the knees for a little extra glute work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Same squat holding a dumbbell or kettlebell for more load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "good",
+     "why": "Same squat against a long band for added resistance.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "good",
+     "why": "Wide-stance squat for the same quads and glutes with no equipment.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat pattern for the same quads and glutes, no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Harder single-leg squat for the quads and glutes using a chair.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "acceptable",
+     "why": "Lunge that trains the same quads and glutes one leg at a time.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "acceptable",
+     "why": "Single-leg quad and glute work using a step or sturdy chair.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_squat",
+     "fit": "close",
+     "why": "Same bodyweight squat with a band above the knees for a little extra glute work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Same squat holding a dumbbell or kettlebell for more load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "good",
+     "why": "Same squat against a long band for added resistance.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "good",
+     "why": "Wide-stance squat for the same quads and glutes with no equipment.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat pattern for the same quads and glutes, no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Harder single-leg squat for the quads and glutes using a chair.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "acceptable",
+     "why": "Lunge that trains the same quads and glutes one leg at a time.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "acceptable",
+     "why": "Single-leg quad and glute work using a step or sturdy chair.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Goblet squat: moved the two-leg squats ahead of the single-leg split squats.",
+    "Band lat pulldown: changed pull-up and chin-up from good to acceptable, and the reasons now say they are much harder than a band pulldown.",
+    "Band overhead pulldown: changed pull-up and chin-up from good to acceptable because they are much harder than this light beginner pull."
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#bodyweight_step_up": {
+   "choices": [
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "good",
+     "why": "Single-leg glute and quad work with a step back instead of up.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Single-leg glute and quad work using the same chair or step.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "good",
+     "why": "Single-leg split squat for the same glutes and quads, no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Loaded single-leg split squat for the same glutes and quads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Loaded squat for the same glutes and quads on both legs.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Same glutes and quads on two legs with no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "good",
+     "why": "Single-leg glute and quad work with a step back instead of up.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Single-leg glute and quad work using the same chair or step.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "good",
+     "why": "Single-leg split squat for the same glutes and quads, no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Loaded single-leg split squat for the same glutes and quads.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Loaded squat for the same glutes and quads on both legs.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Same glutes and quads on two legs with no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Goblet squat: moved the two-leg squats ahead of the single-leg split squats.",
+    "Band lat pulldown: changed pull-up and chin-up from good to acceptable, and the reasons now say they are much harder than a band pulldown.",
+    "Band overhead pulldown: changed pull-up and chin-up from good to acceptable because they are much harder than this light beginner pull."
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#bodyweight_sumo_squat": {
+   "choices": [
+    {
+     "id": "mini_band_sumo_squat",
+     "fit": "close",
+     "why": "Same wide-stance squat with a mini band above the knees.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "good",
+     "why": "Same squat with a narrower stance; a bit less inner-thigh work.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Squat holding a weight at the chest; take a wide stance to match.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "mini_band_squat",
+     "fit": "good",
+     "why": "Bodyweight squat with a band above the knees for the same legs and glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band-resisted squat for the quads and glutes; less inner-thigh focus.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_sumo_squat",
+     "fit": "close",
+     "why": "Same wide-stance squat with a mini band above the knees.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "good",
+     "why": "Same squat with a narrower stance; a bit less inner-thigh work.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Squat holding a weight at the chest; take a wide stance to match.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "mini_band_squat",
+     "fit": "good",
+     "why": "Bodyweight squat with a band above the knees for the same legs and glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band-resisted squat for the quads and glutes; less inner-thigh focus.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Goblet squat: moved the two-leg squats ahead of the single-leg split squats.",
+    "Band lat pulldown: changed pull-up and chin-up from good to acceptable, and the reasons now say they are much harder than a band pulldown.",
+    "Band overhead pulldown: changed pull-up and chin-up from good to acceptable because they are much harder than this light beginner pull."
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#chin_up": {
+   "choices": [
+    {
+     "id": "pull_up",
+     "fit": "close",
+     "why": "Same bar pull for the lats, with an overhand grip and a little less biceps.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_anchored_lat_pulldown",
+     "fit": "good",
+     "why": "Seated band pulldown: same vertical pull for the lats, easier to scale.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_single_arm_pulldown",
+     "fit": "good",
+     "why": "Band pulldown one arm at a time for the same lats.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_overhead_pulldown",
+     "fit": "acceptable",
+     "why": "Vertical pull for the lats with a band and no anchor; much lighter.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Supported row that trains the lats and biceps with a dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "acceptable",
+     "why": "Band row for the lats and biceps when there is no bar.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "pull_up",
+     "fit": "close",
+     "why": "Same bar pull for the lats, with an overhand grip and a little less biceps.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_anchored_lat_pulldown",
+     "fit": "good",
+     "why": "Seated band pulldown: same vertical pull for the lats, easier to scale.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_single_arm_pulldown",
+     "fit": "good",
+     "why": "Band pulldown one arm at a time for the same lats.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_overhead_pulldown",
+     "fit": "acceptable",
+     "why": "Vertical pull for the lats with a band and no anchor; much lighter.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Supported row that trains the lats and biceps with a dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "acceptable",
+     "why": "Band row for the lats and biceps when there is no bar.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Goblet squat: moved the two-leg squats ahead of the single-leg split squats.",
+    "Band lat pulldown: changed pull-up and chin-up from good to acceptable, and the reasons now say they are much harder than a band pulldown.",
+    "Band overhead pulldown: changed pull-up and chin-up from good to acceptable because they are much harder than this light beginner pull."
+   ],
+   "candidates": 12,
+   "model": "claude-code-session"
+  },
+  "home/none#close_grip_push_up": {
+   "choices": [
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Standard push-up: same movement with a bit more chest and less triceps.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "incline_push_up",
+     "fit": "good",
+     "why": "Hands-raised push-up you can do with tucked elbows; easier to control.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "long_band_push_up",
+     "fit": "good",
+     "why": "Banded push-up that keeps the same pressing pattern with more load.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell press with elbows tucked trains the same chest and triceps.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "knee_push_up",
+     "fit": "acceptable",
+     "why": "Easier push-up from the knees; tuck the elbows to keep triceps working.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "long_band_overhead_triceps_extension",
+     "fit": "acceptable",
+     "why": "Direct triceps work through a long stretch when push-ups are out.",
+     "evidence": [
+      "G-ROM",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Standard push-up: same movement with a bit more chest and less triceps.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "incline_push_up",
+     "fit": "good",
+     "why": "Hands-raised push-up you can do with tucked elbows; easier to control.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "long_band_push_up",
+     "fit": "good",
+     "why": "Banded push-up that keeps the same pressing pattern with more load.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell press with elbows tucked trains the same chest and triceps.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "knee_push_up",
+     "fit": "acceptable",
+     "why": "Easier push-up from the knees; tuck the elbows to keep triceps working.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "long_band_overhead_triceps_extension",
+     "fit": "acceptable",
+     "why": "Direct triceps work through a long stretch when push-ups are out.",
+     "evidence": [
+      "G-ROM",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 11,
+   "model": "claude-code-session"
+  },
+  "home/none#dead_bug": {
+   "choices": [
+    {
+     "id": "front_plank",
+     "fit": "good",
+     "why": "Same job of keeping the trunk from arching, held instead of moved.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "incline_plank",
+     "fit": "good",
+     "why": "Easier plank that still trains the abs to resist arching.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bird_dog",
+     "fit": "acceptable",
+     "why": "Similar slow opposite arm and leg reach with a still trunk.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "front_plank",
+     "fit": "good",
+     "why": "Same job of keeping the trunk from arching, held instead of moved.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "incline_plank",
+     "fit": "good",
+     "why": "Easier plank that still trains the abs to resist arching.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bird_dog",
+     "fit": "acceptable",
+     "why": "Similar slow opposite arm and leg reach with a still trunk.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 3,
+   "model": "claude-code-session"
+  },
+  "home/none#dumbbell_bulgarian_split_squat": {
+   "choices": [
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "close",
+     "why": "Same rear-foot-elevated split squat without dumbbells; add reps instead.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Deep dumbbell squat that loads the same quads and glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "good",
+     "why": "Single-leg lunge through a deep knee bend for the same quads and glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "good",
+     "why": "Same split-stance pattern on the floor with no load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "good",
+     "why": "Single-leg quad and glute work using a step.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band-resisted squat for the quads and glutes on both legs.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Same quads and glutes on two legs; much lighter, so use more reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "close",
+     "why": "Same rear-foot-elevated split squat without dumbbells; add reps instead.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Deep dumbbell squat that loads the same quads and glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "good",
+     "why": "Single-leg lunge through a deep knee bend for the same quads and glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "good",
+     "why": "Same split-stance pattern on the floor with no load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "good",
+     "why": "Single-leg quad and glute work using a step.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band-resisted squat for the quads and glutes on both legs.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Same quads and glutes on two legs; much lighter, so use more reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [
+    "Bulgarian split squat (bodyweight): moved the single-leg step-up ahead of the two-leg goblet squat.",
+    "Mini-band external rotation: kept the prone T raise as acceptable (same rear-shoulder target) and made the reason say it is less direct rotator-cuff work."
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#dumbbell_romanian_deadlift": {
+   "choices": [
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Same dumbbell hinge with one leg doing most of the work.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "good",
+     "why": "Same two-leg hinge using a band for resistance.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "good",
+     "why": "One-leg dumbbell hinge through a similar hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "acceptable",
+     "why": "Band hip hinge with the load across the upper back.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Unloaded one-leg hinge; one leg makes up for the missing weight.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Same dumbbell hinge with one leg doing most of the work.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "good",
+     "why": "Same two-leg hinge using a band for resistance.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "good",
+     "why": "One-leg dumbbell hinge through a similar hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "acceptable",
+     "why": "Band hip hinge with the load across the upper back.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Unloaded one-leg hinge; one leg makes up for the missing weight.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [
+    "long_band_hammer_curl: palms-up band curl relabelled good (grip change), matching the reverse swap",
+    "kickstand_dumbbell_rdl: two-leg dumbbell RDL moved first and marked close, as the nearest like-for-like",
+    "bodyweight_single_leg_rdl: kickstand RDL moved ahead of the two-leg options as the closer one-side hinge"
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#flat_dumbbell_press": {
+   "choices": [
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Same dumbbell press on an inclined bench, a bit more upper chest.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_push_up",
+     "fit": "good",
+     "why": "Banded push-up gives a loaded chest press with no weights.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Bodyweight horizontal press for the same chest, shoulder and triceps.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "incline_push_up",
+     "fit": "acceptable",
+     "why": "Easier hands-raised push-up for the same pressing muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Same dumbbell press on an inclined bench, a bit more upper chest.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_push_up",
+     "fit": "good",
+     "why": "Banded push-up gives a loaded chest press with no weights.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Bodyweight horizontal press for the same chest, shoulder and triceps.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "incline_push_up",
+     "fit": "acceptable",
+     "why": "Easier hands-raised push-up for the same pressing muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 13,
+   "model": "claude-code-session"
+  },
+  "home/none#front_plank": {
+   "choices": [
+    {
+     "id": "incline_plank",
+     "fit": "close",
+     "why": "Same plank hold with hands raised, adjustable by height.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "dead_bug",
+     "fit": "good",
+     "why": "Trains the abs to keep the trunk from arching, lying on your back.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bird_dog",
+     "fit": "acceptable",
+     "why": "Core control holding the trunk still while limbs move.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "incline_plank",
+     "fit": "close",
+     "why": "Same plank hold with hands raised, adjustable by height.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "dead_bug",
+     "fit": "good",
+     "why": "Trains the abs to keep the trunk from arching, lying on your back.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bird_dog",
+     "fit": "acceptable",
+     "why": "Core control holding the trunk still while limbs move.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 4,
+   "model": "claude-code-session"
+  },
+  "home/none#goblet_squat": {
+   "choices": [
+    {
+     "id": "long_band_squat",
+     "fit": "good",
+     "why": "Same squat pattern with band resistance instead of a dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_squat",
+     "fit": "good",
+     "why": "Same deep squat with a mini band and no weight; use more reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "good",
+     "why": "Same deep squat with no weight; add reps to keep sets hard.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Loaded single-leg squat that works the same quads and glutes hard.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Hard single-leg squat for the quads and glutes with only a chair.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "acceptable",
+     "why": "Wide-stance bodyweight squat; more inner thigh, same quads and glutes.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "acceptable",
+     "why": "Lunge that trains the same quads and glutes one leg at a time.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "long_band_squat",
+     "fit": "good",
+     "why": "Same squat pattern with band resistance instead of a dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Loaded single-leg squat that works the same quads and glutes hard.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Hard single-leg squat for the quads and glutes with only a chair.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "mini_band_squat",
+     "fit": "good",
+     "why": "Same deep squat with a mini band and no weight; use more reps.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "good",
+     "why": "Same deep squat with no weight; add reps to keep sets hard.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "acceptable",
+     "why": "Wide-stance bodyweight squat; more inner thigh, same quads and glutes.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_reverse_lunge",
+     "fit": "acceptable",
+     "why": "Lunge that trains the same quads and glutes one leg at a time.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Goblet squat: moved the two-leg squats ahead of the single-leg split squats.",
+    "Band lat pulldown: changed pull-up and chin-up from good to acceptable, and the reasons now say they are much harder than a band pulldown.",
+    "Band overhead pulldown: changed pull-up and chin-up from good to acceptable because they are much harder than this light beginner pull."
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#incline_dumbbell_press": {
+   "choices": [
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Same dumbbell press on a flat bench, a little less upper chest.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_push_up",
+     "fit": "good",
+     "why": "Banded push-up gives a loaded chest press with no weights.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Bodyweight horizontal press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "incline_push_up",
+     "fit": "acceptable",
+     "why": "Easier hands-raised push-up for the same pressing muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Same dumbbell press on a flat bench, a little less upper chest.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_push_up",
+     "fit": "good",
+     "why": "Banded push-up gives a loaded chest press with no weights.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Bodyweight horizontal press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "incline_push_up",
+     "fit": "acceptable",
+     "why": "Easier hands-raised push-up for the same pressing muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 13,
+   "model": "claude-code-session"
+  },
+  "home/none#incline_dumbbell_row": {
+   "choices": [
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "close",
+     "why": "Supported dumbbell row, one arm at a time, for the same back work.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "good",
+     "why": "Supported one-arm band row for the same back muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_bent_over_row",
+     "fit": "good",
+     "why": "Band row from a hip hinge when you have no bench or dumbbells.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bent_over_dumbbell_row",
+     "fit": "good",
+     "why": "Same two-dumbbell row from a hip hinge when no bench is handy.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "close",
+     "why": "Supported dumbbell row, one arm at a time, for the same back work.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "good",
+     "why": "Supported one-arm band row for the same back muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_bent_over_row",
+     "fit": "good",
+     "why": "Band row from a hip hinge when you have no bench or dumbbells.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bent_over_dumbbell_row",
+     "fit": "good",
+     "why": "Same two-dumbbell row from a hip hinge when no bench is handy.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "bodyweight_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "bodyweight_glute_bridge: single-leg bridge fit close -> good (different stance, harder per side)",
+    "mini_band_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "mini_band_hip_thrust: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)"
+   ],
+   "candidates": 12,
+   "model": "claude-code-session"
+  },
+  "home/none#incline_plank": {
+   "choices": [
+    {
+     "id": "front_plank",
+     "fit": "close",
+     "why": "Same plank hold on the floor; a harder version of the same work.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "dead_bug",
+     "fit": "good",
+     "why": "Trains the abs to resist arching with no wrist load.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bird_dog",
+     "fit": "acceptable",
+     "why": "Core control holding the trunk still while limbs move.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "front_plank",
+     "fit": "close",
+     "why": "Same plank hold on the floor; a harder version of the same work.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "dead_bug",
+     "fit": "good",
+     "why": "Trains the abs to resist arching with no wrist load.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bird_dog",
+     "fit": "acceptable",
+     "why": "Core control holding the trunk still while limbs move.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 3,
+   "model": "claude-code-session"
+  },
+  "home/none#incline_push_up": {
+   "choices": [
+    {
+     "id": "knee_push_up",
+     "fit": "good",
+     "why": "Similar-difficulty push-up from the knees, no bench needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "wall_push_up",
+     "fit": "good",
+     "why": "Easier standing push-up against a wall for the same muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Floor push-up: the same movement made harder.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell chest press for the same muscles, easy to adjust the load.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Inclined dumbbell press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "knee_push_up",
+     "fit": "good",
+     "why": "Similar-difficulty push-up from the knees, no bench needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "wall_push_up",
+     "fit": "good",
+     "why": "Easier standing push-up against a wall for the same muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Floor push-up: the same movement made harder.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell chest press for the same muscles, easy to adjust the load.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Inclined dumbbell press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 13,
+   "model": "claude-code-session"
+  },
+  "home/none#kickstand_dumbbell_rdl": {
+   "choices": [
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "close",
+     "why": "Same dumbbell Romanian deadlift with both legs sharing the work equally.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "good",
+     "why": "Dumbbell hinge on one leg, with more balance work.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "good",
+     "why": "Two-leg band hinge for the same glute and hamstring work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Same one-side hinge without weight; lighter but no gear needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "acceptable",
+     "why": "Band hip hinge with the load across the upper back.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "good",
+     "why": "Dumbbell hinge on one leg, with more balance work.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "good",
+     "why": "Same dumbbell hinge with both feet planted.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "good",
+     "why": "Two-leg band hinge for the same glute and hamstring work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Same one-side hinge without weight; lighter but no gear needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "acceptable",
+     "why": "Band hip hinge with the load across the upper back.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [
+    "long_band_hammer_curl: palms-up band curl relabelled good (grip change), matching the reverse swap",
+    "kickstand_dumbbell_rdl: two-leg dumbbell RDL moved first and marked close, as the nearest like-for-like",
+    "bodyweight_single_leg_rdl: kickstand RDL moved ahead of the two-leg options as the closer one-side hinge"
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#knee_push_up": {
+   "choices": [
+    {
+     "id": "incline_push_up",
+     "fit": "close",
+     "why": "Hands on a bench gives a similar easier push-up for the chest.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "wall_push_up",
+     "fit": "good",
+     "why": "Easier standing push-up with no floor work.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Full push-up: the same movement made harder.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell chest press with a load you can set to match.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Inclined dumbbell press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "incline_push_up",
+     "fit": "close",
+     "why": "Hands on a bench gives a similar easier push-up for the chest.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "wall_push_up",
+     "fit": "good",
+     "why": "Easier standing push-up with no floor work.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Full push-up: the same movement made harder.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell chest press with a load you can set to match.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Inclined dumbbell press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 7,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_anchored_lat_pulldown": {
+   "choices": [
+    {
+     "id": "long_band_single_arm_pulldown",
+     "fit": "good",
+     "why": "Same band pulldown for the lats, one arm at a time.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "pull_up",
+     "fit": "acceptable",
+     "why": "Same vertical pull for the lats with body weight on a bar; much harder.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "chin_up",
+     "fit": "acceptable",
+     "why": "Vertical bar pull for the lats with palms facing you; much harder.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_overhead_pulldown",
+     "fit": "acceptable",
+     "why": "Band pulldown for the lats with no anchor; lighter and shorter range.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Supported row that trains the lats with a dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "acceptable",
+     "why": "Band row for the lats when no anchor is available.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "long_band_single_arm_pulldown",
+     "fit": "good",
+     "why": "Same band pulldown for the lats, one arm at a time.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "pull_up",
+     "fit": "good",
+     "why": "Same vertical pull for the lats using body weight on a bar.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "chin_up",
+     "fit": "good",
+     "why": "Vertical bar pull for the lats with palms facing you.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_overhead_pulldown",
+     "fit": "acceptable",
+     "why": "Band pulldown for the lats with no anchor; lighter and shorter range.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Supported row that trains the lats with a dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "acceptable",
+     "why": "Band row for the lats when no anchor is available.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Goblet squat: moved the two-leg squats ahead of the single-leg split squats.",
+    "Band lat pulldown: changed pull-up and chin-up from good to acceptable, and the reasons now say they are much harder than a band pulldown.",
+    "Band overhead pulldown: changed pull-up and chin-up from good to acceptable because they are much harder than this light beginner pull."
+   ],
+   "candidates": 10,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_bent_over_row": {
+   "choices": [
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "close",
+     "why": "Same band row done one side at a time with a hand on your thigh.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "bent_over_dumbbell_row",
+     "fit": "good",
+     "why": "The same bent-over row with dumbbells.",
+     "evidence": [
+      "G-SWAP",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "good",
+     "why": "Supported dumbbell row for the same back muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "good",
+     "why": "Chest-supported dumbbell row with no lower-back demand.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "close",
+     "why": "Same band row done one side at a time with a hand on your thigh.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "bent_over_dumbbell_row",
+     "fit": "good",
+     "why": "The same bent-over row with dumbbells.",
+     "evidence": [
+      "G-SWAP",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "good",
+     "why": "Supported dumbbell row for the same back muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "good",
+     "why": "Chest-supported dumbbell row with no lower-back demand.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "issues": [
+    "bodyweight_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "bodyweight_glute_bridge: single-leg bridge fit close -> good (different stance, harder per side)",
+    "mini_band_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "mini_band_hip_thrust: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)"
+   ],
+   "candidates": 12,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_curl": {
+   "choices": [
+    {
+     "id": "long_band_hammer_curl",
+     "fit": "good",
+     "why": "Same band curl with a thumbs-up grip; still mainly biceps.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "long_band_hammer_curl",
+     "fit": "good",
+     "why": "Same band curl with a thumbs-up grip; still mainly biceps.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 2,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_good_morning": {
+   "choices": [
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "close",
+     "why": "Same band hip hinge with the band held in the hands.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "good",
+     "why": "Dumbbell hip hinge for the same glutes and hamstrings.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Dumbbell hinge with one leg doing most of the work.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "good",
+     "why": "One-leg dumbbell hinge for glutes and hamstrings.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "One-leg hinge with no gear; lighter but the same pattern.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "close",
+     "why": "Same band hip hinge with the band held in the hands.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "good",
+     "why": "Dumbbell hip hinge for the same glutes and hamstrings.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Dumbbell hinge with one leg doing most of the work.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "good",
+     "why": "One-leg dumbbell hinge for glutes and hamstrings.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "One-leg hinge with no gear; lighter but the same pattern.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [
+    "long_band_hammer_curl: palms-up band curl relabelled good (grip change), matching the reverse swap",
+    "kickstand_dumbbell_rdl: two-leg dumbbell RDL moved first and marked close, as the nearest like-for-like",
+    "bodyweight_single_leg_rdl: kickstand RDL moved ahead of the two-leg options as the closer one-side hinge"
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_hammer_curl": {
+   "choices": [
+    {
+     "id": "long_band_curl",
+     "fit": "good",
+     "why": "Same foot-anchored band curl with palms up instead of thumbs up.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "long_band_curl",
+     "fit": "close",
+     "why": "Same foot-anchored band curl with palms up instead of thumbs up.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [
+    "long_band_hammer_curl: palms-up band curl relabelled good (grip change), matching the reverse swap",
+    "kickstand_dumbbell_rdl: two-leg dumbbell RDL moved first and marked close, as the nearest like-for-like",
+    "bodyweight_single_leg_rdl: kickstand RDL moved ahead of the two-leg options as the closer one-side hinge"
+   ],
+   "candidates": 2,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_lateral_raise": {
+   "choices": [
+    {
+     "id": "long_band_single_arm_lateral_raise",
+     "fit": "close",
+     "why": "Same band lateral raise done one arm at a time.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_lateral_raise",
+     "fit": "acceptable",
+     "why": "Side-shoulder raise with a mini band; shorter range and lighter.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "long_band_single_arm_lateral_raise",
+     "fit": "close",
+     "why": "Same band lateral raise done one arm at a time.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_lateral_raise",
+     "fit": "acceptable",
+     "why": "Side-shoulder raise with a mini band; shorter range and lighter.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Bulgarian split squat (bodyweight): moved the single-leg step-up ahead of the two-leg goblet squat.",
+    "Mini-band external rotation: kept the prone T raise as acceptable (same rear-shoulder target) and made the reason say it is less direct rotator-cuff work."
+   ],
+   "candidates": 4,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_overhead_pulldown": {
+   "choices": [
+    {
+     "id": "mini_band_overhead_pulldown",
+     "fit": "close",
+     "why": "Same overhead band pulldown using a mini band.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_single_arm_pulldown",
+     "fit": "good",
+     "why": "Band pulldown for the same lats, one arm at a time.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_anchored_lat_pulldown",
+     "fit": "good",
+     "why": "Anchored band pulldown: same pull for the lats with more resistance.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "pull_up",
+     "fit": "acceptable",
+     "why": "Same vertical pull for the lats with body weight on a bar; much harder.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "chin_up",
+     "fit": "acceptable",
+     "why": "Vertical bar pull for the lats with palms facing you; much harder.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Supported row that trains the lats with a dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_overhead_pulldown",
+     "fit": "close",
+     "why": "Same overhead band pulldown using a mini band.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_single_arm_pulldown",
+     "fit": "good",
+     "why": "Band pulldown for the same lats, one arm at a time.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_anchored_lat_pulldown",
+     "fit": "good",
+     "why": "Anchored band pulldown: same pull for the lats with more resistance.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "pull_up",
+     "fit": "good",
+     "why": "Same vertical pull for the lats with body weight on a bar; much harder.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "chin_up",
+     "fit": "good",
+     "why": "Vertical bar pull for the lats with palms facing you; much harder.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Supported row that trains the lats with a dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "issues": [
+    "Goblet squat: moved the two-leg squats ahead of the single-leg split squats.",
+    "Band lat pulldown: changed pull-up and chin-up from good to acceptable, and the reasons now say they are much harder than a band pulldown.",
+    "Band overhead pulldown: changed pull-up and chin-up from good to acceptable because they are much harder than this light beginner pull."
+   ],
+   "candidates": 10,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_overhead_triceps_extension": {
+   "choices": [
+    {
+     "id": "close_grip_push_up",
+     "fit": "acceptable",
+     "why": "Tucked-elbow press that loads the triceps, though not overhead.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "close_grip_push_up",
+     "fit": "acceptable",
+     "why": "Tucked-elbow press that loads the triceps, though not overhead.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 9,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_push_up": {
+   "choices": [
+    {
+     "id": "push_up",
+     "fit": "close",
+     "why": "The same push-up without the band.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell chest press with plenty of load for the same muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Inclined dumbbell press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "close_grip_push_up",
+     "fit": "acceptable",
+     "why": "Harder no-band push-up variation, with more triceps.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "push_up",
+     "fit": "close",
+     "why": "The same push-up without the band.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell chest press with plenty of load for the same muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Inclined dumbbell press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "close_grip_push_up",
+     "fit": "acceptable",
+     "why": "Harder no-band push-up variation, with more triceps.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 13,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_romanian_deadlift": {
+   "choices": [
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "good",
+     "why": "Same two-leg hinge with dumbbells, more load at the stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "good",
+     "why": "Band hip hinge with the band across the upper back.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Dumbbell hinge with one leg doing most of the work.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "good",
+     "why": "One-leg dumbbell hinge for glutes and hamstrings.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "good",
+     "why": "One-leg hinge with no gear; one leg adds the load.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "mini_band_glute_bridge",
+     "fit": "acceptable",
+     "why": "Hip extension for the glutes, with less hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "good",
+     "why": "Same two-leg hinge with dumbbells, more load at the stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "good",
+     "why": "Band hip hinge with the band across the upper back.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Dumbbell hinge with one leg doing most of the work.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "good",
+     "why": "One-leg dumbbell hinge for glutes and hamstrings.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "good",
+     "why": "One-leg hinge with no gear; one leg adds the load.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "mini_band_glute_bridge",
+     "fit": "acceptable",
+     "why": "Hip extension for the glutes, with less hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [
+    "long_band_hammer_curl: palms-up band curl relabelled good (grip change), matching the reverse swap",
+    "kickstand_dumbbell_rdl: two-leg dumbbell RDL moved first and marked close, as the nearest like-for-like",
+    "bodyweight_single_leg_rdl: kickstand RDL moved ahead of the two-leg options as the closer one-side hinge"
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_single_arm_lateral_raise": {
+   "choices": [
+    {
+     "id": "long_band_lateral_raise",
+     "fit": "close",
+     "why": "Same band lateral raise done with both arms together.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_lateral_raise",
+     "fit": "acceptable",
+     "why": "Side-shoulder raise with a mini band; shorter range and lighter.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "long_band_lateral_raise",
+     "fit": "close",
+     "why": "Same band lateral raise done with both arms together.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_lateral_raise",
+     "fit": "acceptable",
+     "why": "Side-shoulder raise with a mini band; shorter range and lighter.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Bulgarian split squat (bodyweight): moved the single-leg step-up ahead of the two-leg goblet squat.",
+    "Mini-band external rotation: kept the prone T raise as acceptable (same rear-shoulder target) and made the reason say it is less direct rotator-cuff work."
+   ],
+   "candidates": 4,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_squat": {
+   "choices": [
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Same squat loaded with a dumbbell or kettlebell instead of a band.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "mini_band_squat",
+     "fit": "good",
+     "why": "Same squat with a mini band above the knees.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "good",
+     "why": "Same squat with no equipment; add reps to keep sets hard.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Hard single-leg squat for the quads and glutes with only a chair.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Loaded single-leg squat for the same quads and glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat pattern for the same quads and glutes, no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "acceptable",
+     "why": "Single-leg quad and glute work using a step or sturdy chair.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Same squat loaded with a dumbbell or kettlebell instead of a band.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "mini_band_squat",
+     "fit": "good",
+     "why": "Same squat with a mini band above the knees.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "good",
+     "why": "Same squat with no equipment; add reps to keep sets hard.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Hard single-leg squat for the quads and glutes with only a chair.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "dumbbell_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Loaded single-leg squat for the same quads and glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat pattern for the same quads and glutes, no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_step_up",
+     "fit": "acceptable",
+     "why": "Single-leg quad and glute work using a step or sturdy chair.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Goblet squat: moved the two-leg squats ahead of the single-leg split squats.",
+    "Band lat pulldown: changed pull-up and chin-up from good to acceptable, and the reasons now say they are much harder than a band pulldown.",
+    "Band overhead pulldown: changed pull-up and chin-up from good to acceptable because they are much harder than this light beginner pull."
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#long_band_supported_one_arm_row": {
+   "choices": [
+    {
+     "id": "long_band_bent_over_row",
+     "fit": "close",
+     "why": "Same band row with both arms at once from a hip hinge.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "good",
+     "why": "Same supported one-arm row with a dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "good",
+     "why": "Chest-supported dumbbell row for the same back muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "bent_over_dumbbell_row",
+     "fit": "good",
+     "why": "Two-dumbbell row from a hip hinge for the same back work.",
+     "evidence": [
+      "G-SWAP",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "long_band_bent_over_row",
+     "fit": "close",
+     "why": "Same band row with both arms at once from a hip hinge.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "one_arm_dumbbell_row",
+     "fit": "good",
+     "why": "Same supported one-arm row with a dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "good",
+     "why": "Chest-supported dumbbell row for the same back muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "bent_over_dumbbell_row",
+     "fit": "good",
+     "why": "Two-dumbbell row from a hip hinge for the same back work.",
+     "evidence": [
+      "G-SWAP",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "issues": [
+    "bodyweight_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "bodyweight_glute_bridge: single-leg bridge fit close -> good (different stance, harder per side)",
+    "mini_band_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "mini_band_hip_thrust: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)"
+   ],
+   "candidates": 12,
+   "model": "claude-code-session"
+  },
+  "home/none#low_impact_cardio_circuit": {
+   "choices": [
+    {
+     "id": "step_jack",
+     "fit": "good",
+     "why": "Same no-jump, steady rhythm that keeps the heart rate up.",
+     "evidence": [
+      "G-START",
+      "G-FATLOSS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "step_jack",
+     "fit": "good",
+     "why": "Same no-jump, steady rhythm that keeps the heart rate up.",
+     "evidence": [
+      "G-START",
+      "G-FATLOSS"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 1,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_clamshell": {
+   "choices": [
+    {
+     "id": "mini_band_side_lying_hip_abduction",
+     "fit": "close",
+     "why": "Same side-lying band work isolating the side glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_lateral_walk",
+     "fit": "good",
+     "why": "Standing band side steps that work the same side glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_monster_walk",
+     "fit": "good",
+     "why": "Standing band walk for the side glutes, with more main glute work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_side_lying_hip_abduction",
+     "fit": "close",
+     "why": "Same side-lying band work isolating the side glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_lateral_walk",
+     "fit": "good",
+     "why": "Standing band side steps that work the same side glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_monster_walk",
+     "fit": "good",
+     "why": "Standing band walk for the side glutes, with more main glute work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [
+    "long_band_hammer_curl: palms-up band curl relabelled good (grip change), matching the reverse swap",
+    "kickstand_dumbbell_rdl: two-leg dumbbell RDL moved first and marked close, as the nearest like-for-like",
+    "bodyweight_single_leg_rdl: kickstand RDL moved ahead of the two-leg options as the closer one-side hinge"
+   ],
+   "candidates": 7,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_external_rotation": {
+   "choices": [
+    {
+     "id": "prone_t_raise",
+     "fit": "acceptable",
+     "why": "No-equipment raise for the same rear shoulders; less direct rotator-cuff work.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "prone_t_raise",
+     "fit": "acceptable",
+     "why": "Works the rear shoulders and upper back with no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Bulgarian split squat (bodyweight): moved the single-leg step-up ahead of the two-leg goblet squat.",
+    "Mini-band external rotation: kept the prone T raise as acceptable (same rear-shoulder target) and made the reason say it is less direct rotator-cuff work."
+   ],
+   "candidates": 1,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_glute_bridge": {
+   "choices": [
+    {
+     "id": "mini_band_hip_thrust",
+     "fit": "close",
+     "why": "Same banded bridge with the shoulders raised for a longer range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_glute_bridge",
+     "fit": "close",
+     "why": "The same floor bridge without the band.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "good",
+     "why": "One-leg bridge that loads each glute harder with no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Hip hinge that loads the glutes from a stretch, no equipment needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that works the glutes and hamstrings together.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Loaded hip hinge for glutes and hamstrings through a long range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_hip_thrust",
+     "fit": "close",
+     "why": "Same banded bridge with the shoulders raised for a longer range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_glute_bridge",
+     "fit": "close",
+     "why": "The same floor bridge without the band.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "good",
+     "why": "One-leg bridge that loads each glute harder with no equipment.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Hip hinge that loads the glutes from a stretch, no equipment needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that works the glutes and hamstrings together.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Loaded hip hinge for glutes and hamstrings through a long range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "issues": [
+    "bodyweight_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "bodyweight_glute_bridge: single-leg bridge fit close -> good (different stance, harder per side)",
+    "mini_band_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "mini_band_hip_thrust: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)"
+   ],
+   "candidates": 25,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_hip_thrust": {
+   "choices": [
+    {
+     "id": "mini_band_glute_bridge",
+     "fit": "close",
+     "why": "Same banded hip lift done from the floor, with a slightly shorter range.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "good",
+     "why": "One-leg bridge that loads each glute harder with no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_glute_bridge",
+     "fit": "good",
+     "why": "Floor bridge for the same glute work when you have no band.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Hip hinge that loads the glutes from a stretch, no equipment needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that works the glutes and hamstrings together.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Loaded hip hinge for glutes and hamstrings through a long range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_glute_bridge",
+     "fit": "close",
+     "why": "Same banded hip lift done from the floor, with a slightly shorter range.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "good",
+     "why": "One-leg bridge that loads each glute harder with no equipment.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "bodyweight_glute_bridge",
+     "fit": "good",
+     "why": "Floor bridge for the same glute work when you have no band.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "Hip hinge that loads the glutes from a stretch, no equipment needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that works the glutes and hamstrings together.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Loaded hip hinge for glutes and hamstrings through a long range.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "issues": [
+    "bodyweight_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "bodyweight_glute_bridge: single-leg bridge fit close -> good (different stance, harder per side)",
+    "mini_band_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "mini_band_hip_thrust: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)"
+   ],
+   "candidates": 25,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_lateral_raise": {
+   "choices": [
+    {
+     "id": "long_band_lateral_raise",
+     "fit": "good",
+     "why": "Same side-shoulder raise with a long band, through a fuller range.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_single_arm_lateral_raise",
+     "fit": "good",
+     "why": "Long-band side raise one arm at a time for the same side shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "long_band_lateral_raise",
+     "fit": "good",
+     "why": "Same side-shoulder raise with a long band, through a fuller range.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_single_arm_lateral_raise",
+     "fit": "good",
+     "why": "Long-band side raise one arm at a time for the same side shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [
+    "Bulgarian split squat (bodyweight): moved the single-leg step-up ahead of the two-leg goblet squat.",
+    "Mini-band external rotation: kept the prone T raise as acceptable (same rear-shoulder target) and made the reason say it is less direct rotator-cuff work."
+   ],
+   "candidates": 4,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_lateral_walk": {
+   "choices": [
+    {
+     "id": "mini_band_monster_walk",
+     "fit": "close",
+     "why": "Same banded quarter-squat walk, stepping diagonally.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_side_lying_hip_abduction",
+     "fit": "good",
+     "why": "Side-lying band leg raise isolating the same side glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_clamshell",
+     "fit": "good",
+     "why": "Side-lying band knee opening that isolates the side glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_monster_walk",
+     "fit": "close",
+     "why": "Same banded quarter-squat walk, stepping diagonally.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_side_lying_hip_abduction",
+     "fit": "good",
+     "why": "Side-lying band leg raise isolating the same side glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_clamshell",
+     "fit": "good",
+     "why": "Side-lying band knee opening that isolates the side glutes.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [
+    "long_band_hammer_curl: palms-up band curl relabelled good (grip change), matching the reverse swap",
+    "kickstand_dumbbell_rdl: two-leg dumbbell RDL moved first and marked close, as the nearest like-for-like",
+    "bodyweight_single_leg_rdl: kickstand RDL moved ahead of the two-leg options as the closer one-side hinge"
+   ],
+   "candidates": 7,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_monster_walk": {
+   "choices": [
+    {
+     "id": "mini_band_lateral_walk",
+     "fit": "close",
+     "why": "Same banded quarter-squat walk, stepping sideways.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_side_lying_hip_abduction",
+     "fit": "good",
+     "why": "Side-lying band leg raise for the side glutes, no space needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_clamshell",
+     "fit": "good",
+     "why": "Side-lying band knee opening for the side glutes, no space needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_lateral_walk",
+     "fit": "close",
+     "why": "Same banded quarter-squat walk, stepping sideways.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_side_lying_hip_abduction",
+     "fit": "good",
+     "why": "Side-lying band leg raise for the side glutes, no space needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_clamshell",
+     "fit": "good",
+     "why": "Side-lying band knee opening for the side glutes, no space needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [
+    "long_band_hammer_curl: palms-up band curl relabelled good (grip change), matching the reverse swap",
+    "kickstand_dumbbell_rdl: two-leg dumbbell RDL moved first and marked close, as the nearest like-for-like",
+    "bodyweight_single_leg_rdl: kickstand RDL moved ahead of the two-leg options as the closer one-side hinge"
+   ],
+   "candidates": 24,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_prone_leg_curl": {
+   "choices": [
+    {
+     "id": "mini_band_standing_leg_curl",
+     "fit": "close",
+     "why": "Same band leg curl done standing instead of lying face down.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that trains the hamstrings from a stretch.",
+     "evidence": [
+      "G-ROM",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Dumbbell hip hinge that loads the hamstrings through a long range.",
+     "evidence": [
+      "G-ROM",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_standing_leg_curl",
+     "fit": "close",
+     "why": "Same band leg curl done standing instead of lying face down.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that trains the hamstrings from a stretch.",
+     "evidence": [
+      "G-ROM",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Dumbbell hip hinge that loads the hamstrings through a long range.",
+     "evidence": [
+      "G-ROM",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 7,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_side_lying_hip_abduction": {
+   "choices": [
+    {
+     "id": "mini_band_clamshell",
+     "fit": "close",
+     "why": "Same band side-glute work lying on your side, with bent knees.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_lateral_walk",
+     "fit": "good",
+     "why": "Standing band abduction that keeps the side glutes working each step.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_monster_walk",
+     "fit": "good",
+     "why": "Band walk that trains the side glutes, with more main glute work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_clamshell",
+     "fit": "close",
+     "why": "Same band side-glute work lying on your side, with bent knees.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_lateral_walk",
+     "fit": "good",
+     "why": "Standing band abduction that keeps the side glutes working each step.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_monster_walk",
+     "fit": "good",
+     "why": "Band walk that trains the side glutes, with more main glute work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [
+    "bodyweight_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "bodyweight_glute_bridge: single-leg bridge fit close -> good (different stance, harder per side)",
+    "mini_band_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "mini_band_hip_thrust: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)"
+   ],
+   "candidates": 7,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_squat": {
+   "choices": [
+    {
+     "id": "bodyweight_squat",
+     "fit": "close",
+     "why": "Same bodyweight squat without the band.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "mini_band_sumo_squat",
+     "fit": "good",
+     "why": "Same banded squat with a wider stance; a bit more inner thigh.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Same squat holding a weight at the chest for more load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "good",
+     "why": "Same squat against a long band for more resistance.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Harder single-leg squat for the quads and glutes with a chair.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "acceptable",
+     "why": "Wide-stance bodyweight squat for the same quads and glutes.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat pattern for the same quads and glutes, no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "bodyweight_squat",
+     "fit": "close",
+     "why": "Same bodyweight squat without the band.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "mini_band_sumo_squat",
+     "fit": "good",
+     "why": "Same banded squat with a wider stance; a bit more inner thigh.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Same squat holding a weight at the chest for more load.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "good",
+     "why": "Same squat against a long band for more resistance.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "good",
+     "why": "Harder single-leg squat for the quads and glutes with a chair.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "acceptable",
+     "why": "Wide-stance bodyweight squat for the same quads and glutes.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Single-leg squat pattern for the same quads and glutes, no equipment.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Goblet squat: moved the two-leg squats ahead of the single-leg split squats.",
+    "Band lat pulldown: changed pull-up and chin-up from good to acceptable, and the reasons now say they are much harder than a band pulldown.",
+    "Band overhead pulldown: changed pull-up and chin-up from good to acceptable because they are much harder than this light beginner pull."
+   ],
+   "candidates": 25,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_standing_leg_curl": {
+   "choices": [
+    {
+     "id": "mini_band_prone_leg_curl",
+     "fit": "close",
+     "why": "Same band leg curl done lying face down.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that trains the hamstrings from a stretch.",
+     "evidence": [
+      "G-ROM",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Dumbbell hip hinge that loads the hamstrings through a long range.",
+     "evidence": [
+      "G-ROM",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_prone_leg_curl",
+     "fit": "close",
+     "why": "Same band leg curl done lying face down.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that trains the hamstrings from a stretch.",
+     "evidence": [
+      "G-ROM",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Dumbbell hip hinge that loads the hamstrings through a long range.",
+     "evidence": [
+      "G-ROM",
+      "G-LOAD"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 7,
+   "model": "claude-code-session"
+  },
+  "home/none#mini_band_sumo_squat": {
+   "choices": [
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "close",
+     "why": "Same wide-stance squat without the band.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "mini_band_squat",
+     "fit": "good",
+     "why": "Same banded squat with a narrower stance; less inner thigh.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Squat holding a weight at the chest; take a wide stance to match.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Narrow-stance squat for the glutes; less inner-thigh work.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band-resisted squat for the glutes and legs; less inner-thigh focus.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "bodyweight_sumo_squat",
+     "fit": "close",
+     "why": "Same wide-stance squat without the band.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "mini_band_squat",
+     "fit": "good",
+     "why": "Same banded squat with a narrower stance; less inner thigh.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "good",
+     "why": "Squat holding a weight at the chest; take a wide stance to match.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_squat",
+     "fit": "acceptable",
+     "why": "Narrow-stance squat for the glutes; less inner-thigh work.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "long_band_squat",
+     "fit": "acceptable",
+     "why": "Band-resisted squat for the glutes and legs; less inner-thigh focus.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Goblet squat: moved the two-leg squats ahead of the single-leg split squats.",
+    "Band lat pulldown: changed pull-up and chin-up from good to acceptable, and the reasons now say they are much harder than a band pulldown.",
+    "Band overhead pulldown: changed pull-up and chin-up from good to acceptable because they are much harder than this light beginner pull."
+   ],
+   "candidates": 24,
+   "model": "claude-code-session"
+  },
+  "home/none#one_arm_dumbbell_row": {
+   "choices": [
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "good",
+     "why": "Chest-supported dumbbell row that keeps the body still and stable.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "good",
+     "why": "Same supported one-arm row using a long band.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "bent_over_dumbbell_row",
+     "fit": "good",
+     "why": "Two-dumbbell row from a hip hinge when no bench is handy.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "long_band_bent_over_row",
+     "fit": "good",
+     "why": "Band row from a hip hinge for the same back muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "good",
+     "why": "Chest-supported dumbbell row that keeps the body still and stable.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_supported_one_arm_row",
+     "fit": "good",
+     "why": "Same supported one-arm row using a long band.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "bent_over_dumbbell_row",
+     "fit": "good",
+     "why": "Two-dumbbell row from a hip hinge when no bench is handy.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "long_band_bent_over_row",
+     "fit": "good",
+     "why": "Band row from a hip hinge for the same back muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [
+    "bodyweight_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "bodyweight_glute_bridge: single-leg bridge fit close -> good (different stance, harder per side)",
+    "mini_band_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "mini_band_hip_thrust: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)"
+   ],
+   "candidates": 12,
+   "model": "claude-code-session"
+  },
+  "home/none#prone_t_raise": {
+   "choices": [
+    {
+     "id": "prone_y_raise",
+     "fit": "good",
+     "why": "Same face-down raise for the upper back, with arms in a Y instead of a T.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Chest-supported row that squeezes the shoulder blades and works the rear shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_bent_over_row",
+     "fit": "acceptable",
+     "why": "Band row that trains the upper back by pulling the shoulder blades together.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "prone_y_raise",
+     "fit": "good",
+     "why": "Same face-down raise for the upper back, with arms in a Y instead of a T.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Chest-supported row that squeezes the shoulder blades and works the rear shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_bent_over_row",
+     "fit": "acceptable",
+     "why": "Band row that trains the upper back by pulling the shoulder blades together.",
+     "evidence": [
+      "G-BANDS",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [
+    "Bulgarian split squat (bodyweight): moved the single-leg step-up ahead of the two-leg goblet squat.",
+    "Mini-band external rotation: kept the prone T raise as acceptable (same rear-shoulder target) and made the reason say it is less direct rotator-cuff work."
+   ],
+   "candidates": 10,
+   "model": "claude-code-session"
+  },
+  "home/none#prone_y_raise": {
+   "choices": [
+    {
+     "id": "prone_t_raise",
+     "fit": "good",
+     "why": "Same face-down raise for the upper back, with arms in a T instead of a Y.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Chest-supported row that trains the upper back and shoulder-blade squeeze.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "prone_t_raise",
+     "fit": "good",
+     "why": "Same face-down raise for the upper back, with arms in a T instead of a Y.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_row",
+     "fit": "acceptable",
+     "why": "Chest-supported row that trains the upper back and shoulder-blade squeeze.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    }
+   ],
+   "issues": [
+    "Bulgarian split squat (bodyweight): moved the single-leg step-up ahead of the two-leg goblet squat.",
+    "Mini-band external rotation: kept the prone T raise as acceptable (same rear-shoulder target) and made the reason say it is less direct rotator-cuff work."
+   ],
+   "candidates": 7,
+   "model": "claude-code-session"
+  },
+  "home/none#push_up": {
+   "choices": [
+    {
+     "id": "long_band_push_up",
+     "fit": "close",
+     "why": "Same push-up with a band for extra resistance.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell chest press for the same chest, shoulder and triceps work.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_push_up",
+     "fit": "good",
+     "why": "Easier push-up with hands on a bench.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "knee_push_up",
+     "fit": "good",
+     "why": "Easier push-up from the knees, no equipment needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Inclined dumbbell press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "close_grip_push_up",
+     "fit": "acceptable",
+     "why": "Narrower push-up that shifts more of the work to the triceps.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "wall_push_up",
+     "fit": "acceptable",
+     "why": "Much easier standing push-up for the same muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "long_band_push_up",
+     "fit": "close",
+     "why": "Same push-up with a band for extra resistance.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell chest press for the same chest, shoulder and triceps work.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_push_up",
+     "fit": "good",
+     "why": "Easier push-up with hands on a bench.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "knee_push_up",
+     "fit": "good",
+     "why": "Easier push-up from the knees, no equipment needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Inclined dumbbell press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "close_grip_push_up",
+     "fit": "acceptable",
+     "why": "Narrower push-up that shifts more of the work to the triceps.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "wall_push_up",
+     "fit": "acceptable",
+     "why": "Much easier standing push-up for the same muscles.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 13,
+   "model": "claude-code-session"
+  },
+  "home/none#side_plank": {
+   "choices": [],
+   "proposed": [],
+   "issues": [],
+   "candidates": 1,
+   "model": "claude-code-session"
+  },
+  "home/none#single_leg_dumbbell_rdl": {
+   "choices": [
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "close",
+     "why": "Same one-leg hinge without the dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Dumbbell hinge biased to one leg with the back toes for balance.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "good",
+     "why": "Two-leg dumbbell hinge through a similar hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "good",
+     "why": "Two-leg band hinge for the same glute and hamstring work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "acceptable",
+     "why": "Band hip hinge with the load across the upper back.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "acceptable",
+     "why": "One-leg hip extension for the glutes, with less hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "close",
+     "why": "Same one-leg hinge without the dumbbell.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Dumbbell hinge biased to one leg with the back toes for balance.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "good",
+     "why": "Two-leg dumbbell hinge through a similar hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "good",
+     "why": "Two-leg band hinge for the same glute and hamstring work.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_good_morning",
+     "fit": "acceptable",
+     "why": "Band hip hinge with the load across the upper back.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "acceptable",
+     "why": "One-leg hip extension for the glutes, with less hamstring stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    }
+   ],
+   "issues": [
+    "long_band_hammer_curl: palms-up band curl relabelled good (grip change), matching the reverse swap",
+    "kickstand_dumbbell_rdl: two-leg dumbbell RDL moved first and marked close, as the nearest like-for-like",
+    "bodyweight_single_leg_rdl: kickstand RDL moved ahead of the two-leg options as the closer one-side hinge"
+   ],
+   "candidates": 23,
+   "model": "claude-code-session"
+  },
+  "home/none#single_leg_glute_bridge": {
+   "choices": [
+    {
+     "id": "mini_band_hip_thrust",
+     "fit": "good",
+     "why": "Banded hip thrust with a longer range to keep the glutes working hard.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_glute_bridge",
+     "fit": "good",
+     "why": "Two-leg bridge with a band, adding resistance in place of one leg.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_glute_bridge",
+     "fit": "good",
+     "why": "Easier two-leg version of the same bridge.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "One-leg hip hinge that loads the glute from a stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "acceptable",
+     "why": "Loaded one-leg hip hinge for the glutes and hamstrings.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that works the glutes and hamstrings together.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "mini_band_hip_thrust",
+     "fit": "good",
+     "why": "Banded hip thrust with a longer range to keep the glutes working hard.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "mini_band_glute_bridge",
+     "fit": "good",
+     "why": "Two-leg bridge with a band, adding resistance in place of one leg.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "bodyweight_glute_bridge",
+     "fit": "good",
+     "why": "Easier two-leg version of the same bridge.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "bodyweight_single_leg_rdl",
+     "fit": "acceptable",
+     "why": "One-leg hip hinge that loads the glute from a stretch.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "single_leg_dumbbell_rdl",
+     "fit": "acceptable",
+     "why": "Loaded one-leg hip hinge for the glutes and hamstrings.",
+     "evidence": [
+      "G-SWAP",
+      "G-ROM",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "long_band_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Band hip hinge that works the glutes and hamstrings together.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    }
+   ],
+   "issues": [
+    "bodyweight_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "bodyweight_glute_bridge: single-leg bridge fit close -> good (different stance, harder per side)",
+    "mini_band_glute_bridge: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)",
+    "mini_band_hip_thrust: dropped G-NOVICE evidence on the single-leg bridge (a harder progression, not a beginner rule)"
+   ],
+   "candidates": 22,
+   "model": "claude-code-session"
+  },
+  "home/none#step_jack": {
+   "choices": [
+    {
+     "id": "low_impact_cardio_circuit",
+     "fit": "good",
+     "why": "Low-impact circuit at a similar effort; it already includes step jacks.",
+     "evidence": [
+      "G-START",
+      "G-FATLOSS"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "low_impact_cardio_circuit",
+     "fit": "good",
+     "why": "Low-impact circuit at a similar effort; it already includes step jacks.",
+     "evidence": [
+      "G-START",
+      "G-FATLOSS"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 1,
+   "model": "claude-code-session"
+  },
+  "home/none#wall_push_up": {
+   "choices": [
+    {
+     "id": "incline_push_up",
+     "fit": "close",
+     "why": "Slightly harder push-up with hands on a bench.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "knee_push_up",
+     "fit": "good",
+     "why": "Next step up: a push-up from the knees.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell chest press with a light load you can choose.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Inclined dumbbell press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "acceptable",
+     "why": "Full floor push-up: same muscles but much harder.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "incline_push_up",
+     "fit": "close",
+     "why": "Slightly harder push-up with hands on a bench.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "knee_push_up",
+     "fit": "good",
+     "why": "Next step up: a push-up from the knees.",
+     "evidence": [
+      "G-SWAP",
+      "G-NOVICE"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "good",
+     "why": "Dumbbell chest press with a light load you can choose.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "good",
+     "why": "Inclined dumbbell press for the same chest and front shoulders.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "acceptable",
+     "why": "Full floor push-up: same muscles but much harder.",
+     "evidence": [
+      "G-SWAP"
+     ]
+    }
+   ],
+   "issues": [],
+   "candidates": 7,
+   "model": "claude-code-session"
   }
  }
 }

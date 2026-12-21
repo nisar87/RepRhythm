@@ -17,7 +17,7 @@ import { requireAccount, requireRole } from '../auth.js';
 import { DEFAULT_MODEL } from '../claude.js';
 import { fail, parseBody } from '../util.js';
 
-export const DECISION_PROMPT_VERSION = 'decisions-v2';
+export const DECISION_PROMPT_VERSION = 'decisions-v3';
 
 const guidance = () => ({ version: GUIDANCE_VERSION, rules: TRAINING_GUIDANCE.map((g) => ({ id: g.id, rule: g.rule, cite: g.cite })) });
 
@@ -112,14 +112,16 @@ const Body = z.discriminatedUnion('task', [
 export const decisionBuildRoutes = new Hono<AppEnv>();
 decisionBuildRoutes.use('*', requireAccount, requireRole('admin'));
 
-decisionBuildRoutes.post('/ask', async (c) => {
-  if (c.env.ENVIRONMENT !== 'staging' && c.env.ENVIRONMENT !== 'test') fail(404, 'not_found', 'Not found');
-  if (!c.env.ANTHROPIC_API_KEY) fail(503, 'temporarily_unavailable', 'Claude is not configured');
-  const b = await parseBody(c, Body);
+type Ask = z.infer<typeof Body>;
+
+/**
+ * The request for one decision. The instructions and the training guidance form the system
+ * prompt, marked for caching: they repeat across thousands of build calls.
+ */
+function messageParams(env: AppEnv['Bindings'], b: Ask, effort: z.infer<typeof Effort>) {
   let system: string;
   let schema: Record<string, unknown>;
   let request: unknown;
-  const effort = Effort.parse(((await c.req.json()) as { effort?: unknown }).effort);
   if (b.task === 'swap_limit_batch') {
     const fromIds = b.items.map((i) => i.from.id);
     const ids = [...new Set(b.items.flatMap((i) => i.choices.map((x) => x.id)))];
@@ -134,13 +136,13 @@ decisionBuildRoutes.post('/ask', async (c) => {
       },
     };
     const place = b.setting === 'gym' ? 'gym (machines, cables, free weights)' : 'home (bands, dumbbells or bodyweight, depending on the person)';
-    request = { trainingPlace: place, restriction: { code: b.code, meaning: PROFILE_TEXT[b.code] }, items: b.items, trainingGuidance: guidance() };
+    request = { trainingPlace: place, restriction: { code: b.code, meaning: PROFILE_TEXT[b.code] }, items: b.items };
   } else if (b.task === 'swap_rank' || b.task === 'swap_review') {
     const ids = b.candidates.map((x) => x.id);
     const list = { type: 'array', items: choiceSchema(ids) };
     const restrictions = b.codes.length ? b.codes.map((code) => ({ code, meaning: PROFILE_TEXT[code] })) : [{ code: 'none', meaning: PROFILE_TEXT.none }];
     const place = b.setting === 'gym' ? 'gym (machines, cables, free weights)' : 'home (bands, dumbbells or bodyweight, depending on the person)';
-    const base = { trainingPlace: place, restrictions, from: b.from, candidates: b.candidates, trainingGuidance: guidance() };
+    const base = { trainingPlace: place, restrictions, from: b.from, candidates: b.candidates };
     if (b.task === 'swap_rank') {
       system = SWAP_SYSTEM;
       schema = { type: 'object', additionalProperties: false, required: ['choices'], properties: { choices: list } };
@@ -163,34 +165,88 @@ decisionBuildRoutes.post('/ask', async (c) => {
     if (b.task === 'progression') {
       system = PROG_SYSTEM;
       schema = decisionSchema(actions);
-      request = { scenario, trainingGuidance: guidance() };
+      request = { scenario };
     } else {
       system = PROG_REVIEW_SYSTEM;
       schema = withIssues(decisionSchema(actions));
-      request = { scenario, trainingGuidance: guidance(), proposal: b.proposal };
+      request = { scenario, proposal: b.proposal };
     }
   }
-  const client = new Anthropic({ apiKey: c.env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 170_000 });
-  const message = await client.beta.messages
-    .stream({
-      model: c.env.CLAUDE_MODEL || DEFAULT_MODEL,
-      max_tokens: 16000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      output_config: { effort, format: { type: 'json_schema', schema } },
-      system,
-      messages: [{ role: 'user', content: JSON.stringify(request) }],
-    })
-    .finalMessage();
-  if (message.stop_reason === 'refusal') fail(502, 'temporarily_unavailable', 'claude_refusal');
-  if (message.stop_reason === 'max_tokens') fail(502, 'temporarily_unavailable', 'claude_truncated');
-  const text = message.content.find((x) => x.type === 'text');
-  if (!text || text.type !== 'text') fail(502, 'temporarily_unavailable', 'claude_no_text');
-  let output: unknown;
+  return {
+    model: env.CLAUDE_MODEL || DEFAULT_MODEL,
+    max_tokens: 16000,
+    output_config: { effort, format: { type: 'json_schema' as const, schema } },
+    system: [
+      { type: 'text' as const, text: system },
+      { type: 'text' as const, text: `Training guidance (cite these ids as evidence):\n${JSON.stringify(guidance())}`, cache_control: { type: 'ephemeral' as const } },
+    ],
+    messages: [{ role: 'user' as const, content: JSON.stringify(request) }],
+  };
+}
+
+/** The structured answer from a finished message, or the reason there is none. */
+function answerOf(m: { stop_reason: string | null; content: { type: string; text?: string }[] }): { output: unknown } | { error: string } {
+  if (m.stop_reason === 'refusal') return { error: 'claude_refusal' };
+  if (m.stop_reason === 'max_tokens') return { error: 'claude_truncated' };
+  const text = m.content.find((x) => x.type === 'text')?.text;
+  if (!text) return { error: 'claude_no_text' };
   try {
-    output = JSON.parse((text as { text: string }).text);
+    return { output: JSON.parse(text) };
   } catch {
-    fail(502, 'temporarily_unavailable', 'claude_bad_json');
+    return { error: 'claude_bad_json' };
   }
-  return c.json({ output, model: message.model, promptVersion: DECISION_PROMPT_VERSION, guidanceVersion: GUIDANCE_VERSION, inputTokens: message.usage.input_tokens, outputTokens: message.usage.output_tokens });
+}
+
+const tokens = (u: { input_tokens: number; output_tokens: number; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null }) => ({
+  inputTokens: u.input_tokens,
+  outputTokens: u.output_tokens,
+  cacheReadTokens: u.cache_read_input_tokens ?? 0,
+  cacheWriteTokens: u.cache_creation_input_tokens ?? 0,
+});
+
+const guard = (env: AppEnv['Bindings']) => {
+  if (env.ENVIRONMENT !== 'staging' && env.ENVIRONMENT !== 'test') fail(404, 'not_found', 'Not found');
+  if (!env.ANTHROPIC_API_KEY) fail(503, 'temporarily_unavailable', 'Claude is not configured');
+};
+
+decisionBuildRoutes.post('/ask', async (c) => {
+  guard(c.env);
+  const b = await parseBody(c, Body);
+  const effort = Effort.parse(((await c.req.json()) as { effort?: unknown }).effort);
+  const client = new Anthropic({ apiKey: c.env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 170_000 });
+  const message = await client.beta.messages.stream({ ...messageParams(c.env, b, effort), betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }).finalMessage();
+  const a = answerOf(message);
+  if ('error' in a) fail(502, 'temporarily_unavailable', a.error);
+  return c.json({ output: (a as { output: unknown }).output, model: message.model, promptVersion: DECISION_PROMPT_VERSION, guidanceVersion: GUIDANCE_VERSION, ...tokens(message.usage) });
+});
+
+/**
+ * Many decisions at once through the Message Batches API: half the price, answered within
+ * hours. Returns the batch id; GET /batch/:id gives the answers once it has ended.
+ */
+const BatchBody = z.object({ requests: z.array(z.object({ id: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/), effort: Effort, body: z.unknown() })).min(1).max(2000) });
+decisionBuildRoutes.post('/batch', async (c) => {
+  guard(c.env);
+  const { requests } = await parseBody(c, BatchBody);
+  const parsed = requests.map((r) => ({ id: r.id, effort: r.effort, body: Body.safeParse(r.body) }));
+  const bad = parsed.find((r) => !r.body.success);
+  if (bad) fail(400, 'invalid_input', `request ${bad.id} is not a valid decision`);
+  const client = new Anthropic({ apiKey: c.env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 60_000 });
+  const batch = await client.messages.batches.create({ requests: parsed.map((r) => ({ custom_id: r.id, params: messageParams(c.env, r.body.data!, r.effort) })) });
+  return c.json({ batchId: batch.id, promptVersion: DECISION_PROMPT_VERSION, guidanceVersion: GUIDANCE_VERSION });
+});
+
+decisionBuildRoutes.get('/batch/:id', async (c) => {
+  guard(c.env);
+  const id = c.req.param('id');
+  if (!/^msgbatch_[A-Za-z0-9]+$/.test(id)) fail(400, 'invalid_input', 'Bad batch id');
+  const client = new Anthropic({ apiKey: c.env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 60_000 });
+  const batch = await client.messages.batches.retrieve(id);
+  if (batch.processing_status !== 'ended') return c.json({ status: batch.processing_status, counts: batch.request_counts });
+  const results: unknown[] = [];
+  for await (const r of await client.messages.batches.results(id)) {
+    if (r.result.type === 'succeeded') results.push({ id: r.custom_id, model: r.result.message.model, ...answerOf(r.result.message as never), ...tokens(r.result.message.usage) });
+    else results.push({ id: r.custom_id, error: r.result.type });
+  }
+  return c.json({ status: 'ended', counts: batch.request_counts, promptVersion: DECISION_PROMPT_VERSION, guidanceVersion: GUIDANCE_VERSION, results });
 });

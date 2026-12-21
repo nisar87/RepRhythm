@@ -26,6 +26,8 @@ import {
   type DecisionPack,
   type ProgressionDecision,
   type SwapChoice,
+  TRAINING_GUIDANCE,
+  GUIDANCE_VERSION,
 } from '@reprhythm/planning';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -42,10 +44,22 @@ const opt = (name: string, d: number) => {
   return i >= 0 ? Number(args[i + 1]) : d;
 };
 const LIMIT = opt('limit', Infinity);
+const sopt = (name: string) => {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 ? args[i + 1] : undefined;
+};
 const CONCURRENCY = opt('concurrency', 8);
 /** Stop starting new work once this run has spent this many dollars (Opus list prices). */
 const BUDGET = opt('budget', 10);
-const spent = () => (tokensIn * 4 + tokensOut * 20) / 1e6;
+/** Send every call through the Message Batches API (half price, answered within hours). */
+const BATCH = args.includes('--batch');
+let dollars = 0;
+const spent = () => dollars;
+/** Opus list prices per million tokens; batches are half price; cache reads 0.1×, writes 1.25× input. */
+function charge(u: { inputTokens: number; outputTokens: number; cacheReadTokens?: number; cacheWriteTokens?: number }, batch: boolean) {
+  const f = batch ? 0.5 : 1;
+  dollars += (f * (u.inputTokens * 4 + (u.cacheReadTokens ?? 0) * 0.4 + (u.cacheWriteTokens ?? 0) * 5 + u.outputTokens * 20)) / 1e6;
+}
 
 const SWAP_CONTEXTS = SWAP_SETTINGS.flatMap((setting) => SWAP_CODE_SETS.map((codes) => ({ setting, codes, key: swapContextKey(setting, codes) })));
 type SwapCtx = (typeof SWAP_CONTEXTS)[number];
@@ -85,19 +99,20 @@ async function signOut() {
   token = null;
 }
 
-interface Answer<T> { output: T; model: string; promptVersion: string; guidanceVersion: string; inputTokens: number; outputTokens: number }
+interface Answer<T> { output: T; model: string; promptVersion: string; guidanceVersion: string; inputTokens: number; outputTokens: number; cacheReadTokens?: number; cacheWriteTokens?: number }
 let tokensIn = 0;
 let tokensOut = 0;
 let calls = 0;
 async function ask<T>(body: unknown): Promise<Answer<T>> {
   if (spent() >= BUDGET) throw new Error(`budget $${BUDGET} reached`);
+  if (BATCH) return queued<T>(body);
   for (let attempt = 1; ; attempt++) {
     try {
       const r = await fetch(`${BASE}/admin/decisions/ask`, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(240_000) });
       if (r.status === 401) { await signIn(); continue; }
       if (r.ok) {
         const a = (await r.json()) as Answer<T>;
-        calls++; tokensIn += a.inputTokens; tokensOut += a.outputTokens;
+        calls++; tokensIn += a.inputTokens; tokensOut += a.outputTokens; charge(a, false);
         return a;
       }
       const text = (await r.text()).slice(0, 200);
@@ -107,6 +122,61 @@ async function ask<T>(body: unknown): Promise<Answer<T>> {
       if (attempt >= 5 || String(e).includes('ask 4')) throw e;
     }
     await new Promise((res) => setTimeout(res, 5000 * 2 ** attempt));
+  }
+}
+
+// ---- Batch mode: calls queue up and go out together --------------------------------------
+
+interface Pending { id: string; body: unknown; resolve: (a: Answer<never>) => void; reject: (e: Error) => void }
+let queue: Pending[] = [];
+let timer: ReturnType<typeof setTimeout> | null = null;
+let seq = 0;
+function queued<T>(body: unknown): Promise<Answer<T>> {
+  return new Promise((resolve, reject) => {
+    queue.push({ id: `r${seq++}`, body, resolve: resolve as never, reject });
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => void flush(), 3000); // wait for the workers to queue their calls
+  });
+}
+async function api(method: string, path: string, body?: unknown) {
+  for (let attempt = 1; ; attempt++) {
+    const r = await fetch(`${BASE}/admin/decisions${path}`, { method, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+    if (r.status === 401) { await signIn(); continue; }
+    if (r.ok) return r.json() as Promise<Record<string, unknown>>;
+    if ((r.status < 500 && r.status !== 429) || attempt >= 5) throw new Error(`${method} ${path} ${r.status}: ${(await r.text()).slice(0, 200)}`);
+    await new Promise((res) => setTimeout(res, 5000 * 2 ** attempt));
+  }
+}
+async function flush() {
+  timer = null;
+  const jobs = queue;
+  queue = [];
+  for (let i = 0; i < jobs.length; i += 1000) {
+    const part = jobs.slice(i, i + 1000);
+    try {
+      const requests = part.map((j) => {
+        const { effort, ...rest } = j.body as { effort?: string };
+        return { id: j.id, effort: effort ?? 'high', body: rest };
+      });
+      const sub = (await api('POST', '/batch', { requests })) as { batchId: string };
+      console.log(`  batch ${sub.batchId}: ${part.length} calls submitted`);
+      let res: { status: string; results?: { id: string; output?: unknown; error?: string; model?: string; inputTokens?: number; outputTokens?: number; cacheReadTokens?: number; cacheWriteTokens?: number }[]; promptVersion?: string; guidanceVersion?: string };
+      for (;;) {
+        await new Promise((r) => setTimeout(r, 60_000));
+        res = (await api('GET', `/batch/${sub.batchId}`)) as typeof res;
+        if (res.status === 'ended') break;
+      }
+      const byJob = new Map(res.results!.map((r) => [r.id, r]));
+      for (const j of part) {
+        const r = byJob.get(j.id);
+        if (!r || r.error || r.output === undefined) { j.reject(new Error(`batch answer ${r?.error ?? 'missing'}`)); continue; }
+        const a = { output: r.output, model: r.model!, promptVersion: res.promptVersion!, guidanceVersion: res.guidanceVersion!, inputTokens: r.inputTokens ?? 0, outputTokens: r.outputTokens ?? 0, cacheReadTokens: r.cacheReadTokens, cacheWriteTokens: r.cacheWriteTokens };
+        calls++; tokensIn += a.inputTokens; tokensOut += a.outputTokens; charge(a, true);
+        j.resolve(a as never);
+      }
+    } catch (e) {
+      for (const j of part) j.reject(e as Error);
+    }
   }
 }
 
@@ -305,8 +375,71 @@ function generate() {
   console.log(`generated pack ${pack.version}: ${Object.values(pack.swaps).reduce((n, m) => n + Object.keys(m ?? {}).length, 0)} swap lists, ${Object.keys(pack.progression).length} progression decisions`);
 }
 
+// ---- Offline work files (no API): decisions written in a Claude Code session ---------
+// `prep` writes batches of inputs; a session writes answers next to them and an independent
+// reviewer checks them; `ingest` applies the same checks as the API path and saves them.
+
+const guidanceDoc = () => ({ version: GUIDANCE_VERSION, rules: TRAINING_GUIDANCE.map((g) => ({ id: g.id, rule: g.rule, cite: g.cite })) });
+
+function prep(dir: string) {
+  mkdirSync(dir, { recursive: true });
+  const store = load<SwapEntry>('swaps.json');
+  const files: string[] = [];
+  for (const sc of SWAP_CONTEXTS) {
+    if (sc.codes.length === 0) {
+      const froms = approved.filter((e) => !outOf(e, sc.setting, sc.codes) && !store.entries[`${sc.key}#${e.id}`]).sort((a, b) => a.patterns[0]!.localeCompare(b.patterns[0]!) || a.id.localeCompare(b.id));
+      for (let i = 0; i < froms.length; i += 10) {
+        const part = froms.slice(i, i + 10);
+        const items = part.map((f) => ({ from: { ...compact(f), reviewedSubstitutes: f.substitutions }, candidateIds: candidates(f, sc).map((e) => e.id) }));
+        const ids = [...new Set(items.flatMap((x) => x.candidateIds))];
+        const f = `${dir}/${sc.setting}-none-${String(i / 10).padStart(2, '0')}.json`;
+        writeFileSync(f, JSON.stringify({ kind: 'rank', context: sc.key, trainingPlace: sc.setting, restrictions: [], items, exercises: Object.fromEntries(ids.map((id) => [id, compact(byId.get(id)!)])), trainingGuidance: guidanceDoc() }, null, 1));
+        files.push(f);
+      }
+    } else {
+      const froms = approved.filter((e) => !outOf(e, sc.setting, sc.codes) && store.entries[`${sc.setting}/none#${e.id}`] && !store.entries[`${sc.key}#${e.id}`]).sort((a, b) => a.patterns[0]!.localeCompare(b.patterns[0]!) || a.id.localeCompare(b.id));
+      for (let i = 0; i < froms.length; i += 30) {
+        const items = froms.slice(i, i + 30).map((f) => ({
+          from: compact(f),
+          base: (store.entries[`${sc.setting}/none#${f.id}`]!.choices).filter((c) => byId.has(c.id) && !outOf(byId.get(c.id)!, sc.setting, sc.codes)).map((c) => ({ ...c, exercise: { ...compact(byId.get(c.id)!), description: undefined } })),
+        }));
+        const f = `${dir}/${sc.setting}-${sc.codes[0]}-${String(i / 30).padStart(2, '0')}.json`;
+        writeFileSync(f, JSON.stringify({ kind: 'limit', context: sc.key, trainingPlace: sc.setting, restriction: sc.codes[0], items, trainingGuidance: guidanceDoc() }, null, 1));
+        files.push(f);
+      }
+    }
+  }
+  console.log(`prepared ${files.length} files:\n${files.join('\n')}`);
+}
+
+/** answers: { lists: [{ from, choices }] , issues?: string[] } for the input file `input`. */
+function ingest(input: string, answers: string, proposedFile?: string, dry = false) {
+  const inp = JSON.parse(readFileSync(input, 'utf8')) as { kind: 'rank' | 'limit'; context: string; items: { from: { id: string }; candidateIds?: string[]; base?: SwapChoice[] }[] };
+  const ans = JSON.parse(readFileSync(answers, 'utf8')) as { lists: { from: string; choices: SwapChoice[] }[]; issues?: string[] };
+  const prop = proposedFile ? (JSON.parse(readFileSync(proposedFile, 'utf8')) as { lists: { from: string; choices: SwapChoice[] }[] }) : null;
+  const store = load<SwapEntry>('swaps.json');
+  const problems: string[] = [];
+  let saved = 0;
+  for (const it of inp.items) {
+    const allowed = new Set(inp.kind === 'rank' ? it.candidateIds : it.base!.map((b) => b.id));
+    const got = ans.lists.find((l) => l.from === it.from.id);
+    if (!got) { problems.push(`${it.from.id}: no answer`); continue; }
+    const choices = got.choices.map(({ id, fit, why, evidence }) => ({ id, fit, why, evidence }));
+    const bad = [...choices.filter((c) => !allowed.has(c.id)).map((c) => `${it.from.id}: ${c.id} not allowed here`), ...checkSwapChoices(it.from.id, choices, (id) => byId.has(id))];
+    if (bad.length) { problems.push(...bad); continue; }
+    store.entries[`${inp.context}#${it.from.id}`] = { choices, proposed: prop?.lists.find((l) => l.from === it.from.id)?.choices ?? (it.base ?? []), issues: ans.issues ?? [], candidates: allowed.size, model: 'claude-code-session' };
+    saved++;
+  }
+  if (!dry) save('swaps.json', store);
+  console.log(`${input}: ${dry ? 'valid' : 'saved'} ${saved}/${inp.items.length}${problems.length ? `\n  problems:\n   ${problems.join('\n   ')}` : ''}`);
+  if (problems.length) process.exitCode = 1;
+}
+
 async function main() {
   if (mode === 'generate') return generate();
+  if (mode === 'prep') return prep(sopt('dir') ?? resolve(root, '.decisions-work'));
+  if (mode === 'ingest') return ingest(sopt('input')!, sopt('answers')!, sopt('proposed'));
+  if (mode === 'check') return ingest(sopt('input')!, sopt('answers')!, undefined, true);
   await signIn();
   try {
     if (mode === 'audit') {
