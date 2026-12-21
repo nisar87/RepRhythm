@@ -6,11 +6,11 @@
 import type { ReactNode } from 'react';
 import type { EquipmentId, Experience, Goal, RestrictionCode } from '@reprhythm/contracts';
 
-export const INK = '#5B2A63';
-const LILAC = '#EDE6F6';
-const SAGE = '#E3EDE0';
-const PEACH = '#FBE6D8';
-const SOFT = '#B79BC0';
+export const INK = '#0A1B33';
+const LILAC = '#E8EDF5';
+const SAGE = '#E6EEFB';
+const PEACH = '#FFF4D1';
+const SOFT = '#9FB0C8';
 
 export function Picto({ children, size = 56, bg }: { children: ReactNode; size?: number; bg?: string }) {
   return (

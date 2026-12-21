@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import type { PoseSet, Target } from '@reprhythm/contracts';
 import { renderPair, renderPose, tileTheme, type MuscleRegion } from '@reprhythm/mannequin';
 
-export const TILE = { lilac: '#EDE6F6', sage: '#E3EDE0', peach: '#FBE6D8', white: '#FFFFFF' } as const;
+export const TILE = { lilac: '#E8EDF5', sage: '#E6EEFB', peach: '#FFF4D1', white: '#FFFFFF' } as const;
 
 const REGION: Partial<Record<Target, MuscleRegion>> = {
   chest: 'chest', front_delts: 'shoulders', side_delts: 'shoulders', rear_delts: 'shoulders', triceps: 'triceps', biceps: 'biceps',
@@ -58,9 +58,9 @@ function Placeholder({ title }: { title: string }) {
   return (
     <div className="art" role="img" aria-label={`${title} (illustration coming soon)`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 72 }}>
       <svg viewBox="0 0 120 60" aria-hidden="true" style={{ width: 96, maxWidth: '40%', height: 'auto' }}>
-        <rect x="8" y="26" width="104" height="8" rx="4" fill="#5B2A63" />
-        <rect x="14" y="14" width="12" height="32" rx="4" fill="#5B2A63" />
-        <rect x="94" y="14" width="12" height="32" rx="4" fill="#5B2A63" />
+        <rect x="8" y="26" width="104" height="8" rx="4" fill="#0A1B33" />
+        <rect x="14" y="14" width="12" height="32" rx="4" fill="#0A1B33" />
+        <rect x="94" y="14" width="12" height="32" rx="4" fill="#0A1B33" />
       </svg>
     </div>
   );

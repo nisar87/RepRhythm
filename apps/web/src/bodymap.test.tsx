@@ -5,7 +5,7 @@ import type { Target } from '@reprhythm/contracts';
 import { TrainedMap } from './BodyMap.js';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-const PLUM = '#5B2A63';
+const PLUM = '#0A1B33'; // BodyMap's trained colour
 
 /** Plum shapes in the front and back views for the given muscles. */
 function lit(targets: Target[]) {

@@ -10,7 +10,7 @@ const DIST = new URL('../../web/dist/', import.meta.url).pathname;
 const OUT = new URL('../src/static.generated.ts', import.meta.url).pathname;
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json', '.txt': 'text/plain',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json', '.txt': 'text/plain', '.woff2': 'font/woff2',
 };
 const files: Record<string, { type: string; b64: string }> = {};
 const walk = (dir: string) => {

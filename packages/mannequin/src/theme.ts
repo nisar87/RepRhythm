@@ -79,20 +79,20 @@ export function resolveTheme(t: ThemeOption | undefined): Theme {
   return { ...LIGHT, ...t };
 }
 
-/** RepRhythm bright theme: plum-ink figure on a tinted tile. Pass the tile colour as background. */
+/** RepRhythm Pro Athletic theme: navy figure, blue weights, on a light tile. Pass the tile colour as background. */
 export function tileTheme(background: string): Theme {
   return {
-    near: '#2B1E30',
-    far: '#A99BB0',
+    near: '#0A1B33',
+    far: '#9FB0C8',
     background,
-    load: '#5B2A63',
-    loadDetail: '#2B1E30',
-    equipment: '#8C7F92',
+    load: '#1F5BFF',
+    loadDetail: '#0A1B33',
+    equipment: '#7D8AA0',
     equipmentFill: '#FFFFFF',
     band: '#2E8C83',
     mat: '#FFFFFF',
-    floor: '#CFC4D3',
-    text: '#5B4E60',
-    highlight: '#EBA845',
+    floor: '#C9D2DF',
+    text: '#55627A',
+    highlight: '#FFC629',
   };
 }

@@ -4,8 +4,8 @@ import { MAX_PRIORITIES, PRIORITY_AREAS, type PriorityArea } from '@reprhythm/pl
 
 const OFF = '#E9E1EE';
 const IDLE = '#DCCDE6';
-const ON = '#5B2A63';
-const EDGE = '#B79BC0';
+const ON = '#0A1B33';
+const EDGE = '#9FB0C8';
 
 type Shape = { area: PriorityArea | null; el: 'rect' | 'ellipse' | 'circle' | 'path'; a: Record<string, number | string> };
 const R = (area: PriorityArea | null, x: number, y: number, width: number, height: number, rx = 5): Shape => ({ area, el: 'rect', a: { x, y, width, height, rx } });
