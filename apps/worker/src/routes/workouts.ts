@@ -784,6 +784,8 @@ workoutRoutes.get('/week', async (c) => {
   const muscles = keys
     .map((t) => ({ target: t, done: done.get(t) ?? 0, planned: Math.round(cov[t]?.direct ?? 0), priority: focus.includes(t) }))
     .filter((m) => m.planned > 0 || m.done > 0);
+  // An extra day counts toward the week, so the days left never exceed what the week still needs.
+  left = Math.min(left, Math.max(0, planned - sessionsDone));
   return c.json({ weekStart, sessions: { done: sessionsDone, planned, left }, muscles });
 });
 

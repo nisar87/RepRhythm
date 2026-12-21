@@ -34,7 +34,7 @@ button.full { width: 100%; }
 .chip.on { background: var(--plum); color: var(--on-plum); border-color: var(--plum); }
 input, select, textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-height: 48px; width: 100%; }
 input:focus-visible, button:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
-input.num.long { font-size: 1.2rem; }
+input.num.long { font-size: 1.05rem; padding: 4px 0; letter-spacing: -0.02em; }
 input.num { width: 100%; min-width: 0; font-size: 1.6rem; font-weight: 750; text-align: center; font-variant-numeric: tabular-nums; border: 0; background: transparent; min-height: 44px; padding: 4px; }
 input.code { margin-bottom: 12px; font-size: 1.6rem; letter-spacing: .12em; text-align: center; font-variant-numeric: tabular-nums; }
 label { display: block; margin: 12px 0 6px; color: var(--muted); font-size: .9rem; font-weight: 600; }

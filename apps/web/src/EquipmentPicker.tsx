@@ -110,6 +110,7 @@ function HomePicker({ value, onChange }: { value: PlaceKit; onChange: (k: PlaceK
   };
   return (
     <div>
+      <p className="muted small" style={{ marginTop: 0 }}>Floor, wall and a chair are always counted. Add anything else you have.</p>
       <div className="pick-grid">
         <button type="button" className={`pick ${extras.length === 0 ? 'on' : ''}`} aria-pressed={extras.length === 0} onClick={() => onChange({ items: [...HOME_BASE], mini: [], long: [] })}>
           <EquipPicto id="bodyweight" size={56} /><b>Just the basics</b><span className="small muted">Floor, wall, a chair</span>
@@ -120,7 +121,6 @@ function HomePicker({ value, onChange }: { value: PlaceKit; onChange: (k: PlaceK
           </button>
         ))}
       </div>
-      <p className="muted small">Floor, wall and a chair are always counted. Add anything else you have.</p>
       {has(value, 'mini_loop_band') && <Strengths kind="mini" title="Your mini loop bands" value={value.mini} onChange={(mini) => onChange({ ...value, mini })} />}
       {has(value, 'long_loop_band') && (
         <>

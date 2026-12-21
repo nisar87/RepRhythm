@@ -48,13 +48,14 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
   const itemSets = allSets.filter((s) => s.itemKey === item.key).sort((a, b) => a.setIndex - b.setIndex);
 
   const logSet = (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => {
-    if (Date.now() - lastLog.current < 800) return;
+    if (Date.now() - lastLog.current < 800) return false;
     lastLog.current = Date.now();
     const set: SetLog = { ...s, id: newSetId(), itemKey: item.key, exerciseId: item.exerciseId, setIndex: itemSets.length, loggedAt: new Date().toISOString() };
     queueSet(w.id, set);
     setLocal((l) => [...l, set]);
     if (prefs.restTimer && itemSets.length + 1 < item.sets) setRestEnd(Date.now() + item.restSeconds * 1000);
     if (itemSets.length + 1 >= item.sets) setRestEnd(null);
+    return true;
   };
 
   const removeSet = async (s: SetLog) => {
@@ -84,7 +85,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
   return (
     <div className="player">
       <div className="topbar">
-        <button className="ghost" onClick={() => onExit()} aria-label="Back to Today">✕</button>
+        <button className="ghost" style={{ minWidth: 44, minHeight: 44 }} onClick={() => onExit()} aria-label="Back to Today">✕</button>
         <div className="dots" aria-label={`Exercise ${idx + 1} of ${w.items.length}`}>
           {w.items.map((i, n) => (
             <span key={i.key} className={n === idx ? 'cur' : allSets.some((s) => s.itemKey === i.key) ? 'done' : ''} />
@@ -139,7 +140,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
                 <button className="ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>Previous</button>
                 <button className="ghost" onClick={() => setExtra(true)}>Add a set</button>
               </div>
-              {extra && <SetEntry key={`${item.key}-${itemSets.length}-x`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} total={item.sets} onLog={(s) => { setExtra(false); logSet(s); }} />}
+              {extra && <SetEntry key={`${item.key}-${itemSets.length}-x`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} total={item.sets} onLog={(s) => { const ok = logSet(s); if (ok) setExtra(false); return ok; }} />}
             </div>
           ) : (
             <div className="dock">
@@ -199,7 +200,7 @@ function shortCue(text: string) {
   return first.length > 90 ? `${first.slice(0, 87).trimEnd()}…` : first;
 }
 
-function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; last: SetLog | null; setNumber: number; total: number; onLog: (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => void }) {
+function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; last: SetLog | null; setNumber: number; total: number; onLog: (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => boolean }) {
   const timed = item.durationSeconds !== null;
   const [reps, setReps] = useState<number | null>(last?.reps ?? item.repsMax);
   const [load, setLoad] = useState<number | null>(last?.loadKg ?? item.suggestedLoadKg);
@@ -213,12 +214,12 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
   const problem = timed
     ? (!secs || secs < 1 || secs > 7200 || !Number.isInteger(secs) ? 'Seconds: 1 to 7200' : null)
     : reps === null || reps < 1 || reps > 200 || !Number.isInteger(reps) ? 'Reps: 1 to 200' : null;
-  const tooHeavy = kg && kgVal > MAX_LOAD_KG ? `Weight: up to ${loadUnit() === 'lb' ? `${Math.round(toShown(MAX_LOAD_KG))} lb` : `${MAX_LOAD_KG} kg`}` : null;
+  const tooHeavy = kg && kgVal > MAX_LOAD_KG + 0.001 ? `Weight: up to ${loadUnit() === 'lb' ? `${Math.floor(MAX_LOAD_KG * 2.20462)} lb` : `${MAX_LOAD_KG} kg`}` : null;
   const badMsg = problem ?? (kgVal < 0 ? 'Weight can’t be below 0' : tooHeavy);
   const badNumbers = badMsg !== null;
   // A big jump over the last set or the suggestion is usually a typo (an extra digit, or kg typed as lb).
   const ref = last?.loadKg ?? item.suggestedLoadKg ?? null;
-  const bigJump = kg && load !== null && ref !== null && ref > 0 && load > ref * 1.5 && load - ref >= 10;
+  const bigJump = kg && load !== null && (ref !== null && ref > 0 ? load > ref * 1.5 && load - ref >= 10 : load > FIRST_SET_CHECK_KG);
   // A weighted lift needs its weight, or progress has nothing to go on (assist can be none).
   const needsLoad = (item.loadType === 'external_kg' || item.loadType === 'machine_kg') && (load === null || load <= 0);
   return (
@@ -248,7 +249,7 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
       <button
         className="primary"
         disabled={badNumbers || needsLoad}
-        onClick={() => { if (sent.current) return; if (bigJump && !confirm(`${fmtLoadShown(load!)} is a big jump from ${fmtLoadShown(ref!)}. Log it?`)) return; sent.current = true; onLog({ reps: timed ? null : reps, loadKg: kg ? load : null, bandLevel: item.loadType === 'band_level' ? band || null : null, durationSeconds: timed ? secs : null, rir: null }); }}
+        onClick={() => { if (sent.current) return; if (bigJump && !confirm(ref ? `${fmtLoadShown(load!)} is a big jump from ${fmtLoadShown(ref)}. Log it?` : `${fmtLoadShown(load!)} is very heavy. Log it?`)) return; sent.current = onLog({ reps: timed ? null : reps, loadKg: kg ? load : null, bandLevel: item.loadType === 'band_level' ? band || null : null, durationSeconds: timed ? secs : null, rir: null }); }}
       >
         {badNumbers ? badMsg : needsLoad ? 'Add the weight to log' : over ? `Log extra set` : `Log set ${setNumber} of ${total}`}
       </button>
@@ -257,6 +258,8 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
 }
 
 const MAX_LOAD_KG = 500;
+/** With nothing to compare against, a first set this heavy is checked once: it's usually a typo. */
+const FIRST_SET_CHECK_KG = 150;
 const fmtLoadShown = (kg: number) => `${Math.round(toShown(kg) * 10) / 10} ${loadUnit()}`;
 
 const R = 104;
@@ -413,7 +416,7 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
           {options?.length === 0 && mode === 'swap' && <p className="muted">No suitable swap available here.</p>}
         </>
       )}
-      {mode === 'pain' && <button className="danger full" disabled={busy} onClick={() => void choose(null)}>Skip it for now</button>}
+      {mode === 'pain' && <button className="danger full" disabled={busy} onClick={() => void choose(null)}>{busy ? 'Skipping…' : 'Skip it for now'}</button>}
       <ErrorNote error={error} />
       <button className="ghost full" onClick={onClose}>Cancel</button>
     </Sheet>
