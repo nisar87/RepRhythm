@@ -4,7 +4,7 @@
   "model": "claude-opus-5-5",
   "promptVersion": "decisions-v4",
   "guidanceVersion": "guidance-2026-12-22",
-  "updatedAt": "2026-12-21T17:43:02.116Z"
+  "updatedAt": "2026-12-21T17:50:51.604Z"
  },
  "entries": {
   "gym/avoid_heavy_straining#back_extension": {
@@ -22271,7 +22271,7 @@
     {
      "id": "machine_hip_thrust",
      "fit": "acceptable",
-     "why": "Supported machine that loads the glutes on a set path without loading the spine.",
+     "why": "Supported machine on a set path with no spinal load; glute-focused, so quads get less.",
      "evidence": [
       "G-STABLE",
       "G-START"
@@ -22280,10 +22280,19 @@
     {
      "id": "dumbbell_bulgarian_split_squat",
      "fit": "acceptable",
-     "why": "One leg at a time with light dumbbells; needs more balance, so use it if the machines are out.",
+     "why": "Same quad and glute work one leg at a time, light dumbbells; hold support if balance is hard.",
      "evidence": [
       "G-SWAP",
       "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Unloaded split squat; hold a rack for balance and use a depth that feels steady.",
+     "evidence": [
+      "G-START",
+      "G-SWAP"
      ]
     }
    ],
@@ -22325,12 +22334,34 @@
       "G-SWAP",
       "G-ROM"
      ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Unloaded split squat; hold a rack for balance and use a depth that feels steady.",
+     "evidence": [
+      "G-START",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "barbell_hip_thrust",
+     "fit": "acceptable",
+     "why": "Back on a bench with no bar on the spine; glutes work at a moderate, steady load.",
+     "evidence": [
+      "G-STABLE",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "prone_y_raise: moved the chest-supported dumbbell row above the seated cable row; chest-supported rows are closer to the prone upper-back squeeze.",
-    "Lateral raises (cable, dumbbell, machine): removed the overhead presses, leaving the lists empty. A press is a different, heavier compound movement led by the front shoulders, and it takes the sore shoulder further overhead under more load. That loads the painful area more, not differently. These are accessories, not main lifts, so an empty list leaves no main lift without a swap.",
-    "leg_press / machine_hack_squat: rewrote the Bulgarian split squat reason. 'If the machines are out' did not fit lists whose squat machine is the one that hurt."
+    "RDLs: kickstand RDL relabelled good (same hinge and muscles) and kept below supported options; one-leg bridge dropped as a near-duplicate of the bridge.",
+    "RDLs: barbell hip thrust kept as a low moderate-load fallback (glutes are a prime mover of the hinge); why fixed: it does not unload the spine entirely.",
+    "Single-leg DB RDL: machine hip thrust is a different pattern, fit good -> acceptable; supported hinge options moved first.",
+    "Barbell hip thrust and glute bridges: goblet squat removed (quad-led squat, deep knee bend); gymFree still keeps two hinges (dumbbell and kickstand RDL).",
+    "Dumbbell presses: barbell bench press and push-up relabelled good (same press pattern and muscles), kept low with moderate-load wording.",
+    "Barbell back squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats, both needing balance.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 17,
    "model": "claude-code-session"
@@ -22515,21 +22546,30 @@
      ]
     },
     {
-     "id": "dumbbell_romanian_deadlift",
-     "fit": "acceptable",
-     "why": "Hip hinge for glutes and hamstrings at moderate loads; no heavy brace.",
-     "evidence": [
-      "G-SWAP",
-      "G-LOAD"
-     ]
-    },
-    {
      "id": "leg_press",
      "fit": "acceptable",
-     "why": "Back on a pad and a fixed sled path; at moderate loads it still works the glutes hard.",
+     "why": "Back on a pad and a fixed sled path; glutes work with the quads at a moderate load.",
      "evidence": [
       "G-STABLE",
       "G-START"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Glute and hamstring hip hinge at moderate dumbbell loads; stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "acceptable",
+     "why": "Glute-biased dumbbell hinge, no bar on the hips; keep it moderate with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
      ]
     }
    ],
@@ -22551,11 +22591,43 @@
       "G-SWAP",
       "G-LOAD"
      ]
+    },
+    {
+     "id": "leg_press",
+     "fit": "acceptable",
+     "why": "Back on a pad and a fixed sled path; at moderate loads it still works the glutes hard.",
+     "evidence": [
+      "G-STABLE",
+      "G-START"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "acceptable",
+     "why": "Glute-biased dumbbell hinge, no bar on the hips; keep it moderate with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Light dumbbell held in front; glutes work through a squat that is easy to stop short.",
+     "evidence": [
+      "G-START",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "trap_bar_deadlift: removed 'heavy' from hip thrust why (pain: moderate loads); leg press why said 'no load on the spine', corrected to 'no bar on the spine'.",
-    "Hip thrust / glute bridge items: back extension and dumbbell Romanian deadlift are the best glute options left (cable pull-through too where a candidate); added leg press as 'acceptable' (supported machine, glutes a primary target, anchor/primary role) so main-lift slots keep a third machine option."
+    "RDLs: kickstand RDL relabelled good (same hinge and muscles) and kept below supported options; one-leg bridge dropped as a near-duplicate of the bridge.",
+    "RDLs: barbell hip thrust kept as a low moderate-load fallback (glutes are a prime mover of the hinge); why fixed: it does not unload the spine entirely.",
+    "Single-leg DB RDL: machine hip thrust is a different pattern, fit good -> acceptable; supported hinge options moved first.",
+    "Barbell hip thrust and glute bridges: goblet squat removed (quad-led squat, deep knee bend); gymFree still keeps two hinges (dumbbell and kickstand RDL).",
+    "Dumbbell presses: barbell bench press and push-up relabelled good (same press pattern and muscles), kept low with moderate-load wording.",
+    "Barbell back squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats, both needing balance.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 16,
    "model": "claude-code-session"
@@ -22613,6 +22685,24 @@
      "evidence": [
       "G-START"
      ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Same hinge with lighter dumbbells and the back foot down; keep it moderate, stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "barbell_hip_thrust",
+     "fit": "acceptable",
+     "why": "Upper back on a bench and no bar on the back; keep the load moderate and stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
     }
    ],
    "proposed": [
@@ -22646,7 +22736,7 @@
     {
      "id": "machine_hip_thrust",
      "fit": "acceptable",
-     "why": "Glute work seated with a back pad and fixed path; less hamstring.",
+     "why": "Padded lever over the hips and a fixed machine path, so glute loading is easy to control.",
      "evidence": [
       "G-STABLE",
       "G-SWAP"
@@ -22667,11 +22757,43 @@
      "evidence": [
       "G-START"
      ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "acceptable",
+     "why": "Lying supported on the floor; one leg at a time adds load with no weights.",
+     "evidence": [
+      "G-START",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "acceptable",
+     "why": "Lighter dumbbell hinge with a kickstand foot; keep it moderate, stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "barbell_hip_thrust",
+     "fit": "acceptable",
+     "why": "Back on a bench and no load on the spine; keep the bar moderate and smooth.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "machine_hip_thrust why: the machine uses a padded lever over the hips, not a seated back pad; rewrote; dropped 'heavy' in the deadlift list (pain calls for moderate loads).",
-    "back_extension: cable pull-through why overstated ('little load'); softened."
+    "RDLs: kickstand RDL relabelled good (same hinge and muscles) and kept below supported options; one-leg bridge dropped as a near-duplicate of the bridge.",
+    "RDLs: barbell hip thrust kept as a low moderate-load fallback (glutes are a prime mover of the hinge); why fixed: it does not unload the spine entirely.",
+    "Single-leg DB RDL: machine hip thrust is a different pattern, fit good -> acceptable; supported hinge options moved first.",
+    "Barbell hip thrust and glute bridges: goblet squat removed (quad-led squat, deep knee bend); gymFree still keeps two hinges (dumbbell and kickstand RDL).",
+    "Dumbbell presses: barbell bench press and push-up relabelled good (same press pattern and muscles), kept low with moderate-load wording.",
+    "Barbell back squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats, both needing balance.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 29,
    "model": "claude-code-session"
@@ -23021,6 +23143,15 @@
      ]
     },
     {
+     "id": "leg_press",
+     "fit": "acceptable",
+     "why": "Back on a pad with a fixed sled path; glutes work with the quads, easy to load lightly.",
+     "evidence": [
+      "G-STABLE",
+      "G-START"
+     ]
+    },
+    {
      "id": "dumbbell_romanian_deadlift",
      "fit": "acceptable",
      "why": "Standing hip hinge for the glutes at light, easy-to-control loads.",
@@ -23030,12 +23161,12 @@
      ]
     },
     {
-     "id": "leg_press",
+     "id": "kickstand_dumbbell_rdl",
      "fit": "acceptable",
-     "why": "Lying back on a pad with a fixed sled path; glutes work with the quads, easy to load lightly.",
+     "why": "Back foot only for balance; keep dumbbells moderate, stop with reps left.",
      "evidence": [
-      "G-STABLE",
-      "G-START"
+      "G-SWAP",
+      "G-RIR"
      ]
     }
    ],
@@ -23066,11 +23197,43 @@
       "G-SWAP",
       "G-LOAD"
      ]
+    },
+    {
+     "id": "leg_press",
+     "fit": "acceptable",
+     "why": "Lying back on a pad with a fixed sled path; glutes work with the quads, easy to load lightly.",
+     "evidence": [
+      "G-STABLE",
+      "G-START"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "acceptable",
+     "why": "Back foot only for balance; keep dumbbells moderate, stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Standing squat with one light dumbbell; glutes work and the load is easy to control.",
+     "evidence": [
+      "G-START",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "trap_bar_deadlift: removed 'heavy' from hip thrust why (pain: moderate loads); leg press why said 'no load on the spine', corrected to 'no bar on the spine'.",
-    "Hip thrust / glute bridge items: back extension and dumbbell Romanian deadlift are the best glute options left (cable pull-through too where a candidate); added leg press as 'acceptable' (supported machine, glutes a primary target, anchor/primary role) so main-lift slots keep a third machine option."
+    "RDLs: kickstand RDL relabelled good (same hinge and muscles) and kept below supported options; one-leg bridge dropped as a near-duplicate of the bridge.",
+    "RDLs: barbell hip thrust kept as a low moderate-load fallback (glutes are a prime mover of the hinge); why fixed: it does not unload the spine entirely.",
+    "Single-leg DB RDL: machine hip thrust is a different pattern, fit good -> acceptable; supported hinge options moved first.",
+    "Barbell hip thrust and glute bridges: goblet squat removed (quad-led squat, deep knee bend); gymFree still keeps two hinges (dumbbell and kickstand RDL).",
+    "Dumbbell presses: barbell bench press and push-up relabelled good (same press pattern and muscles), kept low with moderate-load wording.",
+    "Barbell back squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats, both needing balance.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 25,
    "model": "claude-code-session"
@@ -23425,9 +23588,18 @@
     {
      "id": "machine_hip_thrust",
      "fit": "acceptable",
-     "why": "Supported machine that loads the glutes on a set path without loading the spine.",
+     "why": "Supported machine on a set path with no spinal load; glute-focused, so quads get less.",
      "evidence": [
       "G-STABLE",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Both feet stay down with a hand on support; choose a depth that feels steady.",
+     "evidence": [
+      "G-SWAP",
       "G-START"
      ]
     },
@@ -23438,6 +23610,15 @@
      "evidence": [
       "G-SWAP",
       "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "One leg at a time with no weight; hold support and pick a depth that feels steady.",
+     "evidence": [
+      "G-START",
+      "G-SWAP"
      ]
     }
    ],
@@ -23481,6 +23662,15 @@
      ]
     },
     {
+     "id": "bodyweight_glute_bridge",
+     "fit": "acceptable",
+     "why": "Lying supported with little knee bend; works the glutes with no balance demand.",
+     "evidence": [
+      "G-STABLE",
+      "G-START"
+     ]
+    },
+    {
      "id": "bodyweight_step_up",
      "fit": "acceptable",
      "why": "Low step lets you choose how far the knee bends; hold a rail for balance if needed.",
@@ -23488,12 +23678,24 @@
       "G-SWAP",
       "G-START"
      ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "One leg at a time with no weight; hold support and pick a depth that feels steady.",
+     "evidence": [
+      "G-START",
+      "G-SWAP"
+     ]
     }
    ],
    "issues": [
-    "prone_y_raise: moved the chest-supported dumbbell row above the seated cable row; chest-supported rows are closer to the prone upper-back squeeze.",
-    "Lateral raises (cable, dumbbell, machine): removed the overhead presses, leaving the lists empty. A press is a different, heavier compound movement led by the front shoulders, and it takes the sore shoulder further overhead under more load. That loads the painful area more, not differently. These are accessories, not main lifts, so an empty list leaves no main lift without a swap.",
-    "leg_press / machine_hack_squat: rewrote the Bulgarian split squat reason. 'If the machines are out' did not fit lists whose squat machine is the one that hurt."
+    "Bodyweight and sumo squat: glute bridge removed (glute-only, floor transition); split squat added as the steadier quad and glute option.",
+    "Goblet squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats; split squat added.",
+    "Shoulder presses: lateral raises moved above chest-led presses; chest presses kept last as honest acceptable fallbacks.",
+    "Gap: shoulder presses in gymMachines/gymFree have no overhead press left; anchor fallbacks are incline press and chest-led presses only.",
+    "Gap: squat fallbacks without a leg press are split squats, which add balance; bodyweight squats in gymFree keep one main option.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 29,
    "model": "claude-code-session"
@@ -23633,10 +23835,28 @@
     {
      "id": "machine_hip_thrust",
      "fit": "acceptable",
-     "why": "Supported machine that loads the glutes on a set path without loading the spine.",
+     "why": "Supported machine on a set path with no spinal load; glute-focused, so quads get less.",
      "evidence": [
       "G-STABLE",
       "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Both feet stay down with a hand on support; choose a depth that feels steady.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "One leg at a time with no weight; hold support and pick a depth that feels steady.",
+     "evidence": [
+      "G-START",
+      "G-SWAP"
      ]
     }
    ],
@@ -23678,12 +23898,33 @@
       "G-STABLE",
       "G-START"
      ]
+    },
+    {
+     "id": "bodyweight_glute_bridge",
+     "fit": "acceptable",
+     "why": "Lying supported with little knee bend; works the glutes with no balance demand.",
+     "evidence": [
+      "G-STABLE",
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "One leg at a time with no weight; hold support and pick a depth that feels steady.",
+     "evidence": [
+      "G-START",
+      "G-SWAP"
+     ]
     }
    ],
    "issues": [
-    "prone_y_raise: moved the chest-supported dumbbell row above the seated cable row; chest-supported rows are closer to the prone upper-back squeeze.",
-    "Lateral raises (cable, dumbbell, machine): removed the overhead presses, leaving the lists empty. A press is a different, heavier compound movement led by the front shoulders, and it takes the sore shoulder further overhead under more load. That loads the painful area more, not differently. These are accessories, not main lifts, so an empty list leaves no main lift without a swap.",
-    "leg_press / machine_hack_squat: rewrote the Bulgarian split squat reason. 'If the machines are out' did not fit lists whose squat machine is the one that hurt."
+    "Bodyweight and sumo squat: glute bridge removed (glute-only, floor transition); split squat added as the steadier quad and glute option.",
+    "Goblet squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats; split squat added.",
+    "Shoulder presses: lateral raises moved above chest-led presses; chest presses kept last as honest acceptable fallbacks.",
+    "Gap: shoulder presses in gymMachines/gymFree have no overhead press left; anchor fallbacks are incline press and chest-led presses only.",
+    "Gap: squat fallbacks without a leg press are split squats, which add balance; bodyweight squats in gymFree keep one main option.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 29,
    "model": "claude-code-session"
@@ -24781,6 +25022,24 @@
      "evidence": [
       "G-START"
      ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Same dumbbell hinge, back foot only for balance; keep it moderate, stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "barbell_hip_thrust",
+     "fit": "acceptable",
+     "why": "Upper back on a bench and no bar on the back; keep the load moderate and stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
     }
    ],
    "proposed": [
@@ -24814,7 +25073,7 @@
     {
      "id": "machine_hip_thrust",
      "fit": "acceptable",
-     "why": "Glute work seated with a back pad and a fixed path; less hamstring.",
+     "why": "Padded lever over the hips and a fixed machine path, so glute loading is easy to control.",
      "evidence": [
       "G-STABLE",
       "G-SWAP"
@@ -24835,11 +25094,43 @@
      "evidence": [
       "G-START"
      ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "acceptable",
+     "why": "Lying supported on the floor; one leg at a time adds load with no weights.",
+     "evidence": [
+      "G-START",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "barbell_hip_thrust",
+     "fit": "acceptable",
+     "why": "Back on a bench and no load on the spine; keep the bar moderate and smooth.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "acceptable",
+     "why": "Back foot only for balance; keep dumbbells moderate, stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "machine_hip_thrust why: the machine uses a padded lever over the hips, not a seated back pad; rewrote; dropped 'heavy' in the deadlift list (pain calls for moderate loads).",
-    "back_extension: cable pull-through why overstated ('little load'); softened."
+    "RDLs: kickstand RDL relabelled good (same hinge and muscles) and kept below supported options; one-leg bridge dropped as a near-duplicate of the bridge.",
+    "RDLs: barbell hip thrust kept as a low moderate-load fallback (glutes are a prime mover of the hinge); why fixed: it does not unload the spine entirely.",
+    "Single-leg DB RDL: machine hip thrust is a different pattern, fit good -> acceptable; supported hinge options moved first.",
+    "Barbell hip thrust and glute bridges: goblet squat removed (quad-led squat, deep knee bend); gymFree still keeps two hinges (dumbbell and kickstand RDL).",
+    "Dumbbell presses: barbell bench press and push-up relabelled good (same press pattern and muscles), kept low with moderate-load wording.",
+    "Barbell back squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats, both needing balance.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 29,
    "model": "claude-code-session"
@@ -25014,6 +25305,15 @@
      ]
     },
     {
+     "id": "incline_push_up",
+     "fit": "acceptable",
+     "why": "Hands on a bench keep the load light and steady for chest work without the floor.",
+     "evidence": [
+      "G-START",
+      "G-SWAP"
+     ]
+    },
+    {
      "id": "cable_fly",
      "fit": "acceptable",
      "why": "Standing cable chest work with constant, light tension that is easy to control.",
@@ -25023,12 +25323,30 @@
      ]
     },
     {
-     "id": "incline_push_up",
+     "id": "barbell_bench_press",
+     "fit": "good",
+     "why": "Same bench-supported press on a set bar path; keep the load moderate, stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "knee_push_up",
      "fit": "acceptable",
-     "why": "Hands on a bench keep the load light and steady for chest work without the floor.",
+     "why": "Body-weight press from the knees keeps the load light and easy to stop.",
      "evidence": [
       "G-START",
       "G-SWAP"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Same press with body weight and free shoulder blades; stop well before form fades.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
      ]
     }
    ],
@@ -25052,12 +25370,12 @@
      ]
     },
     {
-     "id": "barbell_bench_press",
+     "id": "incline_push_up",
      "fit": "acceptable",
-     "why": "Same flat bench press on a fixed bar; keep loads moderate and use safety pins.",
+     "why": "Hands on a bench keep the load light and steady for chest work without the floor.",
      "evidence": [
-      "G-SWAP",
-      "G-LOAD"
+      "G-START",
+      "G-SWAP"
      ]
     },
     {
@@ -25070,20 +25388,41 @@
      ]
     },
     {
-     "id": "incline_push_up",
+     "id": "barbell_bench_press",
      "fit": "acceptable",
-     "why": "Hands on a bench keep the load light and steady for chest work without the floor.",
+     "why": "Bench-supported press on a set grip; keep the load moderate and stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "knee_push_up",
+     "fit": "acceptable",
+     "why": "Body-weight press from the knees keeps the load light and easy to stop.",
      "evidence": [
       "G-START",
       "G-SWAP"
      ]
+    },
+    {
+     "id": "push_up",
+     "fit": "acceptable",
+     "why": "Body-weight press with free shoulder blades; stop well before form fades.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "Row lists: pulldowns and assisted pull-up kept as honest \"acceptable\" cross-pattern options; dropped G-ROM evidence that did not apply.",
-    "Face pull kept last as a lighter upper-back option; why rewritten, G-START evidence removed.",
-    "Removed barbell bench press from flat and incline dumbbell press lists: heavy bracing and breath-hold demands, fixed hand position; machine presses give two supported anchor/primary options.",
-    "Cable fly: moved bench-supported dumbbell presses ahead of the incline push-up (wrist loading)."
+    "RDLs: kickstand RDL relabelled good (same hinge and muscles) and kept below supported options; one-leg bridge dropped as a near-duplicate of the bridge.",
+    "RDLs: barbell hip thrust kept as a low moderate-load fallback (glutes are a prime mover of the hinge); why fixed: it does not unload the spine entirely.",
+    "Single-leg DB RDL: machine hip thrust is a different pattern, fit good -> acceptable; supported hinge options moved first.",
+    "Barbell hip thrust and glute bridges: goblet squat removed (quad-led squat, deep knee bend); gymFree still keeps two hinges (dumbbell and kickstand RDL).",
+    "Dumbbell presses: barbell bench press and push-up relabelled good (same press pattern and muscles), kept low with moderate-load wording.",
+    "Barbell back squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats, both needing balance.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 15,
    "model": "claude-code-session"
@@ -25185,7 +25524,7 @@
     {
      "id": "machine_hip_thrust",
      "fit": "acceptable",
-     "why": "Supported machine that loads the glutes on a set path without loading the spine.",
+     "why": "Supported machine on a set path with no spinal load; glute-focused, so quads get less.",
      "evidence": [
       "G-STABLE",
       "G-START"
@@ -25194,10 +25533,28 @@
     {
      "id": "dumbbell_bulgarian_split_squat",
      "fit": "acceptable",
-     "why": "One leg at a time with light dumbbells; needs more balance, so use it if the machines are out.",
+     "why": "Same quad and glute work one leg at a time, light dumbbells; hold support if balance is hard.",
      "evidence": [
       "G-SWAP",
       "G-ROM"
+     ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Unloaded split squat; hold a rack for balance and use a depth that feels steady.",
+     "evidence": [
+      "G-START",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "bodyweight_split_squat",
+     "fit": "acceptable",
+     "why": "Both feet stay down with a hand on support; choose a depth that feels steady.",
+     "evidence": [
+      "G-SWAP",
+      "G-START"
      ]
     }
    ],
@@ -25248,12 +25605,33 @@
       "G-SWAP",
       "G-ROM"
      ]
+    },
+    {
+     "id": "bodyweight_bulgarian_split_squat",
+     "fit": "acceptable",
+     "why": "Unloaded split squat; hold a rack for balance and use a depth that feels steady.",
+     "evidence": [
+      "G-START",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "barbell_hip_thrust",
+     "fit": "acceptable",
+     "why": "Back on a bench with no bar on the spine; glutes work at a moderate, steady load.",
+     "evidence": [
+      "G-STABLE",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "prone_y_raise: moved the chest-supported dumbbell row above the seated cable row; chest-supported rows are closer to the prone upper-back squeeze.",
-    "Lateral raises (cable, dumbbell, machine): removed the overhead presses, leaving the lists empty. A press is a different, heavier compound movement led by the front shoulders, and it takes the sore shoulder further overhead under more load. That loads the painful area more, not differently. These are accessories, not main lifts, so an empty list leaves no main lift without a swap.",
-    "leg_press / machine_hack_squat: rewrote the Bulgarian split squat reason. 'If the machines are out' did not fit lists whose squat machine is the one that hurt."
+    "Bodyweight and sumo squat: glute bridge removed (glute-only, floor transition); split squat added as the steadier quad and glute option.",
+    "Goblet squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats; split squat added.",
+    "Shoulder presses: lateral raises moved above chest-led presses; chest presses kept last as honest acceptable fallbacks.",
+    "Gap: shoulder presses in gymMachines/gymFree have no overhead press left; anchor fallbacks are incline press and chest-led presses only.",
+    "Gap: squat fallbacks without a leg press are split squats, which add balance; bodyweight squats in gymFree keep one main option.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 29,
    "model": "claude-code-session"
@@ -25279,6 +25657,15 @@
      ]
     },
     {
+     "id": "incline_push_up",
+     "fit": "acceptable",
+     "why": "Hands on a bench keep the load light and steady for chest work without the floor.",
+     "evidence": [
+      "G-START",
+      "G-SWAP"
+     ]
+    },
+    {
      "id": "cable_fly",
      "fit": "acceptable",
      "why": "Standing cable chest work with constant, light tension that is easy to control.",
@@ -25288,12 +25675,30 @@
      ]
     },
     {
-     "id": "incline_push_up",
+     "id": "barbell_bench_press",
+     "fit": "good",
+     "why": "Same bench-supported press on a set bar path; keep the load moderate, stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "knee_push_up",
      "fit": "acceptable",
-     "why": "Hands on a bench keep the load light and steady for chest work without the floor.",
+     "why": "Body-weight press from the knees keeps the load light and easy to stop.",
      "evidence": [
       "G-START",
       "G-SWAP"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "good",
+     "why": "Same press with body weight and free shoulder blades; stop well before form fades.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
      ]
     }
    ],
@@ -25317,12 +25722,12 @@
      ]
     },
     {
-     "id": "barbell_bench_press",
+     "id": "incline_push_up",
      "fit": "acceptable",
-     "why": "Bench-supported press on a fixed bar at a flatter angle; keep loads moderate.",
+     "why": "Hands on a bench keep the load light and steady for chest work without the floor.",
      "evidence": [
-      "G-SWAP",
-      "G-LOAD"
+      "G-START",
+      "G-SWAP"
      ]
     },
     {
@@ -25335,20 +25740,41 @@
      ]
     },
     {
-     "id": "incline_push_up",
+     "id": "barbell_bench_press",
      "fit": "acceptable",
-     "why": "Hands on a bench keep the load light and steady for chest work without the floor.",
+     "why": "Bench-supported press on a set grip; keep the load moderate and stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "knee_push_up",
+     "fit": "acceptable",
+     "why": "Body-weight press from the knees keeps the load light and easy to stop.",
      "evidence": [
       "G-START",
       "G-SWAP"
      ]
+    },
+    {
+     "id": "push_up",
+     "fit": "acceptable",
+     "why": "Body-weight press with free shoulder blades; stop well before form fades.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "Row lists: pulldowns and assisted pull-up kept as honest \"acceptable\" cross-pattern options; dropped G-ROM evidence that did not apply.",
-    "Face pull kept last as a lighter upper-back option; why rewritten, G-START evidence removed.",
-    "Removed barbell bench press from flat and incline dumbbell press lists: heavy bracing and breath-hold demands, fixed hand position; machine presses give two supported anchor/primary options.",
-    "Cable fly: moved bench-supported dumbbell presses ahead of the incline push-up (wrist loading)."
+    "RDLs: kickstand RDL relabelled good (same hinge and muscles) and kept below supported options; one-leg bridge dropped as a near-duplicate of the bridge.",
+    "RDLs: barbell hip thrust kept as a low moderate-load fallback (glutes are a prime mover of the hinge); why fixed: it does not unload the spine entirely.",
+    "Single-leg DB RDL: machine hip thrust is a different pattern, fit good -> acceptable; supported hinge options moved first.",
+    "Barbell hip thrust and glute bridges: goblet squat removed (quad-led squat, deep knee bend); gymFree still keeps two hinges (dumbbell and kickstand RDL).",
+    "Dumbbell presses: barbell bench press and push-up relabelled good (same press pattern and muscles), kept low with moderate-load wording.",
+    "Barbell back squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats, both needing balance.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 15,
    "model": "claude-code-session"
@@ -25642,6 +26068,88 @@
     {
      "id": "dumbbell_romanian_deadlift",
      "fit": "good",
+     "why": "Same dumbbell hinge on both feet, steadier and even; keep the load moderate.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "cable_pull_through",
+     "fit": "good",
+     "why": "Same hinge with a light cable load and little strain on the back.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "machine_hip_thrust",
+     "fit": "acceptable",
+     "why": "Padded lever over the hips and a fixed machine path, so glute loading is easy to control.",
+     "evidence": [
+      "G-STABLE",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "seated_leg_curl",
+     "fit": "acceptable",
+     "why": "Seated hamstring work with back support and a fixed path.",
+     "evidence": [
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "lying_leg_curl",
+     "fit": "acceptable",
+     "why": "Hamstring work lying supported on a machine with a fixed path.",
+     "evidence": [
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "bodyweight_glute_bridge",
+     "fit": "acceptable",
+     "why": "Body-weight bridge lying supported, so glute work stays light and steady.",
+     "evidence": [
+      "G-START",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "acceptable",
+     "why": "Lying supported on the floor; one leg at a time adds load with no weights.",
+     "evidence": [
+      "G-START",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "barbell_hip_thrust",
+     "fit": "acceptable",
+     "why": "Upper back on a bench and no bar on the back; keep the load moderate and stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "back_extension",
+     "fit": "good",
+     "why": "Hinge with the hips supported on a pad and no balance or brace needed.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "good",
      "why": "Same dumbbell hinge on both feet, which is more stable and even.",
      "evidence": [
       "G-SWAP",
@@ -25682,66 +26190,43 @@
      "evidence": [
       "G-STABLE"
      ]
-    }
-   ],
-   "proposed": [
+    },
     {
-     "id": "back_extension",
-     "fit": "good",
-     "why": "Hinge with the hips supported on a pad and no balance or brace needed.",
+     "id": "bodyweight_glute_bridge",
+     "fit": "acceptable",
+     "why": "Body-weight bridge lying supported, so glute work stays light and steady.",
      "evidence": [
-      "G-SWAP",
+      "G-START",
       "G-STABLE"
      ]
     },
     {
-     "id": "dumbbell_romanian_deadlift",
-     "fit": "good",
-     "why": "Same dumbbell hinge on both feet, which is more stable and even.",
+     "id": "single_leg_glute_bridge",
+     "fit": "acceptable",
+     "why": "Lying supported on the floor; one leg at a time adds load with no weights.",
      "evidence": [
-      "G-SWAP",
-      "G-LOAD"
-     ]
-    },
-    {
-     "id": "cable_pull_through",
-     "fit": "good",
-     "why": "Same hinge with a light cable load and little strain on the back.",
-     "evidence": [
-      "G-SWAP",
+      "G-START",
       "G-STABLE"
      ]
     },
     {
-     "id": "machine_hip_thrust",
+     "id": "barbell_hip_thrust",
      "fit": "acceptable",
-     "why": "Glute work seated with a back pad and a fixed path; less hamstring.",
+     "why": "Back on a bench and no load on the spine; keep the bar moderate and smooth.",
      "evidence": [
-      "G-STABLE",
-      "G-SWAP"
-     ]
-    },
-    {
-     "id": "seated_leg_curl",
-     "fit": "acceptable",
-     "why": "Seated hamstring work with back support and a fixed path.",
-     "evidence": [
-      "G-STABLE",
-      "G-ROM"
-     ]
-    },
-    {
-     "id": "lying_leg_curl",
-     "fit": "acceptable",
-     "why": "Hamstring work lying supported on a machine with a fixed path.",
-     "evidence": [
-      "G-STABLE"
+      "G-SWAP",
+      "G-RIR"
      ]
     }
    ],
    "issues": [
-    "machine_hip_thrust why: the machine uses a padded lever over the hips, not a seated back pad; rewrote; dropped 'heavy' in the deadlift list (pain calls for moderate loads).",
-    "back_extension: cable pull-through why overstated ('little load'); softened."
+    "RDLs: kickstand RDL relabelled good (same hinge and muscles) and kept below supported options; one-leg bridge dropped as a near-duplicate of the bridge.",
+    "RDLs: barbell hip thrust kept as a low moderate-load fallback (glutes are a prime mover of the hinge); why fixed: it does not unload the spine entirely.",
+    "Single-leg DB RDL: machine hip thrust is a different pattern, fit good -> acceptable; supported hinge options moved first.",
+    "Barbell hip thrust and glute bridges: goblet squat removed (quad-led squat, deep knee bend); gymFree still keeps two hinges (dumbbell and kickstand RDL).",
+    "Dumbbell presses: barbell bench press and push-up relabelled good (same press pattern and muscles), kept low with moderate-load wording.",
+    "Barbell back squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats, both needing balance.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 32,
    "model": "claude-code-session"
@@ -28492,10 +28977,10 @@
     {
      "id": "incline_dumbbell_press",
      "fit": "acceptable",
-     "why": "Bench-supported incline press that trains the front shoulders below overhead.",
+     "why": "Bench-supported incline press that works the front shoulders below overhead; keep it moderate.",
      "evidence": [
       "G-STABLE",
-      "G-START"
+      "G-RIR"
      ]
     },
     {
@@ -28514,6 +28999,15 @@
      "evidence": [
       "G-STABLE",
       "G-START"
+     ]
+    },
+    {
+     "id": "dumbbell_lateral_raise",
+     "fit": "acceptable",
+     "why": "Light side raise for the shoulders with no overhead press; easy to stop short.",
+     "evidence": [
+      "G-START",
+      "G-RIR"
      ]
     }
    ],
@@ -28562,10 +29056,42 @@
       "G-STABLE",
       "G-START"
      ]
+    },
+    {
+     "id": "machine_chest_press",
+     "fit": "acceptable",
+     "why": "Seated, fixed-path press with a back pad; front shoulders assist the chest well below overhead.",
+     "evidence": [
+      "G-STABLE",
+      "G-START"
+     ]
+    },
+    {
+     "id": "dumbbell_lateral_raise",
+     "fit": "acceptable",
+     "why": "Light side raise for the shoulders with no overhead press; easy to stop short.",
+     "evidence": [
+      "G-START",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "acceptable",
+     "why": "Bench-supported press below overhead; chest leads, front shoulders assist. Keep it moderate.",
+     "evidence": [
+      "G-STABLE",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "bodyweight_step_up: the bodyweight squat is now 'good' to match the other two-footed squats (leg press, goblet squat); all three are the same quad/glute work on both feet."
+    "Bodyweight and sumo squat: glute bridge removed (glute-only, floor transition); split squat added as the steadier quad and glute option.",
+    "Goblet squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats; split squat added.",
+    "Shoulder presses: lateral raises moved above chest-led presses; chest presses kept last as honest acceptable fallbacks.",
+    "Gap: shoulder presses in gymMachines/gymFree have no overhead press left; anchor fallbacks are incline press and chest-led presses only.",
+    "Gap: squat fallbacks without a leg press are split squats, which add balance; bodyweight squats in gymFree keep one main option.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 17,
    "model": "claude-code-session"
@@ -28678,10 +29204,10 @@
     {
      "id": "incline_dumbbell_press",
      "fit": "acceptable",
-     "why": "Bench-supported incline press that trains the front shoulders below overhead.",
+     "why": "Bench-supported incline press that works the front shoulders below overhead; keep it moderate.",
      "evidence": [
       "G-STABLE",
-      "G-START"
+      "G-RIR"
      ]
     },
     {
@@ -28700,6 +29226,15 @@
      "evidence": [
       "G-STABLE",
       "G-START"
+     ]
+    },
+    {
+     "id": "dumbbell_lateral_raise",
+     "fit": "acceptable",
+     "why": "Light side raise for the shoulders with no overhead press; easy to stop short.",
+     "evidence": [
+      "G-START",
+      "G-RIR"
      ]
     }
    ],
@@ -28748,10 +29283,42 @@
       "G-STABLE",
       "G-START"
      ]
+    },
+    {
+     "id": "machine_chest_press",
+     "fit": "acceptable",
+     "why": "Seated, fixed-path press with a back pad; front shoulders assist the chest well below overhead.",
+     "evidence": [
+      "G-STABLE",
+      "G-START"
+     ]
+    },
+    {
+     "id": "dumbbell_lateral_raise",
+     "fit": "acceptable",
+     "why": "Light side raise for the shoulders with no overhead press; easy to stop short.",
+     "evidence": [
+      "G-START",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "acceptable",
+     "why": "Bench-supported press below overhead; chest leads, front shoulders assist. Keep it moderate.",
+     "evidence": [
+      "G-STABLE",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "bodyweight_step_up: the bodyweight squat is now 'good' to match the other two-footed squats (leg press, goblet squat); all three are the same quad/glute work on both feet."
+    "Bodyweight and sumo squat: glute bridge removed (glute-only, floor transition); split squat added as the steadier quad and glute option.",
+    "Goblet squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats; split squat added.",
+    "Shoulder presses: lateral raises moved above chest-led presses; chest presses kept last as honest acceptable fallbacks.",
+    "Gap: shoulder presses in gymMachines/gymFree have no overhead press left; anchor fallbacks are incline press and chest-led presses only.",
+    "Gap: squat fallbacks without a leg press are split squats, which add balance; bodyweight squats in gymFree keep one main option.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 17,
    "model": "claude-code-session"
@@ -28795,6 +29362,79 @@
      ]
     },
     {
+     "id": "cable_pull_through",
+     "fit": "good",
+     "why": "Same glute and hamstring hinge on both feet with a light cable load.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "machine_hip_thrust",
+     "fit": "acceptable",
+     "why": "Padded lever over the hips and a fixed machine path, so glute loading is easy to control.",
+     "evidence": [
+      "G-STABLE",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "good",
+     "why": "Same dumbbell hinge with the back foot down for balance; keep the load moderate.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "single_leg_glute_bridge",
+     "fit": "acceptable",
+     "why": "One leg at a time like the original, but lying stable on the floor.",
+     "evidence": [
+      "G-START"
+     ]
+    },
+    {
+     "id": "bodyweight_glute_bridge",
+     "fit": "acceptable",
+     "why": "Body-weight bridge lying supported, so glute work stays light and steady.",
+     "evidence": [
+      "G-START",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "seated_leg_curl",
+     "fit": "acceptable",
+     "why": "Seated hamstring work with back support and a fixed path.",
+     "evidence": [
+      "G-STABLE",
+      "G-ROM"
+     ]
+    },
+    {
+     "id": "barbell_hip_thrust",
+     "fit": "acceptable",
+     "why": "Upper back on a bench and no bar on the back; keep the load moderate and stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "back_extension",
+     "fit": "good",
+     "why": "Hinge with the hips supported on a pad, with no balance to manage.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
      "id": "machine_hip_thrust",
      "fit": "good",
      "why": "Padded lever over the hips and a fixed machine path, so glute loading is easy to control.",
@@ -28813,46 +29453,9 @@
      ]
     },
     {
-     "id": "single_leg_glute_bridge",
-     "fit": "acceptable",
-     "why": "One leg at a time like the original, but lying stable on the floor.",
-     "evidence": [
-      "G-START"
-     ]
-    },
-    {
-     "id": "seated_leg_curl",
-     "fit": "acceptable",
-     "why": "Seated hamstring work with back support and a fixed path.",
-     "evidence": [
-      "G-STABLE",
-      "G-ROM"
-     ]
-    }
-   ],
-   "proposed": [
-    {
-     "id": "back_extension",
+     "id": "kickstand_dumbbell_rdl",
      "fit": "good",
-     "why": "Hinge with the hips supported on a pad, with no balance to manage.",
-     "evidence": [
-      "G-SWAP",
-      "G-STABLE"
-     ]
-    },
-    {
-     "id": "machine_hip_thrust",
-     "fit": "good",
-     "why": "Glute work seated with a back pad and a fixed path; no balance needed.",
-     "evidence": [
-      "G-STABLE",
-      "G-SWAP"
-     ]
-    },
-    {
-     "id": "cable_pull_through",
-     "fit": "good",
-     "why": "Same glute and hamstring hinge on both feet with a light cable load.",
+     "why": "Same dumbbell hinge with the back foot down for balance; keep the load moderate.",
      "evidence": [
       "G-SWAP",
       "G-STABLE"
@@ -28867,24 +29470,94 @@
      ]
     },
     {
+     "id": "bodyweight_glute_bridge",
+     "fit": "acceptable",
+     "why": "Body-weight bridge lying supported, so glute work stays light and steady.",
+     "evidence": [
+      "G-START",
+      "G-STABLE"
+     ]
+    },
+    {
      "id": "seated_leg_curl",
      "fit": "acceptable",
      "why": "Seated hamstring work with back support and a fixed path.",
      "evidence": [
       "G-STABLE",
       "G-ROM"
+     ]
+    },
+    {
+     "id": "barbell_hip_thrust",
+     "fit": "acceptable",
+     "why": "Back on a bench and no load on the spine; keep the bar moderate and smooth.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
      ]
     }
    ],
    "issues": [
-    "machine_hip_thrust why: the machine uses a padded lever over the hips, not a seated back pad; rewrote; dropped 'heavy' in the deadlift list (pain calls for moderate loads).",
-    "back_extension: cable pull-through why overstated ('little load'); softened."
+    "RDLs: kickstand RDL relabelled good (same hinge and muscles) and kept below supported options; one-leg bridge dropped as a near-duplicate of the bridge.",
+    "RDLs: barbell hip thrust kept as a low moderate-load fallback (glutes are a prime mover of the hinge); why fixed: it does not unload the spine entirely.",
+    "Single-leg DB RDL: machine hip thrust is a different pattern, fit good -> acceptable; supported hinge options moved first.",
+    "Barbell hip thrust and glute bridges: goblet squat removed (quad-led squat, deep knee bend); gymFree still keeps two hinges (dumbbell and kickstand RDL).",
+    "Dumbbell presses: barbell bench press and push-up relabelled good (same press pattern and muscles), kept low with moderate-load wording.",
+    "Barbell back squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats, both needing balance.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 29,
    "model": "claude-code-session"
   },
   "gym/pain_injury#single_leg_glute_bridge": {
    "choices": [
+    {
+     "id": "cable_pull_through",
+     "fit": "good",
+     "why": "Glute hip extension on both feet with a light, smooth cable load.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "back_extension",
+     "fit": "good",
+     "why": "Glute-driven hip extension with the hips supported on a pad.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "leg_press",
+     "fit": "acceptable",
+     "why": "Back on a pad with a fixed sled path; can be done one leg at a time at light loads.",
+     "evidence": [
+      "G-STABLE",
+      "G-START"
+     ]
+    },
+    {
+     "id": "dumbbell_romanian_deadlift",
+     "fit": "acceptable",
+     "why": "Two-foot hip hinge for the glutes at light, easy-to-control loads.",
+     "evidence": [
+      "G-SWAP",
+      "G-LOAD"
+     ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "acceptable",
+     "why": "Back foot only for balance; keep dumbbells moderate, stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    }
+   ],
+   "proposed": [
     {
      "id": "cable_pull_through",
      "fit": "good",
@@ -28920,40 +29593,34 @@
       "G-STABLE",
       "G-START"
      ]
-    }
-   ],
-   "proposed": [
-    {
-     "id": "cable_pull_through",
-     "fit": "good",
-     "why": "Glute hip extension on both feet with a light, smooth cable load.",
-     "evidence": [
-      "G-SWAP",
-      "G-STABLE"
-     ]
     },
     {
-     "id": "back_extension",
-     "fit": "good",
-     "why": "Glute-driven hip extension with the hips supported on a pad.",
-     "evidence": [
-      "G-SWAP",
-      "G-STABLE"
-     ]
-    },
-    {
-     "id": "dumbbell_romanian_deadlift",
+     "id": "kickstand_dumbbell_rdl",
      "fit": "acceptable",
-     "why": "Two-foot hip hinge for the glutes at light, easy-to-control loads.",
+     "why": "Back foot only for balance; keep dumbbells moderate, stop with reps left.",
      "evidence": [
       "G-SWAP",
-      "G-LOAD"
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Standing squat with one light dumbbell; glutes work and the load is easy to control.",
+     "evidence": [
+      "G-START",
+      "G-RIR"
      ]
     }
    ],
    "issues": [
-    "trap_bar_deadlift: removed 'heavy' from hip thrust why (pain: moderate loads); leg press why said 'no load on the spine', corrected to 'no bar on the spine'.",
-    "Hip thrust / glute bridge items: back extension and dumbbell Romanian deadlift are the best glute options left (cable pull-through too where a candidate); added leg press as 'acceptable' (supported machine, glutes a primary target, anchor/primary role) so main-lift slots keep a third machine option."
+    "RDLs: kickstand RDL relabelled good (same hinge and muscles) and kept below supported options; one-leg bridge dropped as a near-duplicate of the bridge.",
+    "RDLs: barbell hip thrust kept as a low moderate-load fallback (glutes are a prime mover of the hinge); why fixed: it does not unload the spine entirely.",
+    "Single-leg DB RDL: machine hip thrust is a different pattern, fit good -> acceptable; supported hinge options moved first.",
+    "Barbell hip thrust and glute bridges: goblet squat removed (quad-led squat, deep knee bend); gymFree still keeps two hinges (dumbbell and kickstand RDL).",
+    "Dumbbell presses: barbell bench press and push-up relabelled good (same press pattern and muscles), kept low with moderate-load wording.",
+    "Barbell back squat: barbell hip thrust removed (glute-only, floor setup and bracing); gymFree keeps two split squats, both needing balance.",
+    "Shoulder presses: chest-led flat presses removed after an overhead press hurt (different main muscle), matching the home lists; the incline press stays."
    ],
    "candidates": 26,
    "model": "claude-code-session"
@@ -46295,6 +46962,15 @@
       "G-SWAP",
       "G-START"
      ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "acceptable",
+     "why": "Same hinge with the back toes down for balance; keep dumbbells moderate, stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
     }
    ],
    "proposed": [
@@ -46335,12 +47011,35 @@
       "G-SWAP",
       "G-START"
      ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "acceptable",
+     "why": "Back foot rests down for balance; use moderate dumbbells and stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Glutes work through a deep squat; keep the dumbbell moderate and the depth comfortable.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "side-lying leg raise: monster walk has side glutes as prime mover with the same band; fit good, moved to second",
-    "single-leg bridge: balance-demanding step-up moved last, after the band hinge",
-    "chest-supported row: removed unsupported two-dumbbell bent-over row (heavy bracing) since supported rows exist"
+    "bodyweight_glute_bridge, single_leg_glute_bridge: removed goblet squat (quad-led squat, not a hip-extension glute swap); kickstand RDL kept last so home dumbbells still has two hinge options; rewrote its why.",
+    "incline_dumbbell_row, one_arm_dumbbell_row: removed bent-over dumbbell row (same row with the support taken away plus heavy bracing, while a bench-supported row exists in that kit).",
+    "incline_dumbbell_row, one_arm_dumbbell_row: gap remains for home dumbbells+bench: only one primary row (the other bench-supported dumbbell row) survives; no other sound candidate.",
+    "long_band_overhead_press: removed push-up, band push-up and incline push-up (chest-led horizontal presses; front shoulders only assist); put the two seated dumbbell presses first.",
+    "long_band_overhead_press: gap remains for home bands only: no sound anchor/primary option survives (pike push-up is inverted, floor-based and secondary-only; push-ups are chest presses).",
+    "knee_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked and the only candidates (flat and incline dumbbell press) need dumbbells and a bench.",
+    "long_band_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest.",
+    "push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest."
    ],
    "candidates": 19,
    "model": "claude-code-session"
@@ -48114,18 +48813,23 @@
     },
     {
      "id": "bent_over_dumbbell_row",
-     "fit": "acceptable",
-     "why": "Same two-dumbbell row without the bench; keep loads moderate as the back holds the hinge.",
+     "fit": "good",
+     "why": "Fallback with no bench: same two-arm row; keep the dumbbells moderate and stop with reps left.",
      "evidence": [
       "G-SWAP",
-      "G-ROM"
+      "G-RIR"
      ]
     }
    ],
    "issues": [
-    "side-lying leg raise: monster walk has side glutes as prime mover with the same band; fit good, moved to second",
-    "single-leg bridge: balance-demanding step-up moved last, after the band hinge",
-    "chest-supported row: removed unsupported two-dumbbell bent-over row (heavy bracing) since supported rows exist"
+    "bodyweight_glute_bridge, single_leg_glute_bridge: removed goblet squat (quad-led squat, not a hip-extension glute swap); kickstand RDL kept last so home dumbbells still has two hinge options; rewrote its why.",
+    "incline_dumbbell_row, one_arm_dumbbell_row: removed bent-over dumbbell row (same row with the support taken away plus heavy bracing, while a bench-supported row exists in that kit).",
+    "incline_dumbbell_row, one_arm_dumbbell_row: gap remains for home dumbbells+bench: only one primary row (the other bench-supported dumbbell row) survives; no other sound candidate.",
+    "long_band_overhead_press: removed push-up, band push-up and incline push-up (chest-led horizontal presses; front shoulders only assist); put the two seated dumbbell presses first.",
+    "long_band_overhead_press: gap remains for home bands only: no sound anchor/primary option survives (pike push-up is inverted, floor-based and secondary-only; push-ups are chest presses).",
+    "knee_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked and the only candidates (flat and incline dumbbell press) need dumbbells and a bench.",
+    "long_band_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest.",
+    "push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest."
    ],
    "candidates": 12,
    "model": "claude-code-session"
@@ -48417,9 +49121,14 @@
     }
    ],
    "issues": [
-    "flat and incline dumbbell press: band push-up why was wrong (the band adds resistance, it does not help); rewrote",
-    "flat and incline dumbbell press: lighter knee push-up before the full and banded push-up; band push-up (intermediate, extra load) moved down; push-up evidence G-ROM replaced (shorter stretch than dumbbells)",
-    "knee, band and floor push-up: only the two dumbbell bench presses remain as main-lift options; no band or bodyweight chest option is left in the candidates, so people without dumbbells get the fallback"
+    "bodyweight_glute_bridge, single_leg_glute_bridge: removed goblet squat (quad-led squat, not a hip-extension glute swap); kickstand RDL kept last so home dumbbells still has two hinge options; rewrote its why.",
+    "incline_dumbbell_row, one_arm_dumbbell_row: removed bent-over dumbbell row (same row with the support taken away plus heavy bracing, while a bench-supported row exists in that kit).",
+    "incline_dumbbell_row, one_arm_dumbbell_row: gap remains for home dumbbells+bench: only one primary row (the other bench-supported dumbbell row) survives; no other sound candidate.",
+    "long_band_overhead_press: removed push-up, band push-up and incline push-up (chest-led horizontal presses; front shoulders only assist); put the two seated dumbbell presses first.",
+    "long_band_overhead_press: gap remains for home bands only: no sound anchor/primary option survives (pike push-up is inverted, floor-based and secondary-only; push-ups are chest presses).",
+    "knee_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked and the only candidates (flat and incline dumbbell press) need dumbbells and a bench.",
+    "long_band_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest.",
+    "push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest."
    ],
    "candidates": 2,
    "model": "claude-code-session"
@@ -48583,6 +49292,24 @@
       "G-BANDS",
       "G-STABLE"
      ]
+    },
+    {
+     "id": "long_band_overhead_pulldown",
+     "fit": "acceptable",
+     "why": "Band pulldown for the lats with no hinge; light, smooth tension that is easy to ease off.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_single_arm_pulldown",
+     "fit": "acceptable",
+     "why": "One arm at a time with a band; lats work with no hinge and the pull is easy to control.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
     }
    ],
    "proposed": [
@@ -48624,12 +49351,35 @@
       "G-BANDS",
       "G-STABLE"
      ]
+    },
+    {
+     "id": "long_band_overhead_pulldown",
+     "fit": "acceptable",
+     "why": "Band pulldown for the lats with no hinge; light, smooth tension that is easy to ease off.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_single_arm_pulldown",
+     "fit": "acceptable",
+     "why": "One arm at a time with a band; lats work with no hinge and the pull is easy to control.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
     }
    ],
    "issues": [
-    "side-lying leg raise: monster walk has side glutes as prime mover with the same band; fit good, moved to second",
-    "single-leg bridge: balance-demanding step-up moved last, after the band hinge",
-    "chest-supported row: removed unsupported two-dumbbell bent-over row (heavy bracing) since supported rows exist"
+    "bodyweight_glute_bridge, single_leg_glute_bridge: removed goblet squat (quad-led squat, not a hip-extension glute swap); kickstand RDL kept last so home dumbbells still has two hinge options; rewrote its why.",
+    "incline_dumbbell_row, one_arm_dumbbell_row: removed bent-over dumbbell row (same row with the support taken away plus heavy bracing, while a bench-supported row exists in that kit).",
+    "incline_dumbbell_row, one_arm_dumbbell_row: gap remains for home dumbbells+bench: only one primary row (the other bench-supported dumbbell row) survives; no other sound candidate.",
+    "long_band_overhead_press: removed push-up, band push-up and incline push-up (chest-led horizontal presses; front shoulders only assist); put the two seated dumbbell presses first.",
+    "long_band_overhead_press: gap remains for home bands only: no sound anchor/primary option survives (pike push-up is inverted, floor-based and secondary-only; push-ups are chest presses).",
+    "knee_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked and the only candidates (flat and incline dumbbell press) need dumbbells and a bench.",
+    "long_band_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest.",
+    "push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest."
    ],
    "candidates": 12,
    "model": "claude-code-session"
@@ -48912,6 +49662,35 @@
      ]
     },
     {
+     "id": "seated_single_arm_dumbbell_press",
+     "fit": "good",
+     "why": "Seated with back support, one arm at a time, so the load stays light and controlled.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "acceptable",
+     "why": "Bench-supported press below shoulder height; chest and front shoulders work without going overhead.",
+     "evidence": [
+      "G-STABLE",
+      "G-SWAP"
+     ]
+    }
+   ],
+   "proposed": [
+    {
+     "id": "seated_dumbbell_shoulder_press",
+     "fit": "good",
+     "why": "Seated with a back rest and light dumbbells, so the press path is steady and easy to stop.",
+     "evidence": [
+      "G-SWAP",
+      "G-STABLE"
+     ]
+    },
+    {
      "id": "incline_dumbbell_press",
      "fit": "acceptable",
      "why": "Bench-supported press below shoulder height; chest and front shoulders work without going overhead.",
@@ -48937,48 +49716,36 @@
       "G-START",
       "G-SWAP"
      ]
-    }
-   ],
-   "proposed": [
+    },
     {
-     "id": "seated_dumbbell_shoulder_press",
-     "fit": "good",
-     "why": "Seated with a back rest and light dumbbells, so the press path is steady and easy to stop.",
+     "id": "push_up",
+     "fit": "acceptable",
+     "why": "Presses below shoulder height, so front shoulders work without going overhead; stop with reps left.",
      "evidence": [
       "G-SWAP",
-      "G-STABLE"
+      "G-RIR"
      ]
     },
     {
-     "id": "incline_dumbbell_press",
+     "id": "long_band_push_up",
      "fit": "acceptable",
-     "why": "Bench-supported press at a lower angle; front shoulders still work hard without going overhead.",
-     "evidence": [
-      "G-STABLE",
-      "G-SWAP"
-     ]
-    },
-    {
-     "id": "seated_single_arm_dumbbell_press",
-     "fit": "good",
-     "why": "Seated with back support, one arm at a time, so the load stays light and controlled.",
+     "why": "Band push-up presses below shoulder height; pick a light band and stop with reps left.",
      "evidence": [
       "G-SWAP",
-      "G-STABLE"
-     ]
-    },
-    {
-     "id": "incline_push_up",
-     "fit": "acceptable",
-     "why": "Hands on a bench, head up; a light press for the front shoulders that is easy to scale.",
-     "evidence": [
-      "G-START",
-      "G-SWAP"
+      "G-BANDS",
+      "G-RIR"
      ]
     }
    ],
    "issues": [
-    "overhead-press lists: incline dumbbell press and incline push-up 'why' implied front-shoulder focus; they are chest-led, so rewrote honestly (fit stays acceptable)"
+    "bodyweight_glute_bridge, single_leg_glute_bridge: removed goblet squat (quad-led squat, not a hip-extension glute swap); kickstand RDL kept last so home dumbbells still has two hinge options; rewrote its why.",
+    "incline_dumbbell_row, one_arm_dumbbell_row: removed bent-over dumbbell row (same row with the support taken away plus heavy bracing, while a bench-supported row exists in that kit).",
+    "incline_dumbbell_row, one_arm_dumbbell_row: gap remains for home dumbbells+bench: only one primary row (the other bench-supported dumbbell row) survives; no other sound candidate.",
+    "long_band_overhead_press: removed push-up, band push-up and incline push-up (chest-led horizontal presses; front shoulders only assist); put the two seated dumbbell presses first.",
+    "long_band_overhead_press: gap remains for home bands only: no sound anchor/primary option survives (pike push-up is inverted, floor-based and secondary-only; push-ups are chest presses).",
+    "knee_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked and the only candidates (flat and incline dumbbell press) need dumbbells and a bench.",
+    "long_band_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest.",
+    "push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest."
    ],
    "candidates": 8,
    "model": "claude-code-session"
@@ -49174,9 +49941,14 @@
     }
    ],
    "issues": [
-    "flat and incline dumbbell press: band push-up why was wrong (the band adds resistance, it does not help); rewrote",
-    "flat and incline dumbbell press: lighter knee push-up before the full and banded push-up; band push-up (intermediate, extra load) moved down; push-up evidence G-ROM replaced (shorter stretch than dumbbells)",
-    "knee, band and floor push-up: only the two dumbbell bench presses remain as main-lift options; no band or bodyweight chest option is left in the candidates, so people without dumbbells get the fallback"
+    "bodyweight_glute_bridge, single_leg_glute_bridge: removed goblet squat (quad-led squat, not a hip-extension glute swap); kickstand RDL kept last so home dumbbells still has two hinge options; rewrote its why.",
+    "incline_dumbbell_row, one_arm_dumbbell_row: removed bent-over dumbbell row (same row with the support taken away plus heavy bracing, while a bench-supported row exists in that kit).",
+    "incline_dumbbell_row, one_arm_dumbbell_row: gap remains for home dumbbells+bench: only one primary row (the other bench-supported dumbbell row) survives; no other sound candidate.",
+    "long_band_overhead_press: removed push-up, band push-up and incline push-up (chest-led horizontal presses; front shoulders only assist); put the two seated dumbbell presses first.",
+    "long_band_overhead_press: gap remains for home bands only: no sound anchor/primary option survives (pike push-up is inverted, floor-based and secondary-only; push-ups are chest presses).",
+    "knee_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked and the only candidates (flat and incline dumbbell press) need dumbbells and a bench.",
+    "long_band_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest.",
+    "push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest."
    ],
    "candidates": 8,
    "model": "claude-code-session"
@@ -49411,15 +50183,6 @@
       "G-STABLE",
       "G-SWAP"
      ]
-    },
-    {
-     "id": "incline_push_up",
-     "fit": "acceptable",
-     "why": "Hands on a bench and no load overhead; chest-led press that still works the front shoulders.",
-     "evidence": [
-      "G-START",
-      "G-SWAP"
-     ]
     }
    ],
    "proposed": [
@@ -49444,7 +50207,7 @@
     {
      "id": "incline_dumbbell_press",
      "fit": "acceptable",
-     "why": "Bench-supported press at a lower angle; front shoulders still work hard without going overhead.",
+     "why": "Bench-supported press below shoulder height; chest and front shoulders work without going overhead.",
      "evidence": [
       "G-STABLE",
       "G-SWAP"
@@ -49453,15 +50216,37 @@
     {
      "id": "incline_push_up",
      "fit": "acceptable",
-     "why": "Hands on a bench, head up; a light press for the front shoulders that is easy to scale.",
+     "why": "Hands on a bench and no load overhead; chest-led press that still works the front shoulders.",
      "evidence": [
       "G-START",
       "G-SWAP"
      ]
+    },
+    {
+     "id": "push_up",
+     "fit": "acceptable",
+     "why": "Presses below shoulder height, so front shoulders work without going overhead; stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "long_band_push_up",
+     "fit": "acceptable",
+     "why": "Band push-up presses below shoulder height; pick a light band and stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "overhead-press lists: incline dumbbell press and incline push-up 'why' implied front-shoulder focus; they are chest-led, so rewrote honestly (fit stays acceptable)"
+    "long_band_single_arm_overhead_press, seated_dumbbell_shoulder_press, seated_single_arm_dumbbell_press: removed push-up, band push-up, incline push-up and flat dumbbell press (chest-led horizontal presses; front shoulders only assist).",
+    "long_band_single_arm_overhead_press: gap remains for home bands only: no sound anchor/primary option (two-arm band press is a blocked variant; pike push-up is inverted and secondary-only).",
+    "seated_dumbbell_shoulder_press, seated_single_arm_dumbbell_press: gap remains for home dumbbells+bench: only the incline dumbbell press survives as a primary option; lateral raises cover accessory slots.",
+    "seated_dumbbell_shoulder_press: moved the one-arm band overhead press above the incline press (same vertical press first)."
    ],
    "candidates": 8,
    "model": "claude-code-session"
@@ -49763,6 +50548,24 @@
       "G-BANDS",
       "G-STABLE"
      ]
+    },
+    {
+     "id": "long_band_overhead_pulldown",
+     "fit": "acceptable",
+     "why": "Band pulldown for the lats with no hinge; light, smooth tension that is easy to ease off.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_single_arm_pulldown",
+     "fit": "acceptable",
+     "why": "One arm at a time with a band; lats work with no hinge and the pull is easy to control.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
     }
    ],
    "proposed": [
@@ -49803,12 +50606,35 @@
       "G-BANDS",
       "G-STABLE"
      ]
+    },
+    {
+     "id": "long_band_overhead_pulldown",
+     "fit": "acceptable",
+     "why": "Band pulldown for the lats with no hinge; light, smooth tension that is easy to ease off.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_single_arm_pulldown",
+     "fit": "acceptable",
+     "why": "One arm at a time with a band; lats work with no hinge and the pull is easy to control.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
     }
    ],
    "issues": [
-    "side-lying leg raise: monster walk has side glutes as prime mover with the same band; fit good, moved to second",
-    "single-leg bridge: balance-demanding step-up moved last, after the band hinge",
-    "chest-supported row: removed unsupported two-dumbbell bent-over row (heavy bracing) since supported rows exist"
+    "bodyweight_glute_bridge, single_leg_glute_bridge: removed goblet squat (quad-led squat, not a hip-extension glute swap); kickstand RDL kept last so home dumbbells still has two hinge options; rewrote its why.",
+    "incline_dumbbell_row, one_arm_dumbbell_row: removed bent-over dumbbell row (same row with the support taken away plus heavy bracing, while a bench-supported row exists in that kit).",
+    "incline_dumbbell_row, one_arm_dumbbell_row: gap remains for home dumbbells+bench: only one primary row (the other bench-supported dumbbell row) survives; no other sound candidate.",
+    "long_band_overhead_press: removed push-up, band push-up and incline push-up (chest-led horizontal presses; front shoulders only assist); put the two seated dumbbell presses first.",
+    "long_band_overhead_press: gap remains for home bands only: no sound anchor/primary option survives (pike push-up is inverted, floor-based and secondary-only; push-ups are chest presses).",
+    "knee_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked and the only candidates (flat and incline dumbbell press) need dumbbells and a bench.",
+    "long_band_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest.",
+    "push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest."
    ],
    "candidates": 12,
    "model": "claude-code-session"
@@ -51025,12 +51851,26 @@
       "G-BANDS",
       "G-STABLE"
      ]
+    },
+    {
+     "id": "bent_over_dumbbell_row",
+     "fit": "good",
+     "why": "Fallback with no bench: both arms row together; keep the dumbbells moderate and stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "side-lying leg raise: monster walk has side glutes as prime mover with the same band; fit good, moved to second",
-    "single-leg bridge: balance-demanding step-up moved last, after the band hinge",
-    "chest-supported row: removed unsupported two-dumbbell bent-over row (heavy bracing) since supported rows exist"
+    "bodyweight_glute_bridge, single_leg_glute_bridge: removed goblet squat (quad-led squat, not a hip-extension glute swap); kickstand RDL kept last so home dumbbells still has two hinge options; rewrote its why.",
+    "incline_dumbbell_row, one_arm_dumbbell_row: removed bent-over dumbbell row (same row with the support taken away plus heavy bracing, while a bench-supported row exists in that kit).",
+    "incline_dumbbell_row, one_arm_dumbbell_row: gap remains for home dumbbells+bench: only one primary row (the other bench-supported dumbbell row) survives; no other sound candidate.",
+    "long_band_overhead_press: removed push-up, band push-up and incline push-up (chest-led horizontal presses; front shoulders only assist); put the two seated dumbbell presses first.",
+    "long_band_overhead_press: gap remains for home bands only: no sound anchor/primary option survives (pike push-up is inverted, floor-based and secondary-only; push-ups are chest presses).",
+    "knee_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked and the only candidates (flat and incline dumbbell press) need dumbbells and a bench.",
+    "long_band_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest.",
+    "push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest."
    ],
    "candidates": 12,
    "model": "claude-code-session"
@@ -51489,15 +52329,67 @@
     }
    ],
    "issues": [
-    "flat and incline dumbbell press: band push-up why was wrong (the band adds resistance, it does not help); rewrote",
-    "flat and incline dumbbell press: lighter knee push-up before the full and banded push-up; band push-up (intermediate, extra load) moved down; push-up evidence G-ROM replaced (shorter stretch than dumbbells)",
-    "knee, band and floor push-up: only the two dumbbell bench presses remain as main-lift options; no band or bodyweight chest option is left in the candidates, so people without dumbbells get the fallback"
+    "bodyweight_glute_bridge, single_leg_glute_bridge: removed goblet squat (quad-led squat, not a hip-extension glute swap); kickstand RDL kept last so home dumbbells still has two hinge options; rewrote its why.",
+    "incline_dumbbell_row, one_arm_dumbbell_row: removed bent-over dumbbell row (same row with the support taken away plus heavy bracing, while a bench-supported row exists in that kit).",
+    "incline_dumbbell_row, one_arm_dumbbell_row: gap remains for home dumbbells+bench: only one primary row (the other bench-supported dumbbell row) survives; no other sound candidate.",
+    "long_band_overhead_press: removed push-up, band push-up and incline push-up (chest-led horizontal presses; front shoulders only assist); put the two seated dumbbell presses first.",
+    "long_band_overhead_press: gap remains for home bands only: no sound anchor/primary option survives (pike push-up is inverted, floor-based and secondary-only; push-ups are chest presses).",
+    "knee_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked and the only candidates (flat and incline dumbbell press) need dumbbells and a bench.",
+    "long_band_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest.",
+    "push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest."
    ],
    "candidates": 8,
    "model": "claude-code-session"
   },
   "home/pain_injury#seated_dumbbell_shoulder_press": {
    "choices": [
+    {
+     "id": "long_band_overhead_press",
+     "fit": "good",
+     "why": "Light band press with smooth tension that eases off at the bottom; easy to stop short.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "long_band_single_arm_overhead_press",
+     "fit": "good",
+     "why": "One arm at a time with a light band, so the pressing path stays easy to control.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS"
+     ]
+    },
+    {
+     "id": "incline_dumbbell_press",
+     "fit": "acceptable",
+     "why": "Bench-supported press below shoulder height; chest and front shoulders work without going overhead.",
+     "evidence": [
+      "G-STABLE",
+      "G-SWAP"
+     ]
+    },
+    {
+     "id": "long_band_lateral_raise",
+     "fit": "acceptable",
+     "why": "Side-shoulder work with a light band and no overhead pressing.",
+     "evidence": [
+      "G-BANDS",
+      "G-START"
+     ]
+    },
+    {
+     "id": "mini_band_lateral_raise",
+     "fit": "acceptable",
+     "why": "Bent-arm raise with a light loop; short lever keeps side-shoulder work easy to control.",
+     "evidence": [
+      "G-BANDS",
+      "G-START"
+     ]
+    }
+   ],
+   "proposed": [
     {
      "id": "long_band_overhead_press",
      "fit": "good",
@@ -51551,66 +52443,32 @@
       "G-START",
       "G-SWAP"
      ]
-    }
-   ],
-   "proposed": [
-    {
-     "id": "long_band_overhead_press",
-     "fit": "good",
-     "why": "Light band press with smooth tension that eases off at the bottom; easy to stop short.",
-     "evidence": [
-      "G-SWAP",
-      "G-BANDS"
-     ]
     },
     {
-     "id": "incline_dumbbell_press",
+     "id": "flat_dumbbell_press",
      "fit": "acceptable",
-     "why": "Bench-supported press at a lower angle; front shoulders still work hard without going overhead.",
+     "why": "Lying on a bench with the back supported; front shoulders press below head height at moderate load.",
      "evidence": [
       "G-STABLE",
-      "G-SWAP"
+      "G-SWAP",
+      "G-RIR"
      ]
     },
     {
-     "id": "long_band_single_arm_overhead_press",
-     "fit": "good",
-     "why": "One arm at a time with a light band, so the pressing path stays easy to control.",
+     "id": "push_up",
+     "fit": "acceptable",
+     "why": "No load overhead; front shoulders and triceps press below shoulder height. Stop with reps left.",
      "evidence": [
       "G-SWAP",
-      "G-BANDS"
-     ]
-    },
-    {
-     "id": "long_band_lateral_raise",
-     "fit": "acceptable",
-     "why": "Side-shoulder work with a light band and no overhead pressing.",
-     "evidence": [
-      "G-BANDS",
-      "G-START"
-     ]
-    },
-    {
-     "id": "mini_band_lateral_raise",
-     "fit": "acceptable",
-     "why": "Bent-arm raise with a light loop; short lever keeps side-shoulder work easy to control.",
-     "evidence": [
-      "G-BANDS",
-      "G-START"
-     ]
-    },
-    {
-     "id": "incline_push_up",
-     "fit": "acceptable",
-     "why": "Hands on a bench, head up; a light press for the front shoulders that is easy to scale.",
-     "evidence": [
-      "G-START",
-      "G-SWAP"
+      "G-RIR"
      ]
     }
    ],
    "issues": [
-    "overhead-press lists: incline dumbbell press and incline push-up 'why' implied front-shoulder focus; they are chest-led, so rewrote honestly (fit stays acceptable)"
+    "long_band_single_arm_overhead_press, seated_dumbbell_shoulder_press, seated_single_arm_dumbbell_press: removed push-up, band push-up, incline push-up and flat dumbbell press (chest-led horizontal presses; front shoulders only assist).",
+    "long_band_single_arm_overhead_press: gap remains for home bands only: no sound anchor/primary option (two-arm band press is a blocked variant; pike push-up is inverted and secondary-only).",
+    "seated_dumbbell_shoulder_press, seated_single_arm_dumbbell_press: gap remains for home dumbbells+bench: only the incline dumbbell press survives as a primary option; lateral raises cover accessory slots.",
+    "seated_dumbbell_shoulder_press: moved the one-arm band overhead press above the incline press (same vertical press first)."
    ],
    "candidates": 15,
    "model": "claude-code-session"
@@ -51661,15 +52519,6 @@
       "G-BANDS",
       "G-START"
      ]
-    },
-    {
-     "id": "incline_push_up",
-     "fit": "acceptable",
-     "why": "Hands on a bench and no load overhead; chest-led press that still works the front shoulders.",
-     "evidence": [
-      "G-START",
-      "G-SWAP"
-     ]
     }
    ],
    "proposed": [
@@ -51694,7 +52543,7 @@
     {
      "id": "incline_dumbbell_press",
      "fit": "acceptable",
-     "why": "Bench-supported press at a lower angle; front shoulders still work hard without going overhead.",
+     "why": "Bench-supported press below shoulder height; chest and front shoulders work without going overhead.",
      "evidence": [
       "G-STABLE",
       "G-SWAP"
@@ -51721,15 +52570,37 @@
     {
      "id": "incline_push_up",
      "fit": "acceptable",
-     "why": "Hands on a bench, head up; a light press for the front shoulders that is easy to scale.",
+     "why": "Hands on a bench and no load overhead; chest-led press that still works the front shoulders.",
      "evidence": [
       "G-START",
       "G-SWAP"
      ]
+    },
+    {
+     "id": "flat_dumbbell_press",
+     "fit": "acceptable",
+     "why": "Lying on a bench with the back supported; front shoulders press below head height at moderate load.",
+     "evidence": [
+      "G-STABLE",
+      "G-SWAP",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "push_up",
+     "fit": "acceptable",
+     "why": "No load overhead; front shoulders and triceps press below shoulder height. Stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
     }
    ],
    "issues": [
-    "overhead-press lists: incline dumbbell press and incline push-up 'why' implied front-shoulder focus; they are chest-led, so rewrote honestly (fit stays acceptable)"
+    "long_band_single_arm_overhead_press, seated_dumbbell_shoulder_press, seated_single_arm_dumbbell_press: removed push-up, band push-up, incline push-up and flat dumbbell press (chest-led horizontal presses; front shoulders only assist).",
+    "long_band_single_arm_overhead_press: gap remains for home bands only: no sound anchor/primary option (two-arm band press is a blocked variant; pike push-up is inverted and secondary-only).",
+    "seated_dumbbell_shoulder_press, seated_single_arm_dumbbell_press: gap remains for home dumbbells+bench: only the incline dumbbell press survives as a primary option; lateral raises cover accessory slots.",
+    "seated_dumbbell_shoulder_press: moved the one-arm band overhead press above the incline press (same vertical press first)."
    ],
    "candidates": 15,
    "model": "claude-code-session"
@@ -51947,6 +52818,15 @@
       "G-SWAP",
       "G-START"
      ]
+    },
+    {
+     "id": "kickstand_dumbbell_rdl",
+     "fit": "acceptable",
+     "why": "Same hinge with the back toes down for balance; keep dumbbells moderate, stop with reps left.",
+     "evidence": [
+      "G-SWAP",
+      "G-RIR"
+     ]
     }
    ],
    "proposed": [
@@ -51970,6 +52850,16 @@
      ]
     },
     {
+     "id": "long_band_good_morning",
+     "fit": "acceptable",
+     "why": "Band hip hinge for glutes and hamstrings; keep it light and smooth.",
+     "evidence": [
+      "G-SWAP",
+      "G-BANDS",
+      "G-RIR"
+     ]
+    },
+    {
      "id": "bodyweight_step_up",
      "fit": "acceptable",
      "why": "Glutes drive a low step-up; hold a wall or rail so balance is not the limit.",
@@ -51979,20 +52869,33 @@
      ]
     },
     {
-     "id": "long_band_good_morning",
+     "id": "kickstand_dumbbell_rdl",
      "fit": "acceptable",
-     "why": "Band hip hinge for glutes and hamstrings; keep it light and smooth.",
+     "why": "Back foot rests down for balance; use moderate dumbbells and stop with reps left.",
      "evidence": [
       "G-SWAP",
-      "G-BANDS",
+      "G-RIR"
+     ]
+    },
+    {
+     "id": "goblet_squat",
+     "fit": "acceptable",
+     "why": "Glutes work through a deep squat; keep the dumbbell moderate and the depth comfortable.",
+     "evidence": [
+      "G-SWAP",
       "G-RIR"
      ]
     }
    ],
    "issues": [
-    "side-lying leg raise: monster walk has side glutes as prime mover with the same band; fit good, moved to second",
-    "single-leg bridge: balance-demanding step-up moved last, after the band hinge",
-    "chest-supported row: removed unsupported two-dumbbell bent-over row (heavy bracing) since supported rows exist"
+    "bodyweight_glute_bridge, single_leg_glute_bridge: removed goblet squat (quad-led squat, not a hip-extension glute swap); kickstand RDL kept last so home dumbbells still has two hinge options; rewrote its why.",
+    "incline_dumbbell_row, one_arm_dumbbell_row: removed bent-over dumbbell row (same row with the support taken away plus heavy bracing, while a bench-supported row exists in that kit).",
+    "incline_dumbbell_row, one_arm_dumbbell_row: gap remains for home dumbbells+bench: only one primary row (the other bench-supported dumbbell row) survives; no other sound candidate.",
+    "long_band_overhead_press: removed push-up, band push-up and incline push-up (chest-led horizontal presses; front shoulders only assist); put the two seated dumbbell presses first.",
+    "long_band_overhead_press: gap remains for home bands only: no sound anchor/primary option survives (pike push-up is inverted, floor-based and secondary-only; push-ups are chest presses).",
+    "knee_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked and the only candidates (flat and incline dumbbell press) need dumbbells and a bench.",
+    "long_band_push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest.",
+    "push_up: home bands only (homeBands): no sound anchor/primary option left; every push-up variant is blocked, the dumbbell presses need dumbbells and a bench, and the band overhead presses train the shoulders, not the chest."
    ],
    "candidates": 19,
    "model": "claude-code-session"

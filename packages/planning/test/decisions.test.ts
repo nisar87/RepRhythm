@@ -143,6 +143,19 @@ describe('pack lookups', () => {
   });
 });
 
+// Catalog gaps (2026-12-21, r210): every sound option is a blocked variant or needs kit this setup
+// lacks. Closing one needs a new approved exercise (e.g. a band chest press, a dumbbell floor press,
+// a landmine press, a supported dumbbell row variant), not a longer list.
+const KNOWN_GAP_LIST = [
+  'gymMachines:seated_dumbbell_shoulder_press', 'gymMachines:seated_single_arm_dumbbell_press',
+  'gymFree:seated_dumbbell_shoulder_press', 'gymFree:seated_single_arm_dumbbell_press',
+  'gymFree:bodyweight_squat', 'gymFree:bodyweight_sumo_squat',
+  'homeDb:incline_dumbbell_row', 'homeDb:one_arm_dumbbell_row',
+  'homeDb:seated_dumbbell_shoulder_press', 'homeDb:seated_single_arm_dumbbell_press',
+  'homeBands:push_up', 'homeBands:knee_push_up', 'homeBands:long_band_push_up',
+  'homeBands:long_band_overhead_press', 'homeBands:long_band_single_arm_overhead_press',
+];
+
 describe('the shipped pack', () => {
   const release = JSON.parse(readFileSync(new URL('../../../content/releases/catalog-r210.json', import.meta.url), 'utf8')) as { release: string; records: unknown[] };
   const records = release.records.map((r) => Exercise.parse(r));
@@ -184,6 +197,30 @@ describe('the shipped pack', () => {
         const pain = { id: 'p', code: 'pain_injury' as const, status: 'active' as const, duration: 'temporary' as const, note: null, clinicianProvided: false, exerciseId: e.id, similarityGroup: e.similarityGroup, startedOn: '2026-12-21', resolvedOn: null };
         const got = rankedSubstitutes({ from: e, role, ctx: { setting, inventory, restrictions: [pain], hidden: [] }, catalog, limit: 3 });
         if (got.length < 2 || got.some((g) => !g.why)) short.push(`${setting} ${e.id}: ${got.map((g) => g.exercise.id).join(', ') || 'none'}`);
+      }
+    }
+    expect(short).toEqual([]);
+  });
+  // Options a person doesn't own are dropped, so the lists must also hold up in real kits, not
+  // only a full one. Known gaps are catalog gaps: no sound option exists that isn't blocked.
+  const KITS: Record<string, ['gym' | 'home', string[]]> = {
+    gymMachines: ['gym', ['barbell', 'squat_rack', 'dumbbell', 'flat_bench', 'adjustable_bench', 'cable_station', 'lat_pulldown', 'leg_press', 'leg_extension', 'lying_leg_curl', 'chest_press_machine', 'seated_row_machine']],
+    gymFree: ['gym', ['barbell', 'squat_rack', 'dumbbell', 'flat_bench', 'adjustable_bench', 'cable_station', 'lat_pulldown', 'pullup_bar']],
+    homeDb: ['home', ['floor_mat', 'dumbbell', 'flat_bench', 'adjustable_bench', 'chair']],
+    homeBands: ['home', ['floor_mat', 'mini_loop_band', 'long_loop_band', 'chair', 'wall']],
+  };
+  const KNOWN_GAPS = new Set<string>(KNOWN_GAP_LIST);
+  it.runIf(built)('main lifts keep two reasoned pain options in common kits', () => {
+    const catalog = catalogView(records);
+    const short: string[] = [];
+    for (const [kit, [setting, items]] of Object.entries(KITS)) {
+      const inventory = new Set(['bodyweight', ...items]);
+      for (const e of records.filter((r) => r.settings.includes(setting) && r.roles.some((x) => x === 'anchor' || x === 'primary'))) {
+        if (!e.equipment.every((alt) => alt.some((i) => inventory.has(i)))) continue;
+        const role = e.roles.includes('anchor') ? ('anchor' as const) : ('primary' as const);
+        const pain = { id: 'p', code: 'pain_injury' as const, status: 'active' as const, duration: 'temporary' as const, note: null, clinicianProvided: false, exerciseId: e.id, similarityGroup: e.similarityGroup, startedOn: '2026-12-21', resolvedOn: null };
+        const got = rankedSubstitutes({ from: e, role, ctx: { setting, inventory, restrictions: [pain], hidden: [] }, catalog, limit: 3 });
+        if ((got.length < 2 || got.some((g) => !g.why)) && !KNOWN_GAPS.has(`${kit}:${e.id}`)) short.push(`${kit} ${e.id}: ${got.map((g) => g.exercise.id).join(', ') || 'none'}`);
       }
     }
     expect(short).toEqual([]);
