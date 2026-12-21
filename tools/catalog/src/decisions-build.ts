@@ -33,7 +33,7 @@ import {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const outDir = resolve(root, 'content/decisions');
-const catalogFile = resolve(root, 'content/releases/catalog-r327.json');
+const catalogFile = resolve(root, 'content/releases/catalog-r333.json');
 const catalog = JSON.parse(readFileSync(catalogFile, 'utf8')) as { release: string; records: Exercise[] };
 const approved = catalog.records.filter((r) => (r as unknown as { review?: { status?: string } }).review?.status === 'approved');
 const byId = new Map(approved.map((r) => [r.id, r]));

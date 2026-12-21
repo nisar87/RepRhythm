@@ -4455,6 +4455,199 @@
     }
   },
   {
+    "id": "side_lying_dumbbell_lateral_raise",
+    "version": 1,
+    "familyId": "side_lying_lateral_raise",
+    "name": "Side-Lying Dumbbell Lateral Raise",
+    "aliases": [
+      "Lying lateral raise",
+      "Side-lying one-arm lateral raise"
+    ],
+    "description": "Lie on your side and raise the top dumbbell from in front of the hip to about vertical. A strict one-arm side-delt raise that is hardest at the start of the lift and needs very little weight.",
+    "patterns": [
+      "shoulder_raise"
+    ],
+    "primaryTargets": [
+      "side_delts"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "dumbbell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 20
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "side_lying_lateral_raise",
+    "substitutions": [
+      {
+        "to": "long_band_single_arm_lateral_raise",
+        "why": "One-arm side raise standing with a band."
+      },
+      {
+        "to": "long_band_lateral_raise",
+        "why": "Standing side raise with a band, both arms."
+      },
+      {
+        "to": "mini_band_lateral_raise",
+        "why": "Small-range side raise with a mini band."
+      },
+      {
+        "to": "dumbbell_lateral_raise",
+        "settings": [
+          "gym"
+        ],
+        "why": "Standing side raise with dumbbells, both arms."
+      },
+      {
+        "to": "cable_lateral_raise",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym one-arm side raise with constant cable tension."
+      },
+      {
+        "to": "machine_single_arm_lateral_raise",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym one-arm side raise on a machine."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Lie on your side on a mat or flat bench, knees slightly bent, head resting on the bottom arm.",
+        "Hold a light dumbbell in the top hand, resting in front of the top hip, elbow slightly bent."
+      ],
+      "cues": [
+        "Raise the top arm out and up until it points at the ceiling, leading with the elbow.",
+        "Keep the body stacked; do not roll backward as the arm rises.",
+        "Lower slowly to the hip. Do all reps, then switch sides."
+      ],
+      "mistakes": [
+        "Using a weight that is too heavy; the start of the lift is the hardest part.",
+        "Rolling the hips back to swing the weight up.",
+        "Shrugging the top shoulder toward the ear."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on one side on a mat, head on the bottom arm, top hand holding a dumbbell resting in front of the top hip.",
+        "finish": "Top arm raised to about vertical with the dumbbell above the shoulder, body still stacked on its side."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 17
+          },
+          "torso": -84,
+          "head": -92,
+          "nearArm": {
+            "upper": 91,
+            "lower": 91
+          },
+          "farArm": {
+            "upper": 86,
+            "lower": 86
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farLeg": {
+            "upper": 92,
+            "lower": 92
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 17
+          },
+          "torso": -84,
+          "head": -92,
+          "nearArm": {
+            "upper": 91,
+            "lower": 91
+          },
+          "farArm": {
+            "upper": 176,
+            "lower": 182
+          },
+          "nearLeg": {
+            "upper": -90,
+            "lower": -90
+          },
+          "farLeg": {
+            "upper": 92,
+            "lower": 92
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 0,
+              "y": 0
+            },
+            "length": 200
+          },
+          {
+            "type": "dumbbell",
+            "attach": "far_hand",
+            "angle": 0,
+            "size": 9
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Weight at hip",
+          "finish": "Raise"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
     "id": "dumbbell_rear_delt_fly",
     "version": 1,
     "familyId": "rear_delt_fly",
@@ -12137,7 +12330,7 @@
   },
   {
     "id": "machine_seated_calf_raise",
-    "version": 1,
+    "version": 2,
     "familyId": "seated_calf_raise",
     "name": "Seated Calf Raise Machine",
     "aliases": [
@@ -12176,7 +12369,7 @@
     },
     "demandTags": [],
     "demandTagsReviewed": false,
-    "similarityGroup": "calf_raise",
+    "similarityGroup": "seated_calf_raise",
     "substitutions": [
       {
         "to": "machine_standing_calf_raise",
@@ -12187,7 +12380,14 @@
         "settings": [
           "home"
         ],
-        "why": "Home calf raise on a step."
+        "why": "Home bodyweight calf raise."
+      },
+      {
+        "to": "seated_dumbbell_calf_raise",
+        "settings": [
+          "home"
+        ],
+        "why": "Same bent-knee raise with a dumbbell on the thighs."
       }
     ],
     "instructions": {

@@ -19432,6 +19432,208 @@
     }
   },
   {
+    "id": "seated_dumbbell_calf_raise",
+    "version": 1,
+    "familyId": "seated_calf_raise",
+    "name": "Seated Dumbbell Calf Raise",
+    "aliases": [
+      "Seated calf raise with dumbbell",
+      "Bent-knee dumbbell calf raise"
+    ],
+    "description": "Sit on a chair or bench with a dumbbell resting on the thighs just above the knees and raise the heels. The bent knee shifts work to the deeper soleus calf muscle, with no load on the shoulders.",
+    "patterns": [
+      "calf_raise"
+    ],
+    "primaryTargets": [
+      "calves"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "dumbbell"
+      ],
+      [
+        "chair",
+        "flat_bench"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 20
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "seated_calf_raise",
+    "substitutions": [
+      {
+        "to": "machine_seated_calf_raise",
+        "settings": [
+          "gym"
+        ],
+        "why": "Same bent-knee raise on a machine."
+      },
+      {
+        "to": "bodyweight_calf_raise",
+        "why": "Standing bodyweight calf raise, straight knees."
+      },
+      {
+        "to": "long_band_standing_calf_raise",
+        "why": "Standing calf raise with band load."
+      },
+      {
+        "to": "supported_single_leg_calf_raise",
+        "why": "One leg at a time, standing with a hand on the wall."
+      },
+      {
+        "to": "machine_standing_calf_raise",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym standing calf raise, straight knees."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Sit on a sturdy chair or bench with knees bent about 90 degrees and feet hip-width apart.",
+        "Put the balls of your feet on a low step or weight plate, heels free, or keep the feet flat on the floor for a shorter range.",
+        "Rest a dumbbell on your thighs just above the knees and hold it in place with both hands."
+      ],
+      "cues": [
+        "Lower the heels slowly into a full stretch and pause.",
+        "Push up onto the balls of the feet as high as you can and squeeze.",
+        "Keep the tempo controlled; no bouncing."
+      ],
+      "mistakes": [
+        "Short bouncing reps.",
+        "Rolling onto the outer edges of the feet at the top.",
+        "Dumbbell sitting on the kneecaps instead of the thighs."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Seated on a chair, knees bent at 90 degrees, dumbbell on the thighs above the knees, balls of the feet on a low step, heels dropped below it.",
+        "finish": "Heels raised high, up on the balls of the feet, knees and dumbbell lifted, torso upright."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 54
+          },
+          "torso": 6,
+          "head": 8,
+          "nearArm": {
+            "upper": -5.5,
+            "lower": 67.6
+          },
+          "farArm": {
+            "upper": -5.5,
+            "lower": 67.6
+          },
+          "nearLeg": {
+            "upper": 91.2,
+            "lower": -15.7,
+            "end": 106
+          },
+          "farLeg": {
+            "upper": 91.2,
+            "lower": -15.7,
+            "end": 106
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 54
+          },
+          "torso": 6,
+          "head": 8,
+          "nearArm": {
+            "upper": -13.4,
+            "lower": 85.4
+          },
+          "farArm": {
+            "upper": -13.4,
+            "lower": 85.4
+          },
+          "nearLeg": {
+            "upper": 105.6,
+            "lower": -9.6,
+            "end": 76
+          },
+          "farLeg": {
+            "upper": 105.6,
+            "lower": -9.6,
+            "end": 76
+          }
+        },
+        "props": [
+          {
+            "type": "chair",
+            "attach": "fixed",
+            "at": {
+              "x": -4,
+              "y": 46
+            },
+            "length": 40
+          },
+          {
+            "type": "box",
+            "attach": "fixed",
+            "at": {
+              "x": 54,
+              "y": 12
+            },
+            "length": 22
+          },
+          {
+            "type": "dumbbell",
+            "attach": "near_hand",
+            "angle": 90,
+            "size": 9
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Heels down",
+          "finish": "Rise"
+        },
+        "depth": 4,
+        "motion": "knees"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
     "id": "band_dead_bug_heel_tap",
     "version": 1,
     "familyId": "dead_bug",
@@ -21153,6 +21355,208 @@
           "finish": "Press up"
         },
         "depth": 8,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "long_band_half_kneeling_angled_press",
+    "version": 1,
+    "familyId": "band_angled_press",
+    "name": "Half-Kneeling Long-Band Angled Press",
+    "aliases": [
+      "Banded landmine-style press",
+      "Half-kneeling single-arm band press"
+    ],
+    "description": "Kneel on one knee with a long band pinned under it and press one hand up and forward at about 45 to 60 degrees, like a landmine press. A one-arm press that stops in front of the head instead of going straight overhead.",
+    "patterns": [
+      "vertical_push",
+      "horizontal_push"
+    ],
+    "primaryTargets": [
+      "front_delts",
+      "chest",
+      "triceps"
+    ],
+    "secondaryTargets": [
+      "abs",
+      "obliques"
+    ],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 20
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [
+      "overhead_loading",
+      "kneeling",
+      "floor_transition"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "band_angled_press",
+    "substitutions": [
+      {
+        "to": "long_band_incline_press",
+        "why": "Same band at a similar angle, both arms, standing."
+      },
+      {
+        "to": "long_band_chest_press",
+        "why": "Same band, pressed straight forward at chest height."
+      },
+      {
+        "to": "incline_push_up",
+        "why": "Bodyweight press with hands raised."
+      },
+      {
+        "to": "high_incline_dumbbell_press",
+        "why": "Steep incline press with dumbbells and a bench."
+      },
+      {
+        "to": "half_kneeling_cable_shoulder_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Same half-kneeling one-arm press on a cable, ending higher overhead."
+      },
+      {
+        "to": "incline_dumbbell_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym incline press with dumbbells."
+      },
+      {
+        "to": "machine_incline_chest_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym guided incline press."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Kneel on one knee on a mat with the other foot flat in front, both knees bent about 90 degrees.",
+        "Pin one end of an intact long band under the down knee and hold the other end in the hand on that side.",
+        "Bring that hand to the front of the shoulder, elbow down and slightly forward; rest the other hand on the front thigh."
+      ],
+      "cues": [
+        "Press up and forward at about 45 to 60 degrees until the arm is long, hand in front of the head.",
+        "Let the shoulder blade glide forward at the top; keep the ribs down and hips square.",
+        "Lower to the shoulder slowly. Do all reps, then switch arm and kneeling leg."
+      ],
+      "mistakes": [
+        "Pressing straight overhead or leaning back; the hand should finish in front of the head.",
+        "Twisting the torso toward the working arm.",
+        "Band slipping out from under the knee."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Half-kneeling, long band pinned under the back knee, working hand at the front of the shoulder, other hand on the front thigh.",
+        "finish": "Working arm pressed up and forward at about 50 degrees, hand in front of the head, band taut from the knee to the hand."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 8,
+          "nearArm": {
+            "upper": -33.3,
+            "lower": 116.3
+          },
+          "farArm": {
+            "upper": -5.4,
+            "lower": 68.2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -65
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 8,
+          "nearArm": {
+            "upper": 121.2,
+            "lower": 156.5
+          },
+          "farArm": {
+            "upper": -5.4,
+            "lower": 68.2
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -65
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "long_loop_band",
+            "attach": "near_hand",
+            "anchor": {
+              "x": 0,
+              "y": 1
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "At shoulder",
+          "finish": "Press up"
+        },
+        "depth": 6,
         "motion": "hands"
       }
     },

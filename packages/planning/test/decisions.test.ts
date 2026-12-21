@@ -143,15 +143,12 @@ describe('pack lookups', () => {
   });
 });
 
-// Catalog gaps (2026-12-21, r327): with bands only, a pain report on a band overhead press leaves one
-// sound vertical-press option (the band incline press); the other band presses are blocked variants.
-// Closing one needs a new approved band press, not a longer list.
-const KNOWN_GAP_LIST = [
-  'homeBands:long_band_overhead_press', 'homeBands:long_band_single_arm_overhead_press',
-];
+// Known catalog gaps: none as of r333. The half-kneeling band angled press closed the last two
+// (a pain report on a band overhead press with bands only). Add `kit:id` here only with a reason.
+const KNOWN_GAP_LIST: string[] = [];
 
 describe('the shipped pack', () => {
-  const release = JSON.parse(readFileSync(new URL('../../../content/releases/catalog-r327.json', import.meta.url), 'utf8')) as { release: string; records: unknown[] };
+  const release = JSON.parse(readFileSync(new URL('../../../content/releases/catalog-r333.json', import.meta.url), 'utf8')) as { release: string; records: unknown[] };
   const records = release.records.map((r) => Exercise.parse(r));
   const ids = new Set(records.map((r) => r.id));
   const pack = decisionPack();
