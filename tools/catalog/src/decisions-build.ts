@@ -33,7 +33,7 @@ import {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const outDir = resolve(root, 'content/decisions');
-const catalogFile = resolve(root, 'content/releases/catalog-r210.json');
+const catalogFile = resolve(root, 'content/releases/catalog-r217.json');
 const catalog = JSON.parse(readFileSync(catalogFile, 'utf8')) as { release: string; records: Exercise[] };
 const approved = catalog.records.filter((r) => (r as unknown as { review?: { status?: string } }).review?.status === 'approved');
 const byId = new Map(approved.map((r) => [r.id, r]));
@@ -447,8 +447,36 @@ function ingest(input: string, answers: string, proposedFile?: string, dry = fal
   if (problems.length) process.exitCode = 1;
 }
 
+/**
+ * After a release adds exercises: drop the saved lists those exercises could now appear in (they are
+ * in the list's candidate pool) and the limit lists made from a dropped no-limit list, so `prep` or
+ * `swaps`/`limits` rebuild exactly those. Lists for the new exercises themselves are missing already.
+ */
+function refresh(ids: string[]) {
+  const store = load<SwapEntry>('swaps.json');
+  const fresh = new Set(ids);
+  for (const id of ids) if (!byId.has(id)) throw new Error(`${id} is not in ${catalog.release}`);
+  const dropped: string[] = [];
+  for (const sc of SWAP_CONTEXTS.filter(ranked)) {
+    for (const e of approved) {
+      const key = `${sc.key}#${e.id}`;
+      if (store.entries[key] && candidates(e, sc).some((c) => fresh.has(c.id))) { delete store.entries[key]; dropped.push(key); }
+    }
+  }
+  for (const key of Object.keys(store.entries)) {
+    const [ctx, id] = key.split('#') as [string, string];
+    const setting = ctx.split('/')[0];
+    const sc = SWAP_CONTEXTS.find((x) => x.key === ctx);
+    if (sc && !ranked(sc) && dropped.includes(`${setting}/none#${id}`)) { delete store.entries[key]; dropped.push(key); }
+  }
+  store.meta.catalogRelease = catalog.release;
+  save('swaps.json', store);
+  console.log(`refresh: dropped ${dropped.length} lists\n${dropped.join('\n')}`);
+}
+
 async function main() {
   if (mode === 'generate') return generate();
+  if (mode === 'refresh') return refresh((sopt('ids') ?? '').split(',').filter(Boolean));
   if (mode === 'prep') return prep(sopt('dir') ?? resolve(root, '.decisions-work'));
   if (mode === 'ingest') return ingest(sopt('input')!, sopt('answers')!, sopt('proposed'));
   if (mode === 'check') return ingest(sopt('input')!, sopt('answers')!, undefined, true);

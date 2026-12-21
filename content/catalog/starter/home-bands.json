@@ -20388,5 +20388,375 @@
     "review": {
       "status": "draft"
     }
+  },
+  {
+    "id": "long_band_chest_press",
+    "version": 1,
+    "familyId": "band_chest_press",
+    "name": "Standing Long-Band Chest Press",
+    "aliases": [
+      "Banded standing chest press"
+    ],
+    "description": "Stand in a split stance with a long band around the upper back and press both ends straight forward at chest height. A no-anchor, no-floor chest press for home.",
+    "patterns": [
+      "horizontal_push"
+    ],
+    "primaryTargets": [
+      "chest",
+      "triceps",
+      "front_delts"
+    ],
+    "secondaryTargets": [
+      "abs"
+    ],
+    "equipment": [
+      [
+        "long_loop_band"
+      ]
+    ],
+    "settings": [
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "band_level",
+      "increment": 1
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "band_chest_press",
+    "substitutions": [
+      {
+        "to": "long_band_push_up",
+        "why": "Same band setup, pressed from the floor."
+      },
+      {
+        "to": "incline_push_up",
+        "why": "Bodyweight chest press with hands raised."
+      },
+      {
+        "to": "flat_dumbbell_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym dumbbell press."
+      },
+      {
+        "to": "machine_chest_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym machine press."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Wrap a long band around your upper back just below the shoulder blades and hold one end in each hand.",
+        "Stand in a split stance with one foot forward, hands beside your chest and elbows back."
+      ],
+      "cues": [
+        "Press both hands straight forward at chest height until the arms are long.",
+        "Keep ribs down and your weight steady over both feet.",
+        "Bring the hands back to the chest slowly."
+      ],
+      "mistakes": [
+        "Band riding up to the neck.",
+        "Shrugging or leaning forward to finish the press."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing in a split stance, long band around the upper back, hands beside the chest with elbows back.",
+        "finish": "Arms pressed straight forward at chest height, band taut from the back to the hands, body upright."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 4,
+          "nearArm": {
+            "upper": -30.4,
+            "lower": 113.5
+          },
+          "farArm": {
+            "upper": -30.4,
+            "lower": 113.5
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": -6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -26,
+            "lower": -36,
+            "end": 45
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 4,
+          "nearArm": {
+            "upper": 74.1,
+            "lower": 83.1
+          },
+          "farArm": {
+            "upper": 74.1,
+            "lower": 83.1
+          },
+          "nearLeg": {
+            "upper": 14,
+            "lower": -6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": -26,
+            "lower": -36,
+            "end": 45
+          }
+        },
+        "props": [
+          {
+            "type": "long_loop_band",
+            "attach": "hands",
+            "anchor": {
+              "x": -10,
+              "y": 138
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hands at chest",
+          "finish": "Press"
+        },
+        "depth": 8,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "dumbbell_floor_press",
+    "version": 1,
+    "familyId": "dumbbell_floor_press",
+    "name": "Dumbbell Floor Press",
+    "aliases": [
+      "DB floor press"
+    ],
+    "description": "Press a pair of dumbbells while lying on the floor. The floor stops the elbows at a shorter range, which many people find easier on the shoulders, and no bench is needed.",
+    "patterns": [
+      "horizontal_push"
+    ],
+    "primaryTargets": [
+      "chest",
+      "triceps",
+      "front_delts"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "dumbbell"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "floor_transition",
+      "lying_supine"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "dumbbell_floor_press",
+    "substitutions": [
+      {
+        "to": "flat_dumbbell_press",
+        "why": "Same dumbbell press on a bench, with more range."
+      },
+      {
+        "to": "push_up",
+        "roles": [
+          "secondary"
+        ],
+        "why": "Bodyweight press."
+      },
+      {
+        "to": "long_band_push_up",
+        "settings": [
+          "home"
+        ],
+        "why": "Home loaded push-up."
+      },
+      {
+        "to": "machine_chest_press",
+        "settings": [
+          "gym"
+        ],
+        "why": "Guided machine press."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Sit on the mat with the dumbbells beside your hips, then lie back holding them at your chest.",
+        "Knees bent, feet flat, upper arms resting on the floor."
+      ],
+      "cues": [
+        "Press up to straight arms over the chest.",
+        "Lower until the upper arms touch the floor, elbows about 45 degrees from your sides.",
+        "Pause briefly on the floor without letting the arms go loose."
+      ],
+      "mistakes": [
+        "Bouncing the elbows off the floor.",
+        "Flaring the elbows straight out to the sides."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on a mat with knees bent, upper arms resting on the floor, forearms vertical and dumbbells above the elbows.",
+        "finish": "Dumbbells pressed up over the chest with straight arms, knees still bent and feet flat."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 97,
+            "lower": 180,
+            "foreshorten": 0.75
+          },
+          "farArm": {
+            "upper": 97,
+            "lower": 180,
+            "foreshorten": 0.75
+          },
+          "nearLeg": {
+            "upper": 143.9,
+            "lower": 22.8,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 143.9,
+            "lower": 22.8,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "shoulder",
+            "x": 0,
+            "y": 11
+          },
+          "torso": -90,
+          "head": -86,
+          "nearArm": {
+            "upper": 165.2,
+            "lower": 179.5
+          },
+          "farArm": {
+            "upper": 165.2,
+            "lower": 179.5
+          },
+          "nearLeg": {
+            "upper": 143.9,
+            "lower": 22.8,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 143.9,
+            "lower": 22.8,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "mat",
+            "attach": "fixed",
+            "at": {
+              "x": 45,
+              "y": 0
+            },
+            "length": 190
+          },
+          {
+            "type": "dumbbell",
+            "attach": "hands",
+            "angle": 90,
+            "size": 11
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Elbows down",
+          "finish": "Press"
+        },
+        "depth": 8,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
   }
 ]

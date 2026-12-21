@@ -147,9 +147,6 @@ describe('pack lookups', () => {
 // lacks. Closing one needs a new approved exercise (e.g. a band chest press, a dumbbell floor press,
 // a landmine press, a supported dumbbell row variant), not a longer list.
 const KNOWN_GAP_LIST = [
-  'gymMachines:seated_dumbbell_shoulder_press', 'gymMachines:seated_single_arm_dumbbell_press',
-  'gymFree:seated_dumbbell_shoulder_press', 'gymFree:seated_single_arm_dumbbell_press',
-  'gymFree:bodyweight_squat', 'gymFree:bodyweight_sumo_squat',
   'homeDb:incline_dumbbell_row', 'homeDb:one_arm_dumbbell_row',
   'homeDb:seated_dumbbell_shoulder_press', 'homeDb:seated_single_arm_dumbbell_press',
   'homeBands:push_up', 'homeBands:knee_push_up', 'homeBands:long_band_push_up',
@@ -157,7 +154,7 @@ const KNOWN_GAP_LIST = [
 ];
 
 describe('the shipped pack', () => {
-  const release = JSON.parse(readFileSync(new URL('../../../content/releases/catalog-r210.json', import.meta.url), 'utf8')) as { release: string; records: unknown[] };
+  const release = JSON.parse(readFileSync(new URL('../../../content/releases/catalog-r217.json', import.meta.url), 'utf8')) as { release: string; records: unknown[] };
   const records = release.records.map((r) => Exercise.parse(r));
   const ids = new Set(records.map((r) => r.id));
   const pack = decisionPack();
@@ -213,6 +210,7 @@ describe('the shipped pack', () => {
   it.runIf(built)('main lifts keep two reasoned pain options in common kits', () => {
     const catalog = catalogView(records);
     const short: string[] = [];
+    const closed: string[] = [];
     for (const [kit, [setting, items]] of Object.entries(KITS)) {
       const inventory = new Set(['bodyweight', ...items]);
       for (const e of records.filter((r) => r.settings.includes(setting) && r.roles.some((x) => x === 'anchor' || x === 'primary'))) {
@@ -220,9 +218,13 @@ describe('the shipped pack', () => {
         const role = e.roles.includes('anchor') ? ('anchor' as const) : ('primary' as const);
         const pain = { id: 'p', code: 'pain_injury' as const, status: 'active' as const, duration: 'temporary' as const, note: null, clinicianProvided: false, exerciseId: e.id, similarityGroup: e.similarityGroup, startedOn: '2026-12-21', resolvedOn: null };
         const got = rankedSubstitutes({ from: e, role, ctx: { setting, inventory, restrictions: [pain], hidden: [] }, catalog, limit: 3 });
-        if ((got.length < 2 || got.some((g) => !g.why)) && !KNOWN_GAPS.has(`${kit}:${e.id}`)) short.push(`${kit} ${e.id}: ${got.map((g) => g.exercise.id).join(', ') || 'none'}`);
+        const thin = got.length < 2 || got.some((g) => !g.why);
+        if (thin && !KNOWN_GAPS.has(`${kit}:${e.id}`)) short.push(`${kit} ${e.id}: ${got.map((g) => g.exercise.id).join(', ') || 'none'}`);
+        if (!thin && KNOWN_GAPS.has(`${kit}:${e.id}`)) closed.push(`${kit}:${e.id}`);
       }
     }
     expect(short).toEqual([]);
+    // A gap that is now covered must leave the list, so the list stays honest.
+    expect(closed).toEqual([]);
   });
 });

@@ -57,8 +57,8 @@ Approved exercises are reviewed in staging and frozen as a release file in `cont
   `npx wrangler d1 execute DB --remote --env staging --json --command "SELECT id, version, data FROM catalog_exercises WHERE status='approved' ORDER BY id; SELECT value FROM catalog_meta WHERE key='revision'" > approved.json`
   (from `apps/worker`; keep only the JSON array part of the output)
   then `pnpm catalog:release export approved.json` (writes `content/releases/catalog-r<revision>.json`).
-- Check one: `pnpm catalog:release check "$PWD/content/releases/catalog-r210.json"` (give an absolute path: the command runs inside `tools/catalog`) (CI checks all of them).
-- Load into a database: `pnpm -s catalog:release sql "$PWD/content/releases/catalog-r210.json" > /tmp/seed.sql`
+- Check one: `pnpm catalog:release check "$PWD/content/releases/catalog-r217.json"` (give an absolute path: the command runs inside `tools/catalog`) (CI checks all of them).
+- Load into a database: `pnpm -s catalog:release sql "$PWD/content/releases/catalog-r217.json" > /tmp/seed.sql`
   then `npx wrangler d1 execute DB --remote --env pilot --file /tmp/seed.sql`. Loading is an upsert
   and never lowers a record's version.
 - Roll back to an earlier release: generate with `--replace`. Records the release doesn't hold are
@@ -79,6 +79,8 @@ files that can be answered in a Claude Code session; `decisions check` validates
 `decisions ingest --input X.json --answers X.review.json --proposed X.author.json` saves it.
 Answers are saved after each decision in `content/decisions/` (with the first proposal and the
 reviewer's fixes), so a stopped run resumes. To redo everything, delete those files first.
+After approving new exercises, `decisions refresh --ids a,b` drops only the lists whose candidates
+include them (and the restriction lists built from a dropped no-limit list); `prep` then writes just those.
 `generate` refuses a pack that fails `checkPack`. Commit the JSON and the generated file together.
 
 ## Backups and restore

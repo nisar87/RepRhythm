@@ -20076,5 +20076,194 @@
     "review": {
       "status": "draft"
     }
+  },
+  {
+    "id": "half_kneeling_cable_shoulder_press",
+    "version": 1,
+    "familyId": "cable_overhead_press",
+    "name": "Half-Kneeling Single-Arm Cable Shoulder Press",
+    "aliases": [
+      "Half-kneeling cable overhead press",
+      "One-arm low-cable shoulder press"
+    ],
+    "description": "Press one cable handle from the shoulder to overhead while half-kneeling with your back to a low pulley. The cable gives a smooth load that is easy to make lighter.",
+    "patterns": [
+      "vertical_push"
+    ],
+    "primaryTargets": [
+      "front_delts",
+      "side_delts",
+      "triceps"
+    ],
+    "secondaryTargets": [
+      "abs"
+    ],
+    "equipment": [
+      [
+        "cable_station"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "overhead_loading",
+      "kneeling",
+      "spinal_axial_loading"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "cable_overhead_press",
+    "substitutions": [
+      {
+        "to": "seated_single_arm_dumbbell_press",
+        "why": "Same one-arm press with a dumbbell, seated."
+      },
+      {
+        "to": "machine_shoulder_press",
+        "why": "Overhead press on a guided machine."
+      },
+      {
+        "to": "seated_dumbbell_shoulder_press",
+        "why": "Both arms together with dumbbells."
+      },
+      {
+        "to": "cable_lateral_raise",
+        "roles": [
+          "accessory"
+        ],
+        "why": "Side-delt work on the same cable without pressing overhead."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Set a single handle at the lowest pulley and kneel with your back to the stack, one knee down.",
+        "Hold the handle at shoulder height on the side of the down knee, cable running down behind you."
+      ],
+      "cues": [
+        "Press up and slightly forward until the arm is almost straight.",
+        "Keep the ribs down and hips square; exhale as you press.",
+        "Lower slowly to the shoulder. Do all reps, then switch sides."
+      ],
+      "mistakes": [
+        "Arching the lower back to finish the press.",
+        "Letting the cable pull the handle back on the way down."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Half-kneeling with back to a low cable, one hand holding the handle at the shoulder, cable running down to the pulley behind.",
+        "finish": "Working arm pressed up and slightly forward, almost straight overhead, torso upright, knees unchanged."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "farKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 10,
+            "lower": 178,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -20,
+            "lower": 60
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -65
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "farKnee",
+            "x": 0,
+            "y": 7.5
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 168,
+            "lower": 172
+          },
+          "farArm": {
+            "upper": -20,
+            "lower": 60
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": -90,
+            "end": -65
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": -78,
+              "y": 0
+            },
+            "height": 140
+          },
+          {
+            "type": "cable",
+            "attach": "near_hand",
+            "anchor": {
+              "x": -66,
+              "y": 14
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "At shoulder",
+          "finish": "Press up"
+        },
+        "depth": 5,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
   }
 ]
