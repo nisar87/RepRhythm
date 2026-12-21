@@ -9,6 +9,7 @@ import {
   type Target,
 } from '@reprhythm/contracts';
 import { RESTRICTION_RULES } from './policy.js';
+import { roleClass, swapChoices, swapProfile, type SwapChoice } from './decisions.js';
 
 export interface PlanningContext {
   setting: Setting;
@@ -80,6 +81,41 @@ export interface SubstituteQuery {
  * Never returns members of a pain-blocked similarity group.
  */
 export function findSubstitutes(q: SubstituteQuery): Exercise[] {
+  return rankedSubstitutes(q).map((r) => r.exercise);
+}
+
+export interface RankedSubstitute {
+  exercise: Exercise;
+  /** The pre-decided reason (D-36), or null when the rule-based fallback chose it. */
+  why: string | null;
+  fit: SwapChoice['fit'] | null;
+}
+
+/** A replacement can fill the slot: same role, or the same kind of role (main lift for main lift, accessory for accessory). */
+const fitsRole = (e: Exercise, role: Role) =>
+  e.roles.includes(role) || (role !== 'warmup' && role !== 'conditioning' && e.roles.some((r) => r !== 'warmup' && r !== 'conditioning' && roleClass(r) === roleClass(role)));
+
+/**
+ * Substitutes in order, with reasons. The pre-decided ranking for the person's restriction
+ * profile comes first and is used alone when any of it is eligible here; otherwise the
+ * reviewed edges and the rule-based score below (PLN-05) fill in.
+ */
+export function rankedSubstitutes(q: SubstituteQuery): RankedSubstitute[] {
+  const { from, role, ctx, catalog } = q;
+  const limit = q.limit ?? 5;
+  const exclude = new Set(ctx.exclude ?? []);
+  exclude.add(from.id);
+  const c: PlanningContext = { ...ctx, exclude };
+  const decided = (swapChoices(from.id, swapProfile(ctx.restrictions)) ?? [])
+    .map((ch) => ({ ch, e: catalog.get(ch.id) }))
+    .filter((x): x is { ch: SwapChoice; e: Exercise } => !!x.e && fitsRole(x.e, role) && isEligible(x.e, c))
+    .map((x) => ({ exercise: x.e, why: x.ch.why, fit: x.ch.fit }));
+  if (decided.length) return decided.slice(0, limit);
+  return ruleSubstitutes(q).map((exercise) => ({ exercise, why: null, fit: null }));
+}
+
+/** Reviewed edges, then same pattern with overlapping primary targets (the pre-D-36 order). */
+function ruleSubstitutes(q: SubstituteQuery): Exercise[] {
   const { from, role, ctx, catalog } = q;
   const limit = q.limit ?? 5;
   const exclude = new Set(ctx.exclude ?? []);

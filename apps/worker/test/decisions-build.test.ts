@@ -1,0 +1,48 @@
+import { describe, expect, it, vi } from 'vitest';
+import { addAccount, harness } from './helpers/harness.js';
+import type { FakeClaude } from './helpers/fake-claude.js';
+
+const fake = vi.hoisted(() => ({ ctorOptions: [], calls: [], replies: [] }) as FakeClaude);
+vi.mock('@anthropic-ai/sdk', async () => (await import('./helpers/fake-claude.js')).fakeAnthropicModule(fake));
+
+const prog = { task: 'progression', loadType: 'machine_kg', situation: 'top_of_range', experience: 'intermediate', role: 'main' };
+
+describe('build-time decisions endpoint (D-36)', () => {
+  it('is not served outside staging, even to an admin', async () => {
+    const h = harness({ ENVIRONMENT: 'pilot', ANTHROPIC_API_KEY: 'k' });
+    const admin = await addAccount(h, { role: 'admin' });
+    expect((await h.call('POST', '/v1/admin/decisions/ask', { token: admin.token, body: prog })).status).toBe(404);
+    expect(fake.calls).toHaveLength(0);
+  });
+
+  it('refuses anyone but an admin', async () => {
+    const h = harness({ ANTHROPIC_API_KEY: 'k' });
+    const user = await addAccount(h, { name: 'Sam' });
+    expect((await h.call('POST', '/v1/admin/decisions/ask', { token: user.token, body: prog })).status).toBe(403);
+    expect(fake.calls).toHaveLength(0);
+  });
+
+  it('asks Claude with catalog data and guidance only, and returns the structured answer', async () => {
+    const h = harness({ ANTHROPIC_API_KEY: 'k' });
+    const admin = await addAccount(h, { role: 'admin', name: 'Alex' });
+    fake.replies.push(JSON.stringify({ action: 'increase_load', amount: null, note: 'Add the smallest step next time.', evidence: ['G-PROG'] }));
+    const r = await h.call('POST', '/v1/admin/decisions/ask', { token: admin.token, body: prog });
+    expect(r.status).toBe(200);
+    expect(r.json.output.action).toBe('increase_load');
+    expect(r.json.promptVersion).toBe('decisions-v1');
+    const sent = JSON.stringify(fake.calls.at(-1));
+    expect(sent).not.toContain('Alex');
+    const fmt = (fake.calls.at(-1) as { output_config: { format: { schema: { properties: { action: { enum: string[] } } } } } }).output_config.format.schema;
+    expect(fmt.properties.action.enum).toEqual(['increase_load', 'hold', 'reduce_load']);
+  });
+
+  it('limits a swap ranking to the candidates sent', async () => {
+    const h = harness({ ANTHROPIC_API_KEY: 'k' });
+    const admin = await addAccount(h, { role: 'admin' });
+    fake.replies.push(JSON.stringify({ choices: [] }));
+    const body = { task: 'swap_rank', profile: 'none', from: { id: 'a', name: 'A' }, candidates: [{ id: 'b' }, { id: 'c' }] };
+    expect((await h.call('POST', '/v1/admin/decisions/ask', { token: admin.token, body })).status).toBe(200);
+    const s = JSON.stringify(fake.calls.at(-1));
+    expect(s).toContain('"enum":["b","c"]');
+  });
+});

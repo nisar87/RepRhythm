@@ -18,6 +18,7 @@ import { RESTRICTION_RULES } from './policy.js';
 import { patternAccepts } from './templates.js';
 import { muscleContribution } from './priority.js';
 import type { GapEvent } from './gaps.js';
+import type { Experience } from '@reprhythm/contracts';
 
 export interface BuildInput {
   program: ProgramBody;
@@ -36,6 +37,8 @@ export interface BuildInput {
   swaps?: Readonly<Record<string, string>>;
   /** Item keys the user removed today (e.g. after reporting pain). */
   removed?: ReadonlySet<string>;
+  /** Training experience: picks the pre-decided progression step (D-36). */
+  experience?: Experience;
 }
 
 export interface BuiltWorkout {
@@ -155,7 +158,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
   const gaps: GapEvent[] = [];
   const make = (item: ProgramItem, exercise: Exercise, substitutedFrom: string | null, standIn: boolean): WorkoutItem => {
     const p = standIn ? standInPrescription(item) : prescriptionFor(item, input.week, input.program.lighterWeek, readiness);
-    const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels), input.today);
+    const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels), input.today, input.experience ? { experience: input.experience, role: item.role } : undefined);
     const notes = [...suggestion.notes, ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];
     const rir = item.rirTarget === null ? null : Math.max(standIn ? 2 : 0, item.rirTarget);
     return {

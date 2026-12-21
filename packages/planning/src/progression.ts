@@ -3,8 +3,9 @@
  * One-tap completions carry no sets, so they never move a suggestion.
  * Increments are one step at most; exact bounds are pending review.
  */
-import type { Exercise, ProgramItem, SetLog } from '@reprhythm/contracts';
+import type { Exercise, Experience, ProgramItem, Role, SetLog } from '@reprhythm/contracts';
 import { daysBetween } from './dates.js';
+import { detectSituation, progressionDecision, roleClass, type ProgressionDecision } from './decisions.js';
 
 export interface ExerciseHistoryEntry {
   workoutId: string;
@@ -34,9 +35,11 @@ export function suggestNext(
   bandLevels: readonly string[] = [],
   /** Today's local date; enables the return-from-break rule (D-25). */
   today?: string,
+  /** Who and what: picks the pre-decided step (D-36). Without it the built-in rules apply. */
+  who?: { experience: Experience; role: Role },
 ): Suggestion {
   const last = history.find((h) => h.sets.length > 0);
-  const s = suggestProgression(exercise, item, last, bandLevels);
+  const s = (who && decided(exercise, item, history, bandLevels, who)) || suggestProgression(exercise, item, last, bandLevels);
   if (!last || !today) return s;
   return afterBreak(s, exercise, last, today);
 }
@@ -66,6 +69,72 @@ function afterBreak(s: Suggestion, exercise: Exercise, last: ExerciseHistoryEntr
   }
   // 3–8 weeks: hold, never increase on the first session back.
   return { loadKg: lastLoad ?? s.loadKg, bandLevel: lastBand ?? s.bandLevel, notes: [summary, `First session in ${weeks} weeks: same as last time; increase next time if it feels easy.`] };
+}
+
+/**
+ * The pre-decided next step for this exercise's situation (D-36): Claude chose it at
+ * build time for this load type, situation, experience and role, a second review
+ * checked it, and the action is applied here within fixed limits.
+ */
+function decided(
+  exercise: Exercise,
+  item: Pick<ProgramItem, 'repsMin' | 'repsMax' | 'durationSeconds' | 'sets'>,
+  history: readonly ExerciseHistoryEntry[],
+  bandLevels: readonly string[],
+  who: { experience: Experience; role: Role },
+): Suggestion | null {
+  if (who.role === 'warmup' || who.role === 'conditioning') return null;
+  const situation = detectSituation(history, item);
+  if (!situation) return null;
+  const d = progressionDecision(exercise.load.type, situation, who.experience, roleClass(who.role));
+  if (!d) return null;
+  const last = history.find((h) => h.sets.some((x) => (x.reps ?? 0) > 0 || (x.durationSeconds ?? 0) > 0))!;
+  return applyDecision(d, exercise, last, bandLevels);
+}
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+export function applyDecision(d: ProgressionDecision, exercise: Exercise, last: ExerciseHistoryEntry, bandLevels: readonly string[]): Suggestion {
+  const working = last.sets.filter((x) => (x.reps ?? 0) > 0 || (x.durationSeconds ?? 0) > 0);
+  const loads = working.map((x) => x.loadKg).filter((n): n is number => n !== null);
+  const lastLoad = loads.length ? Math.max(...loads) : null;
+  const lastBand = working.map((x) => x.bandLevel).find((b): b is string => !!b) ?? null;
+  const shown = working.map((x) => (x.durationSeconds ? `${x.durationSeconds}s` : `${x.reps ?? 0}`));
+  const summary = `Last time: ${working.length}×${shown.join('/')}${lastLoad !== null ? ` @ ${fmtKg(lastLoad)}` : lastBand ? ` (${lastBand})` : ''}.`;
+  const step = exercise.load.increment > 0 ? exercise.load.increment : 0.5;
+  let loadKg = lastLoad;
+  let bandLevel = lastBand;
+  switch (d.action) {
+    case 'increase_load':
+      if (lastLoad !== null) loadKg = round2(lastLoad + step);
+      break;
+    case 'reduce_load':
+      if (lastLoad !== null) loadKg = Math.max(step, round2(Math.round((lastLoad * (1 - (d.amount ?? 5) / 100)) / step) * step));
+      break;
+    // Assisted lifts: the logged load is the assistance, so less of it is harder.
+    case 'reduce_assist':
+      if (lastLoad !== null) loadKg = Math.max(0, round2(lastLoad - step));
+      break;
+    case 'increase_assist':
+      if (lastLoad !== null) loadKg = round2(lastLoad + step);
+      break;
+    case 'next_band':
+    case 'previous_band': {
+      const i = lastBand ? bandLevels.indexOf(lastBand) : -1;
+      const j = d.action === 'next_band' ? i + 1 : i - 1;
+      if (i >= 0 && j >= 0 && j < bandLevels.length) bandLevel = bandLevels[j]!;
+      break;
+    }
+    default:
+      break;
+  }
+  const changed = loadKg !== lastLoad || bandLevel !== lastBand;
+  const target = loadKg !== null && loadKg !== lastLoad ? ` (${fmtKg(loadKg)})` : bandLevel && bandLevel !== lastBand ? ` (${bandLevel} band)` : '';
+  // A band or load move that isn't possible here (no heavier band owned) keeps the same load and says so plainly.
+  const note = changed || !['increase_load', 'reduce_load', 'reduce_assist', 'increase_assist', 'next_band', 'previous_band'].includes(d.action)
+    ? `${d.note}${target}`
+    : 'Same load as last time; aim for one more rep.';
+  return { loadKg, bandLevel, notes: [summary, note] };
 }
 
 function suggestProgression(

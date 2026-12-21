@@ -1,0 +1,162 @@
+/**
+ * Build-time only (D-36): asks Claude for one pre-decided choice, or for an independent
+ * review of one. Nothing is stored here; tools/decisions collects the answers, checks
+ * them, and ships them in the app as a fixed pack. The live app never calls this.
+ *
+ * Refused outside staging and tests, and for anyone but an admin. Only catalog data
+ * (exercise names, movements, muscles, equipment), restriction codes and the training
+ * guidance are sent: never anything about a person.
+ */
+import Anthropic from '@anthropic-ai/sdk';
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { LOAD_TYPES, EXPERIENCE } from '@reprhythm/contracts';
+import { ACTION_LIMITS, ACTION_TEXT, ACTIONS_FOR, GUIDANCE_IDS, GUIDANCE_VERSION, ROLE_CLASSES, SITUATIONS, SITUATION_TEXT, SWAP_PROFILES, TRAINING_GUIDANCE } from '@reprhythm/planning';
+import type { AppEnv } from '../env.js';
+import { requireAccount, requireRole } from '../auth.js';
+import { DEFAULT_MODEL } from '../claude.js';
+import { fail, parseBody } from '../util.js';
+
+export const DECISION_PROMPT_VERSION = 'decisions-v1';
+
+const guidance = () => ({ version: GUIDANCE_VERSION, rules: TRAINING_GUIDANCE.map((g) => ({ id: g.id, rule: g.rule, cite: g.cite })) });
+
+const PROFILE_TEXT: Record<(typeof SWAP_PROFILES)[number], string> = {
+  none: 'No restriction.',
+  pain_injury: 'The person reported pain or an injury. Prefer stable, supported, controllable options with a predictable path (machines, cables, supported or seated versions) and moderate loads; avoid options that add balance or impact demands.',
+  high_blood_pressure: 'High blood pressure. Prefer options that do not need heavy bracing or breath holding: supported machines, cables, seated or single-limb work; avoid heavy axial loading.',
+  avoid_heavy_straining: 'Must avoid heavy straining. Prefer supported machines, cables and single-limb or seated work that is easy to stop short of failure; avoid heavy bracing and breath holding.',
+  blood_sugar: 'Blood sugar condition. Prefer steady, controllable options; nothing special about the movement itself beyond the usual.',
+  no_jumping: 'No jumping or impact. Prefer low-impact options.',
+  no_floor_work: 'Cannot get down to or up from the floor. Prefer standing, seated or bench-supported options.',
+};
+
+const SWAP_SYSTEM = `You are an experienced strength coach and exercise scientist building RepRhythm's pre-decided swap table. When someone can't do an exercise today, the app instantly offers the replacements you rank here, so they must be choices a good coach would make, grounded in the guidance provided, not merely "related" exercises.
+
+Rank up to 8 candidates as replacements for FROM, best first:
+- Keep the movement pattern and the same prime mover (G-SWAP). An exercise whose main muscle differs is not a replacement: leave it out.
+- Prefer a similar range of motion, especially through the stretched position (G-ROM), and a similar resistance profile.
+- Machine, cable, supported or band versions of the same movement are fair swaps (G-STABLE, G-BANDS).
+- Apply the restriction profile given: prefer what it says, and leave out what clearly conflicts with it.
+- Include gym and home options when they genuinely fit; the app later keeps only what the person can do in their place, with their equipment and restrictions.
+- fit: "close" = same movement and muscle, a near like-for-like; "good" = same muscle and pattern with a different implement or stance; "acceptable" = trains the same main muscle but differs noticeably.
+- why: one plain sentence, at most 100 characters, saying why it is a good replacement (no medical advice, no exercise IDs).
+- evidence: the guidance rule ids that justify it.
+Leave out every candidate that would not be a sound replacement. Return fewer than 8, or none, rather than a weak choice.`;
+
+const SWAP_REVIEW_SYSTEM = `You are an independent exercise-science reviewer checking another coach's swap ranking for RepRhythm before it ships in the app. Check each proposed replacement against the guidance and the restriction profile:
+- Remove any that trains a different main muscle, uses a clearly different movement, conflicts with the restriction profile, or is a weak choice compared with the others.
+- Reorder so the closest like-for-like replacements come first.
+- Rewrite a reason if it is inaccurate, vague, longer than 100 characters, or gives medical advice.
+- Correct the fit labels and evidence ids if needed.
+You may not add exercises that are not in the proposal. Return the final list and a short list of the issues you fixed (empty if none).`;
+
+const PROG_SYSTEM = `You are an experienced strength coach and exercise scientist building RepRhythm's pre-decided progression table. After each session the app looks up your decision for the situation and applies it instantly, so it must be what a good coach would advise, grounded in the guidance provided.
+
+Choose exactly one action from the allowed list for this scenario, with its amount when the action takes one, and write the note the person will see:
+- Progress by reps within the range, then the smallest load step once every set reaches the top (G-PROG); adjust to how hard sets feel (G-AUTO); stop most sets 1–3 reps short of failure (G-RIR); step back and rebuild after a stall (G-STALL).
+- Consider experience: beginners and people returning after time off progress conservatively and should not chase failure; experienced lifters may need a load step back sooner after a stall.
+- Main lifts (anchor or primary) are the measured lifts and progress by load; accessories can progress by reps, tempo or range first.
+- note: one or two plain, encouraging sentences, at most 140 characters, telling the person what to do next session. No medical advice, no numbers for the new load (the app adds it), no jargon like "RIR" or "1RM".
+- evidence: the guidance rule ids that justify the choice.`;
+
+const PROG_REVIEW_SYSTEM = `You are an independent exercise-science reviewer checking another coach's progression decision for RepRhythm before it ships. Check that the action fits the scenario, experience and role and the guidance; that the amount is within the allowed values; and that the note is accurate, clear, at most 140 characters, and gives no medical advice. Return the final decision (unchanged if it is sound, corrected if not) and a short list of the issues you fixed (empty if none).`;
+
+const choiceSchema = (ids: string[]) => ({
+  type: 'object',
+  additionalProperties: false,
+  required: ['id', 'fit', 'why', 'evidence'],
+  properties: {
+    id: { type: 'string', enum: ids },
+    fit: { type: 'string', enum: ['close', 'good', 'acceptable'] },
+    why: { type: 'string' },
+    evidence: { type: 'array', items: { type: 'string', enum: GUIDANCE_IDS } },
+  },
+});
+const decisionSchema = (actions: readonly string[]) => ({
+  type: 'object',
+  additionalProperties: false,
+  required: ['action', 'amount', 'note', 'evidence'],
+  properties: {
+    action: { type: 'string', enum: actions },
+    amount: { anyOf: [{ type: 'integer' }, { type: 'null' }] },
+    note: { type: 'string' },
+    evidence: { type: 'array', items: { type: 'string', enum: GUIDANCE_IDS } },
+  },
+});
+const withIssues = (inner: object): Record<string, unknown> => ({ type: 'object', additionalProperties: false, required: ['result', 'issues'], properties: { result: inner, issues: { type: 'array', items: { type: 'string' } } } });
+
+const Ex = z.object({}).passthrough();
+const Body = z.discriminatedUnion('task', [
+  z.object({ task: z.literal('swap_rank'), profile: z.enum(SWAP_PROFILES), from: Ex, candidates: z.array(Ex.extend({ id: z.string() })).min(1).max(60) }),
+  z.object({ task: z.literal('swap_review'), profile: z.enum(SWAP_PROFILES), from: Ex, candidates: z.array(Ex.extend({ id: z.string() })).min(1).max(60), proposal: z.array(z.object({}).passthrough()).max(10) }),
+  z.object({ task: z.literal('progression'), loadType: z.enum(LOAD_TYPES), situation: z.enum(SITUATIONS), experience: z.enum(EXPERIENCE), role: z.enum(ROLE_CLASSES) }),
+  z.object({ task: z.literal('progression_review'), loadType: z.enum(LOAD_TYPES), situation: z.enum(SITUATIONS), experience: z.enum(EXPERIENCE), role: z.enum(ROLE_CLASSES), proposal: z.object({}).passthrough() }),
+]);
+
+export const decisionBuildRoutes = new Hono<AppEnv>();
+decisionBuildRoutes.use('*', requireAccount, requireRole('admin'));
+
+decisionBuildRoutes.post('/ask', async (c) => {
+  if (c.env.ENVIRONMENT !== 'staging' && c.env.ENVIRONMENT !== 'test') fail(404, 'not_found', 'Not found');
+  if (!c.env.ANTHROPIC_API_KEY) fail(503, 'temporarily_unavailable', 'Claude is not configured');
+  const b = await parseBody(c, Body);
+  let system: string;
+  let schema: Record<string, unknown>;
+  let request: unknown;
+  if (b.task === 'swap_rank' || b.task === 'swap_review') {
+    const ids = b.candidates.map((x) => x.id);
+    const list = { type: 'array', items: choiceSchema(ids) };
+    const base = { restrictionProfile: { code: b.profile, meaning: PROFILE_TEXT[b.profile] }, from: b.from, candidates: b.candidates, trainingGuidance: guidance() };
+    if (b.task === 'swap_rank') {
+      system = SWAP_SYSTEM;
+      schema = { type: 'object', additionalProperties: false, required: ['choices'], properties: { choices: list } };
+      request = base;
+    } else {
+      system = SWAP_REVIEW_SYSTEM;
+      schema = withIssues({ type: 'object', additionalProperties: false, required: ['choices'], properties: { choices: list } });
+      request = { ...base, proposal: b.proposal };
+    }
+  } else {
+    const actions = ACTIONS_FOR[b.loadType];
+    const scenario = {
+      loadType: b.loadType,
+      situation: { code: b.situation, meaning: SITUATION_TEXT[b.situation] },
+      experience: b.experience,
+      role: b.role === 'main' ? 'main lift (anchor or primary)' : 'accessory (secondary or accessory)',
+      allowedActions: actions.map((a) => ({ action: a, meaning: ACTION_TEXT[a], amounts: ACTION_LIMITS[a] ?? null })),
+    };
+    if (b.task === 'progression') {
+      system = PROG_SYSTEM;
+      schema = decisionSchema(actions);
+      request = { scenario, trainingGuidance: guidance() };
+    } else {
+      system = PROG_REVIEW_SYSTEM;
+      schema = withIssues(decisionSchema(actions));
+      request = { scenario, trainingGuidance: guidance(), proposal: b.proposal };
+    }
+  }
+  const client = new Anthropic({ apiKey: c.env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 170_000 });
+  const message = await client.beta.messages
+    .stream({
+      model: c.env.CLAUDE_MODEL || DEFAULT_MODEL,
+      max_tokens: 16000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      output_config: { effort: 'high', format: { type: 'json_schema', schema } },
+      system,
+      messages: [{ role: 'user', content: JSON.stringify(request) }],
+    })
+    .finalMessage();
+  if (message.stop_reason === 'refusal') fail(502, 'temporarily_unavailable', 'claude_refusal');
+  if (message.stop_reason === 'max_tokens') fail(502, 'temporarily_unavailable', 'claude_truncated');
+  const text = message.content.find((x) => x.type === 'text');
+  if (!text || text.type !== 'text') fail(502, 'temporarily_unavailable', 'claude_no_text');
+  let output: unknown;
+  try {
+    output = JSON.parse((text as { text: string }).text);
+  } catch {
+    fail(502, 'temporarily_unavailable', 'claude_bad_json');
+  }
+  return c.json({ output, model: message.model, promptVersion: DECISION_PROMPT_VERSION, guidanceVersion: GUIDANCE_VERSION, inputTokens: message.usage.input_tokens, outputTokens: message.usage.output_tokens });
+});

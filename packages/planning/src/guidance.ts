@@ -7,7 +7,7 @@
  * Restrictions are not here: they are enforced by policy before Claude sees
  * the exercise shortlist, and Claude must not add medical advice.
  */
-export const GUIDANCE_VERSION = 'guidance-2026-12-21';
+export const GUIDANCE_VERSION = 'guidance-2026-12-22';
 
 export interface GuidanceRule {
   id: string;
@@ -95,6 +95,42 @@ export const TRAINING_GUIDANCE: readonly GuidanceRule[] = [
     cite: 'ACSM 2026 (fat loss); Donnelly et al. 2009',
     rule: 'When fat loss is a goal, keep the strength work and add conditioning rather than replacing lifting. Scale the aerobic dose to how much fat there is to lose: about 150–250 min a week of moderate activity for modest loss, reached with session cardio plus walks; low-impact options for people carrying extra weight.',
     source: 'ACSM 2026; Donnelly JE et al. 2009, ACSM position stand on weight loss, Med Sci Sports Exerc 41:459–471',
+  },
+  {
+    id: 'G-SWAP',
+    cite: 'Kassiano 2022; Fonseca 2014',
+    rule: 'A replacement should keep the movement pattern and load the same prime mover through a similar range of motion. Different exercises for the same muscle give similar growth when sets and effort are matched, so the closest match keeps the session doing its job.',
+    source: 'Kassiano et al. 2022, J Strength Cond Res (exercise variation, systematic review); Fonseca et al. 2014, J Strength Cond Res 28:3085 (varied vs constant exercise selection)',
+  },
+  {
+    id: 'G-STABLE',
+    cite: 'Haugen 2023',
+    rule: 'Machines and free weights build muscle about equally; a machine or supported version is a fair swap and is easier to set up and to push close to failure safely, while strength is most specific to the implement trained.',
+    source: 'Haugen et al. 2023, BMC Sports Sci Med Rehabil 15:103 (free-weight vs machine training meta-analysis)',
+  },
+  {
+    id: 'G-ROM',
+    cite: 'Schoenfeld & Grgic 2020',
+    rule: 'Train through a full range of motion, especially the lengthened (stretched) part; a swap that shortens the range trains the muscle less.',
+    source: 'Schoenfeld & Grgic 2020, SAGE Open Med 8 (range of motion and muscle development, systematic review)',
+  },
+  {
+    id: 'G-PROG',
+    cite: 'Plotkin 2022',
+    rule: 'Progress by adding reps within the target range, then add the smallest load step once every set reaches the top of the range; adding reps or load give similar muscle gains.',
+    source: 'Plotkin et al. 2022, PeerJ 10:e14142 (load vs repetition progression); ACSM 2009 progression models, Med Sci Sports Exerc 41:687',
+  },
+  {
+    id: 'G-AUTO',
+    cite: 'Helms 2016',
+    rule: 'Adjust the load to how hard sets feel (reps in reserve): if sets are harder than intended, hold or reduce; if clearly easier, progress sooner.',
+    source: 'Helms et al. 2016, Strength Cond J 38(4):42 (RIR-based RPE scale); Zourdos et al. 2016, J Strength Cond Res 30:267',
+  },
+  {
+    id: 'G-STALL',
+    cite: 'Bell 2022; Kassiano 2022',
+    rule: 'When an exercise stalls for about three sessions, step back about 5–10% and rebuild, or make each rep harder another way (tempo, range), rather than forcing more load.',
+    source: 'Bell et al. 2022, Sports Med Open (deloading Delphi consensus); Kassiano et al. 2022 (exercise variation); ACSM 2009 progression models',
   },
 ];
 

@@ -17,3 +17,4 @@ export * from './rationale.js';
 export * from './checkin.js';
 export * from './cardio.js';
 export * from './trained.js';
+export * from './decisions.js';

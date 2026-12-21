@@ -513,6 +513,7 @@ export function buildForDay(env: Env, state: UserState, catalog: CatalogView, sl
     readiness: override.readiness ?? 'normal',
     swaps: override.swaps ?? {},
     removed: new Set(override.removed ?? []),
+    experience: p.experience,
   });
   return { built, setting };
 }
