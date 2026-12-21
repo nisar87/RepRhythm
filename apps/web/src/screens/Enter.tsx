@@ -8,6 +8,7 @@ export function EnterNumber({ onEntered }: { onEntered: (token: string, accountR
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const digits = value.replace(/\D/g, '');
+  const [deleted] = useState(() => { const d = sessionStorage.getItem('rr.deleted') === '1'; sessionStorage.removeItem('rr.deleted'); return d; });
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,6 +27,7 @@ export function EnterNumber({ onEntered }: { onEntered: (token: string, accountR
   return (
     <form onSubmit={submit}>
       <h1>RepRhythm</h1>
+      {deleted && <p className="note-soft" role="status">Your account and its data were deleted.</p>}
       <p className="muted">Enter your 6-digit RepRhythm number. You only need to do this once on each phone.</p>
       <label htmlFor="num">Your number</label>
       <input
@@ -66,8 +68,8 @@ export function NameStep({ onDone }: { onDone: (name: string) => void }) {
   return (
     <form onSubmit={submit}>
       <h1>Welcome</h1>
-      <p className="muted">What should we call you?</p>
-      <input autoFocus value={name} maxLength={40} onChange={(e) => setName(e.target.value)} placeholder="Your name" />
+      <label htmlFor="pname">What should we call you?</label>
+      <input id="pname" autoFocus value={name} maxLength={40} onChange={(e) => setName(e.target.value)} placeholder="Your name" />
       <ErrorNote error={error} />
       <div style={{ marginTop: 16 }}>
         <button className="primary" disabled={!name.trim()}>Continue</button>

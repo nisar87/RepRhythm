@@ -24,6 +24,7 @@ export function App() {
   const [loading, setLoading] = useState(!!getToken());
   const [tab, setTab] = useState<Tab>('today');
   const [inWorkout, setInWorkout] = useState(false);
+  const [editingSetup, setEditingSetup] = useState(false);
 
   const loadMe = useCallback(async () => {
     if (!getToken()) {
@@ -82,8 +83,8 @@ export function App() {
       {tab === 'history' && <HistoryScreen />}
       {tab === 'nutrition' && <NutritionScreen />}
       {tab === 'review' && <ReviewScreen onBack={() => setTab('settings')} />}
-      {tab === 'settings' && <SettingsScreen me={me} onSignOut={signOut} onOpenReview={me.role !== 'user' ? () => setTab('review') : undefined} />}
-      {!inWorkout && (
+      {tab === 'settings' && <SettingsScreen me={me} onEditingChange={setEditingSetup} onSignOut={signOut} onOpenReview={me.role !== 'user' ? () => setTab('review') : undefined} />}
+      {!inWorkout && !(tab === 'settings' && editingSetup) && (
         <nav className="tabs" aria-label="Main">
           <button className={tab === 'today' ? 'on' : ''} aria-current={tab === 'today' ? 'page' : undefined} onClick={() => setTab('today')}>Today</button>
           <button className={tab === 'history' ? 'on' : ''} aria-current={tab === 'history' ? 'page' : undefined} onClick={() => setTab('history')}>History</button>

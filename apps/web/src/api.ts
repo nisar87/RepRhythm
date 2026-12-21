@@ -33,7 +33,7 @@ export async function api<T = unknown>(method: string, path: string, body?: unkn
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new ApiError(0, 'offline', 'You seem to be offline. Your sets are saved and will sync.');
+    throw new ApiError(0, 'offline', 'You’re offline. This needs a connection; sets you log are saved and sync later.');
   }
   const json = (await res.json().catch(() => null)) as { error?: { code: string; message: string } } | null;
   if (!res.ok) {

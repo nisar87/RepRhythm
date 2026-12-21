@@ -6,7 +6,7 @@ import { WhySheet } from './WhySheet.js';
 import { ExerciseArt, TILE, TargetsLabel, muscleName, overlayTargets } from '../Art.js';
 import { TrainedMap } from '../BodyMap.js';
 import { FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/contracts';
-import { Chips, ErrorNote, Sheet, shortDate, weekdayName } from '../ui.js';
+import { Chips, ErrorNote, OfflineNote, Sheet, shortDate, weekdayName } from '../ui.js';
 import { EquipmentPicker, HOME_BASE, kitPayload, type PlaceKit } from '../EquipmentPicker.js';
 import { Player } from './Player.js';
 import { fmtLoad, loadUnit, setUnits, toShown } from '../units.js';
@@ -18,6 +18,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
   const [busy, setBusy] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<null | 'list' | 'time' | 'place' | 'why'>(null);
+  const [finishing, setFinishing] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -55,7 +56,9 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
   const blockKey = `rr.blockSeen.${view.program?.id ?? ''}.${view.program?.block ?? 1}`;
   const blockSeen = blockDismissed || localStorage.getItem(blockKey) === '1';
   const w = view.workout;
-  if (playing && w && view.state === 'active') return <Player view={view} onView={setView} onExit={() => { setPlaying(false); void load(); }} />;
+  if (playing && w && view.state === 'active') return <Player view={view} onView={setView} onExit={(finished) => { setPlaying(false); if (finished) setFinishing(true); void load().finally(() => setFinishing(false)); }} />;
+  // Just saved: don't flash the in-progress card while the fresh view loads.
+  if (finishing) return <p className="muted" role="status">Saving your workout…</p>;
 
   const date = view.localDate;
   const adapt = (body: Record<string, unknown>) => act(() => api('POST', `/me/days/${date}/adapt`, { ...body, expectedRevision: w?.revision ?? 0 }));
@@ -71,6 +74,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
   return (
     <div>
       <p className="greeting">{greeting(view.preferredName, new Date().getHours())}</p>
+      {view.offline && <OfflineNote />}
 
       {(view.state === 'workout' || view.state === 'active') && w && (
         <>

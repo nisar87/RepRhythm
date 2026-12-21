@@ -12,6 +12,7 @@ export const KEYS = {
   token: 'rr.token',
   account: 'rr.account',
   today: 'rr.today',
+  nutrition: 'rr.nutrition',
   outbox: 'rr.outbox',
   finish: 'rr.finishbox',
   start: 'rr.startbox',

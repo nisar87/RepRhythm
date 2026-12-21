@@ -16,7 +16,11 @@ export const profileRoutes = new Hono<AppEnv>();
 
 profileRoutes.get('/profile', async (c) => {
   const s = await loadUserState(c.env, c.get('account').id);
-  return c.json({ profile: s.profile, revision: s.profileRevision, equipment: s.equipment, restrictions: s.restrictions, hidden: s.hidden });
+  // Names from the catalog, so Settings shows "Seated Dumbbell Shoulder Press", not an id.
+  const { view } = await getCatalog(c.env);
+  const ids = [...s.restrictions.map((r) => r.exerciseId), ...s.hidden.map((h) => h.exerciseId)].filter((x): x is string => !!x);
+  const exerciseNames = Object.fromEntries(ids.map((id) => [id, view.get(id)?.name ?? null]).filter(([, n]) => n));
+  return c.json({ profile: s.profile, revision: s.profileRevision, equipment: s.equipment, restrictions: s.restrictions, hidden: s.hidden, exerciseNames });
 });
 
 const OnboardingBody = z.object({

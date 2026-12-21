@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { EquipmentSetting, ProfileData, Restriction } from '@reprhythm/contracts';
 import { api, prefs } from '../api.js';
 import type { Me } from '../App.js';
-import { Chips, ErrorNote, Sheet, humanize } from '../ui.js';
+import { Chips, ErrorNote, Sheet, humanize, shortDate } from '../ui.js';
 import { Onboarding, areasFromTargets, type ProfileDraft } from './Onboarding.js';
 import { bandSel } from '../EquipmentPicker.js';
 import { currentSubscription, pushSupport, subscribeThisDevice, unsubscribeThisDevice } from '../push.js';
@@ -13,6 +13,7 @@ interface ProfileResponse {
   equipment: { gym: EquipmentSetting | null; home: EquipmentSetting | null };
   restrictions: Restriction[];
   hidden: { exerciseId: string; reason: string }[];
+  exerciseNames?: Record<string, string>;
 }
 
 function toDraft(p: ProfileResponse): ProfileDraft {
@@ -33,9 +34,11 @@ function toDraft(p: ProfileResponse): ProfileDraft {
   };
 }
 
-export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSignOut: () => void; onOpenReview?: () => void }) {
+export function SettingsScreen({ me, onSignOut, onOpenReview, onEditingChange }: { me: Me; onSignOut: () => void; onOpenReview?: () => void; onEditingChange?: (editing: boolean) => void }) {
   const [data, setData] = useState<ProfileResponse | null>(null);
   const [editing, setEditing] = useState(false);
+  // The setup editor has its own Back/Save bar; the tab bar would cover it.
+  useEffect(() => { onEditingChange?.(editing); return () => onEditingChange?.(false); }, [editing, onEditingChange]);
   const [error, setError] = useState<unknown>(null);
   const [rest, setRest] = useState(prefs.restTimer);
   const [vibrate, setVibrate] = useState(prefs.vibrate);
@@ -87,7 +90,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
           <ul className="plain">
             {pains.map((r) => (
               <li key={r.id} className="spread">
-                <span>{humanize(r.exerciseId ?? 'exercise')} <span className="muted small">and similar · since {r.startedOn}</span></span>
+                <span>{(r.exerciseId && data?.exerciseNames?.[r.exerciseId]) ?? humanize(r.exerciseId ?? 'exercise')} <span className="muted small">and similar · since {shortDate(r.startedOn)}</span></span>
                 <button onClick={() => api('POST', `/me/restrictions/${r.id}/resolve`, {}).then(load).catch(setError)}>It’s better</button>
               </li>
             ))}
@@ -101,7 +104,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
           <ul className="plain">
             {limits.map((r) => (
               <li key={r.id} className="spread">
-                <span>{LIMIT_LABEL[r.code] ?? humanize(r.code)} <span className="muted small">· {r.duration === 'temporary' ? 'for now' : 'ongoing'}{r.clinicianProvided ? ' · doctor’s limits' : ''} · since {r.startedOn}</span></span>
+                <span>{LIMIT_LABEL[r.code] ?? humanize(r.code)} <span className="muted small">· {r.duration === 'temporary' ? 'for now' : 'ongoing'}{r.clinicianProvided ? ' · doctor’s limits' : ''} · since {shortDate(r.startedOn)}</span></span>
                 {r.duration === 'temporary' && <button onClick={() => api('POST', `/me/restrictions/${r.id}/resolve`, {}).then(load).catch(setError)}>It’s resolved</button>}
               </li>
             ))}
@@ -116,7 +119,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
           <ul className="plain">
             {dislikes.map((h) => (
               <li key={h.exerciseId} className="spread">
-                <span>{humanize(h.exerciseId)}</span>
+                <span>{data?.exerciseNames?.[h.exerciseId] ?? humanize(h.exerciseId)}</span>
                 <button onClick={() => api('DELETE', `/me/hidden/${h.exerciseId}`).then(load).catch(setError)}>Show again</button>
               </li>
             ))}
@@ -127,7 +130,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
       <div className="card">
         <b>Rest timer</b>
         <div className="check"><input type="checkbox" id="rt" checked={rest} onChange={(e) => { prefs.restTimer = e.target.checked; setRest(e.target.checked); }} /><label htmlFor="rt" style={{ margin: 0, color: 'inherit' }}>Start the rest countdown automatically after each set</label></div>
-        <p className="muted small" style={{ margin: '4px 0 0' }}>When off, tap Rest timer in the workout whenever you want one.</p>
+        <p className="muted small" style={{ margin: '4px 0 0' }}>When off, tap Rest in the workout whenever you want one.</p>
         <div className="check"><input type="checkbox" id="vb" checked={vibrate} onChange={(e) => { prefs.vibrate = e.target.checked; setVibrate(e.target.checked); }} /><label htmlFor="vb" style={{ margin: 0, color: 'inherit' }}>Short vibration when rest ends (no sound)</label></div>
       </div>
 
@@ -187,7 +190,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview }: { me: Me; onSign
           <input id="del-confirm" value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} />
           <ErrorNote error={deleteError} />
           <div style={{ marginTop: 12 }}>
-            <button className="danger full" disabled={confirmDelete !== 'DELETE' || deleteNumber.replace(/\D/g, '').length !== 6} onClick={() => { setDeleteError(null); api('DELETE', '/me/account', { confirm: 'DELETE', number: deleteNumber }).then(() => { localStorage.clear(); location.reload(); }).catch(setDeleteError); }}>Delete permanently</button>
+            <button className="danger full" disabled={confirmDelete !== 'DELETE' || deleteNumber.replace(/\D/g, '').length !== 6} onClick={() => { setDeleteError(null); api('DELETE', '/me/account', { confirm: 'DELETE', number: deleteNumber }).then(() => { localStorage.clear(); sessionStorage.setItem('rr.deleted', '1'); location.reload(); }).catch(setDeleteError); }}>Delete permanently</button>
           </div>
           <button className="ghost full" onClick={() => setShowDelete(false)}>Cancel</button>
         </Sheet>

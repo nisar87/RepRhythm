@@ -259,7 +259,7 @@ export async function generationStatus(env: Env, state: UserState): Promise<Gene
   const stalled = last?.status === 'running';
   if (last && (stalled || ['rejected', 'failed', 'uncertain'].includes(last.status))) {
     const outcome = stalled ? 'stale_running' : last.outcome ?? last.status;
-    const message = FAIL_MESSAGE.find(([re]) => re.test(outcome))?.[1] ?? 'The personal plan didn’t pass the app’s checks, so your starter plan stays.';
+    const message = FAIL_MESSAGE.find(([re]) => re.test(outcome))?.[1] ?? 'Couldn’t personalise your plan yet. Your starter plan works fine.';
     return { state: 'failed', reason: outcome, message: budgetLeft ? message : `${message} Monthly limit reached.`, canRetry: budgetLeft, model: last.model, lastAttemptAt: last.created_at };
   }
   if (!budgetLeft) return { ...base, state: 'failed', reason: 'budget_exhausted', message: 'Starter plan · monthly personal-plan limit reached' };

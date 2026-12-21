@@ -120,7 +120,13 @@ const round = (n: number) => Math.round(n * 100) / 100;
 
 export function ErrorNote({ error }: { error: unknown }) {
   if (!error) return null;
+  // Offline is a state, not a fault: a quiet note, not an alert.
+  if (typeof error === 'object' && error !== null && (error as { code?: string }).code === 'offline') return <OfflineNote text={(error as Error).message} />;
   return <div className="error" role="alert">{error instanceof Error ? error.message : String(error)}</div>;
+}
+
+export function OfflineNote({ text = 'Offline · showing your saved copy' }: { text?: string }) {
+  return <p className="offline-note" role="status"><span aria-hidden="true">●</span> {text}</p>;
 }
 
 /** Re-renders every second while mounted. */

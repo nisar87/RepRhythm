@@ -173,7 +173,7 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0 }: { 
   const i = Math.max(0, steps.indexOf(step));
   const go = (s: StepId) => { setStep(s); window.scrollTo(0, 0); };
   const next = () => go(fromSummary && step !== 'place' ? 'summary' : steps[Math.min(i + 1, steps.length - 1)]!);
-  const back = () => (i === 0 ? onCancel?.() : go(fromSummary && step !== 'summary' ? 'summary' : steps[i - 1]!));
+  const back = () => (i === 0 || (editing && step === 'summary') ? onCancel?.() : go(fromSummary && step !== 'summary' ? 'summary' : steps[i - 1]!));
   const edit = (s: StepId) => { setFromSummary(true); go(s); };
 
   const ageOk = d.ageYears !== null && d.ageYears >= 18 && d.ageYears <= 100;
@@ -357,7 +357,7 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0 }: { 
               );
             })}
           </div>
-          <p className="muted small">Pain in one exercise? Tap “Hurts” during the workout and it’s swapped. RepRhythm isn’t medical advice.</p>
+          <p className="muted small">Pain in one exercise? Tap “This hurts” during the workout and it’s swapped. RepRhythm isn’t medical advice.</p>
         </>
       )}
 

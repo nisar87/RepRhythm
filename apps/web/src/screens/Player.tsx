@@ -10,7 +10,7 @@ interface Option { id: string; name: string; cues: string[]; why?: string | null
 
 const REST_KEY = 'rr.restEnd';
 
-export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: TodayView) => void; onExit: () => void }) {
+export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: TodayView) => void; onExit: (finished?: boolean) => void }) {
   const w = view.workout!;
   const [idx, setIdx] = useState(() => {
     const done = new Set(w.sets.map((s) => s.itemKey));
@@ -73,7 +73,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
   return (
     <div className="player">
       <div className="topbar">
-        <button className="ghost" onClick={onExit} aria-label="Back to Today">✕</button>
+        <button className="ghost" onClick={() => onExit()} aria-label="Back to Today">✕</button>
         <div className="dots" aria-label={`Exercise ${idx + 1} of ${w.items.length}`}>
           {w.items.map((i, n) => (
             <span key={i.key} className={n === idx ? 'cur' : allSets.some((s) => s.itemKey === i.key) ? 'done' : ''} />
@@ -106,24 +106,23 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
 
           <div className="row" style={{ marginTop: 10, justifyContent: 'space-between' }}>
             <button className="ghost" onClick={() => setSheet('info')}>How to do it</button>
-            <button className="ghost" style={{ color: 'var(--danger)' }} onClick={() => setSheet('pain')}>This hurts</button>
-          </div>
-
-          <div className="setchips" aria-label="Sets">
-            {Array.from({ length: Math.max(item.sets, itemSets.length) }, (_, n) => {
-              const s = itemSets[n];
-              return s ? (
-                <button key={s.id} className="setchip done" aria-label={`Set ${n + 1}: ${describeSet(s, item)}. Tap to remove.`} onClick={() => { if (confirm(`Remove set ${n + 1}?`)) void removeSet(s); }}>
-                  {describeSet(s, item, true)}
-                </button>
-              ) : (
-                <span key={n} className="setchip">Set {n + 1}</span>
-              );
-            })}
+            <button className="ghost" onClick={() => setSheet('pain')}>This hurts</button>
           </div>
 
           {doneAll ? (
             <div className="dock">
+              <div className="setchips" aria-label="Sets">
+                {Array.from({ length: Math.max(item.sets, itemSets.length) }, (_, n) => {
+                  const s = itemSets[n];
+                  return s ? (
+                    <button key={s.id} className="setchip done" aria-label={`Set ${n + 1}: ${describeSet(s, item)}. Tap to remove.`} onClick={() => { if (confirm(`Remove set ${n + 1}?`)) void removeSet(s); }}>
+                      {describeSet(s, item, true)}
+                    </button>
+                  ) : (
+                    <span key={n} className="setchip">Set {n + 1}</span>
+                  );
+                })}
+              </div>
               <button className="primary" onClick={next}>{last ? 'Finish workout' : `Next: ${w.items[idx + 1]!.name}`}</button>
               <div className="row" style={{ justifyContent: 'space-between', marginTop: 4 }}>
                 <button className="ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>Previous</button>
@@ -133,6 +132,18 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
             </div>
           ) : (
             <div className="dock">
+              <div className="setchips" aria-label="Sets">
+                {Array.from({ length: Math.max(item.sets, itemSets.length) }, (_, n) => {
+                  const s = itemSets[n];
+                  return s ? (
+                    <button key={s.id} className="setchip done" aria-label={`Set ${n + 1}: ${describeSet(s, item)}. Tap to remove.`} onClick={() => { if (confirm(`Remove set ${n + 1}?`)) void removeSet(s); }}>
+                      {describeSet(s, item, true)}
+                    </button>
+                  ) : (
+                    <span key={n} className="setchip">Set {n + 1}</span>
+                  );
+                })}
+              </div>
               <SetEntry key={`${item.key}-${itemSets.length}`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} total={item.sets} onLog={logSet} />
               <div className="row" style={{ justifyContent: 'space-between', marginTop: 4, alignItems: 'center' }}>
                 <button className="ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>Previous</button>
@@ -164,7 +175,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
           workoutId={w.id}
           complete={w.items.every((i) => allSets.some((s) => s.itemKey === i.key))}
           onClose={() => setSheet(null)}
-          onDone={() => { setRestEnd(null); onExit(); }}
+          onDone={() => { setRestEnd(null); onExit(true); }}
         />
       )}
     </div>
@@ -185,6 +196,8 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
   const [secs, setSecs] = useState<number | null>(last?.durationSeconds ?? item.durationSeconds);
   const kg = item.loadType === 'external_kg' || item.loadType === 'machine_kg' || item.loadType === 'assisted_kg';
   const over = setNumber > total;
+  // A weighted lift needs its weight, or progress has nothing to go on (assist can be none).
+  const needsLoad = (item.loadType === 'external_kg' || item.loadType === 'machine_kg') && (load === null || load <= 0);
   return (
     <>
       <div className="inputs">
@@ -197,7 +210,11 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
         {item.loadType === 'band_level' && (
           <div>
             <div className="lbl">Band</div>
-            <input value={band} maxLength={24} onChange={(e) => setBand(e.target.value)} placeholder="e.g. medium" />
+            <div className="band-pick" role="group" aria-label="Band level">
+              {[...new Set(['light', 'medium', 'heavy', ...(band ? [band] : [])])].map((b) => (
+                <button key={b} type="button" className={`chip ${band === b ? 'on' : ''}`} aria-pressed={band === b} onClick={() => setBand(band === b ? '' : b)}>{b[0]!.toUpperCase() + b.slice(1)}</button>
+              ))}
+            </div>
           </div>
         )}
         <div style={kg || item.loadType === 'band_level' ? undefined : { gridColumn: '1 / -1' }}>
@@ -207,10 +224,10 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
       </div>
       <button
         className="primary"
-        disabled={timed ? !secs : reps === null}
+        disabled={timed ? !secs : reps === null || needsLoad}
         onClick={() => onLog({ reps: timed ? null : reps, loadKg: kg ? load : null, bandLevel: item.loadType === 'band_level' ? band || null : null, durationSeconds: timed ? secs : null, rir: null })}
       >
-        {over ? `Log extra set` : `Log set ${setNumber} of ${total}`}
+        {needsLoad ? 'Add the weight to log' : over ? `Log extra set` : `Log set ${setNumber} of ${total}`}
       </button>
     </>
   );
@@ -320,7 +337,7 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
       {mode === 'pain' ? (
         <>
           <h2 style={{ marginTop: 0 }}>Stop {item.name}</h2>
-          <p>Stop this exercise now. We’ll keep it and similar movements out of your plan until you mark the pain as resolved in Settings.</p>
+          <p>Stop this exercise now. It and similar movements stay out of your plan until you tap “It’s better” in Settings.</p>
           <p className="note">If pain is sharp, spreading, or doesn’t settle with rest, stop training and get it checked.</p>
         </>
       ) : (
@@ -370,7 +387,7 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
           {options?.length === 0 && mode === 'swap' && <p className="muted">No suitable swap available here.</p>}
         </>
       )}
-      {mode === 'pain' && <button className="danger full" disabled={busy} onClick={() => void choose(null)}>Stop and skip it today</button>}
+      {mode === 'pain' && <button className="danger full" disabled={busy} onClick={() => void choose(null)}>Skip it for now</button>}
       <ErrorNote error={error} />
       <button className="ghost full" onClick={onClose}>Cancel</button>
     </Sheet>
@@ -419,7 +436,7 @@ function describeSet(s: SetLog, item: WorkoutItem, short = false) {
   return parts.join(' · ');
 }
 const fmtClock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-const fmtRest = (s: number) => (s >= 60 ? `${Math.round((s / 60) * 10) / 10} min` : `${s}s`);
+const fmtRest = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}\u00a0min` : `${s}\u00a0s`);
 
 /** Quiet note while logged sets are only on this phone. */
 function SyncNote() {
@@ -433,7 +450,8 @@ function SyncNote() {
     return () => { window.removeEventListener('rr-sync', upd); window.removeEventListener('online', upd); window.removeEventListener('offline', upd); clearInterval(t); };
   }, []);
   if (!n) return null;
-  return <p className="sync-note" role="status">{n === 1 ? '1 set' : `${n} items`} saved on this phone · will sync when online</p>;
+  const what = n === 1 ? '1 set' : `${n} items`;
+  return <p className="sync-note" role="status">{navigator.onLine ? `Saving ${what}…` : `${what} saved on this phone · will sync when online`}</p>;
 }
 
 /** Quiet, user-started rest: shows time since the last set; tap to start the countdown ring. */

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
-import { Chips, ErrorNote, Sheet } from '../ui.js';
+import { Chips, ErrorNote, OfflineNote, Sheet } from '../ui.js';
+import { KEYS } from '../local.js';
 
 type Activity = 'mostly_sitting' | 'on_feet_some' | 'on_feet_most' | 'physical_job';
 interface Targets { available: true; kcal: number; proteinG: number; carbsG: number; fatG: number; maintenanceKcal: number; goalAdjustment: 'deficit' | 'surplus' | 'none'; basis: string[] }
@@ -22,7 +23,15 @@ export function NutritionScreen() {
   const [editing, setEditing] = useState(false);
   const [how, setHow] = useState(false);
   const [recDetails, setRecDetails] = useState(false);
-  const load = () => api<View>('GET', '/me/nutrition').then(setView).catch(setError);
+  const [offline, setOffline] = useState(false);
+  // The last copy stays on the phone (wiped on sign-out), so the targets still show offline.
+  const load = () =>
+    api<View>('GET', '/me/nutrition')
+      .then((v) => { setView(v); setOffline(false); localStorage.setItem(KEYS.nutrition, JSON.stringify(v)); })
+      .catch((e) => {
+        const cached = localStorage.getItem(KEYS.nutrition);
+        if ((e as { code?: string }).code === 'offline' && cached) { setView(JSON.parse(cached) as View); setOffline(true); } else setError(e);
+      });
   useEffect(() => void load(), []);
 
   if (!view) return <div><h1 style={{ marginTop: 4 }}>Nutrition</h1>{error ? <ErrorNote error={error} /> : <p className="muted">Loading…</p>}</div>;
@@ -32,6 +41,7 @@ export function NutritionScreen() {
   return (
     <div>
       <h1 style={{ marginTop: 4 }}>Nutrition</h1>
+      {offline && <OfflineNote />}
 
       {t.available ? (
         <>
@@ -46,9 +56,9 @@ export function NutritionScreen() {
             <Macro label="Carbs" grams={t.carbsG} cls="m-carbs" />
             <Macro label="Fat" grams={t.fatG} cls="m-fat" />
           </div>
-          <div className="row" style={{ marginTop: 10, gap: 10 }}>
-            <button className="full" onClick={() => setHow(true)}>Details</button>
-            <button className="full" onClick={() => setEditing(true)}>Update my details</button>
+          <div className="row" style={{ marginTop: 10, gap: 10, alignItems: 'stretch' }}>
+            <button className="full" onClick={() => setHow(true)}>How it’s worked out</button>
+            <button className="full" onClick={() => setEditing(true)}>Edit my details</button>
           </div>
         </>
       ) : (
@@ -177,11 +187,11 @@ function InputsSheet({ view, onClose, onSaved }: { view: View; onClose: () => vo
       {imperial ? <input id="nw" inputMode="decimal" placeholder="lb" value={lb} onChange={(e) => setLb(e.target.value)} /> : <input id="nw" inputMode="decimal" placeholder="kg" value={kg} onChange={(e) => setKg(e.target.value)} />}
       <p className="note" style={{ margin: '4px 0 0' }}>Height and weight set your resting energy and protein.</p>
 
-      <label>Body for the energy equation</label>
-      <Chips label="Body for the energy equation" options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]} value={sex} onChange={setSex} />
+      <label>For the calorie formula</label>
+      <Chips label="For the calorie formula" options={[{ value: 'female', label: 'Female' }, { value: 'male', label: 'Male' }]} value={sex} onChange={setSex} />
       <p className="note" style={{ margin: '4px 0 0' }}>The equation differs by about 160 kcal between the two.</p>
 
-      <label>Outside training, my day is…</label>
+      <label>Outside workouts, you’re…</label>
       <div className="stack">
         {ACTIVITY.map((a) => (
           <button key={a.value} type="button" role="radio" aria-checked={activity === a.value} className={`chip block ${activity === a.value ? 'on' : ''}`} onClick={() => setActivity(a.value)}>
