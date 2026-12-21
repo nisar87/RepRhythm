@@ -13,7 +13,10 @@ export const loadUnit = (u: Units = getUnits()) => (u === 'imperial' ? 'lb' : 'k
 const r = (n: number, step: number) => Math.round(n / step) * step;
 /** kg → number shown (lb rounded to 0.5, kg to 0.01). */
 export function toShown(kg: number, u: Units = getUnits()): number {
-  return u === 'imperial' ? Math.round(r(kg * LB_PER_KG, 0.5) * 10) / 10 : Math.round(kg * 100) / 100;
+  if (u === 'imperial') return Math.round(r(kg * LB_PER_KG, 0.5) * 10) / 10;
+  // Plate steps (1.25, 2.5 …) stay exact; a weight converted from pounds shows one decimal, not 45.36.
+  const quarter = Math.abs(kg * 4 - Math.round(kg * 4)) < 0.01;
+  return quarter ? Math.round(kg * 100) / 100 : Math.round(kg * 10) / 10;
 }
 /** Number entered → kg to store. */
 export function fromShown(v: number, u: Units = getUnits()): number {

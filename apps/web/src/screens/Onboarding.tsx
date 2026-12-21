@@ -171,6 +171,8 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0 }: { 
 
   const steps = stepsFor(d);
   const i = Math.max(0, steps.indexOf(step));
+  // Count one place step before a place is picked, so the total doesn't jump mid-way.
+  const total = steps.length - 1 + (d.gym || d.home ? 0 : 1);
   const go = (s: StepId) => { setStep(s); window.scrollTo(0, 0); };
   const next = () => go(fromSummary && step !== 'place' ? 'summary' : steps[Math.min(i + 1, steps.length - 1)]!);
   const back = () => (i === 0 || (editing && step === 'summary') ? onCancel?.() : go(fromSummary && step !== 'summary' ? 'summary' : steps[i - 1]!));
@@ -212,9 +214,9 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0 }: { 
     <div className="wizard">
       <div className="wz-top">
         {(i > 0 || onCancel) ? <button type="button" className="ghost wz-back" onClick={back} aria-label="Back">‹ Back</button> : <span />}
-        <span className="small muted">{step === 'summary' ? '' : `${i + 1} of ${steps.length - 1}`}</span>
+        <span className="small muted">{step === 'summary' ? '' : `${i + 1} of ${total}`}</span>
       </div>
-      {step !== 'summary' && <div className="progress"><div style={{ width: `${((i + 1) / (steps.length - 1)) * 100}%` }} /></div>}
+      {step !== 'summary' && <div className="progress"><div style={{ width: `${((i + 1) / total) * 100}%` }} /></div>}
       {i === 0 && !editing && <p className="muted" style={{ margin: '8px 0 0' }}>Hi {name}! A few taps and your plan is ready.</p>}
       <h1 className="wz-title">{TITLES[step]}</h1>
 

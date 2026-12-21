@@ -98,7 +98,7 @@ export function HistoryScreen() {
           <li key={i.id} className="tile white" style={{ marginBottom: 8 }}>
             <div className="spread"><b>{i.title}</b><span className="pill">{STATUS[i.status] ?? i.status}</span></div>
             <div className="muted small">
-              {shortDate(i.localDate)} · {i.setting === 'gym' ? 'Gym' : 'Home'} · {i.setCount ? `${i.setCount} sets` : i.oneTap ? 'marked done' : 'no sets logged'}
+              {shortDate(i.localDate)} · {i.setting === 'gym' ? 'Gym' : 'Home'} · {i.setCount ? `${i.setCount} ${i.setCount === 1 ? "set" : "sets"}` : i.oneTap ? 'marked done' : 'no sets logged'}
               {i.effort ? ` · felt ${i.effort.replace('_', ' ')}` : ''}
             </div>
             {i.setCount > 0 && <div className="muted small">{i.exercises.join(', ')}</div>}

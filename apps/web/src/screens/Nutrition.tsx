@@ -183,10 +183,10 @@ function InputsSheet({ view, onClose, onSaved }: { view: View; onClose: () => vo
 
       <label htmlFor="nh">Height</label>
       {imperial ? (
-        <div className="row"><input id="nh" inputMode="numeric" placeholder="ft" aria-label="Height feet" value={ft} onChange={(e) => setFt(e.target.value)} /><input inputMode="numeric" placeholder="in" aria-label="Height inches" value={inch} onChange={(e) => setInch(e.target.value)} /></div>
-      ) : <input id="nh" inputMode="decimal" placeholder="cm" value={cm} onChange={(e) => setCm(e.target.value)} />}
+        <div className="row"><span className="unit-field"><input id="nh" inputMode="numeric" placeholder="ft" aria-label="Height feet" value={ft} onChange={(e) => setFt(e.target.value)} /><span className="unit" aria-hidden="true">ft</span></span><span className="unit-field"><input inputMode="numeric" placeholder="in" aria-label="Height inches" value={inch} onChange={(e) => setInch(e.target.value)} /><span className="unit" aria-hidden="true">in</span></span></div>
+      ) : (<span className="unit-field"><input id="nh" inputMode="decimal" placeholder="cm" value={cm} onChange={(e) => setCm(e.target.value)} /><span className="unit" aria-hidden="true">cm</span></span>)}
       <label htmlFor="nw">Weight</label>
-      {imperial ? <input id="nw" inputMode="decimal" placeholder="lb" value={lb} onChange={(e) => setLb(e.target.value)} /> : <input id="nw" inputMode="decimal" placeholder="kg" value={kg} onChange={(e) => setKg(e.target.value)} />}
+      {imperial ? <span className="unit-field"><input id="nw" inputMode="decimal" placeholder="lb" value={lb} onChange={(e) => setLb(e.target.value)} /><span className="unit" aria-hidden="true">lb</span></span> : <span className="unit-field"><input id="nw" inputMode="decimal" placeholder="kg" value={kg} onChange={(e) => setKg(e.target.value)} /><span className="unit" aria-hidden="true">kg</span></span>}
       <p className="note" style={{ margin: '4px 0 0' }}>Height and weight set your resting energy and protein.</p>
 
       <label>For the calorie formula</label>

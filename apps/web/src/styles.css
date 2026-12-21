@@ -34,7 +34,8 @@ button.full { width: 100%; }
 .chip.on { background: var(--plum); color: var(--on-plum); border-color: var(--plum); }
 input, select, textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-height: 48px; width: 100%; }
 input:focus-visible, button:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
-input.num { font-size: 1.6rem; font-weight: 750; text-align: center; font-variant-numeric: tabular-nums; border: 0; background: transparent; min-height: 44px; padding: 4px; }
+input.num.long { font-size: 1.2rem; }
+input.num { width: 100%; min-width: 0; font-size: 1.6rem; font-weight: 750; text-align: center; font-variant-numeric: tabular-nums; border: 0; background: transparent; min-height: 44px; padding: 4px; }
 input.code { margin-bottom: 12px; font-size: 1.6rem; letter-spacing: .12em; text-align: center; font-variant-numeric: tabular-nums; }
 label { display: block; margin: 12px 0 6px; color: var(--muted); font-size: .9rem; font-weight: 600; }
 .error { color: var(--warn-ink); background: var(--warn-bg); padding: 10px 12px; border-radius: 12px; margin: 8px 0; }
@@ -85,7 +86,7 @@ button.tile { width: 100%; text-align: left; border: 0; min-height: 0; font-weig
 .swap-btn { position: absolute; top: 10px; right: 10px; min-height: 44px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.9); border: 0; color: var(--plum); font-weight: 750; font-size: .9rem; }
 .cue { display: flex; gap: 10px; align-items: flex-start; background: var(--sage); border-radius: 16px; padding: 12px 14px; font-weight: 600; margin-top: 10px; }
 .setchips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
-.setchip { border-radius: 12px; padding: 6px 10px; font-size: .85rem; font-weight: 700; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+.setchip { display: inline-flex; align-items: center; min-height: 44px; border-radius: 12px; padding: 6px 10px; font-size: .85rem; font-weight: 700; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
 .setchip.done { background: var(--plum); color: var(--on-plum); border-color: var(--plum); }
 .dock { position: sticky; bottom: 0; background: var(--bg); box-shadow: 0 -12px 12px -4px var(--bg); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); margin-top: 16px; z-index: 2; }
 .dock .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
@@ -380,3 +381,7 @@ button.link { background: none; border: 0; padding: 12px 0; min-height: 44px; co
 .band-pick .chip { min-height: 44px; padding: 0 12px; }
 .offline-note { display: inline-flex; align-items: center; gap: 6px; background: var(--lilac); color: var(--plum); border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 700; margin: 4px 0 10px; }
 .offline-note span { font-size: .6rem; }
+
+.unit-field { position: relative; display: block; flex: 1; min-width: 0; }
+.unit-field input { width: 100%; padding-right: 42px; }
+.unit-field .unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: 0.9rem; }

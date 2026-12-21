@@ -52,7 +52,7 @@ export const SetLog = z.object({
   exerciseId: z.string(),
   setIndex: z.number().int().min(0).max(20),
   reps: z.number().int().min(0).max(200).nullable(),
-  loadKg: z.number().min(0).max(1000).nullable(),
+  loadKg: z.number().min(0).max(500).nullable(),
   bandLevel: z.string().max(24).nullable(),
   durationSeconds: z.number().int().min(0).max(7200).nullable(),
   rir: z.number().int().min(0).max(10).nullable(),
@@ -127,6 +127,8 @@ export const TodayView = z.object({
   isReviewer: z.boolean(),
   /** Today's planned workout was changed (place, time, energy, swaps, removals): Undo applies. */
   edited: z.boolean().default(false),
+  /** Trained on a rest day by choice; undo goes back to resting. */
+  extraDay: z.boolean().default(false),
   /** Today's energy choice for a planned workout. */
   readiness: z.enum(['normal', 'lighter']).default('normal'),
 });

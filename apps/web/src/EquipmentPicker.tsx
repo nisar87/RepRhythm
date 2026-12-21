@@ -74,7 +74,7 @@ function GymPicker({ value, onChange }: { value: PlaceKit; onChange: (k: PlaceKi
       </div>
       {limited && (
         <>
-          <p className="muted small">Tap what your gym has.</p>
+          <p className="muted small">{standard ? 'Everything is ticked. Untick what your gym doesn’t have.' : 'Ticked = your gym has it. Tap to change.'}</p>
           <div className="pick-grid three">
             {GYM_GROUPS.map((g) => {
               const n = g.items.filter((id) => has(value, id)).length;
@@ -112,7 +112,7 @@ function HomePicker({ value, onChange }: { value: PlaceKit; onChange: (k: PlaceK
     <div>
       <div className="pick-grid">
         <button type="button" className={`pick ${extras.length === 0 ? 'on' : ''}`} aria-pressed={extras.length === 0} onClick={() => onChange({ items: [...HOME_BASE], mini: [], long: [] })}>
-          <EquipPicto id="bodyweight" size={56} /><b>No equipment</b><span className="small muted">Floor, wall, a chair</span>
+          <EquipPicto id="bodyweight" size={56} /><b>Just the basics</b><span className="small muted">Floor, wall, a chair</span>
         </button>
         {HOME_CARDS.map((c) => (
           <button key={c.id} type="button" className={`pick ${has(value, c.id) ? 'on' : ''}`} aria-pressed={has(value, c.id)} onClick={() => toggle(c.id)}>
@@ -120,6 +120,7 @@ function HomePicker({ value, onChange }: { value: PlaceKit; onChange: (k: PlaceK
           </button>
         ))}
       </div>
+      <p className="muted small">Floor, wall and a chair are always counted. Add anything else you have.</p>
       {has(value, 'mini_loop_band') && <Strengths kind="mini" title="Your mini loop bands" value={value.mini} onChange={(mini) => onChange({ ...value, mini })} />}
       {has(value, 'long_loop_band') && (
         <>

@@ -579,7 +579,10 @@ export function plannedWorkout(state: UserState, date: string, tz: string, slotI
     estimatedMinutes: built.estimatedMinutes,
     items: built.items,
     droppedItems: built.dropped,
-    explanation: built.explanation,
+    // The chosen time is an upper limit: say so when the full dose needs clearly less, so a short day isn't read as missing work.
+    explanation: minutesCap === null && state.profile && state.profile.sessionMinutes - built.estimatedMinutes >= 10
+      ? [...built.explanation, `Takes about ${built.estimatedMinutes} of your ${state.profile.sessionMinutes} min: that is the full dose for your goal, nothing is padded.`]
+      : built.explanation,
     sets: [],
     startedAt: null,
     finishedAt: null,
@@ -601,7 +604,7 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   // asOf: the view as it was on an earlier day (a start made offline before midnight).
   const { tz } = now;
   const date = asOf ?? now.date;
-  const base: TodayView = { preferredName, units: state.profile?.units ?? 'metric', localDate: date, timeZone: tz, state: 'needs_onboarding', workout: null, nextTraining: null, reconciliation: null, program: null, checkIn: null, isReviewer, edited: false, readiness: 'normal' };
+  const base: TodayView = { preferredName, units: state.profile?.units ?? 'metric', localDate: date, timeZone: tz, state: 'needs_onboarding', workout: null, nextTraining: null, reconciliation: null, program: null, checkIn: null, isReviewer, edited: false, extraDay: false, readiness: 'normal' };
   if (!preferredName) return { ...base, state: 'needs_name' };
   if (!state.profile) return base;
   const catalog = await getCatalog(env);
@@ -647,5 +650,5 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   const b = buildForDay(env, state, catalog.view, day.slotIndex, day.week, ov.data, date);
   if (!b) return { ...base, state: 'needs_onboarding' };
   if (b.built.items.length === 0) return { ...base, state: 'no_coverage', program: programInfo, nextTraining };
-  return { ...base, state: 'workout', workout: plannedWorkout(state, date, tz, day.slotIndex, b.built, b.setting, ov.data.minutesCap ?? null), program: programInfo, reconciliation, nextTraining, edited: isEdited(ov.data, state.profile!.defaultSetting), readiness: ov.data.readiness ?? 'normal' };
+  return { ...base, state: 'workout', workout: plannedWorkout(state, date, tz, day.slotIndex, b.built, b.setting, ov.data.minutesCap ?? null), program: programInfo, reconciliation, nextTraining, edited: isEdited(ov.data, state.profile!.defaultSetting), extraDay: !!(ov.data as { trainAnyway?: boolean }).trainAnyway, readiness: ov.data.readiness ?? 'normal' };
 }

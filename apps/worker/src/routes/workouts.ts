@@ -463,7 +463,7 @@ const SetBody = z.object({
   exerciseId: z.string().max(80),
   setIndex: z.number().int().min(0).max(20),
   reps: z.number().int().min(0).max(200).nullable(),
-  loadKg: z.number().min(0).max(1000).nullable(),
+  loadKg: z.number().min(0).max(500).nullable(),
   bandLevel: z.string().max(24).nullable(),
   durationSeconds: z.number().int().min(0).max(7200).nullable(),
   rir: z.number().int().min(0).max(10).nullable(),

@@ -41,11 +41,15 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
     return [...w.sets, ...local.filter((s) => !ids.has(s.id))];
   }, [w.sets, local]);
 
+  // A double tap lands its second tap on whatever replaced the first button (next set's Log, or Next): ignore taps for a moment after a log.
+  const lastLog = useRef(0);
   const item = w.items[idx];
   if (!item) return null;
   const itemSets = allSets.filter((s) => s.itemKey === item.key).sort((a, b) => a.setIndex - b.setIndex);
 
   const logSet = (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => {
+    if (Date.now() - lastLog.current < 800) return;
+    lastLog.current = Date.now();
     const set: SetLog = { ...s, id: newSetId(), itemKey: item.key, exerciseId: item.exerciseId, setIndex: itemSets.length, loggedAt: new Date().toISOString() };
     queueSet(w.id, set);
     setLocal((l) => [...l, set]);
@@ -74,7 +78,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
 
   const doneAll = itemSets.length >= item.sets;
   const last = idx === w.items.length - 1;
-  const next = () => { setRestEnd(null); if (last) setSheet('finish'); else setIdx(idx + 1); };
+  const next = () => { if (Date.now() - lastLog.current < 800) return; setRestEnd(null); if (last) setSheet('finish'); else setIdx(idx + 1); };
   const resting = restEnd !== null;
 
   return (
@@ -104,6 +108,10 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
             </div>
             <button className="swap-btn" onClick={() => setSheet('swap')} aria-label={`Swap ${item.name}`}>⇄ Swap</button>
           </div>
+          <div className="row" style={{ justifyContent: 'space-between', margin: '2px 0 6px' }}>
+            <button className="ghost" onClick={() => setSheet('info')}>How to do it</button>
+            <button className="ghost" onClick={() => setSheet('pain')}>This hurts</button>
+          </div>
           <div className="art-tile">
             <ExerciseArt pose={item.pose} targets={overlayTargets(item)} bg={TILE.lilac} layout="row" title={item.alt ? `${item.alt.start}. ${item.alt.finish}` : item.name} />
             {item.pose && <TargetsLabel targets={overlayTargets(item)} />}
@@ -111,10 +119,6 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
           {(item.setup[0] || item.cues[0]) && <p className="setup-cue">{shortCue(item.setup[0] ?? item.cues[0]!)}</p>}
           {item.notes.map((n, k) => <div key={k} className="cue safety"><span aria-hidden="true">!</span><span>{localizeText(n)}</span></div>)}
 
-          <div className="row" style={{ marginTop: 10, justifyContent: 'space-between' }}>
-            <button className="ghost" onClick={() => setSheet('info')}>How to do it</button>
-            <button className="ghost" onClick={() => setSheet('pain')}>This hurts</button>
-          </div>
 
           {doneAll ? (
             <div className="dock">
@@ -206,7 +210,15 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
   // One log per tap: a double tap fires twice before this form is replaced.
   const sent = useRef(false);
   const kgVal = load ?? 0;
-  const badNumbers = (timed ? !secs || secs < 1 || secs > 7200 || !Number.isInteger(secs) : reps === null || reps < 1 || reps > 200 || !Number.isInteger(reps)) || kgVal < 0 || kgVal > 1000;
+  const problem = timed
+    ? (!secs || secs < 1 || secs > 7200 || !Number.isInteger(secs) ? 'Seconds: 1 to 7200' : null)
+    : reps === null || reps < 1 || reps > 200 || !Number.isInteger(reps) ? 'Reps: 1 to 200' : null;
+  const tooHeavy = kg && kgVal > MAX_LOAD_KG ? `Weight: up to ${loadUnit() === 'lb' ? `${Math.round(toShown(MAX_LOAD_KG))} lb` : `${MAX_LOAD_KG} kg`}` : null;
+  const badMsg = problem ?? (kgVal < 0 ? 'Weight can’t be below 0' : tooHeavy);
+  const badNumbers = badMsg !== null;
+  // A big jump over the last set or the suggestion is usually a typo (an extra digit, or kg typed as lb).
+  const ref = last?.loadKg ?? item.suggestedLoadKg ?? null;
+  const bigJump = kg && load !== null && ref !== null && ref > 0 && load > ref * 1.5 && load - ref >= 10;
   // A weighted lift needs its weight, or progress has nothing to go on (assist can be none).
   const needsLoad = (item.loadType === 'external_kg' || item.loadType === 'machine_kg') && (load === null || load <= 0);
   return (
@@ -236,13 +248,16 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
       <button
         className="primary"
         disabled={badNumbers || needsLoad}
-        onClick={() => { if (sent.current) return; sent.current = true; onLog({ reps: timed ? null : reps, loadKg: kg ? load : null, bandLevel: item.loadType === 'band_level' ? band || null : null, durationSeconds: timed ? secs : null, rir: null }); }}
+        onClick={() => { if (sent.current) return; if (bigJump && !confirm(`${fmtLoadShown(load!)} is a big jump from ${fmtLoadShown(ref!)}. Log it?`)) return; sent.current = true; onLog({ reps: timed ? null : reps, loadKg: kg ? load : null, bandLevel: item.loadType === 'band_level' ? band || null : null, durationSeconds: timed ? secs : null, rir: null }); }}
       >
-        {badNumbers ? 'Check the numbers' : needsLoad ? 'Add the weight to log' : over ? `Log extra set` : `Log set ${setNumber} of ${total}`}
+        {badNumbers ? badMsg : needsLoad ? 'Add the weight to log' : over ? `Log extra set` : `Log set ${setNumber} of ${total}`}
       </button>
     </>
   );
 }
+
+const MAX_LOAD_KG = 500;
+const fmtLoadShown = (kg: number) => `${Math.round(toShown(kg) * 10) / 10} ${loadUnit()}`;
 
 const R = 104;
 const CIRC = 2 * Math.PI * R;

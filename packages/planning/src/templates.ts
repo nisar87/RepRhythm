@@ -469,6 +469,19 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
         const p = pick(alt);
         if (p.gym || p.home) ({ gym, home, d } = { ...p, d: alt });
       }
+      // Home-only with nothing for a vertical pull, no earlier row to add sets to and no later
+      // row in this session: a row trains the same back muscles, so it takes the slot.
+      const fb = HOME_PATTERN_FALLBACK[d.pattern];
+      const homeCtx = input.homeCtx;
+      if (!gym && !home && fb && homeCtx && !input.gymCtx && i < def.items.length
+        && !items.some((it) => it.homeExerciseId && patternAccepts('home', d.pattern, input.catalog.get(it.homeExerciseId)!))
+        && !defs.slice(i + 1).some((d2) => d2.pattern === fb && pickExercise(d2, 'home', homeCtx, input.catalog, input.experience, usedHome))) {
+        const row = pickExercise({ ...d, pattern: fb, prefer: undefined }, 'home', homeCtx, input.catalog, input.experience, usedHome);
+        if (row) {
+          home = row;
+          d = { ...d, pattern: fb };
+        }
+      }
       if (!gym && !home && priorityDefs.has(i) && i >= def.items.length) {
         // No new variation available here: one extra set on the same movement,
         // else on an exercise in this session that trains the same muscle.

@@ -111,7 +111,7 @@ export function Stepper({ value, onChange, step, min = 0, label }: { value: numb
   return (
     <div className="stepper">
       <button type="button" aria-label={`Less ${label}`} onClick={() => onChange(Math.max(min, round((value ?? 0) - step)))}>−</button>
-      <input className="num" inputMode="decimal" aria-label={label} value={value ?? ''} onChange={(e) => { const n = Number(e.target.value.replace(',', '.')); if (!Number.isNaN(n)) onChange(n); }} />
+      <input className={`num${String(value ?? '').length > 3 ? ' long' : ''}`} inputMode="decimal" aria-label={label} value={value ?? ''} onChange={(e) => { const n = Number(e.target.value.replace(',', '.')); if (!Number.isNaN(n)) onChange(n); }} />
       <button type="button" aria-label={`More ${label}`} onClick={() => onChange(round((value ?? 0) + step))}>+</button>
     </div>
   );

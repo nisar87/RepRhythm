@@ -172,7 +172,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
               <div className="thumb warm-thumb" aria-hidden="true"><b>5</b><small>min</small></div>
               <div className="pv-text">
                 <b>Warm-up</b>
-                <span className="muted small">Easy cardio, then 1–2 light sets of your first lift</span>
+                <span className="muted small">Move lightly till warm, then 1–2 easy sets of the first exercise</span>
               </div>
             </li>
             {w.items.map((i) => (
@@ -185,12 +185,12 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
               </li>
             ))}
           </ul>
-          {w.droppedItems.length > 0 && <p className="muted small">Left out today: {w.droppedItems.map((d) => d.name).join(', ')}</p>}
+          {droppedLines(w.droppedItems).map((l) => <p key={l} className="muted small">{l}</p>)}
           {w.explanation.map((e, n) => <p key={n} className="muted small">{e}</p>)}
           {view.state === 'workout' && view.edited && (
             <div className="edited-note" role="status">
-              <span>You changed today’s workout.</span>
-              <button className="ghost" disabled={busy} onClick={() => act(() => api('POST', `/me/days/${date}/reset`, {}))}>Undo changes</button>
+              <span>{view.extraDay ? 'Extra day: today was a rest day.' : 'You changed today’s workout.'}</span>
+              <button className="ghost" disabled={busy} onClick={() => act(() => api('POST', `/me/days/${date}/reset`, {}))}>{view.extraDay ? 'Rest instead' : 'Undo changes'}</button>
             </div>
           )}
           {view.state === 'workout' && (
@@ -286,7 +286,8 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
           </div>
         </div>
       )}
-      {view.nextTraining && (
+      {/* Offline, the saved view still points at the workout just done: show the next one only once it's synced. */}
+      {view.nextTraining && !(view.syncPending && view.nextTraining.title === w.title) && (
         <div className="tile lilac" style={{ marginTop: 10 }}>
           <div className="k">Up next</div>
           <div className="spread"><div className="v">{view.nextTraining.title}</div><div style={{ fontWeight: 700 }}>{weekdayName(view.nextTraining.localDate)}</div></div>

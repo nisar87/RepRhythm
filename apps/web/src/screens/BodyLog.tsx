@@ -24,7 +24,7 @@ export function BodySection({ units }: { units: 'metric' | 'imperial' | null }) 
     <>
       <div className="spread" style={{ margin: '18px 0 8px' }}>
         <h2 style={{ margin: 0 }}>Body</h2>
-        <button className="small" style={{ minHeight: 40 }} disabled={units === null} onClick={() => setOpen(true)}>+ Log</button>
+        <button className="small" style={{ minHeight: 44 }} disabled={units === null} onClick={() => setOpen(true)}>+ Log</button>
       </div>
       {items.length === 0 ? (
         <p className="muted small" style={{ marginTop: 0 }}>Optional. Log weight or waist now and then to see the trend. Only you can see it.</p>
