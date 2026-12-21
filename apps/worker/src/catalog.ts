@@ -28,6 +28,17 @@ export async function getCatalog(env: Env): Promise<{ view: CatalogView; release
   return { view: cache.view, release: `cat-r${revision}` };
 }
 
+/** Any catalog records by id, retired ones included: for history that must not change when an exercise is retired. */
+export async function exercisesByIdAnyStatus(env: Env, ids: readonly string[]): Promise<Map<string, Exercise>> {
+  const out = new Map<string, Exercise>();
+  for (let i = 0; i < ids.length; i += 50) {
+    const part = ids.slice(i, i + 50);
+    const rows = await env.DB.prepare(`SELECT data FROM catalog_exercises WHERE id IN (${part.map(() => '?').join(',')})`).bind(...part).all<{ data: string }>();
+    for (const r of rows.results) { const e = JSON.parse(r.data) as Exercise; out.set(e.id, e); }
+  }
+  return out;
+}
+
 export async function bumpCatalogRevision(db: D1Database): Promise<D1PreparedStatement> {
   return db.prepare("UPDATE catalog_meta SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT) WHERE key = 'revision'");
 }

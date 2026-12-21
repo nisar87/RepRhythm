@@ -262,6 +262,7 @@ async function applySwap(env: Env, state: UserState, date: string, itemKey: stri
       alt: to.media.alt ?? null,
       youtubeUrl: to.media.youtube?.reviewed ? to.media.youtube.url : null,
       substitutedFrom: item!.exerciseId,
+      earlierMainTargets: { ...(item!.earlierMainTargets ?? {}), [item!.exerciseId]: item!.mainTargets ?? [] },
       earlierExerciseIds: [...new Set([...(item!.earlierExerciseIds ?? []), ...(item!.substitutedFrom ? [item!.substitutedFrom] : []), item!.exerciseId])],
       estimatedSeconds: itemSeconds(to, item!),
       targets: to.primaryTargets,

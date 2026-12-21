@@ -33,6 +33,12 @@ describe('musclesTrained', () => {
     ]);
   });
 
+  it('uses the muscles saved at the swap before the catalog, so a later retirement changes nothing', () => {
+    const swapped = { ...item('b', 'seated_row', 'primary', ['upper_back']), earlierMainTargets: { lat_pulldown: ['lats'] } } as unknown as WorkoutItem;
+    const sets = [set('b', 'lat_pulldown', 10), set('b', 'seated_row', 10)];
+    expect(musclesTrained([swapped], sets, () => undefined)).toEqual([{ target: 'upper_back', sets: 1 }, { target: 'lats', sets: 1 }]);
+  });
+
   it('is empty when nothing was logged', () => {
     expect(musclesTrained(items, [], () => undefined)).toEqual([]);
   });

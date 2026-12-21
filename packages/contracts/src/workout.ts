@@ -35,6 +35,8 @@ export const WorkoutItem = z.object({
   substitutedFrom: z.string().nullable().default(null),
   /** Every exercise this item held earlier today (swaps), so sets logged before a later swap still fit. */
   earlierExerciseIds: z.array(z.string()).default([]),
+  /** Main muscles of each exercise this item held earlier today, saved at the swap so past counts never depend on the live catalog. */
+  earlierMainTargets: z.record(z.string(), z.array(Target)).default({}),
   /** Estimated seconds for this item including rest/setup. */
   estimatedSeconds: z.number().int(),
   /** Main working muscles, for the illustration highlight. */

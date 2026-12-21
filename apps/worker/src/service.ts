@@ -29,7 +29,7 @@ import { repairProgram,
   mainTargetsOf,
 } from '@reprhythm/planning';
 import type { Env } from './env.js';
-import { getCatalog } from './catalog.js';
+import { exercisesByIdAnyStatus, getCatalog } from './catalog.js';
 import { composeWithClaude, PROMPT_VERSION } from './claude.js';
 import { historyLookup, historyRecords, planningContext, type DayOverride, type UserState, type WorkoutRow } from './state.js';
 import { canonical, fail, newId, nowIso, sha256Hex } from './util.js';
@@ -517,6 +517,20 @@ export function buildForDay(env: Env, state: UserState, catalog: CatalogView, sl
   return { built, setting };
 }
 
+/**
+ * Muscles a finished workout trained. Exercises swapped out before their muscles were saved
+ * in the workout fall back to the catalog, retired records included, so retiring one later
+ * doesn't take credit away from sets already logged.
+ */
+async function trainedFor(env: Env, w: Workout, view: CatalogView) {
+  const missing = [...new Set(w.sets.map((s) => s.exerciseId))].filter((id) => !view.get(id) && !w.items.some((i) => i.exerciseId === id || (i.earlierMainTargets ?? {})[id]));
+  const extra = missing.length ? await exercisesByIdAnyStatus(env, missing) : new Map();
+  return musclesTrained(w.items, w.sets, (id) => {
+    const e = view.get(id) ?? extra.get(id);
+    return e ? mainTargetsOf(e) : undefined;
+  });
+}
+
 export function workoutFromRow(row: WorkoutRow, state: UserState): Workout {
   const snap = JSON.parse(row.snapshot) as Workout;
   return {
@@ -607,7 +621,7 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   if (row) {
     const st = row.status === 'active' ? 'active' : row.status === 'skipped' ? 'rest' : 'done';
     const w0 = workoutFromRow(row, state);
-    const w = st === 'done' ? { ...w0, musclesTrained: musclesTrained(w0.items, w0.sets, (id) => { const e = catalog.view.get(id); return e ? mainTargetsOf(e) : undefined; }) } : w0;
+    const w = st === 'done' ? { ...w0, musclesTrained: await trainedFor(env, w0, catalog.view) } : w0;
     return { ...base, state: st, workout: w, program: programInfo, reconciliation, nextTraining };
   }
   const ov = await getOverride(env, state.accountId, date);

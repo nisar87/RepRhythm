@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { TodayView, Workout } from '@reprhythm/contracts';
 import { greeting } from '@reprhythm/planning';
-import { api, getToday, startWorkout } from '../api.js';
+import { api, getToday, startWorkout, type LocalToday } from '../api.js';
 import { WhySheet } from './WhySheet.js';
 import { ExerciseArt, TILE, TargetsLabel, muscleName, overlayTargets } from '../Art.js';
 import { TrainedMap } from '../BodyMap.js';
@@ -12,7 +12,7 @@ import { Player } from './Player.js';
 import { fmtLoad, loadUnit, setUnits, toShown } from '../units.js';
 
 export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: { onWorkoutChange: (inWorkout: boolean) => void; onOpenReview?: () => void; onOpenReminders?: () => void }) {
-  const [view, setView] = useState<TodayView | null>(null);
+  const [view, setView] = useState<LocalToday | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [blockDismissed, setBlockSeen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -205,7 +205,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
   );
 }
 
-function Finished({ view, workout: w, onChanged }: { view: TodayView; workout: Workout; onChanged: () => void }) {
+function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: Workout; onChanged: () => void }) {
   const [effort, setEffort] = useState(w.effortFeedback);
   const volume = Math.round(w.sets.reduce((s, x) => s + (x.reps ?? 0) * (x.loadKg ?? 0), 0));
   const minutes = w.startedAt && w.finishedAt ? Math.max(1, Math.round((Date.parse(w.finishedAt) - Date.parse(w.startedAt)) / 60000)) : null;
@@ -243,7 +243,9 @@ function Finished({ view, workout: w, onChanged }: { view: TodayView; workout: W
           <div className="tile white"><div className="k">Best set</div><div className="v">{topReps}<span style={{ fontSize: '.9rem' }}> reps</span></div><div className="s">{topRepsName}</div></div>
         )}
       </div>
-      {w.musclesTrained.length > 0 && <MusclesTrained muscles={w.musclesTrained} />}
+      {view.syncPending && w.sets.length > 0 ? (
+        <div className="tile white trained" role="status"><div className="k">Muscles trained</div><p className="muted small" style={{ margin: '6px 0 0' }}>Muscle summary available after sync.</p></div>
+      ) : (w.musclesTrained?.length ?? 0) > 0 && <MusclesTrained muscles={w.musclesTrained} />}
       {w.sets.length > 0 && (
         <>
           <h2 style={{ margin: '18px 0 0' }}>What you logged</h2>

@@ -182,6 +182,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       youtubeUrl: exercise.media.youtube?.reviewed ? exercise.media.youtube.url : null,
       substitutedFrom,
       earlierExerciseIds: [],
+      earlierMainTargets: {},
       estimatedSeconds: itemSeconds(exercise, p),
       targets: exercise.primaryTargets,
       mainTargets: mainTargetsOf(exercise),

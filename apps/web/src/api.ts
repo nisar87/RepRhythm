@@ -54,7 +54,31 @@ const TODAY_KEY = KEYS.today;
  * Today's view, cached on this device so a started workout (its exercises,
  * cues and illustrations) keeps working without signal. Cleared on sign-out.
  */
-export async function getToday(): Promise<TodayView & { offline?: boolean }> {
+/**
+ * A Today saved by an older version of the app can lack fields added since. Fill them with
+ * their defaults so a cached view from before an upgrade renders like a fresh one.
+ */
+export function upgradeToday(v: TodayView): TodayView {
+  const w = v.workout;
+  return {
+    ...v,
+    edited: v.edited ?? false,
+    readiness: v.readiness ?? 'normal',
+    workout: w && {
+      ...w,
+      sets: w.sets ?? [],
+      droppedItems: w.droppedItems ?? [],
+      explanation: w.explanation ?? [],
+      musclesTrained: w.musclesTrained ?? [],
+      items: (w.items ?? []).map((i) => ({ ...i, targets: i.targets ?? [], mainTargets: i.mainTargets ?? [], earlierExerciseIds: i.earlierExerciseIds ?? [], earlierMainTargets: i.earlierMainTargets ?? {} })),
+    },
+  };
+}
+
+/** Today as shown: `offline` when read from this phone's copy, `syncPending` when sets or a finish here haven't reached the server. */
+export type LocalToday = TodayView & { offline?: boolean; syncPending?: boolean };
+
+export async function getToday(): Promise<LocalToday> {
   // A start made offline must reach the server before its fresh view replaces the cached one.
   if (readStarts().length) await flushOutbox().catch(() => 0);
   try {
@@ -63,18 +87,19 @@ export async function getToday(): Promise<TodayView & { offline?: boolean }> {
     return withLocal(v);
   } catch (e) {
     const cached = localStorage.getItem(TODAY_KEY);
-    if (e instanceof ApiError && e.status === 0 && cached) return { ...withLocal(JSON.parse(cached) as TodayView), offline: true };
+    if (e instanceof ApiError && e.status === 0 && cached) return { ...withLocal(upgradeToday(JSON.parse(cached) as TodayView)), offline: true };
     throw e;
   }
 }
 /** Overlay what this phone has saved but the server hasn't confirmed yet: logged sets and a finish. */
-function withLocal(v: TodayView): TodayView {
+function withLocal(v: TodayView): LocalToday {
   if (!v.workout) return v;
   const ids = new Set(v.workout.sets.map((x) => x.id));
-  const workout = { ...v.workout, sets: [...v.workout.sets, ...pendingSets(v.workout.id).filter((x) => !ids.has(x.id))] };
+  const unsent = pendingSets(v.workout.id).filter((x) => !ids.has(x.id));
+  const workout = { ...v.workout, sets: [...v.workout.sets, ...unsent] };
   const fin = readFinish().find((f) => f.workoutId === workout.id);
-  if (fin && v.state !== 'done') return { ...v, state: 'done', workout: { ...workout, status: fin.body.status, finishedAt: workout.finishedAt ?? new Date().toISOString() } };
-  return { ...v, workout };
+  if (fin && v.state !== 'done') return { ...v, state: 'done', syncPending: true, workout: { ...workout, status: fin.body.status, finishedAt: workout.finishedAt ?? new Date().toISOString() } };
+  return { ...v, workout, ...(unsent.length || fin ? { syncPending: true } : {}) };
 }
 export const cacheToday = (v: TodayView) => localStorage.setItem(TODAY_KEY, JSON.stringify(v));
 
