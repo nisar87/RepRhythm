@@ -242,7 +242,7 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
         </div>
       </section>
       <div className="bento2">
-        <div className="tile lilac"><div className="k">Sets</div><div className="v">{w.sets.length}</div><div className="s">{done} of {w.items.length} exercises</div></div>
+        <div className="tile lilac"><div className="k">Sets</div><div className="v">{w.sets.length}</div><div className="s">{done} of {w.items.length} planned</div></div>
         <div className="tile peach"><div className="k">Time</div><div className="v">{minutes ?? '—'}<span style={{ fontSize: '.9rem' }}> min</span></div><div className="s">{w.setting === 'gym' ? 'at the gym' : 'at home'}</div></div>
         {volume > 0 ? (
           <div className="tile sage"><div className="k">Volume</div><div className="v">{Math.round(toShown(volume)).toLocaleString()}<span style={{ fontSize: '.9rem' }}> {loadUnit()}</span></div><div className="s">reps × weight</div></div>
