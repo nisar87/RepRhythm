@@ -141,7 +141,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
                 <button className="ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>Previous</button>
                 <button className="ghost" onClick={() => setExtra(true)}>Add a set</button>
               </div>
-              {extra && <SetEntry key={`${item.key}-${itemSets.length}-x`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} total={item.sets} onLog={(s) => { const ok = logSet(s); if (ok) setExtra(false); return ok; }} />}
+              {extra && <SetEntry key={`${item.key}-${item.exerciseId}-${itemSets.length}-x`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} total={item.sets} onLog={(s) => { const ok = logSet(s); if (ok) setExtra(false); return ok; }} />}
             </div>
           ) : (
             <div className="dock">
@@ -157,7 +157,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
                   );
                 })}
               </div>
-              <SetEntry key={`${item.key}-${itemSets.length}`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} total={item.sets} onLog={logSet} />
+              <SetEntry key={`${item.key}-${item.exerciseId}-${itemSets.length}`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} total={item.sets} onLog={logSet} />
               <div className="row" style={{ justifyContent: 'space-between', marginTop: 4, alignItems: 'center' }}>
                 <button className="ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>Previous</button>
                 {itemSets.length > 0 && <RestButton since={itemSets.at(-1)!.loggedAt} seconds={item.restSeconds} onStart={() => setRestEnd(Date.now() + item.restSeconds * 1000)} />}
@@ -201,7 +201,9 @@ function shortCue(text: string) {
   return first.length > 90 ? `${first.slice(0, 87).trimEnd()}…` : first;
 }
 
-function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; last: SetLog | null; setNumber: number; total: number; onLog: (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => boolean }) {
+function SetEntry({ item, last: prev, setNumber, total, onLog }: { item: WorkoutItem; last: SetLog | null; setNumber: number; total: number; onLog: (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => boolean }) {
+  // A set logged before a swap belongs to another exercise: start from this one's own dose.
+  const last = prev && prev.exerciseId === item.exerciseId ? prev : null;
   const timed = item.durationSeconds !== null;
   // Cardio is entered in whole minutes; short holds stay in seconds.
   const mins = timed && (item.durationSeconds ?? 0) >= 120;

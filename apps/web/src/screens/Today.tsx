@@ -228,7 +228,8 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
 
 function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: Workout; onChanged: () => void }) {
   const [effort, setEffort] = useState(w.effortFeedback);
-  const volume = Math.round(w.sets.reduce((s, x) => s + (x.reps ?? 0) * (x.loadKg ?? 0), 0));
+  // Each set is converted to the shown unit before adding, so 135 lb × 8 reads 1,080 lb, not a kg round-trip.
+  const volume = w.sets.reduce((s, x) => s + (x.reps ?? 0) * (x.loadKg ? Math.round(toShown(x.loadKg) * 10) / 10 : 0), 0);
   const minutes = w.startedAt && w.finishedAt ? Math.max(1, Math.round((Date.parse(w.finishedAt) - Date.parse(w.startedAt)) / 60000)) : null;
   const done = new Set(w.sets.map((s) => s.itemKey)).size;
   const best = w.items
@@ -258,7 +259,7 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
         <div className="tile lilac"><div className="k">Sets</div><div className="v">{w.sets.length}</div><div className="s">{done} of {w.items.length} exercises</div></div>
         <div className="tile white"><div className="k">Time</div><div className="v">{minutes ?? '—'}<span style={{ fontSize: '.9rem' }}> min</span></div><div className="s">{w.setting === 'gym' ? 'at the gym' : 'at home'}</div></div>
         {volume > 0 ? (
-          <div className="tile sage"><div className="k">Volume</div><div className="v">{Math.round(toShown(volume)).toLocaleString()}<span style={{ fontSize: '.9rem' }}> {loadUnit()}</span></div><div className="s">reps × weight</div></div>
+          <div className="tile sage"><div className="k">Volume</div><div className="v">{Math.round(volume).toLocaleString()}<span style={{ fontSize: '.9rem' }}> {loadUnit()}</span></div><div className="s">reps × weight</div></div>
         ) : reps === 0 && heldSecs > 0 ? (
           <div className="tile sage"><div className="k">Active time</div><div className="v">{fmtDur(heldSecs)}</div><div className="s">cardio and holds</div></div>
         ) : (
