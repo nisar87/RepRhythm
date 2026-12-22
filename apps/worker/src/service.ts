@@ -620,6 +620,7 @@ export function buildForDay(env: Env, state: UserState, catalog: CatalogView, sl
     swaps: override.swaps ?? {},
     removed: new Set(override.removed ?? []),
     experience: p.experience,
+    units: p.units,
     rotation,
   });
   return { built, setting };
@@ -672,9 +673,12 @@ export function plannedWorkout(state: UserState, date: string, tz: string, slotI
     items: built.items,
     droppedItems: built.dropped,
     // The chosen time is an upper limit: say so when the full dose needs clearly less, so a short day isn't read as missing work.
+    // Over the chosen time: say so plainly rather than let the estimate contradict the setting (final audit 3).
     explanation: minutesCap === null && state.profile && state.profile.sessionMinutes - built.estimatedMinutes >= 10
       ? [...built.explanation, `Takes about ${built.estimatedMinutes} of your ${state.profile.sessionMinutes} min: that is the full dose for your goal, nothing is padded.`]
-      : built.explanation,
+      : minutesCap === null && state.profile && built.estimatedMinutes - state.profile.sessionMinutes >= 3
+        ? [...built.explanation, `Takes about ${built.estimatedMinutes} min, a little over your ${state.profile.sessionMinutes}: main lifts need their rests. Tap the time tile to shorten today if you need to.`]
+        : built.explanation,
     sets: [],
     startedAt: null,
     finishedAt: null,
@@ -729,6 +733,14 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
   const nextTraining = day.nextTrainingDate ? { localDate: day.nextTrainingDate, title: slotTitle(nextSlot) } : null;
 
   // A workout started before midnight keeps its date and stays resumable.
+  // One left open longer (never finished) is closed as it stands, so it cannot block every later day (final audit S1).
+  const yesterday = addDays(date, -1);
+  for (const old of state.workouts.filter((w) => w.status === 'active' && w.local_date < yesterday)) {
+    const status = state.sets.some((x) => x.workoutId === old.id) ? 'partial' : 'skipped';
+    await env.DB.prepare("UPDATE workouts SET status = ?, finished_at = ?, revision = revision + 1, updated_at = ? WHERE id = ? AND account_id = ? AND status = 'active'")
+      .bind(status, nowIso(), nowIso(), old.id, state.accountId).run();
+    (old as { status: string }).status = status;
+  }
   const carried = state.workouts.find((w) => w.status === 'active' && w.local_date < date);
   if (carried) return { ...base, state: 'active', workout: workoutFromRow(carried, state), program: programInfo, reconciliation: null, nextTraining };
   if (row) {

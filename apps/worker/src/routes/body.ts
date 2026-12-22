@@ -12,7 +12,8 @@ import { fail, nowIso, parseBody } from '../util.js';
  */
 export const bodyRoutes = new Hono<AppEnv>();
 
-const DateParam = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+// A real calendar day: 2026-02-30 is refused (final audit 8).
+const DateParam = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((d) => { const t = Date.parse(`${d}T00:00:00Z`); return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d; });
 const BodyLog = z
   .object({
     weightKg: z.number().min(25).max(350).nullable(),

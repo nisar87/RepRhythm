@@ -40,6 +40,8 @@ export interface BuildInput {
   removed?: ReadonlySet<string>;
   /** Training experience: picks the pre-decided progression step (D-36). */
   experience?: Experience;
+  /** Imperial users get loads that exist in pounds (5 lb steps). */
+  units?: 'metric' | 'imperial';
   /** This block's rotated exercises (D-39): item key → exercise id and the one it takes over from. */
   rotation?: Readonly<Record<string, { exerciseId: string; fromId: string }>>;
 }
@@ -196,6 +198,15 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
     const item = doseFor(item0, exercise);
     const p = standIn ? standInPrescription(item) : prescriptionFor(item, input.week, input.program.lighterWeek, readiness);
     const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels), input.today, input.experience ? { experience: input.experience, role: item.role, caution: cautionFor(input.ctx.restrictions) } : undefined);
+    if (input.units === 'imperial' && suggestion.loadKg !== null) {
+      const last = input.historyFor(exercise.id).find((h) => h.sets.length > 0)?.sets.map((x) => x.loadKg).filter((n): n is number => n !== null) ?? [];
+      const snapped = snapToPounds(suggestion.loadKg, last.length ? Math.max(...last) : null);
+      if (snapped !== suggestion.loadKg) {
+        const was = fmtKgText(suggestion.loadKg);
+        suggestion.notes = suggestion.notes.map((n) => n.split(was).join(fmtKgText(snapped)));
+        suggestion.loadKg = snapped;
+      }
+    }
     const notes = [...suggestion.notes, ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];
     const rir = item.rirTarget === null ? null : Math.max(standIn ? 2 : 0, item.rirTarget);
     return {
@@ -346,3 +357,23 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
     fitsCap,
   };
 }
+
+const LB = 2.20462;
+const fmtKgText = (n: number) => (Number.isInteger(n) ? `${n} kg` : `${n.toFixed(1).replace(/\.0$/, '')} kg`);
+
+/**
+ * Pounds come in 5 lb steps (dumbbells, and 2.5 lb plates a side). A kg step converted to
+ * pounds (2.5 kg is 5.5 lb) would suggest weights that do not exist, so the suggestion is
+ * rounded to 5 lb, keeping its direction from last time (final audit 6).
+ */
+export function snapToPounds(kg: number, lastKg: number | null): number {
+  const lb = kg * LB;
+  let out = Math.max(5, Math.round(lb / 5) * 5);
+  if (lastKg !== null) {
+    const lastLb = Math.max(5, Math.round((lastKg * LB) / 5) * 5);
+    if (kg > lastKg && out <= lastLb) out = lastLb + 5;
+    if (kg < lastKg && out >= lastLb) out = Math.max(5, lastLb - 5);
+  }
+  return Math.round((out / LB) * 1000) / 1000;
+}
+

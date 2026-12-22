@@ -272,7 +272,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
   const max = Math.round(Math.max(...secs) / 60);
   lines.push({
     kind: 'time',
-    title: `Fits ${x.sessionMinutes} min`,
+    title: max - x.sessionMinutes >= 3 ? `About ${max} min (you chose ${x.sessionMinutes})` : `Fits ${x.sessionMinutes} min`,
     detail: `Sessions run about ${min === max ? `${min}` : `${min}–${max}`} min, counting warm-up, setup, rests and moving between exercises.`,
   });
 

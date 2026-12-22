@@ -28,7 +28,10 @@ const OnboardingBody = z.object({
   equipment: z.array(EquipmentSetting).min(1).max(2),
   restrictions: z.array(RestrictionInput).max(10).default([]),
   expectedRevision: z.number().int().min(0),
-});
+})
+  // The plan follows these: each weekday once, and the main goal among the goals (final audit 8).
+  .refine((b) => new Set(b.profile.weekdays).size === b.profile.weekdays.length, 'Each training day once')
+  .refine((b) => b.profile.goals.includes(b.profile.primaryGoal), 'The main goal must be one of the goals');
 
 /** Saves the whole setup at once (onboarding or edit). Bumps the profile revision. */
 profileRoutes.put('/profile', async (c) => {

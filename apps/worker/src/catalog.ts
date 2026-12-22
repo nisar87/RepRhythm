@@ -18,8 +18,20 @@ export async function catalogRevision(db: D1Database): Promise<string> {
   return row?.value ?? '0';
 }
 
+/** The revision is re-read at most every 30 s per isolate: reviews change it rarely, and each check is a round trip. */
+let checked = { at: 0, revision: '' };
+const REVISION_TTL_MS = 30_000;
+
+export function _resetCatalogRevisionCheck(): void {
+  checked = { at: 0, revision: '' };
+}
+
 export async function getCatalog(env: Env): Promise<{ view: CatalogView; release: string }> {
-  const revision = await catalogRevision(env.DB);
+  let revision = checked.revision;
+  if (!revision || Date.now() - checked.at > REVISION_TTL_MS || env.ENVIRONMENT === 'test') {
+    revision = await catalogRevision(env.DB);
+    checked = { at: Date.now(), revision };
+  }
   if (!cache || cache.revision !== revision) {
     const rows = await env.DB.prepare("SELECT data FROM catalog_exercises WHERE status NOT IN ('rejected','retired','imported')").all<{ data: string }>();
     const exercises = rows.results.map((r) => JSON.parse(r.data) as Exercise);
@@ -40,9 +52,12 @@ export async function exercisesByIdAnyStatus(env: Env, ids: readonly string[]): 
 }
 
 export async function bumpCatalogRevision(db: D1Database): Promise<D1PreparedStatement> {
+  // This isolate sees its own change at once; others within the revision TTL.
+  _resetCatalogRevisionCheck();
   return db.prepare("UPDATE catalog_meta SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT) WHERE key = 'revision'");
 }
 
 export function _resetCatalogCacheForTests() {
   cache = null;
+  _resetCatalogRevisionCheck();
 }

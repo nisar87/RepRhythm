@@ -21,10 +21,10 @@ export const workoutRoutes = new Hono<AppEnv>();
 
 
 async function today(env: Env, accountId: string, tz: string | null) {
-  const acc = await env.DB.prepare('SELECT preferred_name, role FROM accounts WHERE id = ?').bind(accountId).first<{ preferred_name: string | null; role: string }>();
   let state = await loadUserState(env, accountId);
+  const acc = state.account;
   if (tz && state.profile && state.profile.timeZone !== tz) state = await followDeviceZone(env, state, tz);
-  return deriveToday(env, state, acc?.preferred_name ?? null, acc?.role === 'admin' || acc?.role === 'reviewer', null);
+  return deriveToday(env, state, acc?.preferredName ?? null, acc?.role === 'admin' || acc?.role === 'reviewer', null);
 }
 
 /**
@@ -497,7 +497,10 @@ const SetBody = z.object({
   durationSeconds: z.number().int().min(0).max(7200).nullable(),
   rir: z.number().int().min(0).max(10).nullable(),
   loggedAt: z.string().max(40).pipe(z.iso.datetime({ offset: true })),
-});
+})
+  // A set is reps or a hold, logged now or earlier (a phone clock may run a little fast).
+  .refine((s) => s.reps !== null || s.durationSeconds !== null, 'A set needs reps or a time')
+  .refine((s) => Date.parse(s.loggedAt) <= Date.now() + 86_400_000, 'That time hasn’t happened yet');
 
 async function ownedWorkout(env: Env, accountId: string, id: string) {
   const row = await env.DB.prepare('SELECT id, status, revision, local_date, snapshot FROM workouts WHERE id = ? AND account_id = ?').bind(id, accountId).first<{ id: string; status: string; revision: number; local_date: string; snapshot: string }>();
@@ -770,6 +773,8 @@ workoutRoutes.get('/strength', async (c) => {
   const catalog = await getCatalog(c.env);
   const byEx = new Map<string, Map<string, { loadKg: number; reps: number; e1rm: number }>>();
   for (const r of rows.results) {
+    // An assisted machine logs the help it gives: less is stronger, so it is not a lifted load (final audit 7).
+    if (catalog.view.get(r.exercise_id)?.load.type === 'assisted_kg') continue;
     const e1rm = r.load_kg * (1 + Math.min(r.reps, 12) / 30);
     const days = byEx.get(r.exercise_id) ?? new Map();
     const cur = days.get(r.local_date);

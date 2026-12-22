@@ -4,6 +4,7 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
+  "minify": true,
   "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "invocation_logs": false } },
   "vars": { "ENVIRONMENT": "test", "VAPID_SUBJECT": "https://reprhythm-staging.reprhythm.workers.dev" },
   "triggers": { "crons": ["*/15 * * * *"] },
@@ -15,6 +16,9 @@
   "env": {
     "staging": {
       "name": "reprhythm-staging",
+      // Runs the Worker next to its database: most requests are several D1 round trips (final audit).
+      "placement": { "mode": "smart" },
+      "minify": true,
       "workers_dev": true,
       "vars": { "ENVIRONMENT": "staging", "VAPID_SUBJECT": "https://reprhythm-staging.reprhythm.workers.dev" },
       "triggers": { "crons": ["*/15 * * * *"] },
@@ -27,6 +31,9 @@
     // Dev routes and test-only switches are off whenever ENVIRONMENT is "pilot"; never set DEV_TOOLS_KEY here.
     "pilot": {
       "name": "reprhythm-pilot",
+      // Runs the Worker next to its database: most requests are several D1 round trips (final audit).
+      "placement": { "mode": "smart" },
+      "minify": true,
       "workers_dev": true,
       "vars": { "ENVIRONMENT": "pilot", "VAPID_SUBJECT": "https://reprhythm-pilot.reprhythm.workers.dev", "GENERATION_CAP_PER_MONTH": "3", "GENERATION_CAP_GLOBAL": "20" },
       "triggers": { "crons": ["*/15 * * * *"] },

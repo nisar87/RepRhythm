@@ -44,11 +44,13 @@ export interface UserState {
   program: Program | null;
   workouts: WorkoutRow[];
   sets: (SetLog & { workoutId: string })[];
+  /** Name and role, read in the same batch so Today needs no extra round trip. */
+  account: { preferredName: string | null; role: string } | null;
 }
 
 export async function loadUserState(env: Env, accountId: string): Promise<UserState> {
   const db = env.DB;
-  const [p, eq, r, h, prog, w, s] = await db.batch([
+  const [p, eq, r, h, prog, w, s, a] = await db.batch([
     db.prepare('SELECT data, revision FROM profiles WHERE account_id = ?').bind(accountId),
     db.prepare('SELECT data FROM equipment_settings WHERE account_id = ?').bind(accountId),
     db.prepare('SELECT data FROM restrictions WHERE account_id = ?').bind(accountId),
@@ -59,7 +61,9 @@ export async function loadUserState(env: Env, accountId: string): Promise<UserSt
       `SELECT id, workout_id, item_key, exercise_id, set_index, reps, load_kg, band_level, duration_s, rir, logged_at
          FROM set_logs WHERE account_id = ? AND deleted_at IS NULL ORDER BY logged_at DESC LIMIT 1500`,
     ).bind(accountId),
+    db.prepare('SELECT preferred_name, role FROM accounts WHERE id = ?').bind(accountId),
   ]);
+  const accRow = a?.results[0] as { preferred_name: string | null; role: string } | undefined;
   const profileRow = p!.results[0] as { data: string; revision: number } | undefined;
   const equipment: UserState['equipment'] = { gym: null, home: null };
   for (const row of eq!.results as { data: string }[]) {
@@ -69,6 +73,7 @@ export async function loadUserState(env: Env, accountId: string): Promise<UserSt
   const progRow = prog!.results[0] as Record<string, string | number | null> | undefined;
   return {
     accountId,
+    account: accRow ? { preferredName: accRow.preferred_name, role: accRow.role } : null,
     profile: profileRow ? ProfileData.parse(JSON.parse(profileRow.data)) : null,
     profileRevision: profileRow?.revision ?? 0,
     equipment,
