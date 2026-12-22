@@ -1,15 +1,15 @@
 /// <reference types="node" />
 import { readFileSync, writeFileSync } from 'node:fs';
 import { it } from 'vitest';
-import { Exercise, type Experience, type Goal, type RestrictionCode, type Target } from '@reprhythm/contracts';
-import { catalogView, composeFromTemplate, resolveItemExercise, type PlanningContext } from '../src/index.js';
+import { Exercise, FULL_GYM_PRESET, type Experience, type Goal, type RestrictionCode, type Target } from '@reprhythm/contracts';
+import { catalogView, composeFromTemplate, resolveItemExercise, rirFloor, type PlanningContext } from '../src/index.js';
 import { approvedIds, asApproved } from './approved.js';
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
 const B = approvedIds();
 const catalog = catalogView([...load('gym'), ...load('home-bands')].filter((e) => B.has(e.id)).map(asApproved));
 const GYM = ['bodyweight', 'floor_mat', 'flat_bench', 'adjustable_bench', 'dumbbell', 'barbell', 'squat_rack', 'cable_station', 'lat_pulldown', 'leg_press', 'lying_leg_curl', 'leg_extension', 'chest_press_machine', 'shoulder_press_machine', 'seated_row_machine', 'pullup_bar', 'dip_station'];
 const KITS: Record<string, string[]> = {
-  'full gym': GYM,
+  'full gym': [...FULL_GYM_PRESET, 'bodyweight', 'floor_mat'],
   'home: dumbbells, chair, mat': ['bodyweight', 'floor_mat', 'wall', 'chair', 'dumbbell'],
   'home: bodyweight only, chair, wall, mat': ['bodyweight', 'floor_mat', 'wall', 'chair'],
   'home: mini bands and long bands with door anchor, mat': ['bodyweight', 'floor_mat', 'wall', 'mini_loop_band', 'long_loop_band', 'door_anchor'],
@@ -33,7 +33,7 @@ it('export app plans', () => {
     const sessions = body.slots.map((s) => ({ title: s.title, exercises: s.items.flatMap((i) => {
       if (i.role === 'conditioning' || i.role === 'warmup') { if (i.role === 'conditioning') cardio += Math.round((i.durationSeconds ?? 0) / 60); return []; }
       const e = resolveItemExercise(i, { ctx, catalog }).exercise;
-      return [{ name: e?.name ?? '(none)', pattern: i.pattern, role: i.role, primary: e?.primaryTargets ?? i.targets, secondary: e?.secondaryTargets ?? [], sets: i.sets, repsMin: i.repsMin, repsMax: i.repsMax, rir: i.rirTarget, restSeconds: i.restSeconds }];
+      return [{ name: e?.name ?? '(none)', pattern: i.pattern, role: i.role, primary: e?.primaryTargets ?? i.targets, secondary: e?.secondaryTargets ?? [], sets: i.sets, repsMin: i.repsMin, repsMax: i.repsMax, rir: i.rirTarget === null ? null : Math.max(rirFloor(ctx.restrictions), i.rirTarget), restSeconds: i.restSeconds }];
     }), omitted: (s as any).omitted?.map((o: any) => o.pattern) ?? [] }));
     out[p.id] = { split: body.slots.map((s) => s.title).join(' / '), cardioMinutesPerWeek: cardio, sessions };
   }

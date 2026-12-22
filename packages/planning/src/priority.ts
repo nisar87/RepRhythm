@@ -33,7 +33,7 @@ export const PRIORITY_AREAS: Record<PriorityArea, AreaDef> = {
   glutes: {
     label: 'Glutes', targets: ['glutes', 'glute_med'], slots: ['lower', 'glutes_lower', 'legs', 'full_body'],
     addons: [
-      A('secondary', 'hip_extension', ['glutes'], ['machine_hip_thrust', 'smith_machine_hip_thrust', 'cable_glute_kickback'], ['mini_band_hip_thrust', 'mini_band_glute_bridge', 'single_leg_glute_bridge']),
+      A('secondary', 'hip_extension', ['glutes'], ['machine_hip_thrust', 'smith_machine_hip_thrust', 'barbell_hip_thrust', 'cable_glute_kickback'], ['mini_band_hip_thrust', 'mini_band_glute_bridge', 'single_leg_glute_bridge']),
       A('accessory', 'hip_abduction', ['glute_med'], ['machine_hip_abduction', 'cable_standing_hip_abduction'], ['mini_band_lateral_walk', 'mini_band_seated_hip_abduction', 'mini_band_clamshell']),
     ],
   },

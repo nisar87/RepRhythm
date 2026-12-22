@@ -1,0 +1,21 @@
+P01 muscle_ begin 3d full gym             app~c1 100 app~c2 100 c1~c2 100 | rubric app  94
+P02 muscle_ inter 4d full gym             app~c1  96 app~c2  87 c1~c2 100 | rubric app  80
+P03 muscle_ exper 5d full gym             app~c1  73 app~c2  84 c1~c2  91 | rubric app  76
+P04 muscle_ exper 6d full gym             app~c1  82 app~c2  78 c1~c2 100 | rubric app  80
+P05 strengt inter 3d full gym             app~c1  87 app~c2  84 c1~c2  93 | rubric app  94
+P06 strengt exper 4d full gym             app~c1  89 app~c2  89 c1~c2  91 | rubric app  80
+P07 fat_los begin 3d full gym             app~c1  77 app~c2  96 c1~c2  96 | rubric app  94
+P08 fat_los inter 4d full gym             app~c1  68 app~c2  68 c1~c2 100 | rubric app  94
+P09 general begin 2d full gym             app~c1  67 app~c2  96 c1~c2  86 | rubric app  80
+P10 general inter 3d full gym             app~c1  81 app~c2  77 c1~c2 100 | rubric app  94
+P11 muscle_ exper 4d full gym             app~c1  56 app~c2  61 c1~c2  79 | rubric app  80
+P12 muscle_ inter 4d full gym             app~c1  72 app~c2  72 c1~c2 100 | rubric app  80
+P13 muscle_ inter 4d home: dumbbells, cha app~c1  93 app~c2  96 c1~c2  98 | rubric app  64
+P14 muscle_ inter 4d home: dumbbells, cha app~c1  82 app~c2  71 c1~c2  93 | rubric app  41
+P15 general begin 3d home: bodyweight onl app~c1  72 app~c2  82 c1~c2  75 | rubric app  22 FAIL
+P16 fat_los begin 3d home: mini bands and app~c1  77 app~c2  84 c1~c2 100 | rubric app  94
+P17 muscle_ exper 5d home: dumbbells, adj app~c1  82 app~c2  87 c1~c2 100 | rubric app  80
+P18 strengt inter 3d home: dumbbells, fla app~c1  86 app~c2  84 c1~c2  90 | rubric app  86
+P19 general exper 2d full gym             app~c1  96 app~c2  96 c1~c2  96 | rubric app  80
+P20 muscle_ begin 4d home: long bands wit app~c1  58 app~c2  61 c1~c2  93 | rubric app  76
+MEAN app~c1 79.7 app~c2 82.7 c1~c2 94.0 | rubric app 78.5 c1 71.5 c2 68.5
