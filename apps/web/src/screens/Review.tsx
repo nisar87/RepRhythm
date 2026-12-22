@@ -186,7 +186,7 @@ export function ReviewScreen({ onBack }: { onBack?: () => void } = {}) {
     try {
       const payload = selectedItems.map((i) => ({ id: i.exercise.id, version: i.exercise.version }));
       for (let k = 0; k < payload.length; k += BULK_MAX) {
-        const res = await api<BulkResponse>('POST', '/review/bulk-approve', { items: payload.slice(k, k + BULK_MAX) });
+        const res = await api<BulkResponse>('POST', '/review/bulk-approve', { items: payload.slice(k, k + BULK_MAX) }, { timeoutMs: 60_000 });
         result.approved.push(...res.approved);
         result.refused.push(...res.refused);
       }

@@ -12,7 +12,7 @@ import { historyRecords, loadUserState, planningContext, type DayOverride, type 
 import { recordGaps } from '../gaps.js';
 import { buildForDay, deriveToday, ensureTemplateProgram, getOverride, plannedWorkout, todayFor, trainedFor, workoutFromRow } from '../service.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
-import { AREA_TARGET, MAJOR_MUSCLES, isEligible, isoWeekday, itemSeconds, mainTargetsOf, priorityAreas, sessionEnergyRange, weeklyCoverage } from '@reprhythm/planning';
+import { AREA_TARGET, MAJOR_MUSCLES, isEligible, restrictionCues, isoWeekday, itemSeconds, mainTargetsOf, priorityAreas, sessionEnergyRange, weeklyCoverage } from '@reprhythm/planning';
 
 /** Internal lookups need the day's workout, not the name prompt. */
 const INTERNAL_NAME = '_';
@@ -144,7 +144,7 @@ export async function applyLimitsToActive(env: Env, accountId: string): Promise<
     const best = from ? rankedSubstitutes({ from, role: it.role, ctx: { ...ctx, exclude: inWorkout }, catalog: catalog.view, limit: 1 })[0] : undefined;
     if (best) {
       inWorkout.add(best.exercise.id);
-      items.push(swappedItem(it, best.exercise, 'Swapped in after your setup changed. Choose a weight that leaves about 2 reps in reserve.'));
+      items.push(swappedItem(it, best.exercise, 'Swapped in after your setup changed. Choose a weight that leaves about 2 reps in reserve.', ctx.restrictions));
     } else {
       dropped.push({ key: it.key, name: it.name, reason: 'Doesn’t fit your updated limits or equipment' });
     }
@@ -262,7 +262,7 @@ const SwapBody = z.object({
 });
 
 /** The item with another exercise in its place: same slot, sets and reps; load starts fresh. */
-export function swappedItem(item: WorkoutItem, to: import('@reprhythm/contracts').Exercise, note: string): WorkoutItem {
+export function swappedItem(item: WorkoutItem, to: import('@reprhythm/contracts').Exercise, note: string, restrictions: readonly Restriction[] = []): WorkoutItem {
   // The dose follows the exercise actually done: a hold swapped in for reps gets 45 seconds, and the reverse 10-15 reps.
   const timed = to.execution.mode === 'timed';
   const flip = item.role !== 'conditioning' && timed !== (item.durationSeconds !== null);
@@ -279,7 +279,8 @@ export function swappedItem(item: WorkoutItem, to: import('@reprhythm/contracts'
     loadType: to.load.type,
     suggestedLoadKg: null,
     suggestedBandLevel: null,
-    notes: [msg],
+    // The limit's cues (breathing, range) apply to the swapped-in exercise too (final audit H2).
+    notes: [msg, ...restrictionCues(to, restrictions)],
     setup: to.instructions.setup,
     cues: to.instructions.cues,
     pose: to.media.pose ?? null,
@@ -310,7 +311,7 @@ async function applySwap(env: Env, state: UserState, date: string, itemKey: stri
   const row = activeRow(state, date);
   if (row) {
     const to = catalog.view.get(exerciseId)!;
-    const replaced = swappedItem(item!, to, 'Swapped in today. Choose a weight that leaves about 2 reps in reserve.');
+    const replaced = swappedItem(item!, to, 'Swapped in today. Choose a weight that leaves about 2 reps in reserve.', ctx.restrictions);
     const snapshot = { ...w, items: w.items.map((i) => (i.key === itemKey ? replaced : i)) };
     snapshot.estimatedMinutes = Math.max(5, Math.round(snapshot.items.reduce((s, i) => s + i.estimatedSeconds, 0) / 60) + 5);
     await updateSnapshot(env, state.accountId, row.id, snapshot, expectedRevision);
@@ -814,7 +815,8 @@ workoutRoutes.get('/week', async (c) => {
   let planned = 0, left = 0;
   for (let d = 0; d < 7; d++) {
     const day = addDays(weekStart, d);
-    if (day < state.program.startDate || !state.profile.weekdays.includes(isoWeekday(day))) continue;
+    // The whole week's schedule, as the muscle targets are (final audit: "1 of 2" with 3 planned).
+    if (!state.profile.weekdays.includes(isoWeekday(day))) continue;
     planned++;
     if (day > date || (day === date && !state.workouts.some((w) => w.local_date === day && w.status !== 'active'))) left++;
   }

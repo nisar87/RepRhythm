@@ -116,7 +116,7 @@ export function rirFloor(restrictions: readonly Restriction[]): number {
   return restrictions.reduce((m, r) => (r.status === 'active' ? Math.max(m, RESTRICTION_RULES[r.code].minRir ?? 0) : m), 0);
 }
 
-function restrictionCues(e: Exercise, restrictions: readonly Restriction[]): string[] {
+export function restrictionCues(e: Exercise, restrictions: readonly Restriction[]): string[] {
   const cues = new Set<string>();
   for (const r of restrictions) {
     if (r.status !== 'active') continue;

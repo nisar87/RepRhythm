@@ -35,3 +35,14 @@ export const loadStep = (machine: boolean, u: Units = getUnits()) => (u === 'imp
 export function fmtDur(s: number): string {
   return s >= 120 && s % 60 === 0 ? `${s / 60} min` : `${s}s`;
 }
+
+/**
+ * One logged set, written the same way on every screen (final UX audit H5): weight first, then
+ * reps — "12 kg × 10", "Medium band × 12", "45s", "10 reps".
+ */
+export function fmtSet(s: { reps: number | null; loadKg: number | null; bandLevel: string | null; durationSeconds: number | null }, u: Units = getUnits()): string {
+  const amount = s.durationSeconds ? fmtDur(s.durationSeconds) : `${s.reps ?? 0}`;
+  if (s.loadKg) return `${fmtLoad(s.loadKg, u)} × ${amount}`;
+  if (s.bandLevel) return `${s.bandLevel[0]!.toUpperCase()}${s.bandLevel.slice(1)} band × ${amount}`;
+  return s.durationSeconds ? amount : `${amount} ${s.reps === 1 ? 'rep' : 'reps'}`;
+}

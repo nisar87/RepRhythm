@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
-import { Chips, ErrorNote, OfflineNote, Sheet } from '../ui.js';
+import { Chips, ErrorNote, LoadFailed, OfflineNote, Sheet, isOffline } from '../ui.js';
 import { KEYS } from '../local.js';
 
 type Activity = 'mostly_sitting' | 'on_feet_some' | 'on_feet_most' | 'physical_job';
@@ -23,25 +23,40 @@ export function NutritionScreen() {
   const [editing, setEditing] = useState(false);
   const [how, setHow] = useState(false);
   const [recDetails, setRecDetails] = useState(false);
-  const [offline, setOffline] = useState(false);
+  const [offline, setOffline] = useState<false | 'offline' | 'stale'>(false);
   // The last copy stays on the phone (wiped on sign-out), so the targets still show offline.
+  const [retrying, setRetrying] = useState(false);
   const load = () =>
     api<View>('GET', '/me/nutrition')
-      .then((v) => { setView(v); setOffline(false); localStorage.setItem(KEYS.nutrition, JSON.stringify(v)); })
+      .then((v) => { setView(v); setOffline(false); setError(null); localStorage.setItem(KEYS.nutrition, JSON.stringify(v)); })
       .catch((e) => {
         const cached = localStorage.getItem(KEYS.nutrition);
-        if ((e as { code?: string }).code === 'offline' && cached) { setView(JSON.parse(cached) as View); setOffline(true); } else setError(e);
+        // Offline or a server fault: the saved targets beat a blank screen (final UX audit H3).
+        if (cached) { setView(JSON.parse(cached) as View); setOffline(isOffline(e) ? 'offline' : 'stale'); } else setError(e);
       });
-  useEffect(() => void load(), []);
+  useEffect(() => {
+    void load();
+    const onOnline = () => void load();
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, []);
+  const retry = async () => { setRetrying(true); await load(); setRetrying(false); };
 
-  if (!view) return <div><h1 style={{ marginTop: 4 }}>Nutrition</h1>{error ? <ErrorNote error={error} /> : <p className="muted">Loading…</p>}</div>;
+  if (!view) {
+    return (
+      <div>
+        <h1 style={{ marginTop: 4 }}>Nutrition</h1>
+        {error ? <LoadFailed what="your targets" error={error} busy={retrying} onRetry={() => void retry()} offlineText="Your calorie, protein, sleep and drinks targets show here once you’re back online." /> : <p className="muted loading" role="status" aria-busy="true">Loading…</p>}
+      </div>
+    );
+  }
   const t = view.targets;
   const r = view.recovery;
 
   return (
     <div>
       <h1 style={{ marginTop: 4 }}>Nutrition</h1>
-      {offline && <OfflineNote />}
+      {offline && <OfflineNote text={offline === 'offline' ? undefined : 'Couldn’t refresh · showing your saved copy'} />}
 
       {t.available ? (
         <>

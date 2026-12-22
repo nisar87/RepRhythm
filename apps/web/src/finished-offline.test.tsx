@@ -52,7 +52,7 @@ async function show() {
 it('an older cached finished workout opens offline without crashing', async () => {
   localStorage.setItem(KEYS.today, JSON.stringify(legacyDone('done')));
   const text = await show();
-  expect(text).toContain('Workout complete');
+  expect(text).toContain('Workout done');
   expect(text).toContain('What you logged');
 });
 
@@ -61,7 +61,7 @@ it('a finish queued offline says the muscle summary comes after sync', async () 
   const api = await import('./api.js');
   expect(await api.finishWorkout('wkt_legacy0000001', { status: 'completed', effort: null })).toBe('queued');
   const text = await show();
-  expect(text).toContain('Workout complete');
+  expect(text).toContain('Workout done');
   expect(text).toContain('Muscle summary available after sync.');
 });
 
@@ -73,4 +73,17 @@ it('online, the server counts show on the body map list', async () => {
   expect(text).toContain('Muscles trained');
   expect(text).toContain('Chest1 set');
   expect(text).not.toContain('after sync');
+});
+
+it('a partial workout is called Partly done on the recap, as in History', async () => {
+  localStorage.setItem(KEYS.today, JSON.stringify(legacyDone('active')));
+  const v = legacyDone('active');
+  localStorage.setItem(KEYS.today, JSON.stringify({ ...v, workout: { ...v.workout, items: [...v.workout.items, { ...v.workout.items[0], key: 'b', exerciseId: 'row', name: 'Row' }] } }));
+  const api = await import('./api.js');
+  expect(await api.finishWorkout('wkt_legacy0000001', { status: 'partial', effort: null })).toBe('queued');
+  const text = await show();
+  expect(text).toContain('Partly done');
+  expect(text).toContain('1 of 2 exercises');
+  expect(text).not.toContain('Workout done');
+  expect(text).toContain('40 kg × 8');
 });

@@ -261,25 +261,25 @@ export async function generationStatus(env: Env, state: UserState): Promise<Gene
   const base = { reason: null, canRetry: false, model: null, lastAttemptAt: null };
   const signature = await programSignature(state);
   if (program && program.source !== 'template' && program.inputSignature === signature) return { ...base, state: 'personal', message: 'Personal plan', model: program.model };
-  if (!env.ANTHROPIC_API_KEY) return { ...base, state: 'off', reason: 'claude_unconfigured', message: 'Starter plan' };
+  if (!env.ANTHROPIC_API_KEY) return { ...base, state: 'off', reason: 'claude_unconfigured', message: 'Your plan' };
   const budgetLeft = (await generationBudget(env, state.accountId)).left;
   const last = await env.DB.prepare('SELECT status, outcome, model, created_at FROM generation_requests WHERE account_id = ? AND input_signature = ? ORDER BY created_at DESC LIMIT 1')
     .bind(state.accountId, signature)
     .first<{ status: string; outcome: string | null; model: string | null; created_at: string }>();
   if (last?.status === 'running' && Date.parse(last.created_at) > Date.now() - STALE_RUNNING_MS) {
-    return { ...base, state: 'running', message: 'Starter plan · designing your personal plan', lastAttemptAt: last.created_at };
+    return { ...base, state: 'running', message: 'Your plan · a more personal version is being prepared', lastAttemptAt: last.created_at };
   }
   // A run that died is reported as the failure it is (with Try again), never as "designing" or "not started":
   // "not started" would make the app quietly start another paid run.
   const stalled = last?.status === 'running';
   if (last && (stalled || ['rejected', 'failed', 'uncertain'].includes(last.status))) {
     const outcome = stalled ? 'stale_running' : last.outcome ?? last.status;
-    const message = FAIL_MESSAGE.find(([re]) => re.test(outcome))?.[1] ?? 'Couldn’t personalise your plan yet. Your starter plan works fine.';
+    const message = FAIL_MESSAGE.find(([re]) => re.test(outcome))?.[1] ?? 'A more personal version isn’t ready yet. Your plan works as it is.';
     return { state: 'failed', reason: outcome, message: budgetLeft ? message : `${message} Monthly limit reached.`, canRetry: budgetLeft, model: last.model, lastAttemptAt: last.created_at };
   }
-  if (!budgetLeft) return { ...base, state: 'failed', reason: 'budget_exhausted', message: 'Starter plan · monthly personal-plan limit reached' };
+  if (!budgetLeft) return { ...base, state: 'failed', reason: 'budget_exhausted', message: 'Your plan · personal versions resume next month' };
   // No attempt for these inputs yet (or the personal plan was retired because an exercise left the catalog).
-  return { ...base, state: 'not_started', message: 'Starter plan', lastAttemptAt: last?.created_at ?? null };
+  return { ...base, state: 'not_started', message: 'Your plan', lastAttemptAt: last?.created_at ?? null };
 }
 
 export function monthStart(now = new Date()): string {

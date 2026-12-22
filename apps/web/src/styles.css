@@ -19,8 +19,8 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); -webkit-tap-highlight-color: transparent; }
-body { min-height: 100dvh; font-size: 17px; }
-#root { max-width: 520px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom)); }
+body { min-height: 100dvh; font-size: 1.0625rem; }
+#root { max-width: 520px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px calc(6rem + env(safe-area-inset-bottom)); }
 h1 { font-family: var(--display); font-stretch: 112%; font-size: 2rem; line-height: 1.05; letter-spacing: -0.01em; margin: 6px 0 4px; font-weight: 800; }
 h2 { font-family: var(--display); font-stretch: 110%; font-size: 1.25rem; margin: 20px 0 8px; font-weight: 800; }
 h3 { font-family: var(--display); font-stretch: 108%; font-weight: 800; font-size: 1.08rem; margin: 14px 0 6px; }
@@ -59,8 +59,8 @@ label { display: block; margin: 12px 0 6px; color: var(--muted); font-size: .9re
 ul.plain { list-style: none; padding: 0; margin: 0; }
 ul.plain li { padding: 12px 0; border-bottom: 1px solid var(--line); }
 ul.plain li.tile { padding: 14px 18px; border-bottom: 0; }
-.tabs { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
-.tabs button { flex: 1; max-width: 130px; background: transparent; border: 0; color: var(--muted); border-radius: 0; font-size: .85rem; }
+.tabs { position: fixed; bottom: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: center; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
+.tabs button { flex: 1 0 auto; max-width: 130px; background: transparent; border: 0; color: var(--muted); border-radius: 0; font-size: .85rem; padding: 10px 6px; line-height: 1.15; white-space: nowrap; }
 .tabs button { position: relative; }
 .tabs button.on { color: var(--blue); font-weight: 800; }
 .tabs button.on::before { content: ''; position: absolute; top: 0; left: 50%; width: 28px; height: 3px; margin-left: -14px; background: var(--blue); border-radius: 0 0 3px 3px; }
@@ -131,8 +131,8 @@ button.tile { width: 100%; text-align: left; border: 0; min-height: 0; font-weig
 
 /* Exercise screen */
 .player .art-tile { background: var(--lilac); }
-.player .art-tile svg { max-height: min(360px, 40vh); }
-.setup-cue { margin: 8px 4px 0; font-size: .95rem; font-weight: 650; color: var(--muted); text-align: center; }
+.player .art-tile svg { max-height: min(360px, 34vh); }
+.setup-cue { margin: 0 2px 6px; font-size: .95rem; font-weight: 650; color: var(--muted); }
 .ex-name { font-family: var(--display); font-stretch: 106%; font-weight: 800; font-size: 1.6rem; line-height: 1.08; margin: 4px 0 2px; }
 .ex-target { margin: 0; font-family: var(--mono); font-size: 1.05rem; font-weight: 600; color: var(--blue); }
 .cue.safety { background: var(--peach); }
@@ -172,7 +172,9 @@ button.link { background: none; border: 0; padding: 12px 0; min-height: 44px; co
 .place-text { display: flex; flex-direction: column; flex: 1; }
 .place-check { width: 28px; height: 28px; border-radius: 50%; background: var(--plum); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
 .rest-btn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; min-height: 44px; border-radius: 10px; background: var(--lilac); border: 0; text-align: left; }
-.rest-btn > span:last-child { white-space: nowrap; font-family: var(--mono); font-weight: 600; color: var(--ink); }
+.rest-btn .rest-txt { display: flex; flex-direction: column; line-height: 1.2; color: var(--ink); }
+.rest-btn .rest-txt b { white-space: nowrap; }
+.rest-btn .rest-ago { font-size: .75rem; font-weight: 500; white-space: nowrap; }
 .rest-btn .rest-ico { font-size: 1.05rem; }
 /* Finish recap */
 .recap { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
@@ -438,3 +440,19 @@ button.link { background: none; border: 0; padding: 12px 0; min-height: 44px; co
 .ex-target > span { white-space: nowrap; }
 .block-review button.full { justify-self: stretch; }
 .rot-day { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); }
+
+/* Final UX audit fixes */
+.cues .cue { margin-top: 0; margin-bottom: 6px; padding: 9px 12px; font-size: .92rem; line-height: 1.35; }
+.load-hint { text-align: center; margin: 6px 0 0; }
+.rest-name { font-size: 1.2rem; margin: 0; font-stretch: 100%; }
+/* On short screens the logging panel scrolls with the page instead of covering the cues. */
+@media (max-height: 640px) { .dock { position: static; box-shadow: none; } }
+.load-failed { margin-top: 10px; }
+.offline-note button.link { min-height: 0; padding: 0 0 0 6px; font-size: inherit; }
+.place-note { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--sage); border-radius: 12px; padding: 4px 12px; margin: 10px 0 0; font-size: .9rem; font-weight: 600; }
+.place-note .row { gap: 14px; }
+.danger-zone { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+button.destructive-link { background: none; border: 0; padding: 12px 0; min-height: 44px; color: #B3261E; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+button.destructive { background: #B3261E; color: #fff; border: 0; font-weight: 800; }
+button.destructive:disabled { background: var(--line); color: var(--muted); opacity: 1; }
+.splash { min-height: 60dvh; display: grid; place-items: center; }

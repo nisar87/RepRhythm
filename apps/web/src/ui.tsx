@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 /** Sheets currently open, oldest first. */
 const openSheets: HTMLElement[] = [];
@@ -12,6 +12,16 @@ export function Sheet({ children, onClose, label }: { children: ReactNode; onClo
   const ref = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
+  // A dialog needs a name: without a `label`, it is named by its first heading (final UX audit H7).
+  const titleId = `${useId()}-title`;
+  useLayoutEffect(() => {
+    const sheet = ref.current;
+    if (!sheet || label) return;
+    const h = sheet.querySelector('h1, h2, h3');
+    if (!h) { sheet.removeAttribute('aria-labelledby'); return; }
+    if (!h.id) h.id = titleId;
+    sheet.setAttribute('aria-labelledby', h.id);
+  });
   useEffect(() => {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     // Focus the sheet itself (not a field) so phones don't pop the keyboard up.
@@ -121,8 +131,27 @@ const round = (n: number) => Math.round(n * 100) / 100;
 export function ErrorNote({ error }: { error: unknown }) {
   if (!error) return null;
   // Offline is a state, not a fault: a quiet note, not an alert.
-  if (typeof error === 'object' && error !== null && (error as { code?: string }).code === 'offline') return <OfflineNote text={(error as Error).message} />;
+  if (isOffline(error)) return <OfflineNote text={(error as Error).message} />;
   return <div className="error" role="alert">{error instanceof Error ? error.message : String(error)}</div>;
+}
+
+export const isOffline = (error: unknown) => typeof error === 'object' && error !== null && (error as { code?: string }).code === 'offline';
+
+/**
+ * A screen's data couldn't load: a friendly line in context and a way to try again, never a false
+ * empty state or the server's raw message (final UX audit H3).
+ */
+export function LoadFailed({ what, error, onRetry, busy = false, offlineText }: { what: string; error: unknown; onRetry: () => void; busy?: boolean; offlineText?: string }) {
+  const offline = isOffline(error);
+  return (
+    <div className="tile white load-failed" role="status">
+      <p style={{ margin: 0 }}>
+        <b>{offline ? 'You’re offline.' : `Couldn’t load ${what}.`}</b>{' '}
+        {offline ? offlineText ?? `This shows once you’re back online.` : 'This is usually brief. Please try again.'}
+      </p>
+      <button style={{ marginTop: 10 }} disabled={busy} onClick={onRetry}>{busy ? 'Trying…' : 'Try again'}</button>
+    </div>
+  );
 }
 
 export function OfflineNote({ text = 'Offline · showing your saved copy' }: { text?: string }) {
@@ -152,7 +181,7 @@ export function shortDate(localDate: string) {
 }
 
 /** Number box that keeps what you typed while you type it. */
-export function NumBox({ id, value, onChange, unit, width = 96 }: { id: string; value: number | null; onChange: (v: number | null) => void; unit: string; width?: number }) {
+export function NumBox({ id, value, onChange, unit, width = 96, label }: { id: string; value: number | null; onChange: (v: number | null) => void; unit: string; width?: number; /** Accessible name when no <label htmlFor> points at this box. */ label?: string }) {
   const [text, setText] = useState(value === null ? '' : String(value));
   useEffect(() => {
     if (value === null && text !== '') return;
@@ -160,9 +189,9 @@ export function NumBox({ id, value, onChange, unit, width = 96 }: { id: string; 
   }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <span className="numbox">
-      <input id={id} inputMode="decimal" style={{ width }} value={text}
+      <input id={id} inputMode="decimal" aria-label={label} style={{ width }} value={text}
         onChange={(e) => { const t = e.target.value.replace(/[^\d.]/g, '').slice(0, 5); setText(t); onChange(t === '' || Number.isNaN(Number(t)) ? null : Number(t)); }} />
-      <span className="muted">{unit}</span>
+      <span className="muted" aria-hidden={label ? true : undefined}>{unit}</span>
     </span>
   );
 }

@@ -58,3 +58,11 @@ it('traps Tab, closes on Escape and returns focus to the opener', () => {
   expect(document.querySelector('[role="dialog"]')).toBeNull();
   expect(document.activeElement).toBe($('opener'));
 });
+
+it('names a sheet by its first heading when no label is given', () => {
+  act(() => root.render(<Sheet onClose={() => {}}><h2>Swap Goblet Squat</h2><p>Body</p></Sheet>));
+  const sheet = document.querySelector('[role="dialog"]') as HTMLElement;
+  const id = sheet.getAttribute('aria-labelledby');
+  expect(id).toBeTruthy();
+  expect(document.getElementById(id!)?.textContent).toBe('Swap Goblet Squat');
+});

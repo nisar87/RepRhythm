@@ -7,6 +7,7 @@ const BUILD = '__RR_BUILD_ID__';
 const PRECACHE = __RR_PRECACHE__;
 const CACHE = `rr-shell-${BUILD}`;
 const SHELL = '/index.html';
+const NAV_TIMEOUT_MS = 3500;
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -32,8 +33,18 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/v1/') || url.pathname === '/v1') return;
 
   // Pages: network first so a new deploy shows up at once; the shell offline.
+  // A stalled connection never rejects, so after NAV_TIMEOUT_MS the cached shell answers instead
+  // (perf audit F3); the app then loads its saved copy and refreshes when the network answers.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).catch(() => caches.open(CACHE).then((c) => c.match(SHELL, { ignoreVary: true })).then((hit) => hit || Response.error())));
+    const shell = () => caches.open(CACHE).then((c) => c.match(SHELL, { ignoreVary: true }));
+    e.respondWith(new Promise((resolve) => {
+      let done = false;
+      const settle = (res) => { if (!done && res) { done = true; resolve(res); } };
+      const net = fetch(req);
+      const timer = setTimeout(() => shell().then((hit) => settle(hit)), NAV_TIMEOUT_MS);
+      net.then((res) => { clearTimeout(timer); settle(res); })
+        .catch(() => { clearTimeout(timer); return shell().then((hit) => settle(hit || Response.error())); });
+    }));
     return;
   }
 

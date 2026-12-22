@@ -1,40 +1,75 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { TodayView, Workout } from '@reprhythm/contracts';
 import { greeting } from '@reprhythm/planning';
-import { api, getToday, startWorkout, type LocalToday } from '../api.js';
+import { api, cachedToday, getToday, loadToday, startWorkout, type LocalToday } from '../api.js';
 import { WhySheet } from './WhySheet.js';
 import { ExerciseArt, TILE, TargetsLabel, muscleName, overlayTargets } from '../Art.js';
 import { TrainedMap } from '../BodyMap.js';
 import { FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/contracts';
-import { Chips, ErrorNote, OfflineNote, Sheet, humanize, shortDate, weekdayName } from '../ui.js';
+import { Chips, ErrorNote, LoadFailed, OfflineNote, Sheet, humanize, shortDate, weekdayName } from '../ui.js';
 import { EquipmentPicker, HOME_BASE, kitPayload, type PlaceKit } from '../EquipmentPicker.js';
 import { Player } from './Player.js';
-import { fmtDur, fmtLoad, loadUnit, setUnits, toShown } from '../units.js';
+import { fmtDur, fmtLoad, fmtSet, loadUnit, setUnits, toShown } from '../units.js';
 
 export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: { onWorkoutChange: (inWorkout: boolean) => void; onOpenReview?: () => void; onOpenReminders?: () => void }) {
-  const [view, setView] = useState<LocalToday | null>(null);
+  // This phone's copy of today shows at once; the fresh one replaces it when it arrives (perf audit F2).
+  const [view, setView] = useState<LocalToday | null>(() => { const c = cachedToday(); if (c?.units) setUnits(c.units); return c; });
   const [error, setError] = useState<unknown>(null);
+  /** The first load failed with nothing saved to show. */
+  const [loadError, setLoadError] = useState<unknown>(null);
+  const [retrying, setRetrying] = useState(false);
+  /** After a Gym/Home switch: what changed, with an undo (final UX audit M4). */
+  const [placeNote, setPlaceNote] = useState<{ from: Setting; to: Setting; changed: number | null } | null>(null);
   const [blockDismissed, setBlockSeen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<null | 'list' | 'time' | 'place' | 'why'>(null);
   const [finishing, setFinishing] = useState(false);
 
+  // Only the newest request may set the view: an older, slower answer must not overwrite it.
+  const seq = useRef(0);
+  const first = useRef(true);
   const load = useCallback(async () => {
+    const n = ++seq.current;
+    const p = first.current ? loadToday() : getToday();
+    first.current = false;
     try {
-      { const t = await getToday(); if (t.units) setUnits(t.units); setView(t); }
+      const t = await p;
+      if (n !== seq.current) return;
+      if (t.units) setUnits(t.units);
+      setView(t);
       setError(null);
+      setLoadError(null);
     } catch (e) {
-      setError(e);
+      if (n !== seq.current) return;
+      setLoadError(e);
     }
   }, []);
+  const retry = async () => {
+    setRetrying(true);
+    await load();
+    setRetrying(false);
+  };
 
   useEffect(() => {
     void load();
     const onVis = () => document.visibilityState === 'visible' && void load();
+    // Back online: refresh at once, so "Offline · showing your saved copy" doesn't linger (final UX audit H4).
+    const onOnline = () => void load();
     document.addEventListener('visibilitychange', onVis);
-    return () => document.removeEventListener('visibilitychange', onVis);
+    window.addEventListener('online', onOnline);
+    return () => {
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('online', onOnline);
+    };
   }, [load]);
+  // While an old copy shows, keep trying quietly: a stalled link fires no `online` event.
+  const showingSaved = !!(view?.offline || view?.stale);
+  useEffect(() => {
+    if (!showingSaved) return;
+    const t = setInterval(() => { if (navigator.onLine) void load(); }, 30_000);
+    return () => clearInterval(t);
+  }, [showingSaved, load]);
   useEffect(() => onWorkoutChange(playing), [playing, onWorkoutChange]);
 
   const act = async (fn: () => Promise<unknown>) => {
@@ -52,7 +87,10 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
     }
   };
 
-  if (!view) return error ? <ErrorNote error={error} /> : <p className="muted">Loading…</p>;
+  if (!view) {
+    if (loadError) return <LoadFailed what="today’s workout" error={loadError} busy={retrying} onRetry={() => void retry()} offlineText="Today’s workout shows here once you’re back online." />;
+    return <p className="muted loading" role="status" aria-busy="true">Loading today…</p>;
+  }
   const blockKey = `rr.blockSeen.${view.program?.id ?? ''}.${view.program?.block ?? 1}`;
   const blockSeen = blockDismissed || localStorage.getItem(blockKey) === '1';
   const w = view.workout;
@@ -62,6 +100,18 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
 
   const date = view.localDate;
   const adapt = (body: Record<string, unknown>) => act(() => api('POST', `/me/days/${date}/adapt`, { ...body, expectedRevision: w?.revision ?? 0 }));
+  const switchPlace = (setting: Setting) => {
+    if (!w) return;
+    const from = w.setting;
+    const before = new Set(w.items.map((i) => i.exerciseId));
+    setPlaceNote(null);
+    void act(async () => {
+      const r = await api<TodayView>('POST', `/me/days/${date}/adapt`, { setting, expectedRevision: w.revision });
+      const items = r && typeof r === 'object' && 'state' in r ? r.workout?.items : undefined;
+      setPlaceNote({ from, to: setting, changed: items ? items.filter((i) => !before.has(i.exerciseId)).length : null });
+      return r;
+    });
+  };
   const start = () =>
     act(async () => {
       const v = await startWorkout(view);
@@ -75,6 +125,21 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
     <div>
       <p className="greeting">{greeting(view.preferredName, new Date().getHours())}</p>
       {view.offline && <OfflineNote />}
+      {view.stale && (
+        <p className="offline-note" role="status">
+          <span aria-hidden="true">●</span> Couldn’t refresh · showing your saved copy
+          <button className="link" disabled={retrying} onClick={() => void retry()}>{retrying ? 'Trying…' : 'Try again'}</button>
+        </p>
+      )}
+      {placeNote && w && (
+        <div className="place-note" role="status">
+          <span>Switched to {placeNote.to === 'gym' ? 'Gym' : 'Home'}{placeNote.changed === null ? '. Today’s exercises now fit what’s there.' : placeNote.changed === 0 ? '. Same exercises fit there.' : ` · ${placeNote.changed} ${placeNote.changed === 1 ? 'exercise' : 'exercises'} changed to fit what’s there.`}</span>
+          <span className="row">
+            {view.state === 'workout' && <button className="link" disabled={busy} onClick={() => { const back = placeNote.from; setPlaceNote(null); void adapt({ setting: back }); }}>Undo</button>}
+            <button className="link" onClick={() => setPlaceNote(null)}>OK</button>
+          </span>
+        </div>
+      )}
 
       {(view.state === 'workout' || view.state === 'active') && w && (
         <>
@@ -87,18 +152,18 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
             {view.state === 'active' ? (
               <button className="primary" onClick={() => setPlaying(true)}>Continue workout</button>
             ) : (
-              <button className="primary" disabled={busy} onClick={start}>Start workout</button>
+              <button className="primary" disabled={busy} onClick={start}>{busy ? 'Updating…' : 'Start workout'}</button>
             )}
             <button className="ghost full" style={{ marginTop: 6 }} onClick={() => setSheet('list')}>View workout</button>
           </section>
 
           <div className="bento2">
-            <button className="tile sage clip" disabled={busy || view.state === 'active'} aria-label={`Training at ${w.setting}. Change place.`} onClick={() => setSheet('place')}>
+            <button className="tile sage clip" disabled={busy || view.state === 'active'} onClick={() => setSheet('place')}>
               <div className="k">Place</div>
               <div className="v">{w.setting === 'gym' ? 'Gym' : 'Home'}</div>
               <div className="s">{view.state === 'active' ? 'In progress' : busy ? 'Updating…' : 'Change'}</div>
             </button>
-            <button className="tile white clip" disabled={view.state === 'active'} onClick={() => setSheet('time')} aria-label={`About ${w.estimatedMinutes} minutes. Change time.`}>
+            <button className="tile white clip" disabled={view.state === 'active'} onClick={() => setSheet('time')}>
               <div className="k">Time</div>
               <div className="v">{w.estimatedMinutes}<span style={{ fontSize: '.9rem' }}> min</span></div>
               <div className="s">{w.minutesCap ? 'Shortened' : 'Shorten'}</div>
@@ -214,11 +279,11 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
           <button className="full" onClick={() => setSheet(null)}>Close</button>
         </Sheet>
       )}
-      {sheet === 'place' && w && <PlaceSheet current={w.setting} busy={busy} onClose={() => setSheet(null)} onPick={(setting) => { setSheet(null); void adapt({ setting }); }} />}
+      {sheet === 'place' && w && <PlaceSheet current={w.setting} busy={busy} onClose={() => setSheet(null)} onPick={(setting) => { setSheet(null); switchPlace(setting); }} />}
       {sheet === 'time' && w && (
         <Sheet onClose={() => setSheet(null)}>
           <h2 style={{ marginTop: 0 }}>How much time do you have?</h2>
-          <Chips disabled={busy} value={w.minutesCap ?? 0} onChange={(m) => { void adapt({ minutesCap: m === 0 ? null : m }); setSheet(null); }} options={[{ value: 20, label: '20 min' }, { value: 30, label: '30 min' }, { value: 45, label: '45 min' }, { value: 0, label: 'Full session' }]} />
+          <Chips label="How much time do you have?" disabled={busy} value={w.minutesCap ?? 0} onChange={(m) => { void adapt({ minutesCap: m === 0 ? null : m }); setSheet(null); }} options={timeOptions(w)} />
           <p className="muted small">We keep the main lifts and drop the smaller ones first.</p>
         </Sheet>
       )}
@@ -232,6 +297,7 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
   const volume = w.sets.reduce((s, x) => s + (x.reps ?? 0) * (x.loadKg ? Math.round(toShown(x.loadKg) * 10) / 10 : 0), 0);
   const minutes = w.startedAt && w.finishedAt ? Math.max(1, Math.round((Date.parse(w.finishedAt) - Date.parse(w.startedAt)) / 60000)) : null;
   const done = new Set(w.sets.map((s) => s.itemKey)).size;
+  const partial = w.status === 'partial';
   const best = w.items
     .map((i) => ({ i, top: Math.max(0, ...w.sets.filter((s) => s.itemKey === i.key).map((s) => s.loadKg ?? 0)) }))
     .sort((a, b) => b.top - a.top)[0];
@@ -245,12 +311,13 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
   const longestName = w.items.find((i) => i.key === longest?.itemKey)?.name ?? '';
   return (
     <>
-      <section className="tile plum hero" aria-label="Workout complete">
+      <section className="tile plum hero" aria-label={partial ? 'Workout partly done' : 'Workout done'}>
         <div className="spread" style={{ alignItems: 'flex-start' }}>
           <div>
-            <div className="k">Workout complete</div>
+            {/* The same words as History and the finish sheet: Done / Partly done (final UX audit H5). */}
+            <div className="k">{partial ? 'Partly done' : 'Workout done'}</div>
             <h1 className="fit-title" style={{ marginTop: 8, marginBottom: 4 }}>{w.title}</h1>
-            <div style={{ opacity: 0.85 }}>{w.oneTap && w.sets.length === 0 ? 'Marked as done' : 'Nice work. That counts.'}</div>
+            <div style={{ opacity: 0.85 }}>{w.oneTap && w.sets.length === 0 ? 'Marked as done' : partial ? `${done} of ${w.items.length} exercises. That still counts.` : 'Nice work. That counts.'}</div>
           </div>
           <div className="badge" aria-hidden="true">✓</div>
         </div>
@@ -290,7 +357,7 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
                   <div className="thumb">{exId === i.exerciseId ? <ExerciseArt pose={i.pose} bg={TILE.lilac} frame="finish" title={name} /> : <span className="muted small" aria-hidden="true">⇄</span>}</div>
                   <div style={{ minWidth: 0 }}>
                     <b>{name}</b>
-                    <div className="sets">{ss.map((x) => <span key={x.id}>{recapSet(x)}</span>)}</div>
+                    <div className="sets">{ss.map((x) => <span key={x.id}>{fmtSet(x)}</span>)}</div>
                   </div>
                 </li>
               );
@@ -301,9 +368,9 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
       )}
       {!effort && (
         <div className="tile white" style={{ marginTop: 10 }}>
-          <div className="k">How did it feel?</div>
+          <div className="k" id="recap-effort">How did it feel?</div>
           <div style={{ marginTop: 8 }}>
-            <Chips value={effort} onChange={(e) => { setEffort(e); api('POST', `/me/workouts/${w.id}/effort`, { effort: e }).then(onChanged, () => setEffort(null)); }} options={[{ value: 'easy', label: 'Easy' }, { value: 'about_right', label: 'About right' }, { value: 'too_hard', label: 'Too hard' }]} />
+            <Chips label="How did it feel?" value={effort} onChange={(e) => { setEffort(e); api('POST', `/me/workouts/${w.id}/effort`, { effort: e }).then(onChanged, () => setEffort(null)); }} options={[{ value: 'easy', label: 'Easy' }, { value: 'about_right', label: 'About right' }, { value: 'too_hard', label: 'Too hard' }]} />
           </div>
         </div>
       )}
@@ -399,11 +466,11 @@ const HomeIcon = () => (
   <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z" fill="currentColor" /></svg>
 );
 
-function recapSet(x: { reps: number | null; loadKg: number | null; bandLevel: string | null; durationSeconds: number | null }) {
-  const amount = x.durationSeconds ? fmtDur(x.durationSeconds) : `${x.reps ?? 0}`;
-  if (x.loadKg) return `${amount} × ${fmtLoad(x.loadKg)}`;
-  if (x.bandLevel) return `${amount} · ${x.bandLevel}`;
-  return x.durationSeconds ? amount : `${amount} reps`;
+/** Shorter options only: offering 45 min to shorten a 40-min session makes no sense (final UX audit H5). */
+function timeOptions(w: Workout): { value: number; label: string }[] {
+  // Once capped, the full length is unknown here, so every option stays.
+  const shorter = [20, 30, 45].filter((m) => w.minutesCap || m < w.estimatedMinutes);
+  return [...shorter.map((m) => ({ value: m, label: `${m} min` })), { value: 0, label: 'Full session' }];
 }
 
 /** "yesterday’s", "Thursday’s" (within a week) or "12 Dec’s". */
@@ -442,6 +509,8 @@ interface GenStatus { state: 'personal' | 'running' | 'not_started' | 'failed' |
 function PlanStatus({ programId, source, onChanged }: { programId: string; source: string; onChanged: () => void }) {
   const [st, setSt] = useState<GenStatus | null>(null);
   const [asked, setAsked] = useState<string | null>(null);
+  /** The person tapped Try again here: only then is a failure theirs to hear about. */
+  const [retried, setRetried] = useState(false);
   const check = useCallback(async () => {
     try {
       const s = await api<GenStatus>('GET', '/me/programs/status');
@@ -453,7 +522,8 @@ function PlanStatus({ programId, source, onChanged }: { programId: string; sourc
   }, []);
   const begin = useCallback(async (force: boolean) => {
     setAsked(programId);
-    setSt((s) => ({ state: 'running', message: 'Starter plan · designing your personal plan', canRetry: false, programId: s?.programId ?? null, lastAttemptAt: new Date().toISOString() }));
+    if (force) setRetried(true);
+    setSt((s) => ({ state: 'running', message: '', canRetry: false, programId: s?.programId ?? null, lastAttemptAt: new Date().toISOString() }));
     await api('POST', '/me/programs/prepare', { force }).catch(() => undefined);
   }, [programId]);
   useEffect(() => { void check(); }, [check, programId]);
@@ -469,14 +539,23 @@ function PlanStatus({ programId, source, onChanged }: { programId: string; sourc
     }, 12000);
     return () => clearInterval(t);
   }, [st?.state, check, programId, onChanged]);
-  if (source !== 'template') return <span className="muted small">Personal plan</span>;
-  if (!st) return <span className="muted small">Starter plan</span>;
-  if (st.state === 'personal') return <span className="muted small">Personal plan ready</span>;
+  // Wording (final UX audit H6): a new person sees a plan that is ready, never a failure they didn't ask about.
+  if (source !== 'template' || st?.state === 'personal') return <span className="muted small">Personal plan</span>;
+  if (st?.state === 'running') {
+    return <span className="muted small plan-status" role="status">Your plan is ready. A more personal version is being prepared{designingFor(st.lastAttemptAt)} · usually 2–4 min.</span>;
+  }
+  if (st?.state === 'failed' && retried) {
+    return (
+      <span className="muted small plan-status" role="status">
+        Couldn’t finish the personal version. Your plan still fits your goals, days, kit and limits.
+        {st.canRetry && <> <button className="link" onClick={() => void begin(true)}>Try again</button></>}
+      </span>
+    );
+  }
   return (
-    <span className="muted small plan-status" role="status">
-      {st.state === 'not_started' ? 'Starter plan' : st.message}
-      {st.state === 'running' && <>{designingFor(st.lastAttemptAt)} · usually 2–4 min. The starter workout is ready meanwhile.</>}
-      {st.state === 'failed' && st.canRetry && <> · <button className="link" onClick={() => void begin(true)}>Try again</button></>}
+    <span className="muted small plan-status">
+      Your plan · built for your goals, days, kit and limits.
+      {st?.state === 'failed' && st.canRetry && <> <button className="link" onClick={() => void begin(true)}>Personalise further</button></>}
     </span>
   );
 }

@@ -23,19 +23,38 @@ export function clearDevice() {
 let onSignedOut: (() => void) | null = null;
 export const setSignedOutHandler = (fn: () => void) => (onSignedOut = fn);
 
-export async function api<T = unknown>(method: string, path: string, body?: unknown): Promise<T> {
+/**
+ * How long a request may stall before it is treated as offline (perf audit F3). Writes get longer:
+ * queued ones are retried with the same id, and a few (profile saves, review) do more work.
+ */
+export const API_TIMEOUT_MS = 15_000;
+export const API_WRITE_TIMEOUT_MS = 30_000;
+/** A signal that aborts after `ms`, where the browser supports it. */
+const timeoutSignal = (ms: number): AbortSignal | undefined =>
+  typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : undefined;
+export const OFFLINE_MESSAGE = 'You’re offline. This needs a connection.';
+
+export async function api<T = unknown>(method: string, path: string, body?: unknown, opts: { timeoutMs?: number } = {}): Promise<T> {
   const token = getToken();
   let res: Response;
+  let json: { error?: { code: string; message: string } } | null;
   try {
+    // A connection that is up but passes no data never rejects on its own: give up after a while
+    // so the offline paths (the saved Today, the outbox) take over.
     res = await fetch(`/v1${path}`, {
       method,
       headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) },
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: timeoutSignal(opts.timeoutMs ?? (method === 'GET' ? API_TIMEOUT_MS : API_WRITE_TIMEOUT_MS)),
     });
+    json = (await res.json().catch((e: unknown) => {
+      // The body stalled past the timeout: as offline as a request that never answered.
+      if (e instanceof DOMException && (e.name === 'TimeoutError' || e.name === 'AbortError')) throw e;
+      return null;
+    })) as typeof json;
   } catch {
-    throw new ApiError(0, 'offline', 'You’re offline. This needs a connection; sets you log are saved and sync later.');
+    throw new ApiError(0, 'offline', OFFLINE_MESSAGE);
   }
-  const json = (await res.json().catch(() => null)) as { error?: { code: string; message: string } } | null;
   if (!res.ok) {
     // Only if the token that failed is still the current one (a late reply for
     // a previous session must not end a newer one).
@@ -74,8 +93,45 @@ export function upgradeToday(v: TodayView): TodayView {
   };
 }
 
-/** Today as shown: `offline` when read from this phone's copy, `syncPending` when sets or a finish here haven't reached the server. */
-export type LocalToday = TodayView & { offline?: boolean; syncPending?: boolean };
+/**
+ * Today as shown: `offline` when read from this phone's copy because there is no connection,
+ * `stale` when read from it because the server failed, `syncPending` when sets or a finish here
+ * haven't reached the server.
+ */
+export type LocalToday = TodayView & { offline?: boolean; stale?: boolean; syncPending?: boolean };
+
+/** The device's own calendar date, YYYY-MM-DD. */
+const localDateNow = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+/**
+ * This phone's copy of today, for showing at once while the fresh one loads (perf audit F2).
+ * Only a copy of today's date: yesterday's workout must never flash up as today's.
+ */
+export function cachedToday(): LocalToday | null {
+  try {
+    const cached = localStorage.getItem(TODAY_KEY);
+    if (!cached) return null;
+    const v = upgradeToday(JSON.parse(cached) as TodayView);
+    return v.localDate === localDateNow() ? withLocal(v) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** A Today request started early (beside GET /me at launch), handed to the Today screen. */
+let prefetched: { at: number; p: Promise<LocalToday> } | null = null;
+export function prefetchToday() {
+  prefetched = { at: Date.now(), p: getToday() };
+  prefetched.p.catch(() => undefined);
+}
+/** The prefetched Today if it is fresh (started in the last 20 s), else a new request. */
+export function loadToday(): Promise<LocalToday> {
+  const p = prefetched && Date.now() - prefetched.at < 20_000 ? prefetched.p : null;
+  prefetched = null;
+  return p ?? getToday();
+}
 
 export async function getToday(): Promise<LocalToday> {
   // A start made offline must reach the server before its fresh view replaces the cached one.
@@ -87,7 +143,12 @@ export async function getToday(): Promise<LocalToday> {
     return withLocal(v);
   } catch (e) {
     const cached = localStorage.getItem(TODAY_KEY);
-    if (e instanceof ApiError && e.status === 0 && cached) return { ...withLocal(upgradeToday(JSON.parse(cached) as TodayView)), offline: true };
+    if (e instanceof ApiError && cached) {
+      const saved = withLocal(upgradeToday(JSON.parse(cached) as TodayView));
+      if (e.status === 0) return { ...saved, offline: true };
+      // The server failed (not the request): the saved copy still beats an error screen.
+      if (e.status >= 500 || e.status === 429) return { ...saved, stale: true };
+    }
     throw e;
   }
 }

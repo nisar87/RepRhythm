@@ -108,6 +108,7 @@ const DAY_PRESETS: { label: string; days: number[] }[] = [
   { label: '5 days', days: [0, 1, 2, 3, 4] }, { label: '6 days', days: [0, 1, 2, 3, 4, 5] },
 ];
 const MINUTES = [30, 45, 60, 75, 90];
+const FULL_DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 export const emptyDraft = (): ProfileDraft => ({
   ageYears: null, experience: null, yearsTrained: null, goals: [], startingPoint: null, priorities: null, weekdays: [0, 2, 4], sessionMinutes: 60,
@@ -290,7 +291,7 @@ export function Onboarding({ name, onDone, onCancel, initial, revision = 0 }: { 
             {WEEKDAYS.map((w, n) => {
               const on = d.weekdays.includes(n);
               return (
-                <button key={w} type="button" className={`day ${on ? 'on' : ''}`} aria-pressed={on} aria-label={w}
+                <button key={w} type="button" className={`day ${on ? 'on' : ''}`} aria-pressed={on} aria-label={`${w.slice(0, 2)}, ${FULL_DAY[n]}`}
                   onClick={() => set({ weekdays: on ? d.weekdays.filter((x) => x !== n) : [...d.weekdays, n].sort() })}>{w.slice(0, 2)}</button>
               );
             })}
@@ -421,19 +422,19 @@ function BodyStep({ d, set }: { d: ProfileDraft; set: (p: Partial<ProfileDraft>)
         <p className="muted small" style={{ margin: '6px 0 0' }}>Used only for your calorie and drinks guide. Optional.</p>
         <div className="row wrap" style={{ gap: 14, marginTop: 8 }}>
           {imp ? (
-            <span className="row"><NumBox id="ft" width={56} value={ft} unit="ft" onChange={(v) => setFtIn(v, inch)} /><NumBox id="in" width={56} value={inch} unit="in" onChange={(v) => setFtIn(ft, v)} /></span>
+            <span className="row"><NumBox id="ft" width={56} label="Height, feet" value={ft} unit="ft" onChange={(v) => setFtIn(v, inch)} /><NumBox id="in" width={56} label="Height, inches" value={inch} unit="in" onChange={(v) => setFtIn(ft, v)} /></span>
           ) : (
-            <NumBox id="h" value={d.heightCm} unit="cm" onChange={(v) => set({ heightCm: v })} />
+            <NumBox id="h" label="Height in cm" value={d.heightCm} unit="cm" onChange={(v) => set({ heightCm: v })} />
           )}
-          <NumBox id="w" value={d.weightKg === null ? null : imp ? Math.round(d.weightKg * 2.2046) : d.weightKg} unit={imp ? 'lb' : 'kg'}
+          <NumBox id="w" label={`Weight in ${imp ? 'lb' : 'kg'}`} value={d.weightKg === null ? null : imp ? Math.round(d.weightKg * 2.2046) : d.weightKg} unit={imp ? 'lb' : 'kg'}
             onChange={(v) => set({ weightKg: v === null ? null : imp ? Math.round((v / 2.2046) * 10) / 10 : v })} />
         </div>
-        <label>For the calorie formula</label>
-        <div className="row wrap">
+        <label id="eq-sex-label">For the calorie formula</label>
+        <div className="row wrap" role="group" aria-labelledby="eq-sex-label">
           {(['female', 'male'] as const).map((s) => <button key={s} type="button" className={`chip ${d.equationSex === s ? 'on' : ''}`} aria-pressed={d.equationSex === s} onClick={() => set({ equationSex: d.equationSex === s ? null : s })}>{s === 'female' ? 'Female' : 'Male'}</button>)}
         </div>
-        <label>Outside workouts, you’re…</label>
-        <div className="row wrap">
+        <label id="activity-label">Outside workouts, you’re…</label>
+        <div className="row wrap" role="group" aria-labelledby="activity-label">
           {ACTIVITY.map((a) => <button key={a.value} type="button" className={`chip ${d.baselineActivity === a.value ? 'on' : ''}`} aria-pressed={d.baselineActivity === a.value} onClick={() => set({ baselineActivity: d.baselineActivity === a.value ? null : a.value })}>{a.label}</button>)}
         </div>
       </div>

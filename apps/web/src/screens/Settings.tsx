@@ -157,11 +157,15 @@ export function SettingsScreen({ me, onSignOut, onOpenReview, onEditingChange }:
 
       <div className="card stack">
         {data?.profile && <p className="muted small" style={{ margin: 0 }}>Days follow this phone’s time zone: {data.profile.timeZone.replace(/_/g, ' ')}</p>}
-        <button className="full" onClick={() => api('GET', '/me/export').then((d) => download(d)).catch(setError)}>Download my data</button>
+        <button className="full" onClick={() => api('GET', '/me/export', undefined, { timeoutMs: 60_000 }).then((d) => download(d)).catch(setError)}>Download my data</button>
         <button className="full" onClick={onSignOut}>Sign out of this phone</button>
         {phones > 1 && <button className="full" onClick={signOutOthers}>Sign out {phones - 1 === 1 ? 'the other phone' : `${phones - 1} other phones`}</button>}
         {othersOut && <p className="muted small" style={{ margin: 0 }} role="status">Other phones are signed out. They need your number to sign in again.</p>}
-        <button className="danger full" onClick={() => setShowDelete(true)}>Delete my account</button>
+      </div>
+      {/* Set apart from sign-out and styled as destructive (final UX audit M6). */}
+      <div className="danger-zone">
+        <button className="destructive-link" onClick={() => setShowDelete(true)}>Delete my account…</button>
+        <p className="muted small" style={{ margin: 0 }}>Removes your profile, plans and workout history for good.</p>
       </div>
       <ErrorNote error={error} />
 
@@ -187,10 +191,10 @@ export function SettingsScreen({ me, onSignOut, onOpenReview, onEditingChange }:
           <label htmlFor="del-number">Your RepRhythm number</label>
           <input id="del-number" inputMode="numeric" autoComplete="off" maxLength={7} value={deleteNumber} onChange={(e) => setDeleteNumber(e.target.value)} />
           <label htmlFor="del-confirm">Type DELETE to confirm</label>
-          <input id="del-confirm" value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} />
+          <input id="del-confirm" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} />
           <ErrorNote error={deleteError} />
           <div style={{ marginTop: 12 }}>
-            <button className="danger full" disabled={confirmDelete !== 'DELETE' || deleteNumber.replace(/\D/g, '').length !== 6} onClick={() => { setDeleteError(null); api('DELETE', '/me/account', { confirm: 'DELETE', number: deleteNumber }).then(() => { localStorage.clear(); sessionStorage.setItem('rr.deleted', '1'); location.reload(); }).catch(setDeleteError); }}>Delete permanently</button>
+            <button className="destructive full" disabled={confirmDelete.trim().toUpperCase() !== 'DELETE' || deleteNumber.replace(/\D/g, '').length !== 6} onClick={() => { setDeleteError(null); api('DELETE', '/me/account', { confirm: 'DELETE', number: deleteNumber }).then(() => { localStorage.clear(); sessionStorage.setItem('rr.deleted', '1'); location.reload(); }).catch(setDeleteError); }}>Delete permanently</button>
           </div>
           <button className="ghost full" onClick={() => setShowDelete(false)}>Cancel</button>
         </Sheet>
@@ -392,9 +396,19 @@ function Reminders() {
     setError(null);
     const before = r;
     setR({ ...r, ...next });
+    const turningOn = (next.daily && !r.daily) || (next.missedPrompt && !r.missedPrompt);
+    const blocked = () => {
+      // Never leave a box ticked that can't deliver (final UX audit M8).
+      setR(before);
+      setHere('denied');
+      setMsg('Reminders are blocked: notifications are turned off for RepRhythm on this phone. Allow them in the phone’s settings, then tap “Check again”.');
+      setBusy(false);
+    };
+    if (turningOn && here === 'denied') { blocked(); return; }
     try {
       if ((next.daily || next.missedPrompt) && here === 'off' && r.publicKey) {
         const res = await subscribeThisDevice(r.publicKey).catch(() => 'failed' as const);
+        if (res === 'denied' && turningOn) { blocked(); return; }
         if (res === 'denied') setMsg('Notifications are blocked for RepRhythm on this phone. You can allow them in the phone’s settings.');
         if (res === 'failed') setMsg('Saved, but this phone couldn’t be set up for reminders right now. Try “Set up this phone” again later.');
       }
@@ -441,7 +455,8 @@ function Reminders() {
           {here === 'on' && <button className="ghost" style={{ marginTop: 8 }} onClick={() => void unsubscribeThisDevice().then(load)}>Stop on this phone</button>}
         </>
       )}
-      {msg && <p className="note" style={{ marginTop: 8 }}>{msg}</p>}
+      {msg && <p className="note" role="status" style={{ marginTop: 8 }}>{msg}</p>}
+      {here === 'denied' && (msg || anyOn) && <button className="ghost" style={{ paddingLeft: 0 }} onClick={() => { setMsg(null); void load(); }}>Check again</button>}
       <ErrorNote error={error} />
     </div>
   );

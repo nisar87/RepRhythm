@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
-import { ErrorNote, shortDate } from '../ui.js';
+import { KEYS } from '../local.js';
+import { ErrorNote, LoadFailed, OfflineNote, isOffline, shortDate } from '../ui.js';
 import { BodySection } from './BodyLog.js';
 import { fmtLoad, getUnits, loadUnit, setUnits as savePrefUnits, toShown, type Units } from '../units.js';
 import { muscleName } from '../Art.js';
@@ -18,41 +19,81 @@ export function HistoryScreen() {
   const [next, setNext] = useState<string | null>(null);
   const [weeks, setWeeks] = useState<Week[]>([]);
   const [error, setError] = useState<unknown>(null);
+  /** The first page failed: never show "Your history starts here" then (final UX audit H3). */
+  const [failed, setFailed] = useState<unknown>(null);
+  /** Showing the list saved on this phone after a failed load. */
+  const [saved, setSaved] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [strength, setStrength] = useState<StrengthEx[]>([]);
   const [week, setWeek] = useState<WeekCoverage | null>(null);
   // null until the profile loads, so the body log never opens in the wrong units.
   const [units, setUnits] = useState<'metric' | 'imperial' | null>(null);
 
-  const load = async (before: string | null) => {
+  const load = useCallback(async (before: string | null) => {
     try {
       const r = await api<{ items: Item[]; nextBefore: string | null }>('GET', `/me/history${before ? `?before=${before}` : ''}`);
       setItems((x) => (before ? [...x, ...r.items] : r.items));
       setNext(r.nextBefore);
+      if (!before) {
+        setFailed(null);
+        setSaved(false);
+        // The first page stays on the phone (wiped on sign-out) so History still shows offline.
+        localStorage.setItem(KEYS.history, JSON.stringify(r.items));
+      }
     } catch (e) {
-      setError(e);
+      if (before) setError(e);
+      else {
+        setFailed(e);
+        const cached = readSaved();
+        if (cached) { setItems(cached); setNext(null); setSaved(true); }
+      }
     } finally {
       setLoaded(true);
     }
-  };
-  useEffect(() => {
-    void load(null);
+  }, []);
+  const loadAll = useCallback(async () => {
     api<{ weeks: Week[] }>('GET', '/me/consistency').then((r) => setWeeks(r.weeks)).catch(() => undefined);
     api<{ profile: { units?: 'metric' | 'imperial' } | null }>('GET', '/me/profile').then((r) => { const u = r.profile?.units ?? 'metric'; savePrefUnits(u); setUnits(u); }).catch(() => undefined);
     api<{ exercises: StrengthEx[] }>('GET', '/me/strength').then((r) => setStrength(r.exercises)).catch(() => undefined);
     api<WeekCoverage>('GET', '/me/week').then(setWeek).catch(() => undefined);
-  }, []);
+    await load(null);
+  }, [load]);
+  const retry = async () => {
+    setRetrying(true);
+    await loadAll();
+    setRetrying(false);
+  };
+  useEffect(() => {
+    void loadAll();
+  }, [loadAll]);
+  // Back online after a failed load: try again by itself.
+  useEffect(() => {
+    if (!failed) return;
+    const onOnline = () => void loadAll();
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, [failed, loadAll]);
 
   // Only chart weeks from the first one with any record, and only once there are two or more such weeks.
   const firstActive = weeks.findLastIndex((w) => w.done + w.partial + w.skipped > 0);
   const shownWeeks = firstActive >= 0 ? weeks.slice(0, firstActive + 1) : [];
   const credited = shownWeeks.reduce((n, w) => n + w.done + w.partial, 0);
   const showChart = shownWeeks.length >= 2 && credited >= 2;
-  const empty = loaded && items.length === 0;
+  // Empty only after a successful empty answer: a failed load is not "no history".
+  const empty = loaded && !failed && items.length === 0;
 
   return (
     <div>
       <h1 style={{ marginTop: 4 }}>History</h1>
+      {!loaded && <p className="muted loading" role="status" aria-busy="true">Loading your history…</p>}
+      {!!failed && !saved && <LoadFailed what="your history" error={failed} busy={retrying} onRetry={() => void retry()} offlineText="Your workouts show here once you’re back online." />}
+      {!!failed && saved && (isOffline(failed) ? <OfflineNote /> : (
+        <p className="offline-note" role="status">
+          <span aria-hidden="true">●</span> Couldn’t refresh · showing your saved copy
+          <button className="link" disabled={retrying} onClick={() => void retry()}>{retrying ? 'Trying…' : 'Try again'}</button>
+        </p>
+      ))}
       {empty && (
         <div className="tile lilac empty-state">
           <svg viewBox="0 0 120 64" aria-hidden="true" className="empty-art">
@@ -102,7 +143,7 @@ export function HistoryScreen() {
               {i.effort ? ` · felt ${i.effort.replace('_', ' ')}` : ''}
             </div>
             {i.setCount > 0 && <div className="muted small">{i.exercises.join(', ')}</div>}
-            {i.energy && <div className="muted small" title="Estimate from body weight and time. Not added to your calorie target.">≈ {i.energy.lowKcal}–{i.energy.highKcal} kcal · estimate, {i.energy.minutes} min {i.energy.basis === 'actual' ? 'start to finish' : 'planned'}</div>}
+            {i.energy && <div className="muted small" title="Estimate from body weight and time. Not added to your calorie target.">≈ {i.energy.lowKcal}–{i.energy.highKcal} kcal · {i.energy.basis === 'actual' ? `estimate, ${i.energy.minutes} min start to finish` : 'estimate for the exercises you logged'}</div>}
           </li>
         ))}
       </ul>
@@ -110,6 +151,15 @@ export function HistoryScreen() {
       <ErrorNote error={error} />
     </div>
   );
+}
+
+function readSaved(): Item[] | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(KEYS.history) ?? 'null') as unknown;
+    return Array.isArray(v) ? (v as Item[]) : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Best set per session for one exercise, with a small trend line. */
