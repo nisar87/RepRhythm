@@ -3,6 +3,14 @@ import { formatAccountNumber, normalizeAccountNumber } from '@reprhythm/contract
 import { api } from '../api.js';
 import { ErrorNote } from '../ui.js';
 
+/**
+ * Links opened from chat and social apps (WhatsApp, Instagram, Facebook, …) load in the app's own
+ * browser, which often forgets the sign-in when it closes. Said once on the sign-in screen.
+ */
+export function inAppBrowser(ua = typeof navigator === 'undefined' ? '' : navigator.userAgent): boolean {
+  return /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Snapchat|TikTok|musical_ly|Line\/|LinkedInApp|Twitter|; wv\)/i.test(ua);
+}
+
 export function EnterNumber({ onEntered }: { onEntered: (token: string, accountRef: string, number: string) => void }) {
   const [value, setValue] = useState('');
   const [error, setError] = useState<unknown>(null);
@@ -16,6 +24,8 @@ export function EnterNumber({ onEntered }: { onEntered: (token: string, accountR
     setError(null);
     try {
       const res = await api<{ token: string; accountRef: string }>('POST', '/auth/enter', { number: digits });
+      // Ask the browser to keep this site's storage (and the sign-in) when the phone tidies up space.
+      void navigator.storage?.persist?.().catch(() => undefined);
       onEntered(res.token, res.accountRef, digits);
     } catch (err) {
       setError(err);
@@ -29,6 +39,11 @@ export function EnterNumber({ onEntered }: { onEntered: (token: string, accountR
       <h1>RepRhythm</h1>
       {deleted && <p className="note-soft" role="status">Your account and its data were deleted.</p>}
       <p className="muted">Enter your 6-digit RepRhythm number. You only need to do this once on each phone.</p>
+      {inAppBrowser() && (
+        <p className="note-soft" role="note">
+          This page is open inside another app, which may forget your sign-in. Open it in Chrome or Safari instead (menu ⋮ or the share button → Open in browser), then add it to your home screen.
+        </p>
+      )}
       <label htmlFor="num">Your number</label>
       <input
         id="num"
