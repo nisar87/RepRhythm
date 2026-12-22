@@ -573,11 +573,21 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
       const homeCtx = input.homeCtx;
       if (!gym && !home && fb && homeCtx && !input.gymCtx && i < def.items.length
         && !items.some((it) => it.homeExerciseId && patternAccepts('home', d.pattern, input.catalog.get(it.homeExerciseId)!))
-        && !defs.slice(i + 1).some((d2) => d2.pattern === fb && pickExercise(d2, 'home', homeCtx, input.catalog, input.experience, usedHome))) {
+        // Only the session's own later movements count: a priority add-on is extra work, not a stand-in.
+        && !defs.slice(i + 1, def.items.length).some((d2) => d2.pattern === fb && pickExercise(d2, 'home', homeCtx, input.catalog, input.experience, usedHome))) {
         const row = pickExercise({ ...d, pattern: fb, prefer: undefined }, 'home', homeCtx, input.catalog, input.experience, usedHome);
         if (row) {
           home = row;
           d = { ...d, pattern: fb };
+        }
+      }
+      if (!gym && !home && priorityDefs.has(i) && i >= def.items.length && input.homeCtx && !input.gymCtx) {
+        // Home kit with no variation of the movement: a lighter exercise for the same muscles
+        // (a prone Y raise for the upper back) adds the priority work as a new exercise.
+        const alt = lighterStandIn({ role: 'accessory', targets: [...d.targets] }, undefined, { ...input.homeCtx, exclude: usedHome }, input.catalog);
+        if (alt && alt.execution.mode === 'reps') {
+          home = alt;
+          d = { ...d, role: 'accessory', pattern: alt.patterns[0]! };
         }
       }
       if (!gym && !home && priorityDefs.has(i) && i >= def.items.length) {
@@ -603,7 +613,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
         // A later movement in this session already covers it at home (a band row
         // stands in for a vertical pull): no extra stand-in, the session keeps its time.
         const fallback = HOME_PATTERN_FALLBACK[d.pattern];
-        if (fallback && input.homeCtx && defs.slice(i + 1).some((d2) => d2.pattern === fallback && pickExercise(d2, 'home', input.homeCtx!, input.catalog, input.experience, usedHome))) return;
+        if (fallback && input.homeCtx && defs.slice(i + 1, def.items.length).some((d2) => d2.pattern === fallback && pickExercise(d2, 'home', input.homeCtx!, input.catalog, input.experience, usedHome))) return;
         const standIn = (targets: readonly Target[]) => lighterStandIn({ role: d.role, targets: [...targets] }, undefined, { ...input.homeCtx!, exclude: usedHome }, input.catalog);
         // No row or pulldown with this kit: a prone upper-back raise keeps the back trained (D-41).
         const alt = input.homeCtx && !input.gymCtx && d.role !== 'conditioning'
