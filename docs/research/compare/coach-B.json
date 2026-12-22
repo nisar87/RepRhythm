@@ -1,0 +1,3442 @@
+{
+ "P11": {
+  "split": "upper/lower x2",
+  "cardioMinutesPerWeek": 0,
+  "sessions": [
+   {
+    "title": "Day 1 - Upper A",
+    "exercises": [
+     {
+      "name": "Chest-Supported T-Bar Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 4,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Machine Chest Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Neutral-Grip Lat Pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated Machine Shoulder Press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Cable Lateral Raise",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Incline Dumbbell Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Cable Overhead Triceps Extension",
+      "pattern": "elbow_extension",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Day 2 - Lower A",
+    "exercises": [
+     {
+      "name": "Leg Press",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 4,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Machine Hip Thrust",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Leg Extension",
+      "pattern": "knee_extension",
+      "primary": [
+       "quads"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Standing Calf Raise Machine",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Cable Crunch",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Day 3 - Upper B",
+    "exercises": [
+     {
+      "name": "Wide-Grip Pull-Up / Assisted Pull-Up",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Incline Dumbbell Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest",
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Single-Arm Cable Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "lats",
+       "upper_back"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Reverse Pec Deck",
+      "pattern": "rear_delt",
+      "primary": [
+       "rear_delts"
+      ],
+      "secondary": [
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Machine Lateral Raise",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Cable Bayesian Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Hammer Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Cable Triceps Pushdown",
+      "pattern": "elbow_extension",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Day 4 - Lower B",
+    "exercises": [
+     {
+      "name": "Hack Squat Machine (moderate load)",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Lying Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Walking Lunge (Dumbbells)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Pallof Press",
+      "pattern": "core",
+      "primary": [
+       "obliques",
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ],
+  "notes": "Experienced lifter: ~14-20 hard sets/week per muscle with back (~20) and biceps (~12-14 direct) prioritised. Straining limit handled with machines/supported variants, no heavy barbell squats or deadlifts, moderate reps and every set stopped at RIR 2 or more."
+ },
+ "P12": {
+  "split": "upper/lower x2",
+  "cardioMinutesPerWeek": 0,
+  "sessions": [
+   {
+    "title": "Day 1 - Upper A",
+    "exercises": [
+     {
+      "name": "Flat Dumbbell Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Chest-Supported Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "rear_delts"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Lat Pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Cable Lateral Raise",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Cable Curl + Pushdown Superset",
+      "pattern": "other",
+      "primary": [
+       "biceps",
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 2 - Lower A (hinge focus)",
+    "exercises": [
+     {
+      "name": "Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 4,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Seated Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 75
+     },
+     {
+      "name": "Leg Press (feet high, pain-free depth)",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Standing Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 3 - Upper B",
+    "exercises": [
+     {
+      "name": "Incline Machine Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest",
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Neutral-Grip Pull-Up / Assisted",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated Cable Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Seated Dumbbell Shoulder Press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts",
+       "side_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Reverse Pec Deck",
+      "pattern": "rear_delt",
+      "primary": [
+       "rear_delts"
+      ],
+      "secondary": [
+       "upper_back"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 4 - Lower B (glute/ham focus)",
+    "exercises": [
+     {
+      "name": "Barbell Hip Thrust",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Lying Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 75
+     },
+     {
+      "name": "45-Degree Back Extension (hamstring bias)",
+      "pattern": "hip_extension",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Leg Extension (partial, pain-free range)",
+      "pattern": "knee_extension",
+      "primary": [
+       "quads"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Seated Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ],
+  "notes": "Hamstrings get ~16 sets/week (RDL, two curl variations, back extension) as they're knee-friendly; quad work is limited to pain-free leg press depth and partial leg extensions. 45-min cap means 4-5 exercises, short rests and a superset for arms."
+ },
+ "P13": {
+  "split": "upper/lower x2",
+  "cardioMinutesPerWeek": 0,
+  "sessions": [
+   {
+    "title": "Day 1 - Upper A",
+    "exercises": [
+     {
+      "name": "Dumbbell Floor Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 4,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "One-Arm Dumbbell Row (chair-supported)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "lats",
+       "upper_back"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 4,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Seated Dumbbell Shoulder Press (chair)",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts",
+       "side_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell Pullover (on floor)",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "chest"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dumbbell Lateral Raise",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Dumbbell Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Lying Dumbbell Triceps Extension",
+      "pattern": "elbow_extension",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 2 - Lower A",
+    "exercises": [
+     {
+      "name": "Dumbbell Goblet Squat",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 4,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 4,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Bulgarian Split Squat (rear foot on chair)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Towel Slider Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [
+       "glutes"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Single-Leg Dumbbell Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Dead Bug",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 3 - Upper B",
+    "exercises": [
+     {
+      "name": "Push-Up (feet on chair when easy)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Chest-Supported Dumbbell Row (incline on chair)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 4,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Dumbbell Arnold Press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "side_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Dumbbell Floor Fly",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Bent-Over Dumbbell Rear Delt Raise",
+      "pattern": "rear_delt",
+      "primary": [
+       "rear_delts"
+      ],
+      "secondary": [
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Hammer Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Chair Dips",
+      "pattern": "elbow_extension",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [
+       "chest"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 4 - Lower B",
+    "exercises": [
+     {
+      "name": "Dumbbell Reverse Lunge",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Single-Leg Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Single-Leg Hip Thrust (shoulders on chair)",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dumbbell Heel-Elevated Goblet Squat",
+      "pattern": "squat",
+      "primary": [
+       "quads"
+      ],
+      "secondary": [
+       "glutes"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 75
+     },
+     {
+      "name": "Towel Slider Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Single-Leg Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Side Plank",
+      "pattern": "core",
+      "primary": [
+       "obliques"
+      ],
+      "secondary": [
+       "abs"
+      ],
+      "sets": 2,
+      "repsMin": 30,
+      "repsMax": 45,
+      "rir": 2,
+      "restSeconds": 30
+     }
+    ]
+   }
+  ],
+  "notes": "Intermediate: ~12-16 sets/week per major muscle across two upper and two lower days. With only dumbbells, unilateral work, slower tempos and higher rep ranges close to failure provide adequate stimulus; pullovers and rows cover lats in lieu of a pull-up bar."
+ },
+ "P14": {
+  "split": "upper/lower x2",
+  "cardioMinutesPerWeek": 0,
+  "sessions": [
+   {
+    "title": "Day 1 - Upper A",
+    "exercises": [
+     {
+      "name": "Dumbbell Floor Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "One-Arm Dumbbell Row (chair-supported)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "lats",
+       "upper_back"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Seated Dumbbell Shoulder Press (chair)",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts",
+       "side_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell Pullover (on floor)",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "chest"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dumbbell Lateral Raise",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Dumbbell Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Lying Dumbbell Triceps Extension",
+      "pattern": "elbow_extension",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 2 - Lower A",
+    "exercises": [
+     {
+      "name": "Dumbbell Goblet Squat",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Bulgarian Split Squat (rear foot on chair)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Towel Slider Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [
+       "glutes"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Single-Leg Dumbbell Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Dead Bug",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 3 - Upper B",
+    "exercises": [
+     {
+      "name": "Push-Up (feet on chair when easy)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Chest-Supported Dumbbell Row (incline on chair)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Dumbbell Arnold Press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "side_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Dumbbell Floor Fly",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Bent-Over Dumbbell Rear Delt Raise",
+      "pattern": "rear_delt",
+      "primary": [
+       "rear_delts"
+      ],
+      "secondary": [
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Hammer Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Dumbbell Kickback",
+      "pattern": "elbow_extension",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 4 - Lower B",
+    "exercises": [
+     {
+      "name": "Dumbbell Reverse Lunge",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Single-Leg Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Single-Leg Hip Thrust (shoulders on chair)",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dumbbell Heel-Elevated Goblet Squat",
+      "pattern": "squat",
+      "primary": [
+       "quads"
+      ],
+      "secondary": [
+       "glutes"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Towel Slider Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Single-Leg Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Side Plank",
+      "pattern": "core",
+      "primary": [
+       "obliques"
+      ],
+      "secondary": [
+       "abs"
+      ],
+      "sets": 2,
+      "repsMin": 30,
+      "repsMax": 45,
+      "rir": 2,
+      "restSeconds": 30
+     }
+    ]
+   }
+  ],
+  "notes": "Same upper/lower structure as a normal intermediate home plan (~12-15 sets/muscle/week) but no exercise is taken closer than 2 RIR, compounds use 10-15 reps so loads stay sub-maximal, and continuous breathing is cued; volume comes from extra sets rather than heavier loads."
+ },
+ "P15": {
+  "split": "full body x3",
+  "cardioMinutesPerWeek": 90,
+  "sessions": [
+   {
+    "title": "Day 1 - Full Body A",
+    "exercises": [
+     {
+      "name": "Sit-to-Stand Chair Squat",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Wall/Incline Push-Up (hands on chair)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Glute Bridge",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Prone Y-T Raise (on mat)",
+      "pattern": "rear_delt",
+      "primary": [
+       "upper_back",
+       "rear_delts"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Dead Bug",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 3,
+      "restSeconds": 30
+     }
+    ]
+   },
+   {
+    "title": "Day 2 - Full Body B",
+    "exercises": [
+     {
+      "name": "Supported Reverse Lunge (hand on chair)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Hip Hinge Good Morning (bodyweight)",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Wall Push-Up / Pike against wall",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Prone Superman / W-Raise",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lower_back"
+      ],
+      "secondary": [
+       "rear_delts"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Standing Calf Raise (wall support)",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 30
+     },
+     {
+      "name": "Front Plank (knees or full)",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [
+       "obliques"
+      ],
+      "sets": 2,
+      "repsMin": 20,
+      "repsMax": 40,
+      "rir": 3,
+      "restSeconds": 30
+     }
+    ]
+   },
+   {
+    "title": "Day 3 - Full Body C",
+    "exercises": [
+     {
+      "name": "Chair Box Squat (tap and stand)",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Incline Push-Up (hands on chair)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Single-Leg Glute Bridge",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Prone Swimmer / Y-Raise",
+      "pattern": "rear_delt",
+      "primary": [
+       "upper_back",
+       "rear_delts"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Side Plank (knees)",
+      "pattern": "core",
+      "primary": [
+       "obliques"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 20,
+      "repsMax": 30,
+      "rir": 3,
+      "restSeconds": 30
+     }
+    ]
+   }
+  ],
+  "notes": "Beginner with 30 minutes: three short full-body circuits of 5-6 moves at 6-10 sets/week per muscle, RIR 2-3 to learn technique. Pulling is limited without equipment, so prone raises cover the upper back; brisk walking adds about 90 minutes of cardio a week."
+ },
+ "P16": {
+  "split": "full body x3",
+  "cardioMinutesPerWeek": 150,
+  "sessions": [
+   {
+    "title": "Day 1 - Full Body A",
+    "exercises": [
+     {
+      "name": "Band Squat (long band under feet)",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Door-Anchored Band Chest Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Door-Anchored Seated Band Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Mini-Band Lateral Walk",
+      "pattern": "hip_abduction",
+      "primary": [
+       "abductors",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 30
+     },
+     {
+      "name": "Band Pallof Press",
+      "pattern": "core",
+      "primary": [
+       "obliques",
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 30
+     }
+    ]
+   },
+   {
+    "title": "Day 2 - Full Body B",
+    "exercises": [
+     {
+      "name": "Split Squat (band under front foot)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Push-Up (knees or incline)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Door-Anchored Band Lat Pulldown (kneeling)",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Mini-Band Glute Bridge",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings",
+       "abductors"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Band Overhead Press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts",
+       "side_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Dead Bug",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 30
+     }
+    ]
+   },
+   {
+    "title": "Day 3 - Full Body C",
+    "exercises": [
+     {
+      "name": "Band Squat to Press (thruster)",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band Pull-Through (door anchor)",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes",
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Single-Arm Band Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "lats",
+       "upper_back"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Band Face Pull",
+      "pattern": "rear_delt",
+      "primary": [
+       "rear_delts",
+       "upper_back"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 15,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 30
+     },
+     {
+      "name": "Band Curl + Triceps Pushdown Superset",
+      "pattern": "other",
+      "primary": [
+       "biceps",
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 30
+     },
+     {
+      "name": "Mini-Band Seated Clamshell",
+      "pattern": "hip_abduction",
+      "primary": [
+       "abductors"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 15,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 30
+     },
+     {
+      "name": "Plank",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [
+       "obliques"
+      ],
+      "sets": 2,
+      "repsMin": 20,
+      "repsMax": 40,
+      "rir": 2,
+      "restSeconds": 30
+     }
+    ]
+   }
+  ],
+  "notes": "For a fat-loss beginner the job of resistance training is to keep muscle and build habits: three full-body band sessions (~8-10 sets/muscle/week) with short rests, plus ~150 min/week of walking or easy cardio. Fat loss itself comes mainly from the calorie deficit."
+ },
+ "P17": {
+  "split": "upper/lower/push/pull/legs",
+  "cardioMinutesPerWeek": 0,
+  "sessions": [
+   {
+    "title": "Day 1 - Upper",
+    "exercises": [
+     {
+      "name": "Incline Dumbbell Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest",
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Weighted/Bodyweight Pull-Up",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 4,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Seated Dumbbell Shoulder Press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts",
+       "side_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Chest-Supported Dumbbell Row (incline bench)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell Lateral Raise",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Incline Dumbbell Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 2 - Lower",
+    "exercises": [
+     {
+      "name": "Dumbbell Bulgarian Split Squat",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 4,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 4,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Heel-Elevated Dumbbell Goblet Squat",
+      "pattern": "squat",
+      "primary": [
+       "quads"
+      ],
+      "secondary": [
+       "glutes"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell Hip Thrust (bench)",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Single-Leg Dumbbell Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 4,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Hanging Knee Raise",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 3 - Push (shoulder emphasis)",
+    "exercises": [
+     {
+      "name": "Standing Dumbbell Overhead Press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts",
+       "side_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 4,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Flat Dumbbell Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Lean-Away Dumbbell Lateral Raise",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Low-Incline Dumbbell Fly",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dumbbell Y-Raise (incline bench)",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts",
+       "front_delts"
+      ],
+      "secondary": [
+       "upper_back"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Overhead Dumbbell Triceps Extension",
+      "pattern": "elbow_extension",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Day 4 - Pull",
+    "exercises": [
+     {
+      "name": "Chin-Up",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "One-Arm Dumbbell Row (bench)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "lats",
+       "upper_back"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Chest-Supported Rear Delt Raise",
+      "pattern": "rear_delt",
+      "primary": [
+       "rear_delts"
+      ],
+      "secondary": [
+       "upper_back"
+      ],
+      "sets": 4,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Dumbbell Shrug",
+      "pattern": "other",
+      "primary": [
+       "upper_back"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Hammer Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Dumbbell Lateral Raise (myo-reps)",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 15,
+      "repsMax": 25,
+      "rir": 0,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 5 - Legs + Arms",
+    "exercises": [
+     {
+      "name": "Dumbbell Reverse Lunge",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Single-Leg Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Nordic-Style / Slider Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Dumbbell Step-Up (bench)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Seated Dumbbell Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Dumbbell Skull Crusher + Curl Superset",
+      "pattern": "other",
+      "primary": [
+       "triceps",
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ],
+  "notes": "Experienced and training 5x: each muscle hit about twice a week at ~14-20 sets, with delts prioritised (~16 direct side/rear delt sets plus two overhead presses). Dumbbells are taken close to failure (RIR 0-2) because loads are limited."
+ },
+ "P18": {
+  "split": "full body x3",
+  "cardioMinutesPerWeek": 0,
+  "sessions": [
+   {
+    "title": "Day 1 - Full Body A",
+    "exercises": [
+     {
+      "name": "Dumbbell Goblet Squat (pause)",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 4,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "Neutral-Grip Dumbbell Bench Press (stop 1-2 in above chest)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 4,
+      "repsMin": 5,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "One-Arm Dumbbell Row (bench)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "lats",
+       "upper_back"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 4,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Suitcase Carry",
+      "pattern": "core",
+      "primary": [
+       "obliques"
+      ],
+      "secondary": [
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 30,
+      "repsMax": 40,
+      "rir": 2,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Day 2 - Full Body B",
+    "exercises": [
+     {
+      "name": "Dumbbell Bulgarian Split Squat (rear foot on bench)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 4,
+      "repsMin": 5,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "Dumbbell Floor Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest",
+       "triceps"
+      ],
+      "secondary": [
+       "front_delts"
+      ],
+      "sets": 4,
+      "repsMin": 5,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "Chest-Supported Dumbbell Row (prone on bench)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Single-Leg Dumbbell Hip Thrust (bench)",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell Lateral Raise (to shoulder height, pain-free)",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Day 3 - Full Body C",
+    "exercises": [
+     {
+      "name": "Dumbbell Front-Foot-Elevated Split Squat",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell Single-Leg Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Close-Grip Neutral Dumbbell Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest",
+       "triceps"
+      ],
+      "secondary": [
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell Seal Row / Kroc Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "lats",
+       "upper_back"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Prone Dumbbell Rear Delt Raise",
+      "pattern": "rear_delt",
+      "primary": [
+       "rear_delts"
+      ],
+      "secondary": [
+       "upper_back"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dumbbell Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     }
+    ]
+   }
+  ],
+  "notes": "Strength focus with only dumbbells: three full-body days with lower reps (5-10), longer rests and unilateral leg work to keep loads challenging. Shoulder pain is managed by dropping overhead pressing and using neutral-grip, reduced-range presses (floor press, shortened bench press) plus extra rowing and rear-delt work."
+ },
+ "P19": {
+  "split": "full body x2",
+  "cardioMinutesPerWeek": 120,
+  "sessions": [
+   {
+    "title": "Day 1 - Full Body A",
+    "exercises": [
+     {
+      "name": "Back Squat",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors",
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 5,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "Barbell Bench Press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Lat Pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated Leg Curl",
+      "pattern": "knee_flexion",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Cable Lateral Raise",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Standing Cable Pallof Press",
+      "pattern": "core",
+      "primary": [
+       "obliques",
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 2 - Full Body B",
+    "exercises": [
+     {
+      "name": "Trap Bar Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "glutes",
+       "hamstrings",
+       "quads"
+      ],
+      "secondary": [
+       "lower_back",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 5,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "Standing Dumbbell Overhead Press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts",
+       "side_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated Cable Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "rear_delts"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell Walking Lunge",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Cable Curl + Rope Pushdown Superset",
+      "pattern": "other",
+      "primary": [
+       "biceps",
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Hanging Knee Raise",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ],
+  "notes": "Two full-body sessions give an experienced trainee ~6-9 sets per muscle per week, which maintains or slowly builds strength for general fitness, plus about 120 minutes of cardio on other days. No floor work, so core training is standing or hanging, and benches are used instead of the floor."
+ },
+ "P20": {
+  "split": "upper/lower x2",
+  "cardioMinutesPerWeek": 0,
+  "sessions": [
+   {
+    "title": "Day 1 - Upper A",
+    "exercises": [
+     {
+      "name": "Door-Anchored Band Chest Press (standing split stance)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Push-Up (hands on chair if needed)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Door-Anchored Seated Band Row (on chair)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band Lat Pulldown (high anchor)",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band Lateral Raise",
+      "pattern": "shoulder_raise",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Band Biceps Curl",
+      "pattern": "elbow_flexion",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 2 - Lower A",
+    "exercises": [
+     {
+      "name": "Band Squat (band under feet)",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band Romanian Deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Split Squat (hand on chair for balance)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band Lying Leg Curl (door anchor)",
+      "pattern": "knee_flexion",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Single-Leg Calf Raise (chair support)",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 30
+     },
+     {
+      "name": "Band Pallof Press",
+      "pattern": "core",
+      "primary": [
+       "obliques",
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 30
+     }
+    ]
+   },
+   {
+    "title": "Day 3 - Upper B",
+    "exercises": [
+     {
+      "name": "Band Incline Chest Press (low anchor)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest",
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band Chest Fly (door anchor)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Single-Arm Band Row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "lats",
+       "upper_back"
+      ],
+      "secondary": [
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band Overhead Press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts",
+       "side_delts"
+      ],
+      "secondary": [
+       "triceps"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band Face Pull",
+      "pattern": "rear_delt",
+      "primary": [
+       "rear_delts",
+       "upper_back"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 15,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Band Triceps Pushdown",
+      "pattern": "elbow_extension",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 4 - Lower B",
+    "exercises": [
+     {
+      "name": "Chair Box Squat with Band",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Bulgarian Split Squat (rear foot on chair)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band Pull-Through",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes",
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Single-Leg Glute Bridge (feet on chair)",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes",
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Band Calf Raise",
+      "pattern": "calf_raise",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 15,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 30
+     },
+     {
+      "name": "Dead Bug",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 30
+     }
+    ]
+   }
+  ],
+  "notes": "Beginner muscle gain: ~8-12 sets/week per muscle across an upper/lower split, with chest raised to ~12 sets using band presses, push-ups and flyes. Bands lose tension at the stretch, so reps stay at 10-20 with controlled tempo and RIR 2 while technique is learned."
+ }
+}
