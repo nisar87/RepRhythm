@@ -69,7 +69,7 @@ const SPLIT: Record<string, string> = {
 };
 const GOAL: Record<Goal, string> = { muscle_gain: 'Build muscle', strength: 'Get stronger', fat_loss: 'Lose fat', maintenance: 'Stay fit' };
 const EXPERIENCE: Record<Experience, string> = { beginner: 'new to training', returning: 'coming back', intermediate: '1–3 years in', experienced: '3+ years in' };
-const MUSCLE: Partial<Record<Target, string>> = { chest: 'Chest', lats: 'Lats', upper_back: 'Upper back', side_delts: 'Shoulders', quads: 'Front thighs', hamstrings: 'Back of thighs', glutes: 'Glutes' };
+const MUSCLE: Partial<Record<Target, string>> = { chest: 'Chest', lats: 'Lats', upper_back: 'Upper back', side_delts: 'Side delts', quads: 'Front thighs', hamstrings: 'Back of thighs', glutes: 'Glutes' };
 /** Names for the muscles inside an area (Arms → biceps, triceps). */
 const PART: Partial<Record<Target, string>> = {
   biceps: 'Biceps', triceps: 'Triceps', side_delts: 'Side delts', rear_delts: 'Rear delts', front_delts: 'Front delts',
@@ -102,7 +102,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
   lines.push({
     kind: 'schedule',
     title: `${x.daysPerWeek} day${x.daysPerWeek === 1 ? '' : 's'} a week → ${SPLIT[template] ?? `${x.program.slots.length} sessions`}`,
-    detail: twice === MAJOR_MUSCLES.length ? 'Every major muscle gets trained at least twice a week.' : `${twice} of ${MAJOR_MUSCLES.length} major muscles get trained twice a week; the rest once, limited by your days or kit.`,
+    detail: twice === MAJOR_MUSCLES.length ? 'Every major muscle gets trained at least twice a week.' : `${twice} of ${MAJOR_MUSCLES.length} major muscles get trained twice a week; the rest once, limited by your days, kit or goal.`,
   });
 
   // Goal + experience → reps and effort
@@ -195,7 +195,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
     .map((id) => (id ? x.catalog.get(id)?.name : undefined))
     .filter((n): n is string => !!n);
   if (anchors.length) {
-    lines.push({ kind: 'consistency', title: 'Same main lifts each week', detail: `${anchors.slice(0, 3).join(', ')}${anchors.length > 3 ? ` and ${anchors.length - 3} more` : ''} repeat so your progress shows. Smaller exercises change each block for a new angle.` });
+    lines.push({ kind: 'consistency', title: 'Same main lifts each week', detail: `${anchors.slice(0, 3).join(', ')}${anchors.length > 3 ? ` and ${anchors.length - 3} more` : ''} ${anchors.length === 1 ? 'repeats' : 'repeat'} so your progress shows. Smaller exercises change each block for a new angle.` });
   }
 
   // Restrictions: what they changed, compared with the same plan without them
@@ -236,7 +236,13 @@ export function explainPlan(x: WhyInput): WhyPlan {
       ? (inv.has('barbell') && inv.has('cable_station') && inv.has('leg_press') ? 'Standard gym' : 'Limited gym equipment')
       : [inv.has('mini_loop_band') && 'mini bands', (inv.has('long_loop_band') || inv.has('tube_band_handles')) && 'long bands', inv.has('dumbbell') && 'dumbbells'].filter(Boolean).join(', ') || 'bodyweight only';
     // Arms count too: a kit with no curl leaves biceps with only the help pulls give.
-    const missing = [...MAJOR_MUSCLES, 'biceps', 'triceps'].filter((m) => (cov[m]?.direct ?? 0) === 0) as Target[];
+    const gaps = [...MAJOR_MUSCLES, 'biceps', 'triceps'].filter((m) => (cov[m]?.direct ?? 0) === 0) as Target[];
+    // Only blame the kit when nothing it can do aims at the muscle; otherwise the plan left it
+    // out on purpose (no arm or lateral-raise isolation for fat loss, fitness or strength).
+    const kitCan = (m: Target) => x.catalog.all().some((e) => e.review.status === 'approved' && e.primaryTargets.includes(m) && isEligible(e, ctx));
+    const missing = gaps.filter((m) => !kitCan(m));
+    const leftOut = gaps.filter((m) => kitCan(m));
+    const named = (ms: Target[]) => listOf(ms.map((m) => (MUSCLE[m] ?? PART[m]!).toLowerCase()));
     const needsAnchor = missing.some((m) => m === 'lats' || m === 'side_delts' || m === 'upper_back');
     const hasDb = inv.has('dumbbell');
     const tip = x.venue !== 'home' || missing.length === 0 ? ''
@@ -246,9 +252,10 @@ export function explainPlan(x: WhyInput): WhyPlan {
     lines.push({
       kind: 'equipment',
       title: x.venue === 'gym' ? `Gym: ${kit}` : `Home: ${kit}`,
-      detail: missing.length
-        ? `Every exercise matches what you have. This kit can’t load ${missing.map((m) => (MUSCLE[m] ?? PART[m]!).toLowerCase()).join(' or ')}, so they get no direct work here.${tip}`
-        : 'Every exercise matches what you said you have there.',
+      detail: (missing.length
+        ? `Every exercise matches what you have. This kit can’t load ${named(missing)}, so they get no direct work here.${tip}`
+        : 'Every exercise matches what you said you have there.')
+        + (leftOut.length ? ` For your goal, ${named(leftOut)} get no separate isolation exercise; presses, pulls and leg work train them.` : ''),
     });
   }
 

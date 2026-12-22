@@ -59,3 +59,22 @@ describe('D-41 plan rules', () => {
     expect(cov.upper_back?.sessions ?? 0).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe('D-41 wording and home lower days', () => {
+  it('Why does not blame a full gym for isolation the goal left out', async () => {
+    const { explainPlan } = await import('../src/index.js');
+    const p = plan('fat_loss', 3, 'intermediate', gym);
+    const why = explainPlan({ program: p, catalog, goals: ['fat_loss'], primaryGoal: 'fat_loss', experience: 'intermediate', focusAreas: [], daysPerWeek: 3, sessionMinutes: 60, venue: 'gym', gymCtx: gym, homeCtx: null });
+    const kit = why.lines.find((l) => l.kind === 'equipment')!.detail;
+    expect(kit).not.toMatch(/can’t load/);
+    expect(kit).toMatch(/For your goal, .+ get no separate isolation exercise/);
+    expect(kit).not.toMatch(/ or /);
+  });
+
+  it('a home lower day with dumbbells and a bench uses them', () => {
+    const p = plan('muscle_gain', 4, 'intermediate', home(['bodyweight', 'floor_mat', 'dumbbell', 'flat_bench', 'adjustable_bench']));
+    const lowerB = p.slots.find((s) => s.slotCode === 'LOWER_B')!;
+    expect(lowerB.items[0]!.homeExerciseId).toBe('dumbbell_bench_hip_thrust');
+    expect(lowerB.items.some((i) => i.homeExerciseId === 'goblet_squat')).toBe(true);
+  });
+});

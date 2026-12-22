@@ -122,8 +122,8 @@ const SLOTS: Record<string, TemplateSlot> = {
   LOWER_B: {
     slotCode: 'LOWER_B', title: 'Lower B', focus: 'glutes_lower',
     items: [
-      T('anchor', 'hip_extension', ['glutes'], ['machine_hip_thrust', 'barbell_hip_thrust'], ['mini_band_hip_thrust', 'mini_band_glute_bridge']),
-      T('primary', 'squat', ['quads', 'glutes'], ['leg_press', 'machine_hack_squat', 'goblet_squat'], ['mini_band_sumo_squat', 'mini_band_squat']),
+      T('anchor', 'hip_extension', ['glutes'], ['machine_hip_thrust', 'barbell_hip_thrust'], ['dumbbell_bench_hip_thrust', 'kettlebell_bench_hip_thrust', 'dumbbell_floor_glute_bridge', 'kettlebell_floor_glute_bridge', 'mini_band_hip_thrust', 'mini_band_glute_bridge']),
+      T('primary', 'squat', ['quads', 'glutes'], ['leg_press', 'machine_hack_squat', 'goblet_squat'], ['goblet_squat', 'kettlebell_goblet_squat', 'dumbbell_bulgarian_split_squat', 'mini_band_sumo_squat', 'mini_band_squat']),
       T('secondary', 'knee_extension', ['quads'], ['leg_extension']),
       T('secondary', 'knee_flexion', ['hamstrings'], ['lying_leg_curl', 'seated_leg_curl']),
       T('accessory', 'hip_abduction', ['glute_med'], ['machine_hip_abduction'], ['mini_band_lateral_walk', 'mini_band_clamshell']),
