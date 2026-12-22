@@ -5,7 +5,7 @@
  * dose-dependent way, and training a muscle at least twice a week is the usual
  * recommendation (ACSM 2026 position stand; Schoenfeld et al. 2017 meta-analysis).
  */
-import type { MovementPattern, ProgramBody, ProgramSlot, Role, Target } from '@reprhythm/contracts';
+import type { Experience, MovementPattern, ProgramBody, ProgramSlot, Role, Target } from '@reprhythm/contracts';
 import type { CatalogView } from './eligibility.js';
 
 export type PriorityArea = 'glutes' | 'legs' | 'hamstrings' | 'calves' | 'chest' | 'back' | 'shoulders' | 'arms' | 'core';
@@ -213,24 +213,39 @@ export function areaDose(cov: Record<string, MuscleDose>, area: PriorityArea): {
   return { sets: d ? Math.round((d.direct + d.indirect) * 10) / 10 : 0, sessions: d?.sessions ?? 0 };
 }
 
+export const WEEKLY_CEILING: Record<Experience, number> = { beginner: 16, returning: 18, intermediate: 22, experienced: 22 };
+/**
+ * Most direct weekly sets the rules give one muscle. Glutes get 6 more because
+ * squats, hinges and lunges all drive them; a priority 3 more.
+ */
+export function weeklyCeiling(experience: Experience, muscle: string, priority: boolean): number {
+  return WEEKLY_CEILING[experience] + (muscle === 'glutes' ? 6 : 0) + (priority ? 3 : 0);
+}
+/** The most direct weekly sets asked of a priority area: its first muscle's ceiling, plus 3 when it spans two muscles. */
+export function areaCeiling(experience: Experience, area: PriorityArea): number {
+  const t = PRIORITY_AREAS[area].targets;
+  return weeklyCeiling(experience, t[0]!, true) + (t.length > 1 ? 3 : 0);
+}
+
 /**
  * Quality gate for any program (template or Claude): each priority area gets
  * at least +30% direct weekly sets over a balanced week across ≥2 sessions,
  * and no major muscle loses sessions below twice a week (where balanced had it).
  */
-export function planQualityIssues(program: ProgramBody, balanced: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home', focus: Target[], perWeek?: number): string[] {
-  return planQualityReport(program, balanced, catalog, venue, focus, perWeek).map((r) => r.code);
+export function planQualityIssues(program: ProgramBody, balanced: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home', focus: Target[], perWeek?: number, experience?: Experience): string[] {
+  return planQualityReport(program, balanced, catalog, venue, focus, perWeek, experience).map((r) => r.code);
 }
 
 /** Same checks with numbers, so a designer can be told exactly what to fix. Only the first three priorities count, as everywhere else. */
-export function planQualityReport(program: ProgramBody, balanced: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home', focus: readonly Target[], perWeek?: number): { code: string; detail: string }[] {
+export function planQualityReport(program: ProgramBody, balanced: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home', focus: readonly Target[], perWeek?: number, experience?: Experience): { code: string; detail: string }[] {
   const out: { code: string; detail: string }[] = [];
   const pc = weeklyCoverage(program, catalog, venue, perWeek);
   const bc = weeklyCoverage(balanced, catalog, venue, perWeek);
   const direct = (c: Record<string, MuscleDose>, k: string) => c[k]?.direct ?? 0;
   for (const a of priorityAreas(focus)) {
     const k = areaKey(a);
-    const need = Math.ceil(direct(bc, k) * 1.3);
+    // +30% over the balanced week, but never past the rules' own weekly ceiling.
+    const need = Math.min(Math.ceil(direct(bc, k) * 1.3), experience ? areaCeiling(experience, a) : Infinity);
     if (direct(bc, k) > 0 && direct(pc, k) < need) out.push({ code: `priority_${a}`, detail: `${PRIORITY_AREAS[a].label} (priority) has ${direct(pc, k)} direct weekly sets; needs at least ${need} (balanced week ${direct(bc, k)}).` });
     else if ((pc[k]?.sessions ?? 0) < 2 && (bc[k]?.sessions ?? 0) >= 2) out.push({ code: `priority_${a}`, detail: `${PRIORITY_AREAS[a].label} (priority) is trained in ${pc[k]?.sessions ?? 0} session(s); needs 2+.` });
   }

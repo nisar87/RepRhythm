@@ -34,6 +34,7 @@ import { repairProgram,
   isEligible,
   findSubstitutes,
   pickExercise,
+  areaCeiling,
 } from '@reprhythm/planning';
 import type { Env } from './env.js';
 import { exercisesByIdAnyStatus, getCatalog } from './catalog.js';
@@ -390,7 +391,8 @@ export function planGate(x: { catalog: CatalogView; gymCtx: PlanningContext | nu
   const bc = weeklyCoverage(balanced, catalogView, venue, p.weekdays.length);
   const doseTargets = {
     venue,
-    priorityAreas: areas.map((a) => ({ area: a, muscles: PRIORITY_AREAS[a].targets, balancedDirect: bc[areaKey(a)]?.direct ?? 0, minimumDirect: Math.ceil((bc[areaKey(a)]?.direct ?? 0) * 1.3), minimumSessions: 2 })),
+    // Never asks for more than the rules' own weekly ceiling for that muscle.
+    priorityAreas: areas.map((a) => ({ area: a, muscles: PRIORITY_AREAS[a].targets, balancedDirect: bc[areaKey(a)]?.direct ?? 0, minimumDirect: Math.min(Math.ceil((bc[areaKey(a)]?.direct ?? 0) * 1.3), areaCeiling(p.experience, a)), minimumSessions: 2 })),
     muscles: Object.fromEntries(MAJOR_MUSCLES.map((m) => [m, { balancedDirect: bc[m]?.direct ?? 0, minimumSessions: Math.min(2, bc[m]?.sessions ?? 0), maximumWeighted: Math.floor(Math.max(24, ((bc[m]?.direct ?? 0) + (bc[m]?.indirect ?? 0)) * 1.6)) }])),
   };
   const examine = (raw: unknown, allowlist: Set<string>) => {
@@ -398,7 +400,7 @@ export function planGate(x: { catalog: CatalogView; gymCtx: PlanningContext | nu
     if (!parsed.success) return { body: null, problems: parsed.error.issues.slice(0, 6).map((i) => `schema: ${i.path.join('.')} ${i.message}`), codes: ['schema'] };
     const checked = validateProgram(repairProgram(parsed.data).body, { catalog: catalogView, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist });
     if (!checked.ok) return { body: null, problems: checked.issues.slice(0, 8).map((i) => `${i.path}: ${i.message}`), codes: checked.issues.slice(0, 6).map((i) => `${i.code}@${i.path}`) };
-    const report = planQualityReport(checked.body, balanced, catalogView, venue, p.focusAreas, p.weekdays.length);
+    const report = planQualityReport(checked.body, balanced, catalogView, venue, p.focusAreas, p.weekdays.length, p.experience);
     // Fat-loss cardio for extra weight must be low-impact (D-35).
     const impact = cardioDose(p.goals, p.startingPoint)?.lowImpactOnly ? impactfulCardio(checked.body, catalogView) : [];
     if (impact.length) report.push({ code: 'cardio_impact', detail: `conditioning must be low-impact (walking, bike or elliptical); replace ${impact.join(', ')}` } as (typeof report)[number]);

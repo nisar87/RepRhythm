@@ -20,7 +20,7 @@ import type {
 import { isEligible, lighterStandIn, type CatalogView, type PlanningContext } from './eligibility.js';
 import { GENERIC_WARMUP_SECONDS, itemSeconds } from './duration.js';
 import { cardioDose, lowImpactContext, type StartingPointChoice } from './cardio.js';
-import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
+import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, sessionRepeats, weeklyCeiling, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
 
 export const TEMPLATE_VERSION = 'templates-v7';
 
@@ -685,23 +685,24 @@ export function slotSeconds(slot: ProgramSlot, catalog: CatalogView): number {
  * extra sets add little and cost recovery (Schoenfeld 2017 dose-response; Pelland 2026).
  * Lighter weeks above it give back a set at a time from the non-main work for that muscle,
  * accessories first, never below 2 sets, and only from exercises aimed at that muscle; helper work counts at half, up to 4 sets more.
- * Focus muscles may go 3 sets higher. Glutes are left out: squats, hinges and lunges drive them.
+ * Focus muscles may go 3 sets higher, glutes 6 (squats, hinges and lunges all drive them).
  */
-const WEEKLY_CEILING: Record<Experience, number> = { beginner: 16, returning: 18, intermediate: 22, experienced: 22 };
 function capWeek(slots: ProgramSlot[], input: TemplateInput, venue: 'gym' | 'home', focus: ReadonlySet<string>) {
   const rank: Record<string, number> = { accessory: 0, secondary: 1, primary: 2 };
   const exerciseOf = (it: ProgramItem) => input.catalog.get((venue === 'gym' ? it.gymExerciseId : it.homeExerciseId) ?? it.gymExerciseId ?? it.homeExerciseId ?? '');
   for (let guard = 0; guard < 60; guard++) {
     const cov = weeklyCoverage({ slots } as ProgramBody, input.catalog, venue, input.daysPerWeek);
     const over = MAJOR_MUSCLES.find((m) => {
-      if (m === 'glutes') return false;
-      const cap = WEEKLY_CEILING[input.experience] + (focus.has(m) ? 3 : 0);
+      const cap = weeklyCeiling(input.experience, m, focus.has(m));
       return (cov[m]?.direct ?? 0) > cap || (cov[m]?.direct ?? 0) + (cov[m]?.indirect ?? 0) > cap + 4;
     });
     if (!over) return;
-    const pick = slots.flatMap((s) => s.items)
+    // A session that repeats within the week may go down to one set: each set then runs more than once a week.
+    const repeats = sessionRepeats(slots.length, input.daysPerWeek);
+    const pick = slots.flatMap((s, si) => s.items.map((it) => ({ it, floor: repeats[si]! > 1 ? 1 : 2 })))
       // Only exercises aimed at that muscle, so a face pull is never cut to trim the upper back.
-      .filter((it) => it.role in rank && it.sets > 2 && exerciseOf(it)?.primaryTargets[0] === over)
+      .filter(({ it, floor }) => it.role in rank && it.sets > floor && exerciseOf(it)?.primaryTargets[0] === over)
+      .map(({ it }) => it)
       .sort((a, b) => rank[a.role]! - rank[b.role]! || b.sets - a.sets)[0];
     if (!pick) return;
     pick.sets -= 1;
