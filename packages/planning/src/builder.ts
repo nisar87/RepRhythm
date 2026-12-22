@@ -97,6 +97,19 @@ function closestHost(items: WorkoutItem[], planned: ProgramItem, catalog: Catalo
 }
 
 /** Highest reps-in-reserve floor among active restrictions (0 when none). */
+/**
+ * A swap or rotation can put a timed hold (a plank) where reps were planned, or the reverse.
+ * The dose follows the exercise that is actually done: holds get 45 seconds and no rep or
+ * reps-in-reserve target; a rep exercise in a timed slot gets 10-15 reps.
+ */
+export function doseFor(item: ProgramItem, exercise: Exercise): ProgramItem {
+  const timed = exercise.execution.mode === 'timed';
+  if (item.role === 'conditioning' || timed === (item.durationSeconds !== null)) return item;
+  return timed
+    ? { ...item, repsMin: null, repsMax: null, durationSeconds: 45, rirTarget: null }
+    : { ...item, repsMin: 10, repsMax: 15, durationSeconds: null, rirTarget: Math.max(2, item.rirTarget ?? 2) };
+}
+
 export function rirFloor(restrictions: readonly Restriction[]): number {
   return restrictions.reduce((m, r) => (r.status === 'active' ? Math.max(m, RESTRICTION_RULES[r.code].minRir ?? 0) : m), 0);
 }
@@ -179,7 +192,8 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
     dropped.push({ key: `${slot.slotCode}.omitted${n + 1}`, name, reason: 'Not possible with this equipment and your limits' });
   }
   const gaps: GapEvent[] = [];
-  const make = (item: ProgramItem, exercise: Exercise, substitutedFrom: string | null, standIn: boolean, rotatedFrom: string | null = null): WorkoutItem => {
+  const make = (item0: ProgramItem, exercise: Exercise, substitutedFrom: string | null, standIn: boolean, rotatedFrom: string | null = null): WorkoutItem => {
+    const item = doseFor(item0, exercise);
     const p = standIn ? standInPrescription(item) : prescriptionFor(item, input.week, input.program.lighterWeek, readiness);
     const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels), input.today, input.experience ? { experience: input.experience, role: item.role, caution: cautionFor(input.ctx.restrictions) } : undefined);
     const notes = [...suggestion.notes, ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];

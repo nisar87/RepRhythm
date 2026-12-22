@@ -203,6 +203,8 @@ function shortCue(text: string) {
 
 function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; last: SetLog | null; setNumber: number; total: number; onLog: (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => boolean }) {
   const timed = item.durationSeconds !== null;
+  // Cardio is entered in whole minutes; short holds stay in seconds.
+  const mins = timed && (item.durationSeconds ?? 0) >= 120;
   const [reps, setReps] = useState<number | null>(last?.reps ?? item.repsMax);
   const [load, setLoad] = useState<number | null>(last?.loadKg ?? item.suggestedLoadKg);
   const [band, setBand] = useState<string>(last?.bandLevel ?? item.suggestedBandLevel ?? '');
@@ -243,8 +245,10 @@ function SetEntry({ item, last, setNumber, total, onLog }: { item: WorkoutItem; 
           </div>
         )}
         <div style={kg || item.loadType === 'band_level' ? undefined : { gridColumn: '1 / -1' }}>
-          <div className="lbl">{timed ? 'Seconds' : 'Reps'}</div>
-          {timed ? <Stepper value={secs} onChange={setSecs} step={5} label="seconds" /> : <Stepper value={reps} onChange={setReps} step={1} label="reps" />}
+          <div className="lbl">{mins ? 'Minutes' : timed ? 'Seconds' : 'Reps'}</div>
+          {mins
+            ? <Stepper value={secs === null ? null : Math.round(secs / 60)} onChange={(v) => setSecs(v === null ? null : v * 60)} step={1} label="minutes" />
+            : timed ? <Stepper value={secs} onChange={setSecs} step={5} label="seconds" /> : <Stepper value={reps} onChange={setReps} step={1} label="reps" />}
         </div>
       </div>
       <button
