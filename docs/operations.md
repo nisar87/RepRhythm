@@ -152,3 +152,37 @@ npx tsx scripts/plan-library.ts build <dir>     # bundle passing answers into sr
 
 Rebuild after a new catalog release (the briefs use `content/releases/catalog-r352.json`), a guidance change or a gate change, then run the tests and deploy. Live use re-checks every library plan for the person's own kit and limits, so a stale entry is skipped rather than served.
 
+
+## Production readiness (final audit, 2026-12-22)
+
+The pilot (`reprhythm-pilot`) is the production app for invited people. Four independent audits ran
+against staging before release: security, correctness, ease of use and accessibility, and a response
+test. Their findings were fixed or are listed below.
+
+Before each release:
+
+1. `pnpm -s lint && pnpm -r --no-bail typecheck && pnpm -r --no-bail test`, then check each one passed.
+2. `npx tsx scripts/plan-library.ts checkall <answers>` passes for every stored plan (when rules changed).
+3. Deploy staging and run the browser checks. Only then deploy the pilot and run
+   `d36-pain` (gym and home), and check that no `E2E fix test` accounts are left.
+4. After a pilot deploy, open the app once and check Today loads. If it doesn't, run `npx wrangler rollback --env pilot`.
+
+Settled by the audits:
+
+- Sign-in guesses take their slot before the number is checked, so guesses sent at the same time
+  cannot pass the limit (5 an hour per connection, 30 an hour overall). IPv6 is limited per /64.
+- The Worker runs next to its database (Smart Placement) and is minified. Most screens make several
+  database round trips, so this is the main speed lever.
+- Test-only switches work only where `ENVIRONMENT` is `staging` or `test`.
+
+Open, for the owner to decide (none blocks the pilot):
+
+- **Plan:** use Workers Paid. `/me/plan/why` and export use 10–33 ms of CPU, which can fail on the free
+  plan's 10 ms limit, and the free daily request quota is small enough to be used up by a flood.
+- **Custom domain:** `*.workers.dev` cannot take WAF or rate-limit rules. A custom domain allows a rule on
+  `/v1/auth/*` and then needs an HSTS header.
+- **Global sign-in pause:** 30 wrong numbers in an hour pause new-phone sign-ins for everyone for the hour
+  (D-09). Phones already signed in are not affected.
+- **Retired numbers:** numbers of deleted accounts can in principle be issued again (1 in 900,000 per new
+  account). Keep a table of retired number hashes if the pilot grows.
+- **Catalog load:** a new Worker instance reads the whole catalog once (about 1.5 s on its first request).
