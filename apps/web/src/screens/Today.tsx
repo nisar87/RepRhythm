@@ -146,7 +146,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
           </div>
           {view.program.lastBlock.changes.length > 0 ? (
             <>
-              <p>New exercises for a fresh angle on the same muscles. Everything else stays, so your strength keeps building.</p>
+              <p>These change this block for a fresh angle on the same muscles. Everything else stays, so your strength keeps building.</p>
               <ul className="rot-list">
                 {view.program.lastBlock.changes.slice(0, 6).map((c) => <li key={`${c.from}>${c.to}`}><span className="muted">{c.from}</span> → <b>{c.to}</b></li>)}
               </ul>

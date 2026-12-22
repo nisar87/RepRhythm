@@ -151,8 +151,10 @@ describe('exercise rotation between blocks', () => {
           const now = r?.exerciseId ?? pools.get(`${s}:${item.key}`)?.[0]?.id ?? null;
           if (r) {
             // A rotated (non-planned) exercise is used by one item only in a block.
-            expect(picked.get(r.exerciseId), `${r.exerciseId} picked twice in block ${block}`).toBeUndefined();
-            picked.set(r.exerciseId, item.key);
+            // ...unless the plan itself already repeats that item's exercise on both days.
+            const other = picked.get(r.exerciseId);
+            if (other) expect(other.split('|')[1], `${r.exerciseId} picked twice in block ${block}`).toBe(r.fromId);
+            picked.set(r.exerciseId, `${item.key}|${r.fromId}`);
             const from = catalog.get(r.fromId)!, to = catalog.get(r.exerciseId)!;
             if ((item.role === 'anchor' || item.role === 'primary') && from.roles.includes('anchor')) expect(to.roles, `${from.id} -> ${to.id}`).toContain('anchor');
           }
@@ -163,6 +165,17 @@ describe('exercise rotation between blocks', () => {
         }
       }
     }
+  });
+
+  it('days that repeat an exercise still rotate, out of step (tester H10 Upper B)', () => {
+    const ctx = withLimits(home, ['avoid_heavy_straining']);
+    const p = plan(4, 'intermediate', ctx);
+    const rotatedSlots = new Set<number>();
+    for (const block of [2, 3]) for (let s = 0; s < p.slots.length; s++) {
+      const rot = rotationFor({ program: p, startDate: START, block, slotIndex: s, ctx, catalog, historyFor: none, experience: 'intermediate' });
+      if (Object.keys(rot).length) rotatedSlots.add(s);
+    }
+    expect(rotatedSlots.size).toBe(p.slots.length);
   });
 
   it('leg press never becomes a goblet squat', () => {

@@ -28,7 +28,7 @@
     "pilot": {
       "name": "reprhythm-pilot",
       "workers_dev": true,
-      "vars": { "ENVIRONMENT": "pilot", "VAPID_SUBJECT": "https://reprhythm-pilot.reprhythm.workers.dev" },
+      "vars": { "ENVIRONMENT": "pilot", "VAPID_SUBJECT": "https://reprhythm-pilot.reprhythm.workers.dev", "GENERATION_CAP_PER_MONTH": "3", "GENERATION_CAP_GLOBAL": "20" },
       "triggers": { "crons": ["*/15 * * * *"] },
       "durable_objects": { "bindings": [{ "name": "PROGRAM_RUNNER", "class_name": "ProgramRunner" }] },
       "d1_databases": [

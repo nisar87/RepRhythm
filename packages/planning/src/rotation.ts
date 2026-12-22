@@ -119,15 +119,17 @@ export interface RotatedItem {
 }
 
 const ROLE_ORDER: readonly Role[] = ['anchor', 'primary', 'secondary', 'accessory'];
-const poolCache = new WeakMap<ProgramBody, WeakMap<PlanningContext, Map<string, Exercise[]>>>();
+interface PoolInfo { pools: Map<string, Exercise[]>; phase: Map<string, number> }
+const poolCache = new WeakMap<ProgramBody, WeakMap<PlanningContext, PoolInfo>>();
 
 /**
- * Variant pools for every item in the program, built together so no two items ever rotate into
- * the same exercise: main lifts choose first, and an alternative is never an exercise the plan
- * already uses on another day. Keyed "slotIndex:itemKey".
+ * Variant pools for every item in the program, built together so no two items rotate into the
+ * same exercise: main lifts choose first, and an alternative is never an exercise the plan
+ * already uses elsewhere. Items the plan itself repeats (the same exercise on two days) share
+ * one pool and take turns through it, so each day still changes. Keyed "slotIndex:itemKey".
  */
-export function programPools(program: ProgramBody, ctx: PlanningContext, catalog: CatalogView): Map<string, Exercise[]> {
-  const byCtx = poolCache.get(program) ?? new WeakMap<PlanningContext, Map<string, Exercise[]>>();
+function poolInfo(program: ProgramBody, ctx: PlanningContext, catalog: CatalogView): PoolInfo {
+  const byCtx = poolCache.get(program) ?? new WeakMap<PlanningContext, PoolInfo>();
   poolCache.set(program, byCtx);
   const hit = byCtx.get(ctx);
   if (hit) return hit;
@@ -145,18 +147,33 @@ export function programPools(program: ProgramBody, ctx: PlanningContext, catalog
     .filter((x) => ROLE_ORDER.includes(x.item.role))
     .sort((a, b) => ROLE_ORDER.indexOf(a.item.role) - ROLE_ORDER.indexOf(b.item.role) || a.si - b.si || a.ii - b.ii);
   const pools = new Map<string, Exercise[]>();
+  const phase = new Map<string, number>();
+  const byBase = new Map<string, { variants: Exercise[]; sharers: number }>();
   for (const { item, si } of order) {
     const key = `${si}:${item.key}`;
     const own = bases.get(key);
     if (!own) continue;
+    const shared = byBase.get(own);
+    if (shared) {
+      pools.set(key, shared.variants);
+      phase.set(key, shared.sharers++);
+      continue;
+    }
     const avoid = new Set([...planned, ...claimed]);
     avoid.delete(own);
     const variants = variantsFor(item, ctx, catalog, avoid);
     for (const v of variants.slice(1)) claimed.add(v.id);
     pools.set(key, variants);
+    phase.set(key, 0);
+    byBase.set(own, { variants, sharers: 1 });
   }
-  byCtx.set(ctx, pools);
-  return pools;
+  const info = { pools, phase };
+  byCtx.set(ctx, info);
+  return info;
+}
+
+export function programPools(program: ProgramBody, ctx: PlanningContext, catalog: CatalogView): Map<string, Exercise[]> {
+  return poolInfo(program, ctx, catalog).pools;
 }
 
 /** Item key → this block's exercise, for items that differ from the plan. */
@@ -165,12 +182,15 @@ export function rotationFor(input: RotationInput): Record<string, RotatedItem> {
   const si = input.slotIndex % input.program.slots.length;
   const slot = input.program.slots[si];
   if (!slot) return {};
-  const pools = programPools(input.program, input.ctx, input.catalog);
+  const { pools, phase } = poolInfo(input.program, input.ctx, input.catalog);
   const out: Record<string, RotatedItem> = {};
   for (const item of slot.items) {
-    const variants = pools.get(`${si}:${item.key}`);
+    const key = `${si}:${item.key}`;
+    const variants = pools.get(key);
     if (!variants?.length) continue;
-    const pick = variantAt(variants, turnFor(item, variants, input));
+    const turn = turnFor(item, variants, input);
+    // A day sharing its exercise with an earlier day runs a step ahead, so the two differ.
+    const pick = variantAt(variants, turn > 0 ? turn + (phase.get(key) ?? 0) : 0);
     if (pick && pick.id !== variants[0]!.id) out[item.key] = { exerciseId: pick.id, fromId: variants[0]!.id };
   }
   return out;
