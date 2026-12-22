@@ -422,8 +422,8 @@ function Reminders() {
     <div className="card" id="reminders" ref={(el) => { if (el && location.hash === '#reminders') { el.scrollIntoView({ block: 'start' }); history.replaceState(null, '', location.pathname + location.search); } }}>
       <b>Reminders</b>
       <p className="muted small" style={{ margin: '2px 0 8px' }}>Off unless you turn them on. Only on training days, at the time you choose. The message never mentions goals, health or body details.</p>
-      <div className="check"><input type="checkbox" id="rmd" disabled={busy} checked={r.daily} onChange={(e) => void save({ daily: e.target.checked, missedPrompt: r.missedPrompt, time: r.time })} /><label htmlFor="rmd" style={{ margin: 0, color: 'inherit' }}>Remind me on training days</label></div>
-      <div className="check"><input type="checkbox" id="rmm" disabled={busy} checked={r.missedPrompt} onChange={(e) => void save({ daily: r.daily, missedPrompt: e.target.checked, time: r.time })} /><label htmlFor="rmm" style={{ margin: 0, color: 'inherit' }}>If I miss 2 planned workouts in a row, let me know once</label></div>
+      <div className="check"><input type="checkbox" id="rmd" aria-busy={busy} checked={r.daily} onChange={(e) => { if (!busy) void save({ daily: e.target.checked, missedPrompt: r.missedPrompt, time: r.time }); }} /><label htmlFor="rmd" style={{ margin: 0, color: 'inherit' }}>Remind me on training days</label></div>
+      <div className="check"><input type="checkbox" id="rmm" aria-busy={busy} checked={r.missedPrompt} onChange={(e) => { if (!busy) void save({ daily: r.daily, missedPrompt: e.target.checked, time: r.time }); }} /><label htmlFor="rmm" style={{ margin: 0, color: 'inherit' }}>If I miss 2 planned workouts in a row, let me know once</label></div>
       {anyOn && (
         <>
           <label htmlFor="rmt">Reminder time</label>

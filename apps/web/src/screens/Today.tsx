@@ -235,7 +235,7 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
         <div className="spread" style={{ alignItems: 'flex-start' }}>
           <div>
             <div className="k">Workout complete</div>
-            <h1 style={{ marginTop: 8, marginBottom: 4 }}>{w.title}</h1>
+            <h1 className="fit-title" style={{ marginTop: 8, marginBottom: 4 }}>{w.title}</h1>
             <div style={{ opacity: 0.85 }}>{w.oneTap && w.sets.length === 0 ? 'Marked as done' : 'Nice work. That counts.'}</div>
           </div>
           <div className="badge" aria-hidden="true">✓</div>

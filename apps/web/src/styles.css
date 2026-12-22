@@ -7,7 +7,7 @@
 :root {
   --bg: #F3F5F9; --surface: #FFFFFF; --ink: #0A1B33; --muted: #55627A; --line: #E3E8EF;
   --plum: #0A1B33; --plum-press: #142B4D; --on-plum: #FFFFFF;
-  --acc: #FFC629; --acc-press: #F2B600; --on-acc: #0A1B33; --blue: #1F5BFF;
+  --acc: #FFC629; --acc-press: #F2B600; --on-acc: #0A1B33; --blue: #1A52F0;
   --lilac: #E8EDF5; --sage: #E6EEFB; --peach: #FFF4D1;
   --ok: #1E7A4C; --danger: var(--plum); /* red is kept for the muscle overlay only */ --warn-bg: #FFF4D1; --warn-ink: #6B4E00;
   --radius: 14px;
@@ -291,7 +291,7 @@ button.link { background: none; border: 0; padding: 12px 0; min-height: 44px; co
 .more-eq > .ghost { padding-left: 0; }
 .eq-list { display: grid; grid-template-columns: 1fr; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 6px 12px; }
 .eq-row { display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 0; color: var(--ink); font-weight: 500; font-size: .95rem; }
-.eq-row input { width: 22px; height: 22px; min-height: 0; accent-color: var(--plum); flex: none; }
+.eq-row input { width: 22px; height: 22px; min-height: 0; accent-color: var(--blue); flex: none; }
 .body-card label { margin-top: 14px; }
 .body-card label:first-child { margin-top: 0; }
 .numbox { display: inline-flex; align-items: center; gap: 6px; }
@@ -427,3 +427,4 @@ button.link { background: none; border: 0; padding: 12px 0; min-height: 44px; co
 .note-soft button.ghost, .note-soft .ghost { color: #1648D6; }
 .tile.review-entry { display: flex; }
 .check input:disabled { opacity: 1; }
+.fit-title { font-size: clamp(1.5rem, 7.4vw, 2rem); }
