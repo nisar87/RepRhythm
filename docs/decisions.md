@@ -237,3 +237,19 @@ The owner asked that every product decision be made by the builder and checked b
 - The workout preview shows the 5-minute warm-up its time estimate already counted: easy cardio, then one or two light sets of the first lift.
 - Not built, on purpose: a years-trained input (the planner uses experience level, so it would change nothing); disabling an account (a new number already signs out every device and stops reminders); signing in again before export (an invite-only app on the person's own phone).
 
+
+## D-39 Exercises rotate between blocks (2026-12-22)
+Supersedes the "same plan" part of D-27. Growth is driven by progressive overload; variation adds
+regional growth and keeps training engaging, but changing too often costs strength (Kassiano et
+al. 2022 systematic review; Fonseca et al. 2014; Baz-Valle et al. 2019; G-ANCHOR). So, at each new
+block: accessories change every block, secondary lifts every 2 blocks, main lifts every 3, and a
+main or secondary lift that stalled (three sessions, no progress) changes at the next block
+instead of waiting. Beginners rotate half as often. Replacements come only from the pre-decided,
+research-ranked swap choices rated close or good (or the reviewed rule fallback), filtered by
+equipment, limits, pain reports and hidden exercises: the same pool a manual swap offers, so no
+Claude call. A variant never loads less than the planned exercise (barbell squat can become leg
+press, never goblet squat); bodyweight and band work only rotates to another movement family (no
+knee or incline push-up "variation"); once a home lift moves up to a loaded version it never steps
+back. Rotation is derived from the block number and history, so a block is stable and nothing is
+stored. Today's block review, the workout ("New this block"), the preview and Why this plan? all
+name the changes.

@@ -40,6 +40,8 @@ export interface BuildInput {
   removed?: ReadonlySet<string>;
   /** Training experience: picks the pre-decided progression step (D-36). */
   experience?: Experience;
+  /** This block's rotated exercises (D-39): item key → exercise id and the one it takes over from. */
+  rotation?: Readonly<Record<string, { exerciseId: string; fromId: string }>>;
 }
 
 export interface BuiltWorkout {
@@ -111,13 +113,18 @@ function restrictionCues(e: Exercise, restrictions: readonly Restriction[]): str
 
 export function resolveItemExercise(
   item: ProgramItem,
-  input: Pick<BuildInput, 'ctx' | 'catalog' | 'swaps'>,
-): { exercise: Exercise | null; substitutedFrom: string | null; reason: string | null } {
+  input: Pick<BuildInput, 'ctx' | 'catalog' | 'swaps' | 'rotation'>,
+): { exercise: Exercise | null; substitutedFrom: string | null; reason: string | null; rotatedFrom?: string } {
   const { ctx, catalog } = input;
   const swapped = input.swaps?.[item.key];
   if (swapped) {
     const e = catalog.get(swapped);
     if (e && isEligible(e, ctx)) return { exercise: e, substitutedFrom: item.gymExerciseId ?? item.homeExerciseId, reason: null };
+  }
+  const rotated = input.rotation?.[item.key];
+  if (rotated) {
+    const e = catalog.get(rotated.exerciseId);
+    if (e && isEligible(e, ctx)) return { exercise: e, substitutedFrom: null, reason: null, rotatedFrom: rotated.fromId };
   }
   const preferred = ctx.setting === 'gym' ? [item.gymExerciseId, item.homeExerciseId] : [item.homeExerciseId, item.gymExerciseId];
   const original = preferred.map((id) => (id ? catalog.get(id) : undefined)).find((e): e is Exercise => !!e);
@@ -172,7 +179,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
     dropped.push({ key: `${slot.slotCode}.omitted${n + 1}`, name, reason: 'Not possible with this equipment and your limits' });
   }
   const gaps: GapEvent[] = [];
-  const make = (item: ProgramItem, exercise: Exercise, substitutedFrom: string | null, standIn: boolean): WorkoutItem => {
+  const make = (item: ProgramItem, exercise: Exercise, substitutedFrom: string | null, standIn: boolean, rotatedFrom: string | null = null): WorkoutItem => {
     const p = standIn ? standInPrescription(item) : prescriptionFor(item, input.week, input.program.lighterWeek, readiness);
     const suggestion = suggestNext(exercise, item, input.historyFor(exercise.id), bandLevelsFor(exercise, input.bandLevels), input.today, input.experience ? { experience: input.experience, role: item.role, caution: cautionFor(input.ctx.restrictions) } : undefined);
     const notes = [...suggestion.notes, ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];
@@ -200,6 +207,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       alt: exercise.media.alt ?? null,
       youtubeUrl: exercise.media.youtube?.reviewed ? exercise.media.youtube.url : null,
       substitutedFrom,
+      rotatedFrom: rotatedFrom ? input.catalog.get(rotatedFrom)?.name ?? null : null,
       earlierExerciseIds: [],
       earlierMainTargets: {},
       earlierNames: {},
@@ -215,7 +223,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
     }
     // Never repeat an exercise already in today's workout when substituting.
     const inUse = new Set([...(input.ctx.exclude ?? []), ...items.map((i) => i.exerciseId)]);
-    const { exercise, substitutedFrom, reason } = resolveItemExercise(item, { ...input, ctx: { ...input.ctx, exclude: inUse } });
+    const { exercise, substitutedFrom, reason, rotatedFrom } = resolveItemExercise(item, { ...input, ctx: { ...input.ctx, exclude: inUse } });
     if (!exercise) {
       const name = substitutedFrom ? input.catalog.get(substitutedFrom)?.name ?? substitutedFrom : item.key;
       unfilled.push({ item, name, substitutedFrom, at: items.length, reason: reason ?? null });
@@ -226,7 +234,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       const from = input.catalog.get(substitutedFrom);
       explanation.push(`${exercise.name} replaces ${from?.name ?? substitutedFrom} — ${REASON_TEXT[reason ?? ''] ?? 'compatible option'}.`);
     }
-    items.push(make(item, exercise, substitutedFrom, false));
+    items.push(make(item, exercise, substitutedFrom, false, rotatedFrom ?? null));
   }
 
   // Keep the planned dose when an exercise has no option here: its sets move to

@@ -18,6 +18,9 @@ import { repairProgram,
   scheduleCheckIn,
   addDays,
   resolveDay,
+  rotationFor,
+  blockChanges,
+  blockPosition,
   templateIdFor,
   validateProgram,
   cardioDose,
@@ -515,6 +518,9 @@ export function buildForDay(env: Env, state: UserState, catalog: CatalogView, sl
     ctx = planningContext(state, setting);
   }
   if (!ctx) return null;
+  // This block's rotated exercises (D-39): stable within a block, derived from history.
+  const block = date ? blockPosition(program.startDate, date, program.body.blockWeeks).block : 1;
+  const rotation = rotationFor({ program: program.body, startDate: program.startDate, block, slotIndex, ctx, catalog, historyFor: historyLookup(state), experience: p.experience });
   const built = buildWorkout({
     program: program.body,
     slotIndex,
@@ -529,6 +535,7 @@ export function buildForDay(env: Env, state: UserState, catalog: CatalogView, sl
     swaps: override.swaps ?? {},
     removed: new Set(override.removed ?? []),
     experience: p.experience,
+    rotation,
   });
   return { built, setting };
 }
@@ -621,7 +628,9 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
     const from = addDays(program.startDate, (day.block - 2) * program.body.blockWeeks * 7);
     const to = addDays(from, program.body.blockWeeks * 7);
     const done = state.workouts.filter((w) => w.local_date >= from && w.local_date < to && (w.status === 'completed' || w.status === 'partial')).length;
-    return { done, planned: state.profile!.weekdays.length * program.body.blockWeeks };
+    const ctx = planningContext(state, state.profile!.defaultSetting);
+    const changes = ctx ? blockChanges({ program: program.body, startDate: program.startDate, block: day.block, ctx, catalog: catalog.view, historyFor: historyLookup(state), experience: state.profile!.experience }, (id) => catalog.view.get(id)?.name ?? id) : [];
+    return { done, planned: state.profile!.weekdays.length * program.body.blockWeeks, changes: changes.slice(0, 40) };
   })() : null;
   const programInfo = { id: program.id, summary: program.body.summary, week: day.week, blockWeeks: program.body.blockWeeks, source: program.source, block: day.block, lastBlock };
   const counted = new Set(state.workouts.filter((w) => w.status === 'completed' || w.status === 'partial').map((w) => w.local_date));

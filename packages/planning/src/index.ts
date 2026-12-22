@@ -18,3 +18,4 @@ export * from './checkin.js';
 export * from './cardio.js';
 export * from './trained.js';
 export * from './decisions.js';
+export * from './rotation.js';

@@ -1,10 +1,10 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { EquipmentSetting, normalizeAccountNumber, ProfileData, RestrictionInput, Setting, type Restriction } from '@reprhythm/contracts';
-import { PRIORITY_AREAS, composeFromTemplate, explainPlan, rationaleView, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
+import { PRIORITY_AREAS, blockChanges, blockPosition, rotatedBody, composeFromTemplate, explainPlan, rationaleView, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
-import { loadUserState, planningContext } from '../state.js';
-import { ensureTemplateProgram, generationStatus, personaliseProgram } from '../service.js';
+import { historyLookup, loadUserState, planningContext } from '../state.js';
+import { ensureTemplateProgram, generationStatus, personaliseProgram, todayFor } from '../service.js';
 import { getCatalog } from '../catalog.js';
 import { applyLimitsToActive } from './workouts.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
@@ -231,18 +231,24 @@ profileRoutes.get('/plan/why', async (c) => {
   const homeCtx = planningContext(state, 'home');
   const asked = Setting.safeParse(c.req.query('setting'));
   const venue = asked.success && (asked.data === 'gym' ? gymCtx : homeCtx) ? asked.data : p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
+  // This block's exercises (D-39), so Why names what Today will show.
+  const block = blockPosition(program!.startDate, todayFor(state).date, program!.body.blockWeeks).block;
+  const rot = { program: program!.body, startDate: program!.startDate, block, catalog: catalog.view, historyFor: historyLookup(state), experience: p.experience };
+  const body = rotatedBody({ ...rot, gymCtx, homeCtx });
+  const venueCtx = venue === 'gym' ? gymCtx : homeCtx;
+  const rotation = venueCtx ? blockChanges({ ...rot, ctx: venueCtx }, (id) => catalog.view.get(id)?.name ?? id, true) : [];
   const why = explainPlan({
-    program: program!.body, catalog: catalog.view, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
+    program: body, catalog: catalog.view, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
     daysPerWeek: p.weekdays.length, sessionMinutes: p.sessionMinutes, venue, gymCtx, homeCtx, startingPoint: p.startingPoint,
   });
   // "Designed for you": Claude's reasons, with numbers and pictures taken from the saved plan.
   const starter = program!.source === 'claude'
     ? composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint })
     : null;
-  const rationale = rationaleView(program!.body.rationale ?? [], program!.body, starter, catalog.view, venue);
-  const sessions = program!.body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));
+  const rationale = rationaleView(program!.body.rationale ?? [], body, starter, catalog.view, venue);
+  const sessions = body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));
   // The plan revision lets the app check that Today shows the same plan.
-  return c.json({ venue, profileRevision: state.profileRevision, source: program!.source, model: program!.model, rationale, guidanceVersion: program!.body.guidanceVersion ?? null, program: { id: program!.id, revision: program!.revision }, ...why, sessions });
+  return c.json({ venue, profileRevision: state.profileRevision, source: program!.source, model: program!.model, rationale, guidanceVersion: program!.body.guidanceVersion ?? null, program: { id: program!.id, revision: program!.revision }, ...why, sessions, block, rotation });
 });
 
 /** Self-service deletion: disables first, then purges everything owned. */

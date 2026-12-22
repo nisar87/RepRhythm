@@ -143,7 +143,12 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
           <div className="bar" role="img" aria-label={`${view.program.lastBlock.done} of ${view.program.lastBlock.planned} sessions`}>
             <span style={{ width: `${Math.min(100, Math.round((100 * view.program.lastBlock.done) / Math.max(1, view.program.lastBlock.planned)))}%` }} />
           </div>
-          <p><b>{view.program.lastBlock.done}</b> of {view.program.lastBlock.planned} sessions. A new block starts today: same exercises, loads keep building.</p>
+          <p><b>{view.program.lastBlock.done}</b> of {view.program.lastBlock.planned} sessions. {view.program.lastBlock.changes.length ? 'A new block starts today. Main lifts stay so strength keeps building; these change for a fresh angle on the same muscles:' : 'A new block starts today: same exercises, loads keep building.'}</p>
+          {view.program.lastBlock.changes.length > 0 && (
+            <ul className="rot-list">
+              {view.program.lastBlock.changes.map((c) => <li key={`${c.from}>${c.to}`}><span className="muted">{c.from}</span> → <b>{c.to}</b></li>)}
+            </ul>
+          )}
           <button className="ghost" onClick={() => { localStorage.setItem(blockKey, '1'); setBlockSeen(true); }}>Got it</button>
         </section>
       )}
@@ -179,7 +184,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
               <li key={i.key}>
                 <div className="thumb"><ExerciseArt pose={i.pose} bg={TILE.lilac} frame="finish" title={i.name} /></div>
                 <div className="pv-text">
-                  <b>{i.name}</b>{i.substitutedFrom && <span className="pill" style={{ marginLeft: 6 }}>swapped</span>}
+                  <b>{i.name}</b>{i.substitutedFrom ? <span className="pill" style={{ marginLeft: 6 }}>swapped</span> : i.rotatedFrom ? <span className="pill new" style={{ marginLeft: 6 }}>new this block</span> : null}
                   <span className="muted small">{i.sets} × {i.durationSeconds ? `${i.durationSeconds}s` : `${i.repsMin === i.repsMax ? i.repsMin : `${i.repsMin}–${i.repsMax}`} reps`}</span>
                 </div>
               </li>
