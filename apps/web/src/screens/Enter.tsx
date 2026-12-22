@@ -48,7 +48,7 @@ export function EnterNumber({ onEntered }: { onEntered: (token: string, accountR
       />
             <ErrorNote error={error} />
       <button className="primary" disabled={digits.length !== 6 || busy}>{busy ? 'Checking…' : 'Continue'}</button>
-      <p className="muted small" style={{ marginTop: 24 }}>Keep your number private, like a password. If you lose it, ask the person who gave it to you for a new one — your history stays.</p>
+      {!deleted && <p className="muted small" style={{ marginTop: 24 }}>Keep your number private, like a password. If you lose it, ask the person who gave it to you for a new one — your history stays.</p>}
     </form>
   );
 }

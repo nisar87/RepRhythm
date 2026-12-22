@@ -225,7 +225,8 @@ export function explainPlan(x: WhyInput): WhyPlan {
       x.program.slots.forEach((_, si) => {
         const was = anchorOf(unrestricted, si);
         const now = anchorOf(x.program, si);
-        if (was && now && was !== now && mine.includes(x.catalog.get(was)!.name)) swaps.set(x.catalog.get(was)!.name, x.catalog.get(now)!.name);
+        // Only a like-for-like change is a replacement (a squat does not replace a push-up).
+        if (was && now && was !== now && mine.includes(x.catalog.get(was)!.name) && x.catalog.get(was)!.patterns.some((pt) => x.catalog.get(now)!.patterns.includes(pt))) swaps.set(x.catalog.get(was)!.name, x.catalog.get(now)!.name);
       });
       const mainSwap = swaps.size ? ` ${[...swaps].map(([was, now]) => `${now} replaces ${was}`).join('; ')}.` : '';
       lines.push({
