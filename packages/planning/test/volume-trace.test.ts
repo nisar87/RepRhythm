@@ -195,6 +195,6 @@ describe('short sessions keep balanced coverage and say which priority missed ou
     expect(why.lines.some((l) => l.kind === 'room')).toBe(false);
     expect(why.firstChoices).toEqual([]);
     const arms = why.lines.find((l) => l.title === 'Priority: Arms')!.detail;
-    expect(arms).toBe('18 sets a week instead of 12 (+50%), spread over 4 sessions. Biceps 9, triceps 9. +23 estimated indirect sets.');
+    expect(arms).toBe('18 sets a week instead of 12 (+50%), spread over 4 sessions. Biceps 9, triceps 9. +22 estimated indirect sets.');
   });
 });

@@ -1,7 +1,7 @@
 [
   {
     "id": "band_pull_apart",
-    "version": 1,
+    "version": 2,
     "familyId": "band_pull_apart",
     "name": "Band Pull-Apart",
     "aliases": [
@@ -57,6 +57,10 @@
         "why": "Gym cable rear-shoulder work."
       },
       {
+        "to": "prone_t_raise",
+        "why": "Bodyweight upper-back raise lying face down."
+      },
+      {
         "to": "machine_rear_delt_fly",
         "settings": [
           "gym"
@@ -65,10 +69,7 @@
       },
       {
         "to": "dumbbell_rear_delt_fly",
-        "settings": [
-          "gym"
-        ],
-        "why": "Gym dumbbell rear delt fly."
+        "why": "Chest-supported dumbbell rear delt fly."
       }
     ],
     "instructions": {
@@ -171,17 +172,7 @@
       "promptVersion": "starter-v1"
     },
     "review": {
-      "status": "draft",
-      "autoCheck": {
-        "verdict": "flag",
-        "confidence": 0.8,
-        "issues": [
-          "duplicates: the existing 'Band Pull Apart' is the same exercise; treat it as an alias rather than a new record."
-        ],
-        "model": "claude-opus-5-5",
-        "promptVersion": "autocheck-v1",
-        "checkedAt": "2026-12-19T04:26:05.967Z"
-      }
+      "status": "draft"
     }
   },
   {
@@ -13381,7 +13372,7 @@
   },
   {
     "id": "long_band_pallof_press",
-    "version": 1,
+    "version": 2,
     "familyId": "pallof_press",
     "name": "Long-Band Pallof Press",
     "aliases": [],
@@ -13437,6 +13428,18 @@
       {
         "to": "split_stance_band_pallof",
         "why": "Staggered stance with the same band."
+      },
+      {
+        "to": "dead_bug",
+        "why": "Floor core control without the band."
+      },
+      {
+        "to": "bird_dog",
+        "why": "Hands-and-knees core control without the band."
+      },
+      {
+        "to": "side_plank",
+        "why": "Side hold for the obliques."
       }
     ],
     "instructions": {
@@ -14351,7 +14354,7 @@
   },
   {
     "id": "dumbbell_floor_glute_bridge",
-    "version": 1,
+    "version": 2,
     "familyId": "glute_bridge",
     "name": "Dumbbell Floor Glute Bridge",
     "aliases": [],
@@ -14400,11 +14403,23 @@
       {
         "to": "bodyweight_glute_bridge",
         "why": "Same floor bridge without the weight."
+      },
+      {
+        "to": "dumbbell_bench_hip_thrust",
+        "why": "Longer range with the upper back on a bench."
+      },
+      {
+        "to": "machine_hip_thrust",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym machine hip thrust."
       }
     ],
     "instructions": {
       "setup": [
-        "Lie on your back with knees bent and feet flat. Steady a dumbbell across the hips with both hands."
+        "Sit on the floor with the dumbbell across your lap, on a folded towel if the hips need padding.",
+        "Lie back with knees bent and feet flat, and steady the dumbbell across the hips with both hands."
       ],
       "cues": [
         "Drive through both feet and lift the hips under control.",
@@ -15684,7 +15699,7 @@
   },
   {
     "id": "dumbbell_bench_hip_thrust",
-    "version": 1,
+    "version": 2,
     "familyId": "hip_thrust",
     "name": "Dumbbell Bench Hip Thrust",
     "aliases": [],
@@ -15735,11 +15750,30 @@
       {
         "to": "dumbbell_floor_glute_bridge",
         "why": "Floor option without a bench."
+      },
+      {
+        "to": "kettlebell_bench_hip_thrust",
+        "why": "Same thrust with a kettlebell."
+      },
+      {
+        "to": "mini_band_hip_thrust",
+        "settings": [
+          "home"
+        ],
+        "why": "Band thrust on a chair or bench."
+      },
+      {
+        "to": "machine_hip_thrust",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym machine hip thrust."
       }
     ],
     "instructions": {
       "setup": [
-        "Set the bench against a wall so it cannot slide. Rest the upper back on its edge and steady one dumbbell over the hips."
+        "Set the bench against a wall so it cannot slide.",
+        "Sit on the floor with the upper back against the bench edge and the dumbbell across the hips on a folded towel, steadied with both hands."
       ],
       "cues": [
         "Lift the hips until the torso and thighs form a line.",
@@ -17486,7 +17520,7 @@
   },
   {
     "id": "long_band_half_kneeling_pulldown",
-    "version": 1,
+    "version": 2,
     "familyId": "band_pulldown",
     "name": "Half-Kneeling Long-Band Lat Pulldown",
     "aliases": [],
@@ -17506,6 +17540,7 @@
         "long_loop_band"
       ],
       [
+        "door_anchor",
         "rated_anchor_point"
       ]
     ],
@@ -17540,11 +17575,23 @@
       {
         "to": "long_band_anchored_lat_pulldown",
         "why": "Seated option when a chair is available."
+      },
+      {
+        "to": "long_band_overhead_pulldown",
+        "why": "Band pulldown with no anchor or kneeling."
+      },
+      {
+        "to": "wide_grip_lat_pulldown",
+        "settings": [
+          "gym"
+        ],
+        "why": "Gym cable lat pulldown."
       }
     ],
     "instructions": {
       "setup": [
-        "Connect an intact band to a rated high anchor. Face it, kneel on one knee, plant the other foot, and take the band in both hands."
+        "Anchor the band high: a door anchor at the top of a closed door that opens away from you, or a rated anchor point above head height.",
+        "Face the anchor, kneel on one knee with the other foot planted, and take the band in both hands with arms reaching up."
       ],
       "cues": [
         "Drive the elbows down while keeping the torso upright.",
@@ -19811,7 +19858,7 @@
   },
   {
     "id": "kettlebell_floor_glute_bridge",
-    "version": 1,
+    "version": 2,
     "familyId": "glute_bridge",
     "name": "Kettlebell Floor Glute Bridge",
     "aliases": [],
@@ -19838,7 +19885,7 @@
       "primary",
       "secondary"
     ],
-    "level": "intermediate",
+    "level": "beginner",
     "execution": {
       "laterality": "bilateral",
       "mode": "reps",
@@ -19848,7 +19895,7 @@
     },
     "load": {
       "type": "external_kg",
-      "increment": 2
+      "increment": 4
     },
     "demandTags": [
       "floor_transition",
@@ -19860,11 +19907,20 @@
       {
         "to": "bodyweight_glute_bridge",
         "why": "Same floor bridge without the bell."
+      },
+      {
+        "to": "dumbbell_floor_glute_bridge",
+        "why": "Same floor bridge with a dumbbell."
+      },
+      {
+        "to": "kettlebell_bench_hip_thrust",
+        "why": "Longer range with the upper back on a bench."
       }
     ],
     "instructions": {
       "setup": [
-        "Lie on your back with feet flat. Rest a kettlebell on a folded towel over the hips and steady it with both hands."
+        "Sit on the floor with the kettlebell on a folded towel across your lap.",
+        "Lie back with knees bent and feet flat, and steady the bell on the hips with both hands."
       ],
       "cues": [
         "Drive through both feet and lift the hips until they line up with the thighs.",

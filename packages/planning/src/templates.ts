@@ -51,8 +51,8 @@ const SLOTS: Record<string, TemplateSlot> = {
     slotCode: 'FULL_A', title: 'Full body A', focus: 'full_body',
     items: [
       T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'machine_hack_squat', 'leg_press', 'goblet_squat'], ['goblet_squat', 'mini_band_squat', 'bodyweight_squat']),
-      T('primary', 'horizontal_push', ['chest', 'triceps'], ['flat_dumbbell_press', 'machine_chest_press', 'barbell_bench_press'], ['push_up', 'incline_push_up']),
-      T('primary', 'vertical_pull', ['lats', 'biceps'], ['wide_grip_lat_pulldown', 'machine_assisted_pull_up'], ['long_band_anchored_row', 'long_band_bent_over_row']),
+      T('primary', 'horizontal_push', ['chest', 'triceps'], ['flat_dumbbell_press', 'machine_chest_press', 'barbell_bench_press'], ['flat_dumbbell_press', 'dumbbell_floor_press', 'push_up', 'incline_push_up']),
+      T('primary', 'vertical_pull', ['lats', 'biceps'], ['wide_grip_lat_pulldown', 'machine_assisted_pull_up'], ['pull_up', 'chin_up', 'long_band_anchored_row', 'one_arm_dumbbell_row', 'long_band_bent_over_row']),
       T('secondary', 'hip_extension', ['glutes', 'hamstrings'], ['machine_hip_thrust', 'barbell_hip_thrust'], ['mini_band_glute_bridge']),
       T('accessory', 'shoulder_raise', ['side_delts'], ['dumbbell_lateral_raise', 'cable_lateral_raise']),
       T('accessory', 'core_anti_extension', ['abs'], ['dead_bug', 'front_plank'], ['dead_bug', 'front_plank']),
@@ -74,8 +74,8 @@ const SLOTS: Record<string, TemplateSlot> = {
     slotCode: 'FULL_C', title: 'Full body C', focus: 'full_body',
     items: [
       T('anchor', 'squat', ['quads', 'glutes'], ['leg_press', 'machine_hack_squat', 'goblet_squat'], ['goblet_squat', 'mini_band_squat', 'bodyweight_squat']),
-      T('primary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'machine_incline_chest_press'], ['incline_dumbbell_press', 'dumbbell_floor_press', 'push_up']),
-      T('primary', 'vertical_pull', ['lats'], ['wide_grip_lat_pulldown', 'pull_up'], ['long_band_bent_over_row', 'long_band_anchored_row']),
+      T('primary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'machine_incline_chest_press'], ['incline_dumbbell_press', 'flat_dumbbell_press', 'dumbbell_floor_press', 'push_up']),
+      T('primary', 'vertical_pull', ['lats'], ['wide_grip_lat_pulldown', 'pull_up'], ['chin_up', 'pull_up', 'long_band_bent_over_row', 'long_band_anchored_row', 'incline_dumbbell_row', 'bent_over_dumbbell_row']),
       T('secondary', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl'], ['mini_band_prone_leg_curl', 'mini_band_standing_leg_curl']),
       T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown'], ['close_grip_push_up']),
       T('accessory', 'elbow_flexion', ['biceps'], ['cable_curl', 'dumbbell_hammer_curl'], ['long_band_curl']),
@@ -649,6 +649,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     });
     return { slotCode: code, title: def.title, focus: def.focus, items, ...(omitted.length ? { omitted } : {}) };
   });
+  capWeek(slots, input, venue, focusTargets);
   if (input.sessionMinutes) fitWeek(slots, input, protectedKeys, extraKeys, baseCov, venue, areas, (cardio?.minMinutesPerSession ?? 10) * 60);
 
   return {
@@ -679,6 +680,34 @@ export function slotSeconds(slot: ProgramSlot, catalog: CatalogView): number {
  * non-priority accessories whose movement is trained elsewhere in the week,
  * then trim non-priority sets (never below 2). Priority work is cut last.
  */
+/**
+ * Weekly ceiling per muscle (D-41): past about 20 direct sets a week (22 for the experienced)
+ * extra sets add little and cost recovery (Schoenfeld 2017 dose-response; Pelland 2026).
+ * Lighter weeks above it give back a set at a time from the non-main work for that muscle,
+ * accessories first, never below 2 sets, and only from exercises aimed at that muscle; helper work counts at half, up to 4 sets more.
+ * Focus muscles may go 3 sets higher. Glutes are left out: squats, hinges and lunges drive them.
+ */
+const WEEKLY_CEILING: Record<Experience, number> = { beginner: 16, returning: 18, intermediate: 22, experienced: 22 };
+function capWeek(slots: ProgramSlot[], input: TemplateInput, venue: 'gym' | 'home', focus: ReadonlySet<string>) {
+  const rank: Record<string, number> = { accessory: 0, secondary: 1, primary: 2 };
+  const exerciseOf = (it: ProgramItem) => input.catalog.get((venue === 'gym' ? it.gymExerciseId : it.homeExerciseId) ?? it.gymExerciseId ?? it.homeExerciseId ?? '');
+  for (let guard = 0; guard < 60; guard++) {
+    const cov = weeklyCoverage({ slots } as ProgramBody, input.catalog, venue);
+    const over = MAJOR_MUSCLES.find((m) => {
+      if (m === 'glutes') return false;
+      const cap = WEEKLY_CEILING[input.experience] + (focus.has(m) ? 3 : 0);
+      return (cov[m]?.direct ?? 0) > cap || (cov[m]?.direct ?? 0) + (cov[m]?.indirect ?? 0) > cap + 4;
+    });
+    if (!over) return;
+    const pick = slots.flatMap((s) => s.items)
+      // Only exercises aimed at that muscle, so a face pull is never cut to trim the upper back.
+      .filter((it) => it.role in rank && it.sets > 2 && exerciseOf(it)?.primaryTargets[0] === over)
+      .sort((a, b) => rank[a.role]! - rank[b.role]! || b.sets - a.sets)[0];
+    if (!pick) return;
+    pick.sets -= 1;
+  }
+}
+
 function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: ReadonlySet<string>, extraKeys: ReadonlySet<string>, baseCov: Record<string, MuscleDose> | null, venue: 'gym' | 'home', areas: readonly PriorityArea[], minCardioSeconds: number) {
   const cap = input.sessionMinutes! * 60;
   const exercise = (id: string | null) => (id ? input.catalog.get(id) : undefined);

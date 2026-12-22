@@ -29,10 +29,10 @@ const firstLift = (b: ProgramBody, v: 'gym' | 'home') => b.slots[0]!.items.find(
 
 describe.each(cases)('$name: plan references', ({ body, ctx, venue }) => {
   const v = { catalog, gymCtx: venue === 'gym' ? ctx : null, homeCtx: venue === 'home' ? ctx : null, sessionMinutes: base.sessionMinutes };
-  const reject = (mutate: (b: ProgramBody) => void) => {
+  const reject = (mutate: (b: ProgramBody) => void, cat = catalog) => {
     const bad = structuredClone(body);
     mutate(bad);
-    const r = validateProgram(bad, { ...v, sessionMinutes: 90 });
+    const r = validateProgram(bad, { ...v, catalog: cat, sessionMinutes: 90 });
     return r.ok ? [] : r.issues.map((i) => i.code);
   };
 
@@ -65,9 +65,12 @@ describe.each(cases)('$name: plan references', ({ body, ctx, venue }) => {
   });
 
   it('rejects a draft id', () => {
-    const draft = records.find((e) => !APPROVED.has(e.id) && e.review.status !== 'approved' && isEligible({ ...e, demandTagsReviewed: true, review: { ...e.review, status: 'approved' } }, ctx))!;
+    // Every record that fits this kit may be approved by now: demote one to draft in a copy of the catalog.
+    const used = new Set(body.slots.flatMap((s) => s.items.map((i) => i[idKey(venue)])));
+    const draft = records.find((e) => !used.has(e.id) && isEligible({ ...e, demandTagsReviewed: true, review: { ...e.review, status: 'approved' } }, ctx))!;
     expect(draft).toBeTruthy();
-    expect(reject((b) => { firstLift(b, venue)[idKey(venue)] = draft.id; })).toContain('unpublished');
+    const withDraft = catalogView(records.map((e) => (APPROVED.has(e.id) && e.id !== draft.id ? { ...e, demandTagsReviewed: true, review: { ...e.review, status: 'approved' as const } } : { ...e, review: { ...e.review, status: 'draft' as const } })));
+    expect(reject((b) => { firstLift(b, venue)[idKey(venue)] = draft.id; }, withDraft)).toContain('unpublished');
   });
 
   it('rejects an unknown id', () => {

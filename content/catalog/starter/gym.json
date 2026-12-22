@@ -18370,7 +18370,7 @@
   },
   {
     "id": "barbell_bent_over_row",
-    "version": 1,
+    "version": 2,
     "familyId": "barbell_row",
     "name": "Barbell Bent-Over Row",
     "aliases": [],
@@ -18420,21 +18420,31 @@
     "similarityGroup": "row_bent_over",
     "substitutions": [
       {
-        "to": "bent_over_dumbbell_row",
-        "why": "Same hinge and row with two dumbbells."
-      },
-      {
         "to": "machine_chest_supported_row",
         "why": "Supported row without the hinge."
+      },
+      {
+        "to": "seated_cable_row",
+        "why": "Seated cable row; no hinge to hold."
+      },
+      {
+        "to": "one_arm_dumbbell_row",
+        "why": "Bench-supported one-arm row."
+      },
+      {
+        "to": "bent_over_dumbbell_row",
+        "why": "Same hinge and row with two dumbbells."
       }
     ],
     "instructions": {
       "setup": [
-        "Take an overhand grip on a barbell and hinge so it hangs below the shoulders."
+        "Deadlift the bar up from the floor, or take it from a rack set at mid-thigh height.",
+        "Grip just outside shoulder-width, palms facing you.",
+        "Soften the knees and hinge at the hips until your torso is about 45 degrees, back flat, bar hanging below the shoulders."
       ],
       "cues": [
-        "Pull the bar toward the lower ribs without rising out of the hinge.",
-        "Lower under control before starting the next repetition."
+        "Brace before each rep, then pull the bar to your lower ribs without rising out of the hinge.",
+        "Breathe out as you pull; lower under control to straight arms."
       ],
       "mistakes": [
         "Standing up more each rep to heave the bar.",
