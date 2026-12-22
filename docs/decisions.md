@@ -264,3 +264,15 @@ Checked against a blind comparison: independent coach plans for 20 profiles and 
 - **Fat-loss cardio** aims rise to at least the WHO 2020 minimum of 150 min a week (180 moderate, 200 low-impact for extra weight); session cardio is unchanged and rest-day walks close the gap, lengthening up to an hour when rest days are few.
 
 Template plans rebuild to v6 on next open, keeping their start date and block position.
+
+## D-41 Compound-first non-hypertrophy weeks, specialisation and standard splits (templates-v7)
+
+Re-checked against the same 20-profile blind comparison (two independent coaches, who agree with each other 94/100). Agreement before this change was 79/82; after it, 87/89.5. No profile goes below a research minimum.
+
+- **Fat loss, general fitness and strength** without a muscle-gain goal: sessions are built from compound lifts, with no curls, pushdowns or lateral raises (ACSM: multi-joint work for each major muscle is enough when growth is not the goal). Strength keeps triceps work because it carries the lockout of every press. A focus area still adds its own work.
+- **Specialisation:** with focus areas (muscle gain, not beginners), non-focus secondary and accessory work drops one set (never below 2). The freed time goes to the focus work. Other muscles keep their twice-weekly work at no less than two thirds of a balanced dose, about double the third that maintains muscle (Bickel 2011). Why says the other muscles get "a set less here and there" to make room.
+- **Isolation at most twice a week:** a third weekly lateral raise, curl, pushdown or rear-delt fly makes way. Two sessions a week gets most of the frequency benefit (Schoenfeld 2016).
+- **Four days is upper/lower at every level**, beginners included (ACSM progression models). **Six days** is upper/lower plus push/pull/legs plus a second upper day: upper muscles three times, legs twice, as push/pull/legs twice would. The old version had three leg days and only two chest days.
+- **Home with dumbbells:** the upper/lower and push/pull/legs home options now list dumbbell presses, rows, Romanian deadlifts and curls first, and pull-ups or chin-ups when there is a bar. Bodyweight and band moves follow for other kits.
+
+Template plans rebuild to v7 on next open, keeping their start date and block position.

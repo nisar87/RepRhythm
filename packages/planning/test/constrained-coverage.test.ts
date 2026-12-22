@@ -56,11 +56,10 @@ describe('experienced gym, 6 days, high blood pressure', () => {
   });
   it('every lower-body day has a main lift, not only the hip thrust machine', () => {
     const lower = plan.slots.filter((s) => ['LOWER_A', 'LOWER_B', 'LEGS'].includes(s.slotCode));
-    expect(lower).toHaveLength(3);
+    expect(lower).toHaveLength(2) // six days: two leg days (D-41);
     const mains = lower.map((s) => s.items.find((i) => i.role === 'anchor')?.gymExerciseId);
     expect(mains.every(Boolean)).toBe(true);
-    expect(new Set(mains).size).toBe(3);
-    expect(mains).toContain('machine_hip_thrust');
+    expect(new Set(mains).size).toBe(2);
   });
   it('Why names the limit, what it leaves out and the main lifts used instead', () => {
     const why = explainPlan({ program: plan, catalog, goals: ['muscle_gain'], primaryGoal: 'muscle_gain', experience: 'experienced', focusAreas: [], daysPerWeek: 6, sessionMinutes: 60, venue: 'gym', gymCtx: ctx, homeCtx: null });

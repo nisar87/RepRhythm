@@ -8,6 +8,7 @@ import {
   type PlanningContext, type PriorityArea,
 } from '../src/index.js';
 import { asApproved } from './approved.js';
+import { doseFloor } from './dose-floor.js';
 
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => asApproved(Exercise.parse(x)));
 const catalog = catalogView([...load('gym'), ...load('home-bands')]);
@@ -31,7 +32,7 @@ describe('priority areas', () => {
     const balanced = mk([]);
     const bc = weeklyCoverage(balanced, catalog, c.venue);
     const areas: PriorityArea[] = c.venue === 'gym' ? ['glutes', 'chest', 'back', 'arms', 'shoulders', 'legs', 'hamstrings'] : ['glutes', 'chest', 'legs', 'hamstrings'];
-    it.each(areas)(`${c.venue} ${c.days} days, ${c.mins} min: %s gets ≥30% more, others keep their dose, sessions fit`, (area) => {
+    it.each(areas)(`${c.venue} ${c.days} days, ${c.mins} min: %s gets ≥30% more, others keep a maintaining dose, sessions fit`, (area) => {
       const p = mk([area]);
       const pc = weeklyCoverage(p, catalog, c.venue);
       // +30% or more, unless every session is already full (Why then says time is the limit).
@@ -45,7 +46,7 @@ describe('priority areas', () => {
       expect(Math.max(...PRIORITY_AREAS[area].targets.map((t) => pc[t]?.sessions ?? 0))).toBeGreaterThanOrEqual(2);
       for (const m of MAJOR_MUSCLES) {
         expect(pc[m]?.sessions ?? 0, `${m} sessions`).toBeGreaterThanOrEqual(Math.min(2, bc[m]?.sessions ?? 0));
-        expect(pc[m]?.direct ?? 0, `${m} sets`).toBeGreaterThanOrEqual(bc[m]?.direct ?? 0);
+        expect(pc[m]?.direct ?? 0, `${m} sets`).toBeGreaterThanOrEqual(doseFloor(m, bc[m]?.direct ?? 0, PRIORITY_AREAS[area].targets));
       }
       for (const s of p.slots) expect(slotSeconds(s, catalog) / 60, s.title).toBeLessThanOrEqual(c.mins);
       const check = validateProgram(p, { catalog, gymCtx: c.venue === 'gym' ? c.ctx : null, homeCtx: c.venue === 'home' ? c.ctx : null, sessionMinutes: c.mins });

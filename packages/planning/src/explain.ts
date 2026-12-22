@@ -178,7 +178,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
     const down = others.filter((r) => r.sets < r.balanced);
     const up = others.filter((r) => r.sets > r.balanced);
     const parts: string[] = [];
-    if (down.length) parts.push(`To fit your time, ${down.map(vs).join(', ')} get${down.length === 1 ? 's' : ''} fewer sets; ${down.length === 1 ? 'it is' : 'they are'} still trained.`);
+    if (down.length) parts.push(`To make room for your priorities, ${down.map(vs).join(', ')} get${down.length === 1 ? 's' : ''} a set less here and there; ${down.length === 1 ? 'it is' : 'they are'} still trained, enough to keep ${down.length === 1 ? 'it' : 'them'}.`);
     if (up.length) parts.push(`${up.map(vs).join(', ')} also get${up.length === 1 ? 's' : ''} more, from the extra priority exercises.`);
     lines.push({
       kind: 'coverage',

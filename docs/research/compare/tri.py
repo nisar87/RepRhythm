@@ -1,9 +1,9 @@
 import json,io,contextlib
-src=open('docs/research/compare/compare2.py').read().split('rows=[]')[0]
+src=open('compare2.py').read().split('rows=[]')[0]
 g={}
 with contextlib.redirect_stdout(io.StringIO()): exec(src,g)
 analyse,agree,rubric,prof=g['analyse'],g['agree'],g['rubric'],g['prof']
-app=json.load(open('docs/research/compare/app.json')); ab={**json.load(open('docs/research/compare/coach-A.json')),**json.load(open('docs/research/compare/coach-B.json'))}; c=json.load(open('docs/research/compare/coach-C.json'))
+app=json.load(open('app.json')); ab={**json.load(open('coach-A.json')),**json.load(open('coach-B.json'))}; c=json.load(open('coach-C.json'))
 m=lambda v:sum(v)/len(v); AA=[];AC=[];CC=[]
 for pid,p in prof.items():
   a=analyse(app[pid]); x=analyse(ab[pid]); y=analyse(c[pid])

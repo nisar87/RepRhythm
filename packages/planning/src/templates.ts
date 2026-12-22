@@ -22,7 +22,7 @@ import { GENERIC_WARMUP_SECONDS, itemSeconds } from './duration.js';
 import { cardioDose, lowImpactContext, type StartingPointChoice } from './cardio.js';
 import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
 
-export const TEMPLATE_VERSION = 'templates-v6';
+export const TEMPLATE_VERSION = 'templates-v7';
 
 interface TemplateItem {
   role: Role;
@@ -62,9 +62,9 @@ const SLOTS: Record<string, TemplateSlot> = {
     slotCode: 'FULL_B', title: 'Full body B', focus: 'full_body',
     items: [
       T('anchor', 'hinge', ['hamstrings', 'glutes'], ['dumbbell_romanian_deadlift', 'barbell_romanian_deadlift'], ['long_band_romanian_deadlift', 'bodyweight_single_leg_rdl']),
-      T('primary', 'vertical_push', ['front_delts', 'triceps'], ['seated_dumbbell_shoulder_press', 'machine_shoulder_press'], ['pike_push_up']),
+      T('primary', 'vertical_push', ['front_delts', 'triceps'], ['seated_dumbbell_shoulder_press', 'machine_shoulder_press'], ['seated_dumbbell_shoulder_press', 'standing_dumbbell_shoulder_press', 'pike_push_up']),
       T('primary', 'horizontal_pull', ['upper_back', 'lats'], ['seated_cable_row', 'machine_chest_supported_row', 'one_arm_dumbbell_row'], ['long_band_bent_over_row', 'long_band_anchored_row']),
-      T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_reverse_lunge', 'dumbbell_bulgarian_split_squat'], ['bodyweight_reverse_lunge', 'bodyweight_split_squat']),
+      T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_reverse_lunge', 'dumbbell_bulgarian_split_squat'], ['dumbbell_reverse_lunge', 'dumbbell_bulgarian_split_squat', 'bodyweight_reverse_lunge', 'bodyweight_split_squat']),
       T('accessory', 'rear_delt', ['rear_delts', 'upper_back'], ['face_pull', 'machine_rear_delt_fly'], ['band_pull_apart', 'prone_t_raise']),
       T('accessory', 'elbow_flexion', ['biceps'], ['dumbbell_curl', 'cable_curl'], ['long_band_curl']),
       T('accessory', 'core_anti_rotation', ['obliques', 'abs'], ['pallof_press'], ['side_plank']),
@@ -74,7 +74,7 @@ const SLOTS: Record<string, TemplateSlot> = {
     slotCode: 'FULL_C', title: 'Full body C', focus: 'full_body',
     items: [
       T('anchor', 'squat', ['quads', 'glutes'], ['leg_press', 'machine_hack_squat', 'goblet_squat'], ['goblet_squat', 'mini_band_squat', 'bodyweight_squat']),
-      T('primary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'machine_incline_chest_press'], ['push_up']),
+      T('primary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'machine_incline_chest_press'], ['incline_dumbbell_press', 'dumbbell_floor_press', 'push_up']),
       T('primary', 'vertical_pull', ['lats'], ['wide_grip_lat_pulldown', 'pull_up'], ['long_band_bent_over_row', 'long_band_anchored_row']),
       T('secondary', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl'], ['mini_band_prone_leg_curl', 'mini_band_standing_leg_curl']),
       T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown'], ['close_grip_push_up']),
@@ -86,25 +86,25 @@ const SLOTS: Record<string, TemplateSlot> = {
   UPPER_A: {
     slotCode: 'UPPER_A', title: 'Upper A', focus: 'upper',
     items: [
-      T('anchor', 'horizontal_push', ['chest', 'triceps'], ['flat_dumbbell_press', 'barbell_bench_press', 'machine_chest_press'], ['push_up', 'incline_push_up']),
-      T('primary', 'vertical_pull', ['lats', 'biceps'], ['wide_grip_lat_pulldown', 'pull_up', 'machine_assisted_pull_up'], ['long_band_anchored_row', 'band_pull_apart']),
-      T('secondary', 'vertical_push', ['front_delts'], ['seated_dumbbell_shoulder_press', 'machine_shoulder_press'], ['pike_push_up']),
-      T('secondary', 'horizontal_pull', ['upper_back'], ['seated_cable_row', 'one_arm_dumbbell_row'], ['long_band_bent_over_row', 'long_band_anchored_row']),
+      T('anchor', 'horizontal_push', ['chest', 'triceps'], ['flat_dumbbell_press', 'barbell_bench_press', 'machine_chest_press'], ['flat_dumbbell_press', 'dumbbell_floor_press', 'push_up', 'incline_push_up']),
+      T('primary', 'vertical_pull', ['lats', 'biceps'], ['wide_grip_lat_pulldown', 'pull_up', 'machine_assisted_pull_up'], ['pull_up', 'chin_up', 'long_band_anchored_row', 'band_pull_apart']),
+      T('secondary', 'vertical_push', ['front_delts'], ['seated_dumbbell_shoulder_press', 'machine_shoulder_press'], ['seated_dumbbell_shoulder_press', 'standing_dumbbell_shoulder_press', 'pike_push_up']),
+      T('secondary', 'horizontal_pull', ['upper_back'], ['seated_cable_row', 'one_arm_dumbbell_row'], ['one_arm_dumbbell_row', 'bent_over_dumbbell_row', 'long_band_bent_over_row', 'long_band_anchored_row']),
       T('accessory', 'shoulder_raise', ['side_delts'], ['dumbbell_lateral_raise', 'cable_lateral_raise']),
-      T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown', 'overhead_cable_triceps_extension'], ['long_band_overhead_triceps_extension', 'close_grip_push_up']),
-      T('accessory', 'elbow_flexion', ['biceps'], ['cable_curl', 'dumbbell_curl'], ['long_band_curl']),
+      T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown', 'overhead_cable_triceps_extension'], ['dumbbell_overhead_triceps_extension', 'long_band_overhead_triceps_extension', 'close_grip_push_up']),
+      T('accessory', 'elbow_flexion', ['biceps'], ['cable_curl', 'dumbbell_curl'], ['dumbbell_curl', 'long_band_curl']),
     ],
   },
   UPPER_B: {
     slotCode: 'UPPER_B', title: 'Upper B', focus: 'upper',
     items: [
-      T('anchor', 'horizontal_pull', ['upper_back', 'lats'], ['machine_chest_supported_row', 'seated_cable_row', 'one_arm_dumbbell_row'], ['long_band_bent_over_row', 'long_band_anchored_row']),
-      T('primary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'machine_incline_chest_press'], ['push_up']),
-      T('secondary', 'vertical_pull', ['lats'], ['wide_grip_lat_pulldown', 'pull_up']),
+      T('anchor', 'horizontal_pull', ['upper_back', 'lats'], ['machine_chest_supported_row', 'seated_cable_row', 'one_arm_dumbbell_row'], ['incline_dumbbell_row', 'one_arm_dumbbell_row', 'bent_over_dumbbell_row', 'long_band_bent_over_row', 'long_band_anchored_row']),
+      T('primary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'machine_incline_chest_press'], ['incline_dumbbell_press', 'dumbbell_floor_press', 'push_up']),
+      T('secondary', 'vertical_pull', ['lats'], ['wide_grip_lat_pulldown', 'pull_up'], ['chin_up', 'pull_up']),
       T('accessory', 'horizontal_push', ['chest'], ['cable_fly', 'machine_pec_deck_fly'], ['incline_push_up']),
       T('accessory', 'shoulder_raise', ['side_delts'], ['cable_lateral_raise', 'dumbbell_lateral_raise'], ['long_band_lateral_raise']),
-      T('accessory', 'rear_delt', ['rear_delts'], ['machine_rear_delt_fly', 'face_pull'], ['band_pull_apart']),
-      T('accessory', 'elbow_flexion', ['biceps'], ['dumbbell_curl', 'cable_curl', 'dumbbell_hammer_curl'], ['long_band_curl']),
+      T('accessory', 'rear_delt', ['rear_delts'], ['machine_rear_delt_fly', 'face_pull'], ['dumbbell_rear_delt_fly', 'band_pull_apart']),
+      T('accessory', 'elbow_flexion', ['biceps'], ['dumbbell_curl', 'cable_curl', 'dumbbell_hammer_curl'], ['dumbbell_hammer_curl', 'long_band_curl']),
       T('accessory', 'core_anti_extension', ['abs'], ['cable_crunch', 'dead_bug'], ['dead_bug']),
     ],
   },
@@ -112,8 +112,8 @@ const SLOTS: Record<string, TemplateSlot> = {
     slotCode: 'LOWER_A', title: 'Lower A', focus: 'lower',
     items: [
       T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'machine_hack_squat', 'leg_press', 'goblet_squat'], ['goblet_squat', 'mini_band_squat', 'bodyweight_squat']),
-      T('primary', 'hinge', ['hamstrings', 'glutes'], ['dumbbell_romanian_deadlift', 'barbell_romanian_deadlift'], ['bodyweight_single_leg_rdl', 'long_band_romanian_deadlift']),
-      T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_reverse_lunge', 'dumbbell_bulgarian_split_squat'], ['bodyweight_reverse_lunge', 'bodyweight_split_squat']),
+      T('primary', 'hinge', ['hamstrings', 'glutes'], ['dumbbell_romanian_deadlift', 'barbell_romanian_deadlift'], ['dumbbell_romanian_deadlift', 'bodyweight_single_leg_rdl', 'long_band_romanian_deadlift']),
+      T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_reverse_lunge', 'dumbbell_bulgarian_split_squat'], ['dumbbell_reverse_lunge', 'dumbbell_bulgarian_split_squat', 'bodyweight_reverse_lunge', 'bodyweight_split_squat']),
       T('accessory', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl']),
       T('accessory', 'calf_raise', ['calves'], ['machine_standing_calf_raise'], ['bodyweight_calf_raise']),
       T('accessory', 'core_anti_extension', ['abs'], ['dead_bug', 'front_plank'], ['dead_bug', 'front_plank']),
@@ -133,28 +133,28 @@ const SLOTS: Record<string, TemplateSlot> = {
   PUSH: {
     slotCode: 'PUSH', title: 'Push', focus: 'push',
     items: [
-      T('anchor', 'horizontal_push', ['chest', 'triceps'], ['barbell_bench_press', 'flat_dumbbell_press', 'machine_chest_press'], ['long_band_push_up', 'push_up']),
-      T('primary', 'vertical_push', ['front_delts'], ['seated_dumbbell_shoulder_press', 'machine_shoulder_press'], ['pike_push_up', 'long_band_overhead_press']),
-      T('secondary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'cable_fly', 'machine_pec_deck_fly'], ['incline_push_up', 'push_up']),
+      T('anchor', 'horizontal_push', ['chest', 'triceps'], ['barbell_bench_press', 'flat_dumbbell_press', 'machine_chest_press'], ['flat_dumbbell_press', 'dumbbell_floor_press', 'long_band_push_up', 'push_up']),
+      T('primary', 'vertical_push', ['front_delts'], ['seated_dumbbell_shoulder_press', 'machine_shoulder_press'], ['seated_dumbbell_shoulder_press', 'standing_dumbbell_shoulder_press', 'pike_push_up', 'long_band_overhead_press']),
+      T('secondary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'cable_fly', 'machine_pec_deck_fly'], ['incline_dumbbell_press', 'incline_push_up', 'push_up']),
       T('accessory', 'shoulder_raise', ['side_delts'], ['cable_lateral_raise', 'dumbbell_lateral_raise'], ['long_band_lateral_raise']),
-      T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown', 'overhead_cable_triceps_extension'], ['close_grip_push_up', 'long_band_overhead_triceps_extension']),
+      T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown', 'overhead_cable_triceps_extension'], ['dumbbell_overhead_triceps_extension', 'close_grip_push_up', 'long_band_overhead_triceps_extension']),
     ],
   },
   PULL: {
     slotCode: 'PULL', title: 'Pull', focus: 'pull',
     items: [
-      T('anchor', 'vertical_pull', ['lats'], ['pull_up', 'wide_grip_lat_pulldown', 'machine_assisted_pull_up'], ['long_band_anchored_row', 'long_band_bent_over_row']),
-      T('primary', 'horizontal_pull', ['upper_back'], ['machine_chest_supported_row', 'seated_cable_row'], ['long_band_bent_over_row', 'long_band_anchored_row']),
-      T('secondary', 'horizontal_pull', ['lats'], ['one_arm_dumbbell_row', 'seated_cable_row'], ['long_band_anchored_row', 'long_band_bent_over_row']),
-      T('accessory', 'rear_delt', ['rear_delts'], ['face_pull', 'machine_rear_delt_fly'], ['band_pull_apart']),
-      T('accessory', 'elbow_flexion', ['biceps'], ['dumbbell_hammer_curl', 'cable_curl', 'dumbbell_curl'], ['long_band_curl']),
+      T('anchor', 'vertical_pull', ['lats'], ['pull_up', 'wide_grip_lat_pulldown', 'machine_assisted_pull_up'], ['pull_up', 'chin_up', 'long_band_anchored_row', 'long_band_bent_over_row']),
+      T('primary', 'horizontal_pull', ['upper_back'], ['machine_chest_supported_row', 'seated_cable_row'], ['incline_dumbbell_row', 'bent_over_dumbbell_row', 'long_band_bent_over_row', 'long_band_anchored_row']),
+      T('secondary', 'horizontal_pull', ['lats'], ['one_arm_dumbbell_row', 'seated_cable_row'], ['one_arm_dumbbell_row', 'bent_over_dumbbell_row', 'long_band_anchored_row', 'long_band_bent_over_row']),
+      T('accessory', 'rear_delt', ['rear_delts'], ['face_pull', 'machine_rear_delt_fly'], ['dumbbell_rear_delt_fly', 'band_pull_apart']),
+      T('accessory', 'elbow_flexion', ['biceps'], ['dumbbell_hammer_curl', 'cable_curl', 'dumbbell_curl'], ['dumbbell_hammer_curl', 'dumbbell_curl', 'long_band_curl']),
     ],
   },
   LEGS: {
     slotCode: 'LEGS', title: 'Legs', focus: 'legs',
     items: [
       T('anchor', 'squat', ['quads', 'glutes'], ['machine_hack_squat', 'leg_press', 'barbell_back_squat', 'dumbbell_bulgarian_split_squat'], ['goblet_squat', 'mini_band_squat', 'bodyweight_split_squat']),
-      T('primary', 'hinge', ['hamstrings', 'glutes'], ['barbell_romanian_deadlift', 'dumbbell_romanian_deadlift'], ['long_band_romanian_deadlift', 'bodyweight_single_leg_rdl']),
+      T('primary', 'hinge', ['hamstrings', 'glutes'], ['barbell_romanian_deadlift', 'dumbbell_romanian_deadlift'], ['dumbbell_romanian_deadlift', 'single_leg_dumbbell_rdl', 'long_band_romanian_deadlift', 'bodyweight_single_leg_rdl']),
       T('secondary', 'knee_extension', ['quads'], ['leg_extension'], ['seated_unloaded_knee_extension']),
       T('accessory', 'knee_flexion', ['hamstrings'], ['seated_leg_curl'], ['mini_band_prone_leg_curl', 'mini_band_standing_leg_curl']),
       T('accessory', 'calf_raise', ['calves'], ['machine_standing_calf_raise', 'machine_seated_calf_raise']),
@@ -167,13 +167,16 @@ export const TEMPLATES: Record<string, string[]> = {
   full_body_3: ['FULL_A', 'FULL_B', 'FULL_C'],
   upper_lower_4: ['UPPER_A', 'LOWER_A', 'UPPER_B', 'LOWER_B'],
   hybrid_5: ['UPPER_A', 'LOWER_A', 'PUSH', 'PULL', 'LEGS'],
-  hybrid_6: ['UPPER_A', 'LOWER_A', 'PUSH', 'PULL', 'LEGS', 'LOWER_B'],
+  // Six days: upper muscles three times, legs twice, as push/pull/legs twice would (D-41).
+  hybrid_6: ['UPPER_A', 'LOWER_A', 'PUSH', 'PULL', 'LEGS', 'UPPER_B'],
 };
 
 export function chooseTemplate(daysPerWeek: number, experience: Experience): string {
   if (daysPerWeek <= 2) return 'full_body_2';
   if (daysPerWeek === 3) return 'full_body_3';
-  if (daysPerWeek === 4 || experience === 'beginner') return experience === 'beginner' ? 'full_body_3' : 'upper_lower_4';
+  // Four days is an upper/lower split at every level (ACSM progression models; D-41).
+  if (daysPerWeek === 4) return 'upper_lower_4';
+  if (experience === 'beginner') return 'full_body_3';
   if (daysPerWeek === 5) return 'hybrid_5';
   return 'hybrid_6';
 }
@@ -314,9 +317,37 @@ function progressionRule(e: Exercise | null): ProgressionRuleId {
 }
 
 export function composeFromTemplate(input: TemplateInput): ProgramBody {
+  // Without a muscle-gain goal, sessions are built from compound lifts: arm and lateral-raise
+  // isolation adds little for fat loss, fitness or strength (ACSM; D-41). A chosen focus area
+  // still adds its own work through the priority add-ons.
+  const ISOLATION = new Set<MovementPattern>(['elbow_flexion', 'elbow_extension', 'shoulder_raise']);
+  const lean = !input.goals.includes('muscle_gain');
   const templateId = chooseTemplate(input.daysPerWeek, input.experience);
   const slotCodes = TEMPLATES[templateId]!;
   const areas = priorityAreas(input.focusAreas);
+  // Specialisation (D-41): with focus areas, non-focus secondary and accessory work drops a
+  // set (never below 2), so the focus work fits. Every muscle keeps its twice-weekly work at
+  // a maintaining dose (Bickel 2011: about a third of the volume maintains muscle).
+  const focusTargets = new Set<string>(areas.flatMap((a) => PRIORITY_AREAS[a].targets));
+  const specialise = areas.length > 0 && input.goals.includes('muscle_gain') && input.experience !== 'beginner';
+  const repeatDrop = new Set<string>();
+  // Isolation work twice a week gets most of the frequency benefit (Schoenfeld 2016);
+  // a third weekly lateral raise, curl or rear-delt fly makes way in six-day weeks.
+  const isoCount = new Map<string, number>();
+  for (const c of slotCodes) {
+    SLOTS[c]!.items.forEach((t, i) => {
+      if (t.role !== 'accessory' || !['shoulder_raise', 'elbow_flexion', 'elbow_extension', 'rear_delt'].includes(t.pattern)) return;
+      const n = (isoCount.get(t.pattern) ?? 0) + 1;
+      isoCount.set(t.pattern, n);
+      if (n > 2) repeatDrop.add(`${c}.${i}`);
+    });
+  }
+  const slotDef = (c: string) => {
+    const d = SLOTS[c]!;
+    // Strength keeps triceps work: it carries the lockout of every press.
+    const drop = (t: TemplateItem, i: number) => repeatDrop.has(`${c}.${i}`) || (lean && t.role === 'accessory' && ISOLATION.has(t.pattern) && !(t.pattern === 'elbow_extension' && input.goals.includes('strength')));
+    return lean || repeatDrop.size ? { ...d, items: d.items.filter((t, i) => !drop(t, i)) } : d;
+  };
   const protectedKeys = new Set<string>();
   /** Items that exist only because of a priority (not base items given an extra set). */
   const extraKeys = new Set<string>();
@@ -337,7 +368,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   const kitHas = (pattern: MovementPattern) => !venueCtx || input.catalog.all().some((e) => e.patterns.includes(pattern) && isEligible(e, venueCtx));
   // Count only what this kit can do: at home many template movements drop out.
   const room = new Map(slotCodes.map((c) => {
-    const defs = SLOTS[c]!.items.filter((d) => kitHas(d.pattern) || (HOME_PATTERN_FALLBACK[d.pattern] !== undefined && kitHas(HOME_PATTERN_FALLBACK[d.pattern]!)));
+    const defs = slotDef(c).items.filter((d) => kitHas(d.pattern) || (HOME_PATTERN_FALLBACK[d.pattern] !== undefined && kitHas(HOME_PATTERN_FALLBACK[d.pattern]!)));
     return [c, { items: defs.length + (fatLoss ? 1 : 0), sets: defs.reduce((n, d) => n + schemeFor(d.role, input.experience, input.primaryGoal).sets, 0) + (fatLoss ? 1 : 0), added: 0 }];
   }));
   const kitCan = (add: AreaAddon) => kitHas(add.pattern);
@@ -349,14 +380,17 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     const b = balanced?.slots[i];
     const secs = b ? slotSeconds(b, input.catalog) : 0;
     const sets = b ? b.items.reduce((n, x) => n + x.sets, 0) : 0;
-    return [c, { secs, perSet: sets ? secs / sets : 150 }];
+    const perSet = sets ? secs / sets : 150;
+    // Specialisation trims a set from non-focus work: that time goes to the focus area.
+    const trimmed = specialise && b ? b.items.filter((x) => (x.role === 'secondary' || x.role === 'accessory') && x.sets > 2 && !x.targets.some((m) => focusTargets.has(m))).length : 0;
+    return [c, { secs: secs - trimmed * perSet, perSet }];
   }));
   const usedSecs = (c: string) => baseTime.get(c)!.secs + room.get(c)!.added * baseTime.get(c)!.perSet;
   const timeFits = (c: string, n: number) => usedSecs(c) + n * baseTime.get(c)!.perSet <= capSecs;
   const fits = (c: string, add: AreaAddon) => {
     if (plan.get(c)?.add.includes(add)) return false;
     const r = room.get(c)!;
-    const repeat = SLOTS[c]!.items.filter((d) => d.pattern === add.pattern).length >= 2;
+    const repeat = slotDef(c).items.filter((d) => d.pattern === add.pattern).length >= 2;
     const n = repeat ? 1 : schemeFor(add.role, input.experience, input.primaryGoal).sets;
     return (repeat || r.items + 1 <= 10) && r.sets + n <= 26 && timeFits(c, n);
   };
@@ -365,19 +399,19 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     entry.add.push(add);
     plan.set(c, entry);
     const r = room.get(c)!;
-    const repeat = SLOTS[c]!.items.filter((d) => d.pattern === add.pattern).length >= 2;
+    const repeat = slotDef(c).items.filter((d) => d.pattern === add.pattern).length >= 2;
     const n = repeat ? 1 : schemeFor(add.role, input.experience, input.primaryGoal).sets;
     if (!repeat) r.items += 1;
     r.sets += n;
     r.added += n;
     return n;
   };
-  const costOf = (c: string, add: AreaAddon) => (SLOTS[c]!.items.filter((d) => d.pattern === add.pattern).length >= 2 ? 1 : schemeFor(add.role, input.experience, input.primaryGoal).sets);
+  const costOf = (c: string, add: AreaAddon) => (slotDef(c).items.filter((d) => d.pattern === add.pattern).length >= 2 ? 1 : schemeFor(add.role, input.experience, input.primaryGoal).sets);
   // No room for another exercise: one more set on this session's exercise for
   // the same movement or muscle (at most two per exercise).
-  const hostFor = (c: string, add: AreaAddon) => SLOTS[c]!.items.findIndex((d) => d.pattern === add.pattern) >= 0
-    ? SLOTS[c]!.items.findIndex((d) => d.pattern === add.pattern)
-    : SLOTS[c]!.items.findIndex((d) => d.role !== 'conditioning' && d.role !== 'warmup' && d.targets[0] === add.targets[0]);
+  const hostFor = (c: string, add: AreaAddon) => slotDef(c).items.findIndex((d) => d.pattern === add.pattern) >= 0
+    ? slotDef(c).items.findIndex((d) => d.pattern === add.pattern)
+    : slotDef(c).items.findIndex((d) => d.role !== 'conditioning' && d.role !== 'warmup' && d.targets[0] === add.targets[0]);
   const canExtraSet = (c: string, add: AreaAddon) => {
     const i = hostFor(c, add);
     if (i < 0 || room.get(c)!.sets + 1 > 26 || !timeFits(c, 1)) return false;
@@ -402,7 +436,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     const muscles = new Set(a.addons.map((x) => x.targets[0]));
     // The muscle with less work in a balanced week goes first (stable for ties).
     const addons = [...a.addons].sort((x, y) => (baseCov?.[x.targets[0]!]?.direct ?? 0) - (baseCov?.[y.targets[0]!]?.direct ?? 0));
-    return { a, addons, budget: Math.min(9, Math.max(4, Math.ceil(baseDirect * 0.5))), round: 0, perRound: muscles.size > 1 ? 1 : 2, relevant: slotCodes.filter((c) => a.slots.includes(SLOTS[c]!.focus)) };
+    return { a, addons, budget: Math.min(9, Math.max(4, Math.ceil(baseDirect * 0.5))), round: 0, perRound: muscles.size > 1 ? 1 : 2, relevant: slotCodes.filter((c) => a.slots.includes(slotDef(c).focus)) };
   });
   // Work for one area often trains another chosen area too (lunges: thighs and
   // glutes); it counts toward both, so overlapping areas do not pile up sets.
@@ -443,7 +477,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     }
   }
   const slots: ProgramSlot[] = slotCodes.map((code) => {
-    const def = SLOTS[code]!;
+    const def = slotDef(code);
     const defs = [...def.items];
     const boost = new Map<number, number>();
     const more = (i: number) => boost.set(i, (boost.get(i) ?? 0) + 1);
@@ -555,7 +589,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
         targets: d.targets.slice(0, 3),
         gymExerciseId: gym?.id ?? null,
         homeExerciseId: home?.id ?? null,
-        sets: d.role === 'conditioning' ? 1 : Math.min(5, s.sets + (boost.get(i) ?? 0)),
+        sets: d.role === 'conditioning' ? 1 : Math.min(5, s.sets + (boost.get(i) ?? 0)) - (specialise && i < def.items.length && !priorityDefs.has(i) && (d.role === 'secondary' || d.role === 'accessory') && !d.targets.some((m) => focusTargets.has(m)) && s.sets + (boost.get(i) ?? 0) > 2 ? 1 : 0),
         repsMin: timed ? null : s.repsMin,
         repsMax: timed ? null : s.repsMax,
         durationSeconds: timed ? (d.role === 'conditioning' ? (cardio?.minutesPerSession ?? 10) * 60 : 45) : null,

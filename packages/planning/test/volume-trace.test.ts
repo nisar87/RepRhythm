@@ -9,10 +9,11 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, type ProgramBody, type Restriction, type Target } from '@reprhythm/contracts';
 import {
-  MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, putPriorityFirst, catalogView, composeFromTemplate, explainPlan, isEligible, muscleContribution, slotSeconds, validateProgram, weeklyCoverage,
+  MAJOR_MUSCLES, PRIORITY_AREAS, priorityAreas, areaKey, putPriorityFirst, catalogView, composeFromTemplate, explainPlan, isEligible, muscleContribution, slotSeconds, validateProgram, weeklyCoverage,
   type PlanningContext, type PriorityArea,
 } from '../src/index.js';
 import { approvedIds, asApproved } from './approved.js';
+import { doseFloor } from './dose-floor.js';
 
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
 // Only the reviewed starter batches are approved on staging.
@@ -25,6 +26,7 @@ const hbp: Restriction = { id: 'r1', code: 'high_blood_pressure', status: 'activ
 const ctx: PlanningContext = { setting: 'gym', inventory: new Set(KIT), restrictions: [hbp], hidden: [] };
 // Stored focus as in the profile (an older fourth target is ignored everywhere).
 const FOCUS: Target[] = ['chest', 'side_delts', 'biceps', 'lats'];
+const focusOf = (f: Target[]) => priorityAreas(f).flatMap((a) => PRIORITY_AREAS[a].targets);
 const AREAS: PriorityArea[] = ['chest', 'shoulders', 'arms'];
 
 function build(days: number, mins: number, focus: Target[]) {
@@ -127,7 +129,7 @@ describe.each(CASES)('Chest + Shoulders + Arms: $name', ({ days, mins }) => {
 
   it('keeps the rest of the body, the time limit and the limit on straining', () => {
     for (const m of MAJOR_MUSCLES) {
-      expect(pc[m]?.direct ?? 0, `${m} sets`).toBeGreaterThanOrEqual(bc[m]?.direct ?? 0);
+      expect(pc[m]?.direct ?? 0, `${m} sets`).toBeGreaterThanOrEqual(doseFloor(m, bc[m]?.direct ?? 0, focusOf(FOCUS)));
       expect(pc[m]?.sessions ?? 0, `${m} sessions`).toBeGreaterThanOrEqual(Math.min(2, bc[m]?.sessions ?? 0));
     }
     for (const s of plan.slots) expect(slotSeconds(s, catalog) / 60, s.title).toBeLessThanOrEqual(mins);
@@ -144,11 +146,11 @@ describe('six-day owner profile: exact weekly numbers', () => {
   const { why } = build(6, 60, FOCUS);
   const row = (k: string) => why.coverage.find((c) => c.key === k)!;
   it('matches the audited plan', () => {
-    expect([row('chest').sets, row('chest').balanced]).toEqual([16, 11]);
-    expect([row('shoulders').sets, row('shoulders').balanced]).toEqual([23, 15]);
+    expect([row('chest').sets, row('chest').balanced]).toEqual([22, 17]);
+    expect([row('shoulders').sets, row('shoulders').balanced]).toEqual([27, 18]);
     expect(row('shoulders').parts).toEqual([
-      { key: 'side_delts', label: 'Side delts', sets: 10, balanced: 6 },
-      { key: 'rear_delts', label: 'Rear delts', sets: 7, balanced: 3 },
+      { key: 'side_delts', label: 'Side delts', sets: 12, balanced: 6 },
+      { key: 'rear_delts', label: 'Rear delts', sets: 9, balanced: 6 },
       { key: 'front_delts', label: 'Front delts', sets: 6, balanced: 6 },
     ]);
     expect([row('arms').sets, row('arms').balanced]).toEqual([18, 12]);
@@ -160,13 +162,12 @@ describe('six-day owner profile: exact weekly numbers', () => {
 });
 
 describe('short sessions keep balanced coverage and say which priority missed out', () => {
-  it('4 days × 45 min: sessions are full, so all three are named and no put-first choice is offered', () => {
+  it('4 days × 45 min: trimming other work a set leaves room for all three priorities (D-41)', () => {
     const { why, pc, bc } = build(4, 45, FOCUS);
-    const room = why.lines.find((l) => l.kind === 'room')!;
-    expect(room.title).toBe('No time for more Chest, Shoulders and Arms');
-    expect(room.detail).toMatch(/45-min sessions are full.*Longer sessions leave room/);
+    expect(why.lines.some((l) => l.kind === 'room')).toBe(false);
+    for (const c of why.coverage.filter((x) => x.priority)) expect(c.sets, c.key).toBeGreaterThan(c.balanced);
     expect(why.firstChoices).toEqual([]);
-    for (const m of MAJOR_MUSCLES) expect(pc[m]?.direct ?? 0, m).toBeGreaterThanOrEqual(bc[m]?.direct ?? 0);
+    for (const m of MAJOR_MUSCLES) expect(pc[m]?.direct ?? 0, m).toBeGreaterThanOrEqual(doseFloor(m, bc[m]?.direct ?? 0, focusOf(FOCUS)));
     // Each lower day keeps a main lift even though the limit blocks every barbell and machine squat.
     const lower = build(4, 45, FOCUS).plan.slots.filter((s) => s.slotCode.startsWith('LOWER'));
     for (const s of lower) expect(s.items.find((i) => i.role === 'anchor'), s.slotCode).toBeTruthy();
@@ -174,12 +175,12 @@ describe('short sessions keep balanced coverage and say which priority missed ou
   it('putting Shoulders first moves the extra room from Chest to Shoulders', () => {
     const order = putPriorityFirst(FOCUS, 'shoulders');
     expect(order).toEqual(['side_delts', 'chest', 'biceps', 'lats']);
-    const a = build(2, 60, FOCUS);
-    const b = build(2, 60, order);
+    const a = build(3, 45, FOCUS);
+    const b = build(3, 45, order);
     expect(b.why.coverage.filter((c) => c.priority).map((c) => c.key)).toEqual(['shoulders', 'chest', 'arms']);
     expect(b.pc[areaKey('shoulders')]!.direct).toBeGreaterThan(a.pc[areaKey('shoulders')]!.direct);
     expect(b.pc[areaKey('chest')]!.direct).toBeLessThan(a.pc[areaKey('chest')]!.direct);
-    for (const m of MAJOR_MUSCLES) expect(b.pc[m]?.direct ?? 0, m).toBeGreaterThanOrEqual(b.bc[m]?.direct ?? 0);
+    for (const m of MAJOR_MUSCLES) expect(b.pc[m]?.direct ?? 0, m).toBeGreaterThanOrEqual(doseFloor(m, b.bc[m]?.direct ?? 0, focusOf(order)));
   });
   it('a single time-limited priority is named without a put-first choice', () => {
     const { why } = build(4, 45, ['side_delts']);
@@ -194,6 +195,6 @@ describe('short sessions keep balanced coverage and say which priority missed ou
     expect(why.lines.some((l) => l.kind === 'room')).toBe(false);
     expect(why.firstChoices).toEqual([]);
     const arms = why.lines.find((l) => l.title === 'Priority: Arms')!.detail;
-    expect(arms).toBe('18 sets a week instead of 12 (+50%), spread over 4 sessions. Biceps 9, triceps 9. +19 estimated indirect sets.');
+    expect(arms).toBe('18 sets a week instead of 12 (+50%), spread over 4 sessions. Biceps 9, triceps 9. +23 estimated indirect sets.');
   });
 });

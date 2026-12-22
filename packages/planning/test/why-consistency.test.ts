@@ -62,7 +62,7 @@ describe('Why this plan? agrees with the plan and with itself', () => {
         }
         const changed = others.some((r) => r.sets !== r.balanced);
         expect(cov.detail.includes('keeps its usual weekly sets')).toBe(!changed);
-        expect(cov.detail.includes('fewer sets')).toBe(others.some((r) => r.sets < r.balanced));
+        expect(cov.detail.includes('a set less here and there')).toBe(others.some((r) => r.sets < r.balanced));
       }
     });
   }

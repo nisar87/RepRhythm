@@ -9,7 +9,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, HOME_BANDS_PRESET } from '@reprhythm/contracts';
-import { MAJOR_MUSCLES, areaKey, catalogView, composeFromTemplate, explainPlan, slotSeconds, weeklyCoverage, type PlanningContext } from '../src/index.js';
+import { doseFloor } from './dose-floor.js';
+import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, catalogView, composeFromTemplate, explainPlan, slotSeconds, weeklyCoverage, type PlanningContext } from '../src/index.js';
 import { asApproved } from './approved.js';
 
 const CURLS = ['mini_band_prone_leg_curl', 'mini_band_standing_leg_curl'];
@@ -33,7 +34,7 @@ describe('home hamstring priority with both band curls available', () => {
     const pc = weeklyCoverage(pri, catalog, 'home');
     const key = areaKey('hamstrings');
     for (const s of pri.slots) expect(slotSeconds(s, catalog) / 60).toBeLessThanOrEqual(mins + 0.5);
-    for (const m of MAJOR_MUSCLES) if (m !== 'hamstrings' && m !== 'glutes') expect(pc[m]?.direct ?? 0, m).toBeGreaterThanOrEqual(bc[m]?.direct ?? 0);
+    for (const m of MAJOR_MUSCLES) if (m !== 'hamstrings' && m !== 'glutes') expect(pc[m]?.direct ?? 0, m).toBeGreaterThanOrEqual(doseFloor(m, bc[m]?.direct ?? 0, PRIORITY_AREAS.hamstrings.targets));
     const added = (pc[key]?.direct ?? 0) - (bc[key]?.direct ?? 0);
     const why = explainPlan({ program: pri, catalog, goals: ['muscle_gain'], primaryGoal: 'muscle_gain', experience, focusAreas: ['hamstrings'], daysPerWeek: days, sessionMinutes: mins, venue: 'home', gymCtx: null, homeCtx: ctx });
     const line = why.lines.find((l) => l.kind === 'priority')!.detail;
