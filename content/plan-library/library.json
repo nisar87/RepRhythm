@@ -44319,24 +44319,6 @@
        },
        {
         "key": "FULL_C.4",
-        "role": "secondary",
-        "pattern": "hip_extension",
-        "targets": [
-         "glutes"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "dumbbell_floor_glute_bridge",
-        "sets": 3,
-        "repsMin": 10,
-        "repsMax": 15,
-        "durationSeconds": null,
-        "effort": "moderate",
-        "rirTarget": 3,
-        "restSeconds": 75,
-        "progressionRuleId": "reps_then_load_v1"
-       },
-       {
-        "key": "FULL_C.5",
         "role": "accessory",
         "pattern": "shoulder_raise",
         "targets": [
@@ -44354,7 +44336,7 @@
         "progressionRuleId": "reps_then_load_v1"
        },
        {
-        "key": "FULL_C.6",
+        "key": "FULL_C.5",
         "role": "accessory",
         "pattern": "elbow_flexion",
         "targets": [
@@ -44372,7 +44354,7 @@
         "progressionRuleId": "reps_then_load_v1"
        },
        {
-        "key": "FULL_C.7",
+        "key": "FULL_C.6",
         "role": "accessory",
         "pattern": "elbow_extension",
         "targets": [
@@ -44443,8 +44425,8 @@
       ]
      },
      {
-      "change": "Loaded glute bridge and lunge replace bodyweight bridge and single-leg RDL",
-      "why": "Holding a dumbbell lets the glutes progress with load, while the steadier lifts are easier to learn than balancing on one leg.",
+      "change": "Loaded reverse lunge replaces the single-leg RDL",
+      "why": "Holding dumbbells lets the glutes and quads progress with load, and a reverse lunge is steadier and easier to learn than balancing on one leg.",
       "evidence": [
        "G-PROG",
        "G-NOVICE"
@@ -44454,7 +44436,22 @@
        "quads"
       ],
       "exerciseIds": [
-       "dumbbell_floor_glute_bridge",
+       "dumbbell_reverse_lunge"
+      ]
+     },
+     {
+      "change": "No separate glute bridge",
+      "why": "",
+      "evidence": [
+       "G-DOSE",
+       "G-FRACT"
+      ],
+      "targets": [
+       "glutes"
+      ],
+      "exerciseIds": [
+       "goblet_squat",
+       "dumbbell_romanian_deadlift",
        "dumbbell_reverse_lunge"
       ]
      }
