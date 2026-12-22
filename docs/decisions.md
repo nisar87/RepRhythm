@@ -250,6 +250,6 @@ equipment, limits, pain reports and hidden exercises: the same pool a manual swa
 Claude call. A variant never loads less than the planned exercise (barbell squat can become leg
 press, never goblet squat); bodyweight and band work only rotates to another movement family (no
 knee or incline push-up "variation"); once a home lift moves up to a loaded version it never steps
-back. Rotation is derived from the block number and history, so a block is stable and nothing is
+back. Variant pools are built for the whole program at once, main lifts first, so two items never rotate into the same exercise and an alternative is never one the plan already uses on another day; a heavy main lift only rotates to another exercise that can anchor a session (leg press to hack squat, never goblet squat). Rotation is derived from the block number and history, so a block is stable and nothing is
 stored. Today's block review, the workout ("New this block"), the preview and Why this plan? all
 name the changes.

@@ -236,7 +236,7 @@ profileRoutes.get('/plan/why', async (c) => {
   const rot = { program: program!.body, startDate: program!.startDate, block, catalog: catalog.view, historyFor: historyLookup(state), experience: p.experience };
   const body = rotatedBody({ ...rot, gymCtx, homeCtx });
   const venueCtx = venue === 'gym' ? gymCtx : homeCtx;
-  const rotation = venueCtx ? blockChanges({ ...rot, ctx: venueCtx }, (id) => catalog.view.get(id)?.name ?? id, true) : [];
+  const rotation = venueCtx ? blockChanges({ ...rot, ctx: venueCtx }, (id) => catalog.view.get(id)?.name ?? id) : [];
   const why = explainPlan({
     program: body, catalog: catalog.view, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
     daysPerWeek: p.weekdays.length, sessionMinutes: p.sessionMinutes, venue, gymCtx, homeCtx, startingPoint: p.startingPoint,

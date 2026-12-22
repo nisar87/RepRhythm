@@ -190,12 +190,12 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
           ))}
           {(why.block ?? 1) > 1 && (
             <>
-              <h3 className="why-h">Variety this block</h3>
+              <h3 className="why-h">New this block</h3>
               {why.rotation && why.rotation.length > 0 ? (
                 <ul className="rot-list">
                   {why.rotation.map((r) => <li key={`${r.from}>${r.to}`}><span className="muted">{r.from}</span> → <b>{r.to}</b></li>)}
                 </ul>
-              ) : <p className="muted small" style={{ margin: 0 }}>Same exercises as the plan this block.</p>}
+              ) : <p className="muted small" style={{ margin: 0 }}>No changes this block.</p>}
               <p className="muted small" style={{ marginTop: 6 }}>Smaller exercises change every block for a new angle on the same muscle; bigger lifts every 2–3 blocks, or sooner if they stall, so strength keeps building. Only approved exercises that fit your equipment and limits.</p>
             </>
           )}

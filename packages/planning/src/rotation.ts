@@ -68,6 +68,8 @@ export function variantsFor(item: ProgramItem, ctx: PlanningContext, catalog: Ca
     if (!e.primaryTargets.some((t) => item.targets.includes(t))) continue;
     if (e.execution.mode !== base.execution.mode) continue;
     if (!holdsLoad(base, e, item.role)) continue;
+    // A heavy main lift stays a heavy main lift: leg press can become hack squat, never goblet squat.
+    if ((item.role === 'anchor' || item.role === 'primary') && base.roles.includes('anchor') && !e.roles.includes('anchor')) continue;
     // Bodyweight and band versions of the same movement mostly differ in difficulty (knee or
     // incline push-up), not angle: those rotate only to a different movement family.
     if (LOAD_RANK[e.load.type] <= LOAD_RANK.band_level && e.familyId === base.familyId) continue;
@@ -116,26 +118,60 @@ export interface RotatedItem {
   fromId: string;
 }
 
+const ROLE_ORDER: readonly Role[] = ['anchor', 'primary', 'secondary', 'accessory'];
+const poolCache = new WeakMap<ProgramBody, WeakMap<PlanningContext, Map<string, Exercise[]>>>();
+
+/**
+ * Variant pools for every item in the program, built together so no two items ever rotate into
+ * the same exercise: main lifts choose first, and an alternative is never an exercise the plan
+ * already uses on another day. Keyed "slotIndex:itemKey".
+ */
+export function programPools(program: ProgramBody, ctx: PlanningContext, catalog: CatalogView): Map<string, Exercise[]> {
+  const byCtx = poolCache.get(program) ?? new WeakMap<PlanningContext, Map<string, Exercise[]>>();
+  poolCache.set(program, byCtx);
+  const hit = byCtx.get(ctx);
+  if (hit) return hit;
+  const bases = new Map<string, string>();
+  program.slots.forEach((slot, si) => {
+    for (const item of slot.items) {
+      const base = resolveItemExercise(item, { ctx, catalog }).exercise;
+      if (base) bases.set(`${si}:${item.key}`, base.id);
+    }
+  });
+  const planned = new Set(bases.values());
+  const claimed = new Set<string>();
+  const order = program.slots
+    .flatMap((slot, si) => slot.items.map((item, ii) => ({ item, si, ii })))
+    .filter((x) => ROLE_ORDER.includes(x.item.role))
+    .sort((a, b) => ROLE_ORDER.indexOf(a.item.role) - ROLE_ORDER.indexOf(b.item.role) || a.si - b.si || a.ii - b.ii);
+  const pools = new Map<string, Exercise[]>();
+  for (const { item, si } of order) {
+    const key = `${si}:${item.key}`;
+    const own = bases.get(key);
+    if (!own) continue;
+    const avoid = new Set([...planned, ...claimed]);
+    avoid.delete(own);
+    const variants = variantsFor(item, ctx, catalog, avoid);
+    for (const v of variants.slice(1)) claimed.add(v.id);
+    pools.set(key, variants);
+  }
+  byCtx.set(ctx, pools);
+  return pools;
+}
+
 /** Item key → this block's exercise, for items that differ from the plan. */
 export function rotationFor(input: RotationInput): Record<string, RotatedItem> {
   if (input.block < 2) return {};
-  const slot = input.program.slots[input.slotIndex % input.program.slots.length];
+  const si = input.slotIndex % input.program.slots.length;
+  const slot = input.program.slots[si];
   if (!slot) return {};
+  const pools = programPools(input.program, input.ctx, input.catalog);
   const out: Record<string, RotatedItem> = {};
-  const used = new Set<string>();
-  // Every item's planned exercise is reserved first, so a variant never duplicates another item.
-  const planned = new Map<string, string>();
   for (const item of slot.items) {
-    const base = resolveItemExercise(item, { ctx: input.ctx, catalog: input.catalog }).exercise;
-    if (base) planned.set(item.key, base.id);
-  }
-  for (const item of slot.items) {
-    const mine = planned.get(item.key);
-    const avoid = new Set([...used, ...[...planned.entries()].filter(([k]) => k !== item.key).map(([, id]) => id)]);
-    const variants = variantsFor(item, input.ctx, input.catalog, avoid);
+    const variants = pools.get(`${si}:${item.key}`);
+    if (!variants?.length) continue;
     const pick = variantAt(variants, turnFor(item, variants, input));
-    if (pick) used.add(pick.id);
-    if (pick && mine && pick.id !== mine) out[item.key] = { exerciseId: pick.id, fromId: mine };
+    if (pick && pick.id !== variants[0]!.id) out[item.key] = { exerciseId: pick.id, fromId: variants[0]!.id };
   }
   return out;
 }

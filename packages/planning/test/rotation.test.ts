@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, type Experience, type ProgramBody, type RestrictionCode } from '@reprhythm/contracts';
 import {
-  ROTATION_EVERY, addDays, holdsLoad, blockChanges, buildWorkout, catalogView, composeFromTemplate, isEligible, patternAccepts, rotatedBody, rotationFor,
+  ROTATION_EVERY, addDays, holdsLoad, programPools, blockChanges, buildWorkout, catalogView, composeFromTemplate, isEligible, patternAccepts, rotatedBody, rotationFor,
   type ExerciseHistoryEntry, type PlanningContext,
 } from '../src/index.js';
 import { approvedIds, asApproved } from './approved.js';
@@ -128,6 +128,47 @@ describe('exercise rotation between blocks', () => {
         }
         if (seen.includes('external_kg')) expect(seen.slice(seen.indexOf('external_kg')).every((t) => t === 'external_kg' || t === 'machine_kg'), `${item.key}: ${seen.join(',')}`).toBe(true);
       }
+    }
+  });
+
+  it.each([
+    ['gym 4d intermediate', 4, 'intermediate', gym, []],
+    ['gym 5d experienced', 5, 'experienced', gym, []],
+    ['home 4d intermediate + avoid straining (tester H9)', 4, 'intermediate', home, ['avoid_heavy_straining']],
+    ['home 3d experienced', 3, 'experienced', home, []],
+  ] as const)('QA round: no step-downs, no two days on the same new exercise, main lifts stay heavy: %s', (_n, days, experience, base, codes) => {
+    const ctx = withLimits(base, [...codes] as RestrictionCode[]);
+    const p = plan(days, experience, ctx);
+    const rank = (id: string) => ({ external_kg: 3, machine_kg: 3, assisted_kg: 2, band_level: 1, bodyweight: 1, none: 0 })[catalog.get(id)!.load.type];
+    const prev = new Map<string, string>();
+    const pools = programPools(p, ctx, catalog);
+    for (let block = 1; block <= 8; block++) {
+      const picked = new Map<string, string>();
+      for (let s = 0; s < p.slots.length; s++) {
+        const rot = rotationFor({ program: p, startDate: START, block, slotIndex: s, ctx, catalog, historyFor: none, experience });
+        for (const item of p.slots[s]!.items) {
+          const r = rot[item.key];
+          const now = r?.exerciseId ?? pools.get(`${s}:${item.key}`)?.[0]?.id ?? null;
+          if (r) {
+            // A rotated (non-planned) exercise is used by one item only in a block.
+            expect(picked.get(r.exerciseId), `${r.exerciseId} picked twice in block ${block}`).toBeUndefined();
+            picked.set(r.exerciseId, item.key);
+            const from = catalog.get(r.fromId)!, to = catalog.get(r.exerciseId)!;
+            if ((item.role === 'anchor' || item.role === 'primary') && from.roles.includes('anchor')) expect(to.roles, `${from.id} -> ${to.id}`).toContain('anchor');
+          }
+          const key = `${s}:${item.key}`;
+          const before = prev.get(key);
+          if (before && now) expect(rank(now), `${key} block ${block}: ${before} -> ${now}`).toBeGreaterThanOrEqual(rank(before));
+          if (now) prev.set(key, now);
+        }
+      }
+    }
+  });
+
+  it('leg press never becomes a goblet squat', () => {
+    expect(catalog.get('goblet_squat')!.roles).not.toContain('anchor');
+    for (let block = 2; block <= 8; block++) for (let s = 0; s < body.slots.length; s++) {
+      for (const r of Object.values(at(block, s))) if (r.fromId === 'leg_press' || r.fromId === 'barbell_back_squat') expect(r.exerciseId).not.toBe('goblet_squat');
     }
   });
 

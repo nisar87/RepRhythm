@@ -139,17 +139,21 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
 
       {view.program?.lastBlock && !blockSeen && (
         <section className="block-review" aria-label="Block review">
-          <div className="k">Block {view.program.block - 1} done</div>
+          <div className="k">Block {view.program.block} starts today</div>
+          <p className="block-last">Last block: <b>{view.program.lastBlock.done}</b> of {view.program.lastBlock.planned} sessions</p>
           <div className="bar" role="img" aria-label={`${view.program.lastBlock.done} of ${view.program.lastBlock.planned} sessions`}>
             <span style={{ width: `${Math.min(100, Math.round((100 * view.program.lastBlock.done) / Math.max(1, view.program.lastBlock.planned)))}%` }} />
           </div>
-          <p><b>{view.program.lastBlock.done}</b> of {view.program.lastBlock.planned} sessions. {view.program.lastBlock.changes.length ? 'A new block starts today. These change for a fresh angle on the same muscles; everything else stays so your strength keeps building:' : 'A new block starts today: same exercises, loads keep building.'}</p>
-          {view.program.lastBlock.changes.length > 0 && (
-            <ul className="rot-list">
-              {view.program.lastBlock.changes.map((c) => <li key={`${c.from}>${c.to}`}><span className="muted">{c.from}</span> → <b>{c.to}</b></li>)}
-            </ul>
-          )}
-          <button className="ghost" onClick={() => { localStorage.setItem(blockKey, '1'); setBlockSeen(true); }}>Got it</button>
+          {view.program.lastBlock.changes.length > 0 ? (
+            <>
+              <p>New exercises for a fresh angle on the same muscles. Everything else stays, so your strength keeps building.</p>
+              <ul className="rot-list">
+                {view.program.lastBlock.changes.slice(0, 6).map((c) => <li key={`${c.from}>${c.to}`}><span className="muted">{c.from}</span> → <b>{c.to}</b></li>)}
+              </ul>
+              {view.program.lastBlock.changes.length > 6 && <p className="muted small" style={{ margin: '4px 0 0' }}>and {view.program.lastBlock.changes.length - 6} more in Why this plan?</p>}
+            </>
+          ) : <p>Same exercises; loads keep building.</p>}
+          <button className="full" style={{ marginTop: 10 }} onClick={() => { localStorage.setItem(blockKey, '1'); setBlockSeen(true); }}>Got it</button>
         </section>
       )}
 
