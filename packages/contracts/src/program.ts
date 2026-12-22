@@ -88,7 +88,7 @@ export const Program = z.object({
   id: z.string(),
   revision: z.number().int().positive(),
   status: z.enum(['active', 'superseded']),
-  source: z.enum(['claude', 'template', 'renewal']),
+  source: z.enum(['claude', 'template', 'renewal', 'library']),
   templateId: z.string().nullable(),
   model: z.string().nullable(),
   promptVersion: z.string().nullable(),

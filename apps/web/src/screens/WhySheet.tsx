@@ -135,7 +135,7 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
               <div><b>Today</b><span className="muted small">{today.join(' ')}</span></div>
             </div>
           )}
-          {why.source === 'claude' && (why.rationale?.length ?? 0) > 0 && (
+          {(why.source === 'claude' || why.source === 'library') && (why.rationale?.length ?? 0) > 0 && (
             <>
               <h3 className="why-h">Designed for you</h3>
               {why.rationale!.map((r, k) => (

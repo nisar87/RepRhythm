@@ -138,3 +138,17 @@ Personal plans need `ANTHROPIC_API_KEY`; without it everyone keeps the starter p
   and bump `catalog_meta.revision`, or roll back to the previous release.
 - Leaked key: rotate the secret with `wrangler secret put`; for `ACCOUNT_PEPPER` this signs everyone
   out and their account numbers stop working, so rotate it only if it actually leaked.
+
+## Plan library (D-42)
+
+From `apps/worker`:
+
+```bash
+npx tsx scripts/plan-library.ts prep <dir>      # one brief per scenario
+npx tsx scripts/plan-library.ts check <dir>/<id>.answer.json
+npx tsx scripts/plan-library.ts rules           # how the rule plans fare against the gate
+npx tsx scripts/plan-library.ts build <dir>     # bundle passing answers into src/library.generated.ts
+```
+
+Rebuild after a new catalog release (the briefs use `content/releases/catalog-r352.json`), a guidance change or a gate change, then run the tests and deploy. Live use re-checks every library plan for the person's own kit and limits, so a stale entry is skipped rather than served.
+

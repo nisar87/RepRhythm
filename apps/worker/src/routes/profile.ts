@@ -242,7 +242,7 @@ profileRoutes.get('/plan/why', async (c) => {
     daysPerWeek: p.weekdays.length, sessionMinutes: p.sessionMinutes, venue, gymCtx, homeCtx, startingPoint: p.startingPoint,
   });
   // "Designed for you": Claude's reasons, with numbers and pictures taken from the saved plan.
-  const starter = program!.source === 'claude'
+  const starter = program!.source === 'claude' || program!.source === 'library'
     ? composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint })
     : null;
   const rationale = rationaleView(program!.body.rationale ?? [], body, starter, catalog.view, venue);

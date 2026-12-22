@@ -170,13 +170,14 @@ export interface ComposeResult {
  */
 export type BeforeCall = (call: number) => Promise<boolean>;
 
-export async function composeWithClaude(env: Env, input: ComposeInput, review?: Review, onAllowlist?: (ids: Set<string>) => void, beforeCall?: BeforeCall): Promise<ComposeResult & { attempts: number; firstIssues: string[] }> {
-  if (!env.ANTHROPIC_API_KEY) throw new Error('claude_unconfigured');
+/**
+ * The exact brief the plan designer gets: system prompt, request, output schema and the
+ * exercise allowlist. Also used offline to build the reviewed plan library (D-42), so a
+ * library answer faces the same brief and the same checks as a live one.
+ */
+export function composeRequest(input: ComposeInput): { system: string; request: Record<string, unknown>; schema: Record<string, unknown>; allowlist: Set<string> } {
   const gym = shortlist(input.catalog, input.gymCtx);
   const home = shortlist(input.catalog, input.homeCtx);
-  const modelId = env.CLAUDE_MODEL || DEFAULT_MODEL;
-  // No SDK retries: a call that timed out may still have been billed, so it is never replayed silently.
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 170_000 });
   const request = {
     person: {
       goals: input.goals,
@@ -199,8 +200,16 @@ export async function composeWithClaude(env: Env, input: ComposeInput, review?: 
     gymShortlist: gym,
     homeShortlist: home,
   };
-  onAllowlist?.(new Set([...gym, ...home].map((x) => x.id)));
-  const schema = programSchema(gym.map((g) => g.id), home.map((h) => h.id));
+  return { system: SYSTEM, request, schema: programSchema(gym.map((g) => g.id), home.map((h) => h.id)), allowlist: new Set([...gym, ...home].map((x) => x.id)) };
+}
+
+export async function composeWithClaude(env: Env, input: ComposeInput, review?: Review, onAllowlist?: (ids: Set<string>) => void, beforeCall?: BeforeCall): Promise<ComposeResult & { attempts: number; firstIssues: string[] }> {
+  if (!env.ANTHROPIC_API_KEY) throw new Error('claude_unconfigured');
+  const { system, request, schema, allowlist } = composeRequest(input);
+  const modelId = env.CLAUDE_MODEL || DEFAULT_MODEL;
+  // No SDK retries: a call that timed out may still have been billed, so it is never replayed silently.
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 170_000 });
+  onAllowlist?.(allowlist);
   const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [{ role: 'user', content: JSON.stringify(request) }];
   let raw: unknown = null;
   let model = '';
@@ -221,7 +230,7 @@ export async function composeWithClaude(env: Env, input: ComposeInput, review?: 
         betas: ['server-side-fallback-2026-07-01'],
         fallbacks: 'default',
         output_config: { effort: 'high', format: { type: 'json_schema', schema } },
-        system: SYSTEM,
+        system,
         messages,
       })
       .finalMessage();
@@ -250,6 +259,6 @@ export async function composeWithClaude(env: Env, input: ComposeInput, review?: 
     firstIssues,
     inputTokens: inTok,
     outputTokens: outTok,
-    allowlist: new Set([...gym, ...home].map((x) => x.id)),
+    allowlist,
   };
 }

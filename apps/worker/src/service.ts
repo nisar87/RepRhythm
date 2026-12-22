@@ -1,5 +1,5 @@
 /** Planning service: program lifecycle, Today derivation and workout building. */
-import { ProgramBody, TARGETS, isPrescribable } from '@reprhythm/contracts';
+import { ProgramBody, TARGETS, isPrescribable, type Experience } from '@reprhythm/contracts';
 import type { Program, Setting, TodayView, Workout } from '@reprhythm/contracts';
 import { repairProgram,
   GUIDANCE_VERSION,
@@ -30,10 +30,15 @@ import { repairProgram,
   cleanRationale,
   musclesTrained,
   mainTargetsOf,
+  type PlanningContext,
+  isEligible,
+  findSubstitutes,
+  pickExercise,
 } from '@reprhythm/planning';
 import type { Env } from './env.js';
 import { exercisesByIdAnyStatus, getCatalog } from './catalog.js';
 import { composeWithClaude, PROMPT_VERSION } from './claude.js';
+import { libraryCandidates, librarySignature } from './library.js';
 import { historyLookup, historyRecords, planningContext, type DayOverride, type UserState, type WorkoutRow } from './state.js';
 import { canonical, fail, newId, nowIso, sha256Hex } from './util.js';
 
@@ -49,7 +54,7 @@ function cardioLevel(p: Profile): 'moderate' | 'high' | null {
  * a lighter real dose is applied to the returned plan by `fitCardioDose`.
  */
 export const CLAUDE_CARDIO = { minutesPerSession: 20, minMinutesPerSession: 10, lowImpactOnly: true } as const;
-function cardioFor(p: Profile): typeof CLAUDE_CARDIO | null {
+export function cardioFor(p: Profile): typeof CLAUDE_CARDIO | null {
   return cardioDose(p.goals, p.startingPoint) ? CLAUDE_CARDIO : null;
 }
 /** Shortens conditioning in a Claude plan to the person's own dose when it is below the shared one. */
@@ -190,7 +195,8 @@ export async function ensureTemplateProgram(env: Env, state: UserState, catalog:
 export type PrepareOutcome =
   | { status: 'reused'; program: Program }
   | { status: 'generated'; program: Program; model: string }
-  | { status: 'template'; program: Program; reason: string };
+  | { status: 'template'; program: Program; reason: string }
+  | { status: 'library'; program: Program };
 
 /** Test-only: replace the first exercise id of the proposal with one the catalog does not have. */
 function sabotage(raw: unknown): unknown {
@@ -364,6 +370,99 @@ export async function claimRepairCall(env: Env, accountId: string, reqId: string
  * every proposal before the real validator runs, so the fallback path (starter
  * kept, accurate failed status) can be checked end to end.
  */
+/** Plan inputs the gate needs: the person's training choices and kit, nothing identifying. */
+export type GateProfile = Pick<NonNullable<UserState['profile']>, 'weekdays' | 'experience' | 'primaryGoal' | 'goals' | 'focusAreas' | 'sessionMinutes' | 'defaultSetting' | 'startingPoint'>;
+
+/**
+ * The bar every designed plan must clear, live or from the library (D-42): schema, approved
+ * and eligible exercises for this kit and these limits, time, the template's dose targets
+ * (priorities get real extra work, nothing loses coverage) and low-impact cardio when needed.
+ */
+export function planGate(x: { catalog: CatalogView; gymCtx: PlanningContext | null; homeCtx: PlanningContext | null; profile: GateProfile; rejectForTest?: boolean }) {
+  const { catalog, gymCtx, homeCtx } = x;
+  const p = x.profile;
+  const opts = { rejectForTest: x.rejectForTest };
+  const catalogView = catalog;
+  // Same bar as the template: priorities get real extra work and nothing loses coverage.
+  const venue = p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
+  const balanced = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: [], gymCtx, homeCtx, catalog: catalogView, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint });
+  const areas = priorityAreas(p.focusAreas);
+  const bc = weeklyCoverage(balanced, catalogView, venue);
+  const doseTargets = {
+    venue,
+    priorityAreas: areas.map((a) => ({ area: a, muscles: PRIORITY_AREAS[a].targets, balancedDirect: bc[areaKey(a)]?.direct ?? 0, minimumDirect: Math.ceil((bc[areaKey(a)]?.direct ?? 0) * 1.3), minimumSessions: 2 })),
+    muscles: Object.fromEntries(MAJOR_MUSCLES.map((m) => [m, { balancedDirect: bc[m]?.direct ?? 0, minimumSessions: Math.min(2, bc[m]?.sessions ?? 0), maximumWeighted: Math.floor(Math.max(24, ((bc[m]?.direct ?? 0) + (bc[m]?.indirect ?? 0)) * 1.6)) }])),
+  };
+  const examine = (raw: unknown, allowlist: Set<string>) => {
+    const parsed = ProgramBody.safeParse(tidyRationale(opts.rejectForTest ? sabotage(raw) : raw));
+    if (!parsed.success) return { body: null, problems: parsed.error.issues.slice(0, 6).map((i) => `schema: ${i.path.join('.')} ${i.message}`), codes: ['schema'] };
+    const checked = validateProgram(repairProgram(parsed.data).body, { catalog: catalogView, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist });
+    if (!checked.ok) return { body: null, problems: checked.issues.slice(0, 8).map((i) => `${i.path}: ${i.message}`), codes: checked.issues.slice(0, 6).map((i) => `${i.code}@${i.path}`) };
+    const report = planQualityReport(checked.body, balanced, catalogView, venue, p.focusAreas);
+    // Fat-loss cardio for extra weight must be low-impact (D-35).
+    const impact = cardioDose(p.goals, p.startingPoint)?.lowImpactOnly ? impactfulCardio(checked.body, catalogView) : [];
+    if (impact.length) report.push({ code: 'cardio_impact', detail: `conditioning must be low-impact (walking, bike or elliptical); replace ${impact.join(', ')}` } as (typeof report)[number]);
+    // Store the explanation without number claims; the app shows numbers from the plan itself.
+    const fitted = fitCardioDose(checked.body, cardioDose(p.goals, p.startingPoint)?.minutesPerSession);
+    const body = fitted.rationale ? { ...fitted, rationale: cleanRationale(fitted.rationale, fitted) } : fitted;
+    return { body: report.length ? null : body, problems: report.map((r) => r.detail), codes: report.length ? [`quality:${report.map((r) => r.code).join(',')}`] : [] };
+  };
+  return { venue, doseTargets, examine, balanced };
+}
+
+/**
+ * A library plan is written for one place; for a person who also trains at the other place,
+ * each item gets that place's exercise by the reviewed swap order (then the template's own
+ * pick for the movement), so the Gym/Home choice works as it does on any plan.
+ */
+export function fillOtherPlace(body: ProgramBody, place: 'gym' | 'home', ctx: PlanningContext, catalog: CatalogView, experience: Experience): ProgramBody {
+  const key = place === 'gym' ? 'gymExerciseId' : 'homeExerciseId';
+  const fromKey = place === 'gym' ? 'homeExerciseId' : 'gymExerciseId';
+  const out = structuredClone(body);
+  for (const slot of out.slots) {
+    const used = new Set<string>(slot.items.map((i) => i[key]).filter((x): x is string => !!x));
+    for (const it of slot.items) {
+      if (it[key]) continue;
+      const from = it[fromKey] ? catalog.get(it[fromKey]!) : undefined;
+      // Both places share the item's dose and movement, so the stand-in must train that movement the same way (reps or timed).
+      const sameMode = (e: { execution: { mode: string }; patterns: readonly string[] }) => e.patterns.includes(it.pattern) && (!from || e.execution.mode === from.execution.mode);
+      const swap = from ? findSubstitutes({ from, role: it.role, ctx, catalog, limit: 8 }).find((e) => !used.has(e.id) && sameMode(e)) : undefined;
+      const picked = swap ?? pickExercise({ role: it.role, pattern: it.pattern, targets: it.targets } as Parameters<typeof pickExercise>[0], place, ctx, catalog, experience, used);
+      const pick = picked && sameMode(picked) ? picked : null;
+      if (pick) { it[key] = pick.id; used.add(pick.id); }
+    }
+  }
+  return out;
+}
+
+/**
+ * The first library plan for this person's choices whose kit they have and that passes the
+ * same gate as a live design for their own kit and limits; stored as their plan. Null when none fits.
+ */
+export async function fromLibrary(env: Env, state: UserState, catalog: { view: CatalogView; release: string }, startDate: string, signature: string): Promise<Program | null> {
+  const p = state.profile;
+  if (!p) return null;
+  const { gymCtx, homeCtx } = contexts(env, state);
+  const venue = p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : homeCtx ? 'home' : null;
+  const ctx = venue === 'gym' ? gymCtx : homeCtx;
+  if (!venue || !ctx) return null;
+  const key = librarySignature({ goal: p.primaryGoal, goals: p.goals, experience: p.experience, days: p.weekdays.length, minutes: p.sessionMinutes, limits: state.restrictions.filter((r) => r.status === 'active').map((r) => r.code), focus: p.focusAreas, startingPoint: p.startingPoint });
+  const candidates = libraryCandidates(key, venue, ctx.inventory);
+  if (!candidates.length) return null;
+  const { examine } = planGate({ catalog: catalog.view, gymCtx, homeCtx, profile: p });
+  // Same allowlist as a live design: everything eligible at each place the person has set up.
+  const allow = new Set([gymCtx, homeCtx].flatMap((c2) => (c2 ? catalog.view.all().filter((e) => isEligible(e, c2)).map((e) => e.id) : [])));
+  const other = venue === 'gym' ? homeCtx : gymCtx;
+  for (const c of candidates) {
+    const body = other ? fillOtherPlace(c.body, venue === 'gym' ? 'home' : 'gym', other, catalog.view, p.experience) : c.body;
+    const r = examine(body, allow);
+    if (!r.body) continue;
+    const saved = await storeProgram(env, state, { ...r.body, guidanceVersion: GUIDANCE_VERSION }, { source: 'library', templateId: null, model: null, signature, release: catalog.release, startDate });
+    return saved.stored ? saved.program : null;
+  }
+  return null;
+}
+
 export async function personaliseProgram(env: Env, state: UserState, opts: { force: boolean; rejectForTest?: boolean }): Promise<PrepareOutcome> {
   if (opts.rejectForTest && env.ENVIRONMENT === 'pilot') fail(400, 'invalid_input', 'Not available');
   const catalog = await getCatalog(env);
@@ -372,6 +471,11 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
   const program = ensured.program!;
   const signature = await programSignature(state);
   if (!opts.force && program.source !== 'template' && program.inputSignature === signature) return { status: 'reused', program };
+  // A reviewed library plan for these choices, if one passes the gate for this person (D-42): no API call.
+  if (!opts.force) {
+    const lib = await fromLibrary(env, state, catalog, program.startDate, signature);
+    if (lib) return { status: 'library', program: lib };
+  }
   if (!env.ANTHROPIC_API_KEY) return { status: 'template', program, reason: 'claude_unconfigured' };
 
   await retireStaleRuns(env, state.accountId);
@@ -399,30 +503,8 @@ export async function personaliseProgram(env: Env, state: UserState, opts: { for
   const restrictionStamp = () =>
     env.DB.prepare('SELECT COUNT(*) AS n, MAX(updated_at) AS t FROM restrictions WHERE account_id = ?').bind(state.accountId).first<{ n: number; t: string | null }>().then((r) => `${r?.n ?? 0}:${r?.t ?? ''}`);
   const stampBefore = await restrictionStamp();
-  // Same bar as the template: priorities get real extra work and nothing loses coverage.
-  const venue = p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
-  const balanced = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: [], gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint });
   const areas = priorityAreas(p.focusAreas);
-  const bc = weeklyCoverage(balanced, catalog.view, venue);
-  const doseTargets = {
-    venue,
-    priorityAreas: areas.map((a) => ({ area: a, muscles: PRIORITY_AREAS[a].targets, balancedDirect: bc[areaKey(a)]?.direct ?? 0, minimumDirect: Math.ceil((bc[areaKey(a)]?.direct ?? 0) * 1.3), minimumSessions: 2 })),
-    muscles: Object.fromEntries(MAJOR_MUSCLES.map((m) => [m, { balancedDirect: bc[m]?.direct ?? 0, minimumSessions: Math.min(2, bc[m]?.sessions ?? 0), maximumWeighted: Math.floor(Math.max(24, ((bc[m]?.direct ?? 0) + (bc[m]?.indirect ?? 0)) * 1.6)) }])),
-  };
-  const examine = (raw: unknown, allowlist: Set<string>) => {
-    const parsed = ProgramBody.safeParse(tidyRationale(opts.rejectForTest ? sabotage(raw) : raw));
-    if (!parsed.success) return { body: null, problems: parsed.error.issues.slice(0, 6).map((i) => `schema: ${i.path.join('.')} ${i.message}`), codes: ['schema'] };
-    const checked = validateProgram(repairProgram(parsed.data).body, { catalog: catalog.view, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist });
-    if (!checked.ok) return { body: null, problems: checked.issues.slice(0, 8).map((i) => `${i.path}: ${i.message}`), codes: checked.issues.slice(0, 6).map((i) => `${i.code}@${i.path}`) };
-    const report = planQualityReport(checked.body, balanced, catalog.view, venue, p.focusAreas);
-    // Fat-loss cardio for extra weight must be low-impact (D-35).
-    const impact = cardioDose(p.goals, p.startingPoint)?.lowImpactOnly ? impactfulCardio(checked.body, catalog.view) : [];
-    if (impact.length) report.push({ code: 'cardio_impact', detail: `conditioning must be low-impact (walking, bike or elliptical); replace ${impact.join(', ')}` } as (typeof report)[number]);
-    // Store the explanation without number claims; the app shows numbers from the plan itself.
-    const fitted = fitCardioDose(checked.body, cardioDose(p.goals, p.startingPoint)?.minutesPerSession);
-    const body = fitted.rationale ? { ...fitted, rationale: cleanRationale(fitted.rationale, fitted) } : fitted;
-    return { body: report.length ? null : body, problems: report.map((r) => r.detail), codes: report.length ? [`quality:${report.map((r) => r.code).join(',')}`] : [] };
-  };
+  const { doseTargets, examine } = planGate({ catalog: catalog.view, gymCtx, homeCtx, profile: p, rejectForTest: opts.rejectForTest });
   try {
     let allow = new Set<string>();
     const result = await composeWithClaude(env, {

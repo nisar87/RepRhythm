@@ -280,3 +280,16 @@ Re-checked against the same 20-profile blind comparison (two independent coaches
 - **Home with dumbbells:** the upper/lower and push/pull/legs home options now list dumbbell presses, rows, Romanian deadlifts and curls first, and pull-ups or chin-ups when there is a bar. Bodyweight and band moves follow for other kits.
 
 Template plans rebuild to v7 on next open, keeping their start date and block position.
+
+## D-42 Reviewed plan library (2026-12-22)
+
+**Decision:** personal plans come from a reviewed library first, the API last.
+- **The scenarios:** a covering set of generic scenarios. Every goal × experience × days, with session time, kit, limits and priority areas rotated so pairs of choices are covered, then every kit × limit. 115 in all; no person's data is involved.
+- **The brief:** each scenario gets exactly the brief the live plan designer gets (`composeRequest`): research guidance, dose targets, the reviewed template, and only the approved exercises that fit that kit and those limits.
+- **The coaches:** in-session agents acting as a senior strength coach and a sports-medicine physician design each plan.
+- **The gate:** each answer must pass the same checks as a live answer (`planGate`): schema, approved and eligible exercises, time, the dose targets (priorities get real extra work, nothing loses coverage, nothing over the ceiling) and low-impact cardio when needed. Only passing plans are bundled (`library.generated.ts`).
+- **In the app:** when a person's choices match a scenario and they have at least its kit, the stored plan is checked again for their own kit and limits; the other place's exercises are filled in by the reviewed swap order. If it passes, it becomes their plan, with no API call. Otherwise the existing path runs (API if configured, else the rule plan).
+- **Rule tuning:** coach-vs-rule differences across the library show which rules to change; rule plans that fail the gate are listed by `plan-library.ts rules`.
+
+**Why:** the API budget is small and every call costs money. A reviewed, research-checked library plus rules tuned on it lets most people get a designed plan with zero calls. It can't hold every combination, so the rules stay the general answer.
+
