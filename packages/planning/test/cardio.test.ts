@@ -25,16 +25,20 @@ describe('cardio dose', () => {
     expect(cardioDose(['fat_loss'], 'unsure')?.minutesPerSession).toBe(10);
     expect(cardioDose(['fat_loss'], 'muscle_some_fat')).toMatchObject({ minutesPerSession: 20, lowImpactOnly: false });
     expect(cardioDose(['fat_loss'], 'average')?.minutesPerSession).toBe(20);
-    expect(cardioDose(['fat_loss'], 'extra_weight')).toMatchObject({ minutesPerSession: 25, lowImpactOnly: true, weeklyTargetMinutes: 150 });
+    expect(cardioDose(['fat_loss'], 'extra_weight')).toMatchObject({ minutesPerSession: 25, lowImpactOnly: true, weeklyTargetMinutes: 200 });
+    // Every fat-loss plan aims at least at the WHO minimum of 150 minutes a week.
+    for (const sp of ['muscular', null, 'unsure', 'average', 'extra_weight'] as const) expect(cardioDose(['fat_loss'], sp)!.weeklyTargetMinutes).toBeGreaterThanOrEqual(150);
   });
 
   it('suggests rest-day walks only to close a real gap', () => {
     const high = cardioDose(['fat_loss'], 'extra_weight');
-    expect(restDayWalks(high, 100, 4)).toEqual({ count: 2, minutes: 30 });
-    expect(restDayWalks(high, 140, 4)).toBeNull();
+    expect(restDayWalks(high, 140, 4)).toEqual({ count: 2, minutes: 30 });
+    expect(restDayWalks(high, 100, 4)).toEqual({ count: 3, minutes: 35 }); // three rest days, so a little longer each
+    expect(restDayWalks(high, 190, 4)).toBeNull();
     expect(restDayWalks(high, 0, 7)).toBeNull(); // no rest days to walk on
-    expect(restDayWalks(cardioDose(['fat_loss'], 'muscular'), 40, 4)).toEqual({ count: 1, minutes: 30 });
-    expect(restDayWalks(cardioDose(['fat_loss'], 'muscular'), 50, 5)).toBeNull();
+    expect(restDayWalks(cardioDose(['fat_loss'], 'muscular'), 40, 4)).toEqual({ count: 3, minutes: 40 });
+    expect(restDayWalks(cardioDose(['fat_loss'], 'muscular'), 0, 6)).toEqual({ count: 1, minutes: 60 }); // capped at an hour
+    expect(restDayWalks(cardioDose(['fat_loss'], 'muscular'), 140, 4)).toBeNull();
   });
 
   it('puts the dose in the plan, low-impact for extra weight', () => {
@@ -70,10 +74,10 @@ describe('cardio dose', () => {
       return explainPlan({ program: p, catalog, goals: ['muscle_gain', 'fat_loss'], primaryGoal: 'muscle_gain', experience: 'experienced', focusAreas: [], daysPerWeek: 4, sessionMinutes: mins, venue: 'gym', gymCtx: gym, homeCtx: null, startingPoint: sp })
         .lines.find((l) => l.kind === 'goal')!.detail;
     };
-    expect(why('muscular', 90)).toMatch(/Each session ends with 10 min of steady cardio\. Add a brisk 30-min walk on one rest day to reach about 60 min a week\.$/);
-    expect(why('muscle_some_fat', 45)).toMatch(/session time is full with lifting, so cardio moves to rest days\. Add a brisk 30-min walk on 3 rest days to reach about 90 min a week\./);
-    expect(why('muscle_some_fat', 90)).toMatch(/Each session ends with 20 min of steady cardio\.$/); // 80 of 90 min: close enough, no walk
-    expect(why('extra_weight', 90)).toMatch(/Each session ends with 25 min of steady, low-impact cardio\. Add a brisk 30-min walk on 2 rest days to reach about 150 min a week\./);
+    expect(why('muscular', 90)).toMatch(/Each session ends with 10 min of steady cardio\. Add a brisk 40-min walk on 3 rest days to reach about 150 min a week\.$/);
+    expect(why('muscle_some_fat', 45)).toMatch(/session time is full with lifting, so cardio moves to rest days\. Add a brisk 60-min walk on 3 rest days to reach about 180 min a week\./);
+    expect(why('muscle_some_fat', 90)).toMatch(/Each session ends with 20 min of steady cardio\. Add a brisk 35-min walk on 3 rest days to reach about 180 min a week\.$/);
+    expect(why('extra_weight', 90)).toMatch(/Each session ends with 25 min of steady, low-impact cardio\. Add a brisk 35-min walk on 3 rest days to reach about 200 min a week\./);
   });
 
   it('never picks a high-impact cardio exercise when the dose must be low-impact', () => {

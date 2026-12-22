@@ -185,16 +185,15 @@
       "restSeconds": 75
      },
      {
-      "name": "Incline Push-Up",
-      "pattern": "horizontal_push",
+      "name": "Cable Face Pull",
+      "pattern": "rear_delt",
       "role": "accessory",
       "primary": [
-       "chest",
-       "triceps",
-       "front_delts"
+       "rear_delts",
+       "upper_back"
       ],
       "secondary": [
-       "abs"
+       "traps"
       ],
       "sets": 2,
       "repsMin": 12,
@@ -240,15 +239,15 @@
     "title": "Full body C",
     "exercises": [
      {
-      "name": "Barbell Hip Thrust",
-      "pattern": "hip_extension",
+      "name": "Leg Press",
+      "pattern": "squat",
       "role": "anchor",
       "primary": [
+       "quads",
        "glutes"
       ],
       "secondary": [
-       "hamstrings",
-       "quads"
+       "adductors"
       ],
       "sets": 3,
       "repsMin": 8,
@@ -353,8 +352,7 @@
     ],
     "omitted": []
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P02": {
   "split": "Upper A / Lower A / Upper B / Lower B",
@@ -816,8 +814,7 @@
      "hip_abduction"
     ]
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P03": {
   "split": "Upper A / Lower A / Push / Pull / Legs",
@@ -1361,8 +1358,7 @@
     ],
     "omitted": []
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P04": {
   "split": "Upper A / Lower A / Push / Pull / Legs / Lower B",
@@ -1945,8 +1941,7 @@
      "hip_abduction"
     ]
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P05": {
   "split": "Full body A / Full body B / Full body C",
@@ -1968,10 +1963,10 @@
        "lower_back"
       ],
       "sets": 4,
-      "repsMin": 5,
-      "repsMax": 8,
+      "repsMin": 4,
+      "repsMax": 6,
       "rir": 2,
-      "restSeconds": 180
+      "restSeconds": 210
      },
      {
       "name": "Flat Dumbbell Bench Press",
@@ -1984,10 +1979,10 @@
       ],
       "secondary": [],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Lat Pulldown (Wide Grip)",
@@ -2002,10 +1997,10 @@
        "rear_delts"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Cable Pull-Through",
@@ -2017,10 +2012,10 @@
       ],
       "secondary": [],
       "sets": 3,
-      "repsMin": 10,
-      "repsMax": 12,
-      "rir": 1,
-      "restSeconds": 90
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
      },
      {
       "name": "Dumbbell Lateral Raise",
@@ -2032,11 +2027,11 @@
       "secondary": [
        "traps"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Dead Bug",
@@ -2049,11 +2044,11 @@
        "obliques",
        "hip_flexors"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      }
     ],
     "omitted": []
@@ -2074,10 +2069,10 @@
        "forearms"
       ],
       "sets": 4,
-      "repsMin": 5,
-      "repsMax": 8,
+      "repsMin": 4,
+      "repsMax": 6,
       "rir": 2,
-      "restSeconds": 180
+      "restSeconds": 210
      },
      {
       "name": "Seated Dumbbell Shoulder Press",
@@ -2092,10 +2087,10 @@
        "traps"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Seated Cable Row",
@@ -2110,10 +2105,10 @@
        "rear_delts"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Dumbbell Reverse Lunge",
@@ -2128,28 +2123,27 @@
        "hamstrings"
       ],
       "sets": 3,
-      "repsMin": 10,
-      "repsMax": 12,
-      "rir": 1,
-      "restSeconds": 90
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
      },
      {
-      "name": "Close-Grip Push-Up",
-      "pattern": "horizontal_push",
+      "name": "Cable Face Pull",
+      "pattern": "rear_delt",
       "role": "accessory",
       "primary": [
-       "triceps",
-       "chest"
+       "rear_delts",
+       "upper_back"
       ],
       "secondary": [
-       "front_delts",
-       "abs"
+       "traps"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Dumbbell Biceps Curl (Alternating)",
@@ -2161,11 +2155,11 @@
       "secondary": [
        "forearms"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Cable Pallof Press",
@@ -2176,11 +2170,11 @@
        "abs"
       ],
       "secondary": [],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      }
     ],
     "omitted": []
@@ -2189,21 +2183,21 @@
     "title": "Full body C",
     "exercises": [
      {
-      "name": "Barbell Hip Thrust",
-      "pattern": "hip_extension",
+      "name": "Leg Press",
+      "pattern": "squat",
       "role": "anchor",
       "primary": [
+       "quads",
        "glutes"
       ],
       "secondary": [
-       "hamstrings",
-       "quads"
+       "adductors"
       ],
       "sets": 4,
-      "repsMin": 5,
-      "repsMax": 8,
+      "repsMin": 4,
+      "repsMax": 6,
       "rir": 2,
-      "restSeconds": 180
+      "restSeconds": 210
      },
      {
       "name": "Incline Dumbbell Press",
@@ -2216,10 +2210,10 @@
       ],
       "secondary": [],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Lat Pulldown (Wide Grip)",
@@ -2234,10 +2228,10 @@
        "rear_delts"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Lying Leg Curl",
@@ -2250,10 +2244,10 @@
        "calves"
       ],
       "sets": 3,
-      "repsMin": 10,
-      "repsMax": 12,
-      "rir": 1,
-      "restSeconds": 90
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
      },
      {
       "name": "Rope Triceps Pushdown",
@@ -2263,11 +2257,11 @@
        "triceps"
       ],
       "secondary": [],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Cable Biceps Curl",
@@ -2279,11 +2273,11 @@
       "secondary": [
        "forearms"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Bodyweight Calf Raise",
@@ -2293,17 +2287,16 @@
        "calves"
       ],
       "secondary": [],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      }
     ],
     "omitted": []
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P06": {
   "split": "Upper A / Lower A / Upper B / Lower B",
@@ -2322,11 +2315,11 @@
        "front_delts"
       ],
       "secondary": [],
-      "sets": 4,
-      "repsMin": 5,
-      "repsMax": 8,
+      "sets": 5,
+      "repsMin": 3,
+      "repsMax": 5,
       "rir": 2,
-      "restSeconds": 180
+      "restSeconds": 240
      },
      {
       "name": "Lat Pulldown (Wide Grip)",
@@ -2341,10 +2334,10 @@
        "rear_delts"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Seated Dumbbell Shoulder Press",
@@ -2359,10 +2352,10 @@
        "traps"
       ],
       "sets": 3,
-      "repsMin": 10,
-      "repsMax": 12,
-      "rir": 1,
-      "restSeconds": 90
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
      },
      {
       "name": "Seated Cable Row",
@@ -2377,10 +2370,10 @@
        "rear_delts"
       ],
       "sets": 3,
-      "repsMin": 10,
-      "repsMax": 12,
-      "rir": 1,
-      "restSeconds": 90
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
      },
      {
       "name": "Dumbbell Lateral Raise",
@@ -2392,11 +2385,11 @@
       "secondary": [
        "traps"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Rope Triceps Pushdown",
@@ -2406,11 +2399,11 @@
        "triceps"
       ],
       "secondary": [],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Cable Biceps Curl",
@@ -2422,11 +2415,11 @@
       "secondary": [
        "forearms"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      }
     ],
     "omitted": []
@@ -2446,11 +2439,11 @@
        "adductors",
        "lower_back"
       ],
-      "sets": 4,
-      "repsMin": 5,
-      "repsMax": 8,
+      "sets": 5,
+      "repsMin": 3,
+      "repsMax": 5,
       "rir": 2,
-      "restSeconds": 180
+      "restSeconds": 240
      },
      {
       "name": "Dumbbell Romanian Deadlift",
@@ -2465,10 +2458,10 @@
        "forearms"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Dumbbell Reverse Lunge",
@@ -2483,10 +2476,10 @@
        "hamstrings"
       ],
       "sets": 3,
-      "repsMin": 10,
-      "repsMax": 12,
-      "rir": 1,
-      "restSeconds": 90
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
      },
      {
       "name": "Lying Leg Curl",
@@ -2498,11 +2491,11 @@
       "secondary": [
        "calves"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Bodyweight Calf Raise",
@@ -2512,11 +2505,11 @@
        "calves"
       ],
       "secondary": [],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Dead Bug",
@@ -2529,11 +2522,11 @@
        "obliques",
        "hip_flexors"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      }
     ],
     "omitted": []
@@ -2553,11 +2546,11 @@
        "rear_delts",
        "biceps"
       ],
-      "sets": 4,
-      "repsMin": 5,
-      "repsMax": 8,
+      "sets": 5,
+      "repsMin": 3,
+      "repsMax": 5,
       "rir": 2,
-      "restSeconds": 180
+      "restSeconds": 240
      },
      {
       "name": "Incline Dumbbell Press",
@@ -2570,10 +2563,10 @@
       ],
       "secondary": [],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Lat Pulldown (Wide Grip)",
@@ -2588,10 +2581,10 @@
        "rear_delts"
       ],
       "sets": 3,
-      "repsMin": 10,
-      "repsMax": 12,
-      "rir": 1,
-      "restSeconds": 90
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
      },
      {
       "name": "Close-Grip Push-Up",
@@ -2605,11 +2598,11 @@
        "front_delts",
        "abs"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Cable Lateral Raise",
@@ -2619,11 +2612,11 @@
        "side_delts"
       ],
       "secondary": [],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Cable Face Pull",
@@ -2636,11 +2629,11 @@
       "secondary": [
        "traps"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Dumbbell Biceps Curl (Alternating)",
@@ -2652,11 +2645,11 @@
       "secondary": [
        "forearms"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Dead Bug",
@@ -2669,11 +2662,11 @@
        "obliques",
        "hip_flexors"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      }
     ],
     "omitted": []
@@ -2692,11 +2685,11 @@
        "hamstrings",
        "quads"
       ],
-      "sets": 4,
-      "repsMin": 5,
-      "repsMax": 8,
+      "sets": 5,
+      "repsMin": 3,
+      "repsMax": 5,
       "rir": 2,
-      "restSeconds": 180
+      "restSeconds": 240
      },
      {
       "name": "Leg Press",
@@ -2710,10 +2703,10 @@
        "adductors"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Leg Extension",
@@ -2724,10 +2717,10 @@
       ],
       "secondary": [],
       "sets": 3,
-      "repsMin": 10,
-      "repsMax": 12,
-      "rir": 1,
-      "restSeconds": 90
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
      },
      {
       "name": "Lying Leg Curl",
@@ -2740,10 +2733,10 @@
        "calves"
       ],
       "sets": 3,
-      "repsMin": 10,
-      "repsMax": 12,
-      "rir": 1,
-      "restSeconds": 90
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
      },
      {
       "name": "Cable Pallof Press",
@@ -2754,19 +2747,18 @@
        "abs"
       ],
       "secondary": [],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      }
     ],
     "omitted": [
      "hip_abduction"
     ]
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P07": {
   "split": "Full body A / Full body B / Full body C",
@@ -2954,16 +2946,15 @@
       "restSeconds": 75
      },
      {
-      "name": "Incline Push-Up",
-      "pattern": "horizontal_push",
+      "name": "Cable Face Pull",
+      "pattern": "rear_delt",
       "role": "accessory",
       "primary": [
-       "chest",
-       "triceps",
-       "front_delts"
+       "rear_delts",
+       "upper_back"
       ],
       "secondary": [
-       "abs"
+       "traps"
       ],
       "sets": 2,
       "repsMin": 12,
@@ -3009,15 +3000,15 @@
     "title": "Full body C",
     "exercises": [
      {
-      "name": "Barbell Hip Thrust",
-      "pattern": "hip_extension",
+      "name": "Leg Press",
+      "pattern": "squat",
       "role": "anchor",
       "primary": [
+       "quads",
        "glutes"
       ],
       "secondary": [
-       "hamstrings",
-       "quads"
+       "adductors"
       ],
       "sets": 3,
       "repsMin": 8,
@@ -3122,8 +3113,7 @@
     ],
     "omitted": []
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P08": {
   "split": "Upper A / Lower A / Upper B / Lower B",
@@ -3585,8 +3575,7 @@
      "hip_abduction"
     ]
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P09": {
   "split": "Full body A / Full body B",
@@ -3774,16 +3763,15 @@
       "restSeconds": 75
      },
      {
-      "name": "Incline Push-Up",
-      "pattern": "horizontal_push",
+      "name": "Cable Face Pull",
+      "pattern": "rear_delt",
       "role": "accessory",
       "primary": [
-       "chest",
-       "triceps",
-       "front_delts"
+       "rear_delts",
+       "upper_back"
       ],
       "secondary": [
-       "abs"
+       "traps"
       ],
       "sets": 2,
       "repsMin": 12,
@@ -3825,8 +3813,7 @@
     ],
     "omitted": []
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P10": {
   "split": "Full body A / Full body B / Full body C",
@@ -3896,10 +3883,10 @@
        "hamstrings"
       ],
       "secondary": [],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 10,
       "repsMax": 12,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 90
      },
      {
@@ -3912,10 +3899,10 @@
       "secondary": [
        "traps"
       ],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 12,
       "repsMax": 15,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 60
      },
      {
@@ -3929,10 +3916,10 @@
        "obliques",
        "hip_flexors"
       ],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 12,
       "repsMax": 15,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 60
      }
     ],
@@ -4007,28 +3994,43 @@
        "adductors",
        "hamstrings"
       ],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 10,
       "repsMax": 12,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 90
      },
      {
-      "name": "Close-Grip Push-Up",
-      "pattern": "horizontal_push",
+      "name": "Cable Face Pull",
+      "pattern": "rear_delt",
       "role": "accessory",
       "primary": [
-       "triceps",
-       "chest"
+       "rear_delts",
+       "upper_back"
       ],
       "secondary": [
-       "front_delts",
-       "abs"
+       "traps"
       ],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 12,
       "repsMax": 15,
-      "rir": 1,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dumbbell Biceps Curl (Alternating)",
+      "pattern": "elbow_flexion",
+      "role": "accessory",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [
+       "forearms"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
       "restSeconds": 60
      },
      {
@@ -4040,10 +4042,10 @@
        "abs"
       ],
       "secondary": [],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 12,
       "repsMax": 15,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 60
      }
     ],
@@ -4053,14 +4055,16 @@
     "title": "Full body C",
     "exercises": [
      {
-      "name": "Bodyweight Glute Bridge",
-      "pattern": "hip_extension",
+      "name": "Goblet Squat",
+      "pattern": "squat",
       "role": "anchor",
       "primary": [
+       "quads",
        "glutes"
       ],
       "secondary": [
-       "hamstrings"
+       "adductors",
+       "abs"
       ],
       "sets": 3,
       "repsMin": 6,
@@ -4112,10 +4116,10 @@
       "secondary": [
        "calves"
       ],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 10,
       "repsMax": 12,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 90
      },
      {
@@ -4129,7 +4133,7 @@
       "sets": 2,
       "repsMin": 12,
       "repsMax": 15,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 60
      },
      {
@@ -4142,10 +4146,10 @@
       "secondary": [
        "forearms"
       ],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 12,
       "repsMax": 15,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 60
      },
      {
@@ -4156,17 +4160,16 @@
        "calves"
       ],
       "secondary": [],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 12,
       "repsMax": 15,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 60
      }
     ],
     "omitted": []
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P11": {
   "split": "Upper A / Lower A / Upper B / Lower B",
@@ -4693,8 +4696,7 @@
      "hip_abduction"
     ]
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P12": {
   "split": "Upper A / Lower A / Upper B / Lower B",
@@ -5109,9 +5111,6 @@
      "hip_abduction"
     ]
    }
-  ],
-  "unsupportedLimits": [
-   "knee_pain"
   ]
  },
  "P13": {
@@ -5551,8 +5550,7 @@
      "hip_abduction"
     ]
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P14": {
   "split": "Upper A / Lower A / Upper B / Lower B",
@@ -5995,8 +5993,7 @@
      "hip_abduction"
     ]
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P15": {
   "split": "Full body A / Full body B / Full body C",
@@ -6161,14 +6158,15 @@
     "title": "Full body C",
     "exercises": [
      {
-      "name": "Bodyweight Glute Bridge",
-      "pattern": "hip_extension",
+      "name": "Bodyweight Squat",
+      "pattern": "squat",
       "role": "anchor",
       "primary": [
+       "quads",
        "glutes"
       ],
       "secondary": [
-       "hamstrings"
+       "adductors"
       ],
       "sets": 3,
       "repsMin": 8,
@@ -6249,8 +6247,7 @@
      "elbow_flexion"
     ]
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P16": {
   "split": "Full body A / Full body B / Full body C",
@@ -6442,16 +6439,15 @@
       "restSeconds": 75
      },
      {
-      "name": "Knee Push-Up",
-      "pattern": "horizontal_push",
+      "name": "Prone T Raise",
+      "pattern": "rear_delt",
       "role": "accessory",
       "primary": [
-       "chest"
+       "upper_back",
+       "rear_delts"
       ],
       "secondary": [
-       "triceps",
-       "front_delts",
-       "abs"
+       "traps"
       ],
       "sets": 2,
       "repsMin": 12,
@@ -6499,15 +6495,15 @@
     "title": "Full body C",
     "exercises": [
      {
-      "name": "Mini Band Glute Bridge",
-      "pattern": "hip_extension",
+      "name": "Bodyweight Squat",
+      "pattern": "squat",
       "role": "anchor",
       "primary": [
-       "glutes",
-       "glute_med"
+       "quads",
+       "glutes"
       ],
       "secondary": [
-       "hamstrings"
+       "adductors"
       ],
       "sets": 3,
       "repsMin": 8,
@@ -6620,8 +6616,7 @@
     ],
     "omitted": []
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P17": {
   "split": "Upper A / Lower A / Push / Pull / Legs",
@@ -7163,8 +7158,7 @@
     ],
     "omitted": []
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P18": {
   "split": "Full body A / Full body B / Full body C",
@@ -7185,10 +7179,10 @@
        "adductors"
       ],
       "sets": 4,
-      "repsMin": 5,
-      "repsMax": 8,
+      "repsMin": 4,
+      "repsMax": 6,
       "rir": 2,
-      "restSeconds": 180
+      "restSeconds": 210
      },
      {
       "name": "Push-Up",
@@ -7203,10 +7197,10 @@
        "abs"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Two-Dumbbell Bent-Over Row",
@@ -7220,10 +7214,10 @@
        "biceps"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Bodyweight Glute Bridge",
@@ -7236,10 +7230,10 @@
        "hamstrings"
       ],
       "sets": 3,
-      "repsMin": 10,
-      "repsMax": 12,
-      "rir": 1,
-      "restSeconds": 90
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
      },
      {
       "name": "Dumbbell Lateral Raise",
@@ -7251,11 +7245,11 @@
       "secondary": [
        "traps"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Dead Bug",
@@ -7268,11 +7262,11 @@
        "obliques",
        "hip_flexors"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      }
     ],
     "omitted": []
@@ -7293,10 +7287,10 @@
        "forearms"
       ],
       "sets": 4,
-      "repsMin": 5,
-      "repsMax": 8,
+      "repsMin": 4,
+      "repsMax": 6,
       "rir": 2,
-      "restSeconds": 180
+      "restSeconds": 210
      },
      {
       "name": "Pike Push-Up",
@@ -7311,10 +7305,10 @@
        "chest"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Two-Dumbbell Bent-Over Row",
@@ -7328,10 +7322,10 @@
        "biceps"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Bodyweight Reverse Lunge",
@@ -7346,28 +7340,27 @@
        "hamstrings"
       ],
       "sets": 3,
-      "repsMin": 10,
-      "repsMax": 12,
-      "rir": 1,
-      "restSeconds": 90
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
      },
      {
-      "name": "Incline Push-Up",
-      "pattern": "horizontal_push",
+      "name": "Prone T Raise",
+      "pattern": "rear_delt",
       "role": "accessory",
       "primary": [
-       "chest",
-       "triceps",
-       "front_delts"
+       "upper_back",
+       "rear_delts"
       ],
       "secondary": [
-       "abs"
+       "traps"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Dumbbell Biceps Curl (Alternating)",
@@ -7379,11 +7372,11 @@
       "secondary": [
        "forearms"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Bird Dog",
@@ -7396,11 +7389,11 @@
       "secondary": [
        "glutes"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      }
     ],
     "omitted": []
@@ -7409,20 +7402,22 @@
     "title": "Full body C",
     "exercises": [
      {
-      "name": "Bodyweight Glute Bridge",
-      "pattern": "hip_extension",
+      "name": "Goblet Squat",
+      "pattern": "squat",
       "role": "anchor",
       "primary": [
+       "quads",
        "glutes"
       ],
       "secondary": [
-       "hamstrings"
+       "adductors",
+       "abs"
       ],
       "sets": 4,
-      "repsMin": 5,
-      "repsMax": 8,
+      "repsMin": 4,
+      "repsMax": 6,
       "rir": 2,
-      "restSeconds": 180
+      "restSeconds": 210
      },
      {
       "name": "Push-Up",
@@ -7437,10 +7432,10 @@
        "abs"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Two-Dumbbell Bent-Over Row",
@@ -7454,10 +7449,10 @@
        "biceps"
       ],
       "sets": 3,
-      "repsMin": 8,
-      "repsMax": 12,
+      "repsMin": 5,
+      "repsMax": 8,
       "rir": 2,
-      "restSeconds": 120
+      "restSeconds": 150
      },
      {
       "name": "Bodyweight Single-Leg Romanian Deadlift",
@@ -7488,11 +7483,11 @@
        "front_delts",
        "abs"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Dumbbell Biceps Curl (Alternating)",
@@ -7504,11 +7499,11 @@
       "secondary": [
        "forearms"
       ],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      },
      {
       "name": "Bodyweight Calf Raise",
@@ -7518,18 +7513,15 @@
        "calves"
       ],
       "secondary": [],
-      "sets": 3,
-      "repsMin": 12,
-      "repsMax": 15,
-      "rir": 1,
-      "restSeconds": 60
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
      }
     ],
     "omitted": []
    }
-  ],
-  "unsupportedLimits": [
-   "shoulder_pain"
   ]
  },
  "P19": {
@@ -7600,10 +7592,10 @@
        "hamstrings"
       ],
       "secondary": [],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 10,
       "repsMax": 12,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 90
      },
      {
@@ -7616,10 +7608,10 @@
       "secondary": [
        "traps"
       ],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 12,
       "repsMax": 15,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 60
      },
      {
@@ -7632,7 +7624,7 @@
       "secondary": [
        "obliques"
       ],
-      "sets": 3,
+      "sets": 2,
       "repsMin": null,
       "repsMax": null,
       "rir": null,
@@ -7710,28 +7702,27 @@
        "adductors",
        "hamstrings"
       ],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 10,
       "repsMax": 12,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 90
      },
      {
-      "name": "Incline Push-Up",
-      "pattern": "horizontal_push",
+      "name": "Cable Face Pull",
+      "pattern": "rear_delt",
       "role": "accessory",
       "primary": [
-       "chest",
-       "triceps",
-       "front_delts"
+       "rear_delts",
+       "upper_back"
       ],
       "secondary": [
-       "abs"
+       "traps"
       ],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 12,
       "repsMax": 15,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 60
      },
      {
@@ -7744,10 +7735,10 @@
       "secondary": [
        "forearms"
       ],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 12,
       "repsMax": 15,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 60
      },
      {
@@ -7759,17 +7750,16 @@
        "abs"
       ],
       "secondary": [],
-      "sets": 3,
+      "sets": 2,
       "repsMin": 12,
       "repsMax": 15,
-      "rir": 1,
+      "rir": 2,
       "restSeconds": 60
      }
     ],
     "omitted": []
    }
-  ],
-  "unsupportedLimits": []
+  ]
  },
  "P20": {
   "split": "Full body A / Full body B / Full body C",
@@ -7978,16 +7968,15 @@
       "restSeconds": 75
      },
      {
-      "name": "Knee Push-Up",
-      "pattern": "horizontal_push",
+      "name": "Prone T Raise",
+      "pattern": "rear_delt",
       "role": "accessory",
       "primary": [
-       "chest"
+       "upper_back",
+       "rear_delts"
       ],
       "secondary": [
-       "triceps",
-       "front_delts",
-       "abs"
+       "traps"
       ],
       "sets": 2,
       "repsMin": 12,
@@ -8053,14 +8042,15 @@
     "title": "Full body C",
     "exercises": [
      {
-      "name": "Bodyweight Glute Bridge",
-      "pattern": "hip_extension",
+      "name": "Bodyweight Squat",
+      "pattern": "squat",
       "role": "anchor",
       "primary": [
+       "quads",
        "glutes"
       ],
       "secondary": [
-       "hamstrings"
+       "adductors"
       ],
       "sets": 3,
       "repsMin": 8,
@@ -8080,7 +8070,7 @@
       "secondary": [
        "abs"
       ],
-      "sets": 4,
+      "sets": 3,
       "repsMin": 8,
       "repsMax": 12,
       "rir": 3,
@@ -8173,7 +8163,6 @@
     ],
     "omitted": []
    }
-  ],
-  "unsupportedLimits": []
+  ]
  }
 }

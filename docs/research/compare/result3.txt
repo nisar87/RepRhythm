@@ -1,0 +1,83 @@
+P01 muscle begin 3d 60m full gym               | APP rubric  94 MP=ok | COACH rubric  94 MP=ok | AGREE 100 meanΔsets 0.4
+    sets app  ches=6 back=11 delt=8 quad=8 hams=8 glut=10 bice=8 tric=6  reps~11 rir~3.0 sets/sess~16
+    sets coachches=6 back=11 delt=8 quad=8 hams=8 glut=9 bice=6 tric=6  reps~10 rir~2.1 sets/sess~16
+P02 muscle inter 4d 60m full gym               | APP rubric  80 MP=ok | COACH rubric  80 MP=ok | AGREE  91 meanΔsets 1.7
+    sets app  ches=9 back=15 delt=14 quad=14 hams=12 glut=12 bice=12 tric=9  reps~12 rir~1.3 sets/sess~20
+    sets coachches=8 back=12 delt=12 quad=11 hams=10 glut=11 bice=10 tric=8  reps~11 rir~1.4 sets/sess~17
+P03 muscle exper 5d 75m full gym               | APP rubric  76 MP=ok | COACH rubric  61 MP=ok | AGREE  73 meanΔsets 2.6
+    sets app  ches=16 back=22 delt=24 quad=14 hams=14 glut=13 bice=14 tric=17  reps~11 rir~1.4 sets/sess~20
+    sets coachches=17 back=16 delt=24 quad=10 hams=10 glut=10 bice=14 tric=14  reps~11 rir~1.2 sets/sess~19
+    coach notes: pull:push 0.75
+    app notes: pull:push 0.73
+P04 muscle exper 6d 60m full gym               | APP rubric  80 MP=ok | COACH rubric  76 MP=ok | AGREE  82 meanΔsets 4.3
+    sets app  ches=11 back=19 delt=18 quad=22 hams=18 glut=18 bice=14 tric=14  reps~11 rir~1.4 sets/sess~18
+    sets coachches=14 back=20 delt=19 quad=12 hams=10 glut=12 bice=16 tric=13  reps~11 rir~1.3 sets/sess~16
+    coach notes: pull:push 0.80
+P05 streng inter 3d 75m full gym               | APP rubric  94 MP=ok | COACH rubric  76 MP=ok | AGREE  82 meanΔsets 2.2
+    sets app  ches=6 back=11 delt=8 quad=11 hams=12 glut=14 bice=8 tric=6  reps~8 rir~2.0 sets/sess~18
+    sets coachches=8 back=14 delt=8 quad=10 hams=8 glut=12 bice=4 tric=8  reps~7 rir~2.0 sets/sess~15
+    coach notes: pull:push 0.75
+P06 streng exper 4d 75m full gym               | APP rubric  80 MP=ok | COACH rubric  76 MP=ok | AGREE  89 meanΔsets 2.6
+    sets app  ches=10 back=16 delt=12 quad=16 hams=12 glut=15 bice=11 tric=8  reps~8 rir~2.0 sets/sess~18
+    sets coachches=9 back=24 delt=12 quad=13 hams=14 glut=17 bice=9 tric=10  reps~7 rir~1.8 sets/sess~17
+    coach notes: over caution: back=24.5; pull:push 0.88
+P07 fat_lo begin 3d 45m full gym               | APP rubric  94 MP=ok | COACH rubric  80 MP=ok | AGREE  77 meanΔsets 1.6
+    sets app  ches=6 back=11 delt=8 quad=8 hams=8 glut=10 bice=8 tric=6  reps~11 rir~3.0 sets/sess~16
+    sets coachches=6 back=11 delt=5 quad=8 hams=6 glut=9 bice=4 tric=4  reps~10 rir~2.0 sets/sess~12
+P08 fat_lo inter 4d 60m full gym               | APP rubric  94 MP=ok | COACH rubric  94 MP=ok | AGREE  59 meanΔsets 4.0
+    sets app  ches=9 back=15 delt=14 quad=14 hams=12 glut=13 bice=12 tric=9  reps~11 rir~1.3 sets/sess~20
+    sets coachches=6 back=14 delt=8 quad=11 hams=10 glut=23 bice=8 tric=6  reps~11 rir~1.6 sets/sess~16
+    coach notes: over caution: glutes=23.0
+P09 genera begin 2d 45m full gym               | APP rubric  80 MP=ok | COACH rubric  46 MP=FAIL | AGREE  67 meanΔsets 1.8
+    sets app  ches=3 back=8 delt=6 quad=5 hams=6 glut=8 bice=5 tric=3  reps~11 rir~3.0 sets/sess~16
+    sets coachches=3 back=8 delt=4 quad=8 hams=2 glut=7 bice=3 tric=2  reps~9 rir~2.2 sets/sess~12
+    coach notes: below min: hamstrings=2.0,triceps=2.5
+P10 genera inter 3d 45m full gym               | APP rubric  94 MP=ok | COACH rubric  94 MP=ok | AGREE  81 meanΔsets 1.6
+    sets app  ches=6 back=11 delt=8 quad=8 hams=8 glut=10 bice=8 tric=6  reps~11 rir~2.0 sets/sess~16
+    sets coachches=5 back=9 delt=6 quad=8 hams=7 glut=10 bice=4 tric=4  reps~11 rir~2.5 sets/sess~12
+P11 muscle exper 4d 60m full gym               | APP rubric  76 MP=ok | COACH rubric  43 MP=FAIL | AGREE  61 meanΔsets 4.1
+    sets app  ches=10 back=24 delt=14 quad=13 hams=12 glut=14 bice=20 tric=12  reps~11 rir~1.3 sets/sess~24
+    sets coachches=6 back=14 delt=10 quad=12 hams=10 glut=12 bice=14 tric=8  reps~12 rir~2.0 sets/sess~19
+    coach notes: below min: chest=6.0; pull:push 1.62
+    app notes: pull:push 1.62
+P12 muscle inter 4d 45m full gym               | APP rubric  80 MP=ok | COACH rubric  46 MP=FAIL | AGREE  72 meanΔsets 2.9
+    sets app  ches=9 back=15 delt=10 quad=14 hams=13 glut=12 bice=9 tric=9  reps~11 rir~1.3 sets/sess~18
+    sets coachches=6 back=13 delt=7 quad=5 hams=14 glut=12 bice=8 tric=6  reps~11 rir~1.7 sets/sess~13
+    coach notes: below min: quads=5.0
+P13 muscle inter 4d 60m home: dumbbells, chair | APP rubric  64 MP=ok | COACH rubric  91 MP=ok | AGREE  93 meanΔsets 1.4
+    sets app  ches=14 back=11 delt=15 quad=12 hams=14 glut=22 bice=10 tric=9  reps~12 rir~1.4 sets/sess~18
+    sets coachches=12 back=12 delt=12 quad=13 hams=14 glut=21 bice=10 tric=12  reps~12 rir~1.7 sets/sess~20
+    coach notes: over caution: glutes=21.0; pull:push 0.73
+    app notes: over caution: glutes=22.5; patterns hip,hpull,hpush,knee,vpush; pull:push 0.67
+P14 muscle inter 4d 60m home: dumbbells, chair | APP rubric  41 MP=ok | COACH rubric  72 MP=ok | AGREE  82 meanΔsets 2.2
+    sets app  ches=14 back=9 delt=15 quad=12 hams=14 glut=22 bice=6 tric=9  reps~12 rir~1.5 sets/sess~18
+    sets coachches=10 back=10 delt=12 quad=12 hams=12 glut=20 bice=9 tric=11  reps~13 rir~2.0 sets/sess~19
+    coach notes: pull:push 0.64
+    app notes: over caution: glutes=22.5; patterns hip,hpush,knee,vpush; pull:push 0.00
+P15 genera begin 3d 30m home: bodyweight only, | APP rubric  22 MP=FAIL | COACH rubric  31 MP=FAIL | AGREE  72 meanΔsets 2.0
+    sets app  ches=10 back=3 delt=7 quad=8 hams=4 glut=10 bice=0 tric=6  reps~11 rir~2.8 sets/sess~11
+    sets coachches=6 back=7 delt=4 quad=8 hams=4 glut=12 bice=0 tric=4  reps~13 rir~2.9 sets/sess~13
+    coach notes: below min: biceps=0.0; patterns hip,hpull,hpush,knee,vpush; pull:push 0.38
+    app notes: below min: biceps=0.0; patterns hip,hpush,knee,vpush; pull:push 0.00
+P16 fat_lo begin 3d 45m home: mini bands and l | APP rubric  94 MP=ok | COACH rubric  80 MP=ok | AGREE  77 meanΔsets 2.1
+    sets app  ches=10 back=12 delt=9 quad=8 hams=7 glut=13 bice=8 tric=6  reps~11 rir~3.0 sets/sess~16
+    sets coachches=6 back=11 delt=5 quad=9 hams=8 glut=17 bice=6 tric=6  reps~14 rir~2.0 sets/sess~16
+P17 muscle exper 5d 60m home: dumbbells, adjus | APP rubric  80 MP=ok | COACH rubric  61 MP=ok | AGREE  82 meanΔsets 3.8
+    sets app  ches=20 back=20 delt=24 quad=14 hams=15 glut=22 bice=14 tric=14  reps~11 rir~1.5 sets/sess~19
+    sets coachches=8 back=18 delt=20 quad=12 hams=12 glut=20 bice=12 tric=12  reps~12 rir~1.6 sets/sess~18
+    coach notes: pull:push 0.87
+P18 streng inter 3d 60m home: dumbbells, flat  | APP rubric  86 MP=ok | COACH rubric  48 MP=ok | AGREE  86 meanΔsets 1.4
+    sets app  ches=10 back=11 delt=9 quad=11 hams=10 glut=18 bice=8 tric=6  reps~8 rir~2.0 sets/sess~18
+    sets coachches=11 back=12 delt=8 quad=11 hams=8 glut=18 bice=6 tric=6  reps~10 rir~2.0 sets/sess~17
+    coach notes: patterns hip,hpull,hpush,knee
+    app notes: patterns hip,hpull,hpush,knee,vpush
+P19 genera exper 2d 60m full gym               | APP rubric  80 MP=ok | COACH rubric  94 MP=ok | AGREE  96 meanΔsets 1.2
+    sets app  ches=3 back=8 delt=6 quad=6 hams=7 glut=10 bice=5 tric=3  reps~10 rir~2.0 sets/sess~17
+    sets coachches=3 back=8 delt=6 quad=8 hams=5 glut=6 bice=5 tric=5  reps~10 rir~1.8 sets/sess~15
+P20 muscle begin 4d 45m home: long bands with  | APP rubric  76 MP=ok | COACH rubric  87 MP=ok | AGREE  58 meanΔsets 2.6
+    sets app  ches=14 back=12 delt=11 quad=8 hams=7 glut=13 bice=8 tric=8  reps~11 rir~3.0 sets/sess~18
+    sets coachches=12 back=10 delt=8 quad=12 hams=10 glut=17 bice=6 tric=8  reps~13 rir~2.0 sets/sess~15
+    coach notes: over caution: glutes=17.0; pull:push 0.57
+    app notes: pull:push 0.69
+
+AGREEMENT mean 79.0, min 58, n=20

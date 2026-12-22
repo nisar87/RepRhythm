@@ -22,7 +22,7 @@ import { GENERIC_WARMUP_SECONDS, itemSeconds } from './duration.js';
 import { cardioDose, lowImpactContext, type StartingPointChoice } from './cardio.js';
 import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
 
-export const TEMPLATE_VERSION = 'templates-v5';
+export const TEMPLATE_VERSION = 'templates-v6';
 
 interface TemplateItem {
   role: Role;
@@ -65,7 +65,7 @@ const SLOTS: Record<string, TemplateSlot> = {
       T('primary', 'vertical_push', ['front_delts', 'triceps'], ['seated_dumbbell_shoulder_press', 'machine_shoulder_press'], ['pike_push_up']),
       T('primary', 'horizontal_pull', ['upper_back', 'lats'], ['seated_cable_row', 'machine_chest_supported_row', 'one_arm_dumbbell_row'], ['long_band_bent_over_row', 'long_band_anchored_row']),
       T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_reverse_lunge', 'dumbbell_bulgarian_split_squat'], ['bodyweight_reverse_lunge', 'bodyweight_split_squat']),
-      T('accessory', 'horizontal_push', ['chest'], ['cable_fly', 'machine_pec_deck_fly'], ['incline_push_up']),
+      T('accessory', 'rear_delt', ['rear_delts', 'upper_back'], ['face_pull', 'machine_rear_delt_fly'], ['band_pull_apart', 'prone_t_raise']),
       T('accessory', 'elbow_flexion', ['biceps'], ['dumbbell_curl', 'cable_curl'], ['long_band_curl']),
       T('accessory', 'core_anti_rotation', ['obliques', 'abs'], ['pallof_press'], ['side_plank']),
     ],
@@ -73,10 +73,10 @@ const SLOTS: Record<string, TemplateSlot> = {
   FULL_C: {
     slotCode: 'FULL_C', title: 'Full body C', focus: 'full_body',
     items: [
-      T('anchor', 'hip_extension', ['glutes'], ['machine_hip_thrust', 'barbell_hip_thrust'], ['mini_band_hip_thrust', 'mini_band_glute_bridge']),
+      T('anchor', 'squat', ['quads', 'glutes'], ['leg_press', 'machine_hack_squat', 'goblet_squat'], ['goblet_squat', 'mini_band_squat', 'bodyweight_squat']),
       T('primary', 'horizontal_push', ['chest'], ['incline_dumbbell_press', 'machine_incline_chest_press'], ['push_up']),
       T('primary', 'vertical_pull', ['lats'], ['wide_grip_lat_pulldown', 'pull_up'], ['long_band_bent_over_row', 'long_band_anchored_row']),
-      T('secondary', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl']),
+      T('secondary', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl'], ['mini_band_prone_leg_curl', 'mini_band_standing_leg_curl']),
       T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown'], ['close_grip_push_up']),
       T('accessory', 'elbow_flexion', ['biceps'], ['cable_curl', 'dumbbell_hammer_curl'], ['long_band_curl']),
       T('accessory', 'calf_raise', ['calves'], ['machine_standing_calf_raise', 'machine_seated_calf_raise'], ['bodyweight_calf_raise']),
@@ -190,10 +190,29 @@ interface Scheme {
 export function schemeFor(role: Role, experience: Experience, goal: Goal): Scheme {
   const novice = experience === 'beginner' || experience === 'returning';
   const rirBase = experience === 'beginner' ? 3 : experience === 'returning' ? 2 : 2;
+  // Strength (ACSM 2026; Lopez 2021; Currier 2023): heavy main lifts at about 80%+ of max for
+  // 3-6 reps with long rests; supporting work moderate, kept short of failure so the main
+  // lifts stay fresh. Novices still learn the lifts at 8-12 (ACSM 2009), below.
+  if (goal === 'strength' && !novice) {
+    switch (role) {
+      case 'anchor': return experience === 'experienced'
+        ? { sets: 5, repsMin: 3, repsMax: 5, rir: 2, rest: 240, effort: 'hard' }
+        : { sets: 4, repsMin: 4, repsMax: 6, rir: 2, rest: 210, effort: 'hard' };
+      case 'primary': return { sets: 3, repsMin: 5, repsMax: 8, rir: 2, rest: 150, effort: 'hard' };
+      case 'secondary': return { sets: 3, repsMin: 8, repsMax: 10, rir: 2, rest: 120, effort: 'moderate' };
+      default: return { sets: 2, repsMin: 10, repsMax: 12, rir: 2, rest: 75, effort: 'moderate' };
+    }
+  }
+  // Maintenance / general fitness: 4-10 weekly sets per muscle is enough (Bickel 2011; Spiering
+  // 2021), so smaller lifts take 2 sets and nothing goes closer than 2 reps from failure.
+  if (goal === 'maintenance' && !novice && role !== 'anchor' && role !== 'primary') {
+    return role === 'secondary'
+      ? { sets: 2, repsMin: 10, repsMax: 12, rir: 2, rest: 90, effort: 'moderate' }
+      : { sets: 2, repsMin: 12, repsMax: 15, rir: 2, rest: 60, effort: 'moderate' };
+  }
   switch (role) {
     case 'anchor':
       if (novice) return { sets: 3, repsMin: 8, repsMax: 12, rir: rirBase, rest: 120, effort: 'moderate' };
-      if (goal === 'strength') return { sets: 4, repsMin: 5, repsMax: 8, rir: 2, rest: 180, effort: 'hard' };
       return { sets: experience === 'experienced' ? 4 : 3, repsMin: 6, repsMax: 10, rir: 2, rest: 150, effort: 'hard' };
     case 'primary':
       return novice

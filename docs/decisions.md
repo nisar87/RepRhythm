@@ -253,3 +253,14 @@ knee or incline push-up "variation"); once a home lift moves up to a loaded vers
 back. Variant pools are built for the whole program at once, main lifts first, so two items never rotate into the same exercise and an alternative is never one the plan already uses on another day; a heavy main lift only rotates to another exercise that can anchor a session (leg press to hack squat, never goblet squat). Rotation is derived from the block number and history, so a block is stable and nothing is
 stored. Today's block review, the workout ("New this block"), the preview and Why this plan? all
 name the changes.
+
+## D-40 Goal-specific dosing and balanced full-body weeks (templates-v6)
+
+Checked against a blind comparison: independent coach plans for 20 profiles and the research rubric (`docs/research/plan-rubric.md`, `docs/research/compare/`). Agreement before the change was 71/100; the gaps were consistent:
+
+- **Strength** used near-hypertrophy reps (5–8 and 8–12). Non-novice strength now: main lift 4×4–6 (experienced 5×3–5, rest 3½–4 min), primary 3×5–8, secondary 3×8–10, accessories 2×10–12, all at about 2 reps in reserve. Novices still learn the lifts at 8–12 (ACSM 2009). Evidence: Lopez 2021, Currier 2023, ACSM 2026.
+- **General fitness** (maintenance) had sessions of 16–20 sets with accessories at 1 rep in reserve. Secondary and accessory work is now 2 sets at 2 reps in reserve; 4–10 weekly sets keeps strength and size (Bickel 2011, Spiering 2021).
+- **Full-body weeks** trained quads lightly and glutes past the caution line, with more pushing than pulling. Full body C now opens with a squat-pattern lift instead of a hip thrust (the hip thrust stays on day A), and day B's chest fly is a rear-delt pull.
+- **Fat-loss cardio** aims rise to at least the WHO 2020 minimum of 150 min a week (180 moderate, 200 low-impact for extra weight); session cardio is unchanged and rest-day walks close the gap, lengthening up to an hour when rest days are few.
+
+Template plans rebuild to v6 on next open, keeping their start date and block position.
