@@ -273,6 +273,8 @@ Re-checked against the same 20-profile blind comparison (two independent coaches
 - **Specialisation:** with focus areas (muscle gain, not beginners), non-focus secondary and accessory work drops one set (never below 2). The freed time goes to the focus work. Other muscles keep their twice-weekly work at no less than two thirds of a balanced dose, about double the third that maintains muscle (Bickel 2011). Why says the other muscles get "a set less here and there" to make room.
 - **Isolation at most twice a week:** a third weekly lateral raise, curl, pushdown or rear-delt fly makes way. Two sessions a week gets most of the frequency benefit (Schoenfeld 2016).
 - **Four days is upper/lower at every level**, beginners included (ACSM progression models). **Six days** is upper/lower plus push/pull/legs plus a second upper day: upper muscles three times, legs twice, as push/pull/legs twice would. The old version had three leg days and only two chest days.
+- **Strength at four days** has its own upper/lower week built around the barbell squat, bench press, deadlift and overhead press, each heavy once a week, with rows on both upper days (specificity; NSCA). The muscle-building template used to give a strength plan a hip-thrust and machine-row main lift.
+- **No pulling equipment at home** (bodyweight only): a pull slot falls back to a prone upper-back raise instead of being dropped, so the back is still trained each week.
 - **Home with dumbbells:** the upper/lower and push/pull/legs home options now list dumbbell presses, rows, Romanian deadlifts and curls first, and pull-ups or chin-ups when there is a bar. Bodyweight and band moves follow for other kits.
 
 Template plans rebuild to v7 on next open, keeping their start date and block position.

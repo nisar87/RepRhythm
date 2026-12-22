@@ -1,0 +1,61 @@
+/// <reference types="node" />
+/** D-41 plan rules, checked against the plans they produce. */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { Exercise, FULL_GYM_PRESET, type Goal } from '@reprhythm/contracts';
+import { catalogView, chooseTemplate, composeFromTemplate, weeklyCoverage, type PlanningContext } from '../src/index.js';
+import { approvedIds, asApproved } from './approved.js';
+
+const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
+const A = approvedIds();
+const catalog = catalogView([...load('gym'), ...load('home-bands')].filter((e) => A.has(e.id)).map(asApproved));
+const gym: PlanningContext = { setting: 'gym', inventory: new Set(FULL_GYM_PRESET), restrictions: [], hidden: [] };
+const home = (kit: string[]): PlanningContext => ({ setting: 'home', inventory: new Set(kit), restrictions: [], hidden: [] });
+const plan = (goal: Goal, days: number, exp: 'beginner' | 'intermediate' | 'experienced', ctx: PlanningContext, mins = 60) =>
+  composeFromTemplate({ daysPerWeek: days, experience: exp, primaryGoal: goal, goals: [goal], focusAreas: [], gymCtx: ctx.setting === 'gym' ? ctx : null, homeCtx: ctx.setting === 'home' ? ctx : null, catalog, sessionMinutes: mins });
+const patterns = (p: ReturnType<typeof plan>) => p.slots.flatMap((s) => s.items.map((i) => i.pattern));
+
+describe('D-41 plan rules', () => {
+  it('fat loss and general fitness skip arm and lateral-raise isolation; strength keeps triceps', () => {
+    for (const g of ['fat_loss', 'maintenance'] as const) {
+      const ps = patterns(plan(g, 3, 'intermediate', gym));
+      for (const iso of ['elbow_flexion', 'elbow_extension', 'shoulder_raise']) expect(ps, `${g} ${iso}`).not.toContain(iso);
+    }
+    const strength = patterns(plan('strength', 4, 'intermediate', gym));
+    expect(strength).toContain('elbow_extension');
+    expect(strength).not.toContain('elbow_flexion');
+    expect(patterns(plan('muscle_gain', 3, 'intermediate', gym))).toContain('elbow_flexion');
+  });
+
+  it('a 4-day strength week is built around the squat, bench and deadlift', () => {
+    expect(chooseTemplate(4, 'experienced', 'strength')).toBe('strength_ul_4');
+    const anchors = plan('strength', 4, 'experienced', gym, 75).slots.map((s) => s.items.find((i) => i.role === 'anchor')?.gymExerciseId);
+    expect(anchors).toEqual(expect.arrayContaining(['barbell_back_squat', 'barbell_bench_press']));
+    expect(anchors.some((a) => a === 'barbell_deadlift' || a === 'trap_bar_deadlift')).toBe(true);
+  });
+
+  it('four days is upper/lower for beginners too; six days has two leg days', () => {
+    expect(chooseTemplate(4, 'beginner')).toBe('upper_lower_4');
+    const six = plan('muscle_gain', 6, 'experienced', gym);
+    expect(six.slots.filter((s) => ['LOWER_A', 'LOWER_B', 'LEGS'].includes(s.slotCode))).toHaveLength(2);
+  });
+
+  it('isolation work appears at most twice a week', () => {
+    const six = plan('muscle_gain', 6, 'experienced', gym);
+    for (const iso of ['shoulder_raise', 'elbow_flexion', 'elbow_extension', 'rear_delt']) expect(patterns(six).filter((p) => p === iso).length, iso).toBeLessThanOrEqual(2);
+  });
+
+  it('home with dumbbells and a bench gets loaded presses and rows, not push-ups', () => {
+    const p = plan('muscle_gain', 4, 'intermediate', home(['bodyweight', 'floor_mat', 'dumbbell', 'flat_bench', 'adjustable_bench']));
+    const ids = p.slots.flatMap((s) => s.items.map((i) => i.homeExerciseId));
+    expect(ids).toContain('flat_dumbbell_press');
+    expect(ids).not.toContain('push_up');
+    expect(ids.some((i) => i === 'one_arm_dumbbell_row' || i === 'incline_dumbbell_row')).toBe(true);
+  });
+
+  it('bodyweight only still trains the upper back every week', () => {
+    const p = plan('maintenance', 3, 'beginner', home(['bodyweight', 'floor_mat', 'wall', 'chair']), 30);
+    const cov = weeklyCoverage(p, catalog, 'home');
+    expect(cov.upper_back?.sessions ?? 0).toBeGreaterThanOrEqual(2);
+  });
+});

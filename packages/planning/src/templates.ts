@@ -160,6 +160,48 @@ const SLOTS: Record<string, TemplateSlot> = {
       T('accessory', 'calf_raise', ['calves'], ['machine_standing_calf_raise', 'machine_seated_calf_raise']),
     ],
   },
+  // Strength (D-41): the week is built around the barbell squat, bench, deadlift and overhead
+  // press, each heavy once a week, with rows on both upper days (specificity; NSCA).
+  STR_UPPER_A: {
+    slotCode: 'STR_UPPER_A', title: 'Upper A', focus: 'upper',
+    items: [
+      T('anchor', 'horizontal_push', ['chest', 'triceps'], ['barbell_bench_press', 'flat_dumbbell_press', 'machine_chest_press'], ['flat_dumbbell_press', 'dumbbell_floor_press', 'push_up']),
+      T('primary', 'horizontal_pull', ['upper_back', 'lats'], ['barbell_bent_over_row', 'machine_chest_supported_row', 'seated_cable_row'], ['one_arm_dumbbell_row', 'bent_over_dumbbell_row', 'long_band_bent_over_row']),
+      T('secondary', 'vertical_push', ['front_delts'], ['barbell_overhead_press', 'seated_dumbbell_shoulder_press', 'machine_shoulder_press'], ['standing_dumbbell_shoulder_press', 'seated_dumbbell_shoulder_press', 'pike_push_up']),
+      T('secondary', 'vertical_pull', ['lats'], ['pull_up', 'wide_grip_lat_pulldown', 'machine_assisted_pull_up'], ['pull_up', 'chin_up', 'long_band_anchored_row']),
+      T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown', 'overhead_cable_triceps_extension'], ['dumbbell_overhead_triceps_extension', 'close_grip_push_up']),
+    ],
+  },
+  STR_LOWER_A: {
+    slotCode: 'STR_LOWER_A', title: 'Lower A', focus: 'lower',
+    items: [
+      T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'machine_hack_squat', 'leg_press'], ['goblet_squat', 'dumbbell_bulgarian_split_squat', 'bodyweight_squat']),
+      T('primary', 'hinge', ['hamstrings', 'glutes'], ['barbell_romanian_deadlift', 'dumbbell_romanian_deadlift'], ['dumbbell_romanian_deadlift', 'single_leg_dumbbell_rdl', 'long_band_romanian_deadlift', 'bodyweight_single_leg_rdl']),
+      T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_bulgarian_split_squat', 'dumbbell_reverse_lunge'], ['dumbbell_bulgarian_split_squat', 'dumbbell_reverse_lunge', 'bodyweight_reverse_lunge']),
+      T('accessory', 'knee_flexion', ['hamstrings'], ['lying_leg_curl', 'seated_leg_curl'], ['mini_band_prone_leg_curl', 'mini_band_standing_leg_curl']),
+      T('accessory', 'core_anti_extension', ['abs'], ['ab_wheel_rollout', 'dead_bug', 'front_plank'], ['dead_bug', 'front_plank']),
+    ],
+  },
+  STR_UPPER_B: {
+    slotCode: 'STR_UPPER_B', title: 'Upper B', focus: 'upper',
+    items: [
+      T('anchor', 'vertical_push', ['front_delts', 'triceps'], ['barbell_overhead_press', 'seated_dumbbell_shoulder_press', 'machine_shoulder_press'], ['seated_dumbbell_shoulder_press', 'standing_dumbbell_shoulder_press', 'pike_push_up', 'long_band_overhead_press']),
+      T('primary', 'horizontal_push', ['chest', 'triceps'], ['close_grip_bench_press', 'incline_dumbbell_press', 'machine_incline_chest_press'], ['incline_dumbbell_press', 'dumbbell_floor_press', 'push_up']),
+      T('secondary', 'horizontal_pull', ['upper_back'], ['machine_chest_supported_row', 'seated_cable_row', 'one_arm_dumbbell_row'], ['incline_dumbbell_row', 'one_arm_dumbbell_row', 'bent_over_dumbbell_row', 'long_band_bent_over_row']),
+      T('secondary', 'vertical_pull', ['lats'], ['wide_grip_lat_pulldown', 'close_grip_lat_pulldown', 'pull_up'], ['chin_up', 'pull_up', 'long_band_anchored_row']),
+      T('accessory', 'rear_delt', ['rear_delts'], ['face_pull', 'machine_rear_delt_fly'], ['dumbbell_rear_delt_fly', 'band_pull_apart']),
+    ],
+  },
+  STR_LOWER_B: {
+    slotCode: 'STR_LOWER_B', title: 'Lower B', focus: 'lower',
+    items: [
+      T('anchor', 'hinge', ['hamstrings', 'glutes'], ['barbell_deadlift', 'trap_bar_deadlift', 'barbell_romanian_deadlift'], ['dumbbell_romanian_deadlift', 'single_leg_dumbbell_rdl', 'long_band_romanian_deadlift']),
+      T('primary', 'squat', ['quads', 'glutes'], ['leg_press', 'machine_hack_squat', 'goblet_squat'], ['goblet_squat', 'dumbbell_bulgarian_split_squat', 'bodyweight_squat']),
+      T('secondary', 'hip_extension', ['glutes'], ['barbell_hip_thrust', 'machine_hip_thrust', 'back_extension'], ['mini_band_hip_thrust', 'single_leg_glute_bridge', 'mini_band_glute_bridge']),
+      T('accessory', 'calf_raise', ['calves'], ['machine_standing_calf_raise', 'machine_seated_calf_raise'], ['bodyweight_calf_raise']),
+      T('accessory', 'core_anti_rotation', ['obliques'], ['pallof_press'], ['side_plank']),
+    ],
+  },
 };
 
 export const TEMPLATES: Record<string, string[]> = {
@@ -169,9 +211,11 @@ export const TEMPLATES: Record<string, string[]> = {
   hybrid_5: ['UPPER_A', 'LOWER_A', 'PUSH', 'PULL', 'LEGS'],
   // Six days: upper muscles three times, legs twice, as push/pull/legs twice would (D-41).
   hybrid_6: ['UPPER_A', 'LOWER_A', 'PUSH', 'PULL', 'LEGS', 'UPPER_B'],
+  strength_ul_4: ['STR_UPPER_A', 'STR_LOWER_A', 'STR_UPPER_B', 'STR_LOWER_B'],
 };
 
-export function chooseTemplate(daysPerWeek: number, experience: Experience): string {
+export function chooseTemplate(daysPerWeek: number, experience: Experience, primaryGoal?: Goal): string {
+  if (daysPerWeek === 4 && primaryGoal === 'strength') return 'strength_ul_4';
   if (daysPerWeek <= 2) return 'full_body_2';
   if (daysPerWeek === 3) return 'full_body_3';
   // Four days is an upper/lower split at every level (ACSM progression models; D-41).
@@ -322,7 +366,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   // still adds its own work through the priority add-ons.
   const ISOLATION = new Set<MovementPattern>(['elbow_flexion', 'elbow_extension', 'shoulder_raise']);
   const lean = !input.goals.includes('muscle_gain');
-  const templateId = chooseTemplate(input.daysPerWeek, input.experience);
+  const templateId = chooseTemplate(input.daysPerWeek, input.experience, input.primaryGoal);
   const slotCodes = TEMPLATES[templateId]!;
   const areas = priorityAreas(input.focusAreas);
   // Specialisation (D-41): with focus areas, non-focus secondary and accessory work drops a
@@ -560,7 +604,11 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
         // stands in for a vertical pull): no extra stand-in, the session keeps its time.
         const fallback = HOME_PATTERN_FALLBACK[d.pattern];
         if (fallback && input.homeCtx && defs.slice(i + 1).some((d2) => d2.pattern === fallback && pickExercise(d2, 'home', input.homeCtx!, input.catalog, input.experience, usedHome))) return;
-        const alt = input.homeCtx && !input.gymCtx && d.role !== 'conditioning' ? lighterStandIn({ role: d.role, targets: d.targets }, undefined, { ...input.homeCtx, exclude: usedHome }, input.catalog) : null;
+        const standIn = (targets: readonly Target[]) => lighterStandIn({ role: d.role, targets: [...targets] }, undefined, { ...input.homeCtx!, exclude: usedHome }, input.catalog);
+        // No row or pulldown with this kit: a prone upper-back raise keeps the back trained (D-41).
+        const alt = input.homeCtx && !input.gymCtx && d.role !== 'conditioning'
+          ? standIn(d.targets) ?? (d.pattern === 'vertical_pull' || d.pattern === 'horizontal_pull' ? standIn(['upper_back', 'rear_delts']) : null)
+          : null;
         if (alt) {
           usedHome.add(alt.id);
           const timed = alt.execution.mode === 'timed';
@@ -688,6 +736,6 @@ function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: Read
   }
 }
 
-export function templateIdFor(daysPerWeek: number, experience: Experience): string {
-  return `${TEMPLATE_VERSION}/${chooseTemplate(daysPerWeek, experience)}`;
+export function templateIdFor(daysPerWeek: number, experience: Experience, primaryGoal?: Goal): string {
+  return `${TEMPLATE_VERSION}/${chooseTemplate(daysPerWeek, experience, primaryGoal)}`;
 }

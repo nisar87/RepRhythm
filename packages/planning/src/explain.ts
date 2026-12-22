@@ -64,7 +64,8 @@ const SPLIT: Record<string, string> = {
   full_body_3: 'three full-body sessions',
   upper_lower_4: 'an upper/lower split',
   hybrid_5: 'upper, lower, push, pull and legs days',
-  hybrid_6: 'upper, lower, push, pull and two leg days',
+  hybrid_6: 'upper, lower, push, pull, legs and a second upper day',
+  strength_ul_4: 'an upper/lower split around the squat, bench, deadlift and overhead press',
 };
 const GOAL: Record<Goal, string> = { muscle_gain: 'Build muscle', strength: 'Get stronger', fat_loss: 'Lose fat', maintenance: 'Stay fit' };
 const EXPERIENCE: Record<Experience, string> = { beginner: 'new to training', returning: 'coming back', intermediate: '1–3 years in', experienced: '3+ years in' };
@@ -96,7 +97,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
   const balCov = weeklyCoverage(balanced, x.catalog, x.venue);
 
   // Schedule → split
-  const template = chooseTemplate(x.daysPerWeek, x.experience);
+  const template = chooseTemplate(x.daysPerWeek, x.experience, x.primaryGoal);
   const twice = MAJOR_MUSCLES.filter((m) => (cov[m]?.sessions ?? 0) >= 2).length;
   lines.push({
     kind: 'schedule',
