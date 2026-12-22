@@ -188,6 +188,17 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
               </div>
             </div>
           ))}
+          {(why.block ?? 1) > 1 && (
+            <>
+              <h3 className="why-h">Variety this block</h3>
+              {why.rotation && why.rotation.length > 0 ? (
+                <ul className="rot-list">
+                  {why.rotation.map((r) => <li key={`${r.from}>${r.to}`}><span className="muted">{r.from}</span> → <b>{r.to}</b></li>)}
+                </ul>
+              ) : <p className="muted small" style={{ margin: 0 }}>Same exercises as the plan this block.</p>}
+              <p className="muted small" style={{ marginTop: 6 }}>Smaller exercises change every block for a new angle on the same muscle; bigger lifts every 2–3 blocks, or sooner if they stall, so strength keeps building. Only approved exercises that fit your equipment and limits.</p>
+            </>
+          )}
           <details className="why-more">
             <summary>Weekly breakdown<span className="muted small">sets per muscle and each day</span></summary>
             <h3 className="why-h">Weekly sets per muscle</h3>
@@ -205,17 +216,6 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
               ))}
             </div>
             <p className="muted small" style={{ marginTop: 6 }}>Sets aimed at each muscle a week × sessions. Lifts that only help (a press for the triceps) count at half and aren’t in the bars.{why.coverage.some((c) => c.priority) ? ' The thin line marks a balanced week.' : ''}</p>
-            {(why.block ?? 1) > 1 && (
-              <>
-                <h3 className="why-h">Variety this block</h3>
-                {why.rotation && why.rotation.length > 0 ? (
-                  <ul className="rot-list">
-                    {why.rotation.map((r) => <li key={`${r.from}>${r.to}`}><span className="muted">{r.from}</span> → <b>{r.to}</b></li>)}
-                  </ul>
-                ) : <p className="muted small" style={{ margin: 0 }}>Same exercises as the plan this block.</p>}
-                <p className="muted small" style={{ marginTop: 6 }}>Smaller exercises change every block for a new angle on the same muscle; bigger lifts every 2–3 blocks, or sooner if they stall, so strength keeps building. Only approved exercises that fit your equipment and limits.</p>
-              </>
-            )}
             <h3 className="why-h">Your week</h3>
             <div className="week-strip">
               {why.sessions.map((s, i) => (

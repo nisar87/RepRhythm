@@ -143,7 +143,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
           <div className="bar" role="img" aria-label={`${view.program.lastBlock.done} of ${view.program.lastBlock.planned} sessions`}>
             <span style={{ width: `${Math.min(100, Math.round((100 * view.program.lastBlock.done) / Math.max(1, view.program.lastBlock.planned)))}%` }} />
           </div>
-          <p><b>{view.program.lastBlock.done}</b> of {view.program.lastBlock.planned} sessions. {view.program.lastBlock.changes.length ? 'A new block starts today. Main lifts stay so strength keeps building; these change for a fresh angle on the same muscles:' : 'A new block starts today: same exercises, loads keep building.'}</p>
+          <p><b>{view.program.lastBlock.done}</b> of {view.program.lastBlock.planned} sessions. {view.program.lastBlock.changes.length ? 'A new block starts today. These change for a fresh angle on the same muscles; everything else stays so your strength keeps building:' : 'A new block starts today: same exercises, loads keep building.'}</p>
           {view.program.lastBlock.changes.length > 0 && (
             <ul className="rot-list">
               {view.program.lastBlock.changes.map((c) => <li key={`${c.from}>${c.to}`}><span className="muted">{c.from}</span> → <b>{c.to}</b></li>)}
