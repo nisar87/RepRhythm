@@ -201,7 +201,7 @@ export const devRoutes = new Hono<AppEnv>();
 
 devRoutes.use('*', async (c, next) => {
   const key = c.env.DEV_TOOLS_KEY;
-  if (c.env.ENVIRONMENT === 'pilot' || !key || key.length < 32) fail(404, 'not_found', 'Not found');
+  if ((c.env.ENVIRONMENT !== 'staging' && c.env.ENVIRONMENT !== 'test') || !key || key.length < 32) fail(404, 'not_found', 'Not found');
   const given = c.req.header('x-dev-key') ?? '';
   const [a, b] = await Promise.all([sha256Hex(given), sha256Hex(key!)]);
   if (a !== b) fail(401, 'invalid_auth', 'Bad key');

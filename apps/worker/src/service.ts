@@ -467,7 +467,7 @@ export async function fromLibrary(env: Env, state: UserState, catalog: { view: C
 }
 
 export async function personaliseProgram(env: Env, state: UserState, opts: { force: boolean; rejectForTest?: boolean }): Promise<PrepareOutcome> {
-  if (opts.rejectForTest && env.ENVIRONMENT === 'pilot') fail(400, 'invalid_input', 'Not available');
+  if (opts.rejectForTest && env.ENVIRONMENT !== 'staging' && env.ENVIRONMENT !== 'test') fail(400, 'invalid_input', 'Not available');
   const catalog = await getCatalog(env);
   const ensured = await ensureTemplateProgram(env, state, catalog);
   if (!ensured.program) fail(409, 'unsupported_scenario', 'No approved exercises fit your equipment yet');

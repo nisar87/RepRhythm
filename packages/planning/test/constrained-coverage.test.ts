@@ -65,7 +65,7 @@ describe('experienced gym, 6 days, high blood pressure', () => {
     const why = explainPlan({ program: plan, catalog, goals: ['muscle_gain'], primaryGoal: 'muscle_gain', experience: 'experienced', focusAreas: [], daysPerWeek: 6, sessionMinutes: 60, venue: 'gym', gymCtx: ctx, homeCtx: null });
     const line = why.lines.find((l) => l.kind === 'restriction')!;
     expect(line.detail).toMatch(/Leaves out .*Squat/);
-    expect(line.detail).toMatch(/Main lifts: .*Goblet Squat.* instead/);
+    expect(line.detail).toMatch(/Goblet Squat replaces /);
     expect(line.detail).toMatch(/2 reps short of failure/);
   });
 });

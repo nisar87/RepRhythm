@@ -102,7 +102,14 @@ export function explainPlan(x: WhyInput): WhyPlan {
   lines.push({
     kind: 'schedule',
     title: `${x.daysPerWeek} day${x.daysPerWeek === 1 ? '' : 's'} a week → ${SPLIT[template] ?? `${x.program.slots.length} sessions`}`,
-    detail: twice === MAJOR_MUSCLES.length ? 'Every major muscle gets trained at least twice a week.' : `${twice} of ${MAJOR_MUSCLES.length} major muscles get trained twice a week; the rest once, limited by your days, kit or goal.`,
+    detail: twice === MAJOR_MUSCLES.length ? 'Every major muscle gets trained at least twice a week.' : (() => {
+      const none = MAJOR_MUSCLES.filter((m) => (cov[m]?.sessions ?? 0) === 0).length;
+      const once = MAJOR_MUSCLES.length - twice - none;
+      const parts = [`${twice} of ${MAJOR_MUSCLES.length} major muscles get trained at least twice a week`];
+      if (once) parts.push(`${once} once`);
+      if (none) parts.push(`${none} only as helpers in other lifts`);
+      return `${parts.join('; ')}${once || none ? ', limited by your days, kit or goal' : ''}.`;
+    })(),
   });
 
   // Goal + experience → reps and effort
@@ -220,7 +227,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
         const now = anchorOf(x.program, si);
         if (was && now && was !== now && mine.includes(x.catalog.get(was)!.name)) swaps.set(x.catalog.get(was)!.name, x.catalog.get(now)!.name);
       });
-      const mainSwap = swaps.size ? ` Main lifts: ${[...new Set(swaps.values())].join(', ')} instead.` : '';
+      const mainSwap = swaps.size ? ` ${[...swaps].map(([was, now]) => `${now} replaces ${was}`).join('; ')}.` : '';
       lines.push({
         kind: 'restriction',
         title: RESTRICTION_TEXT[r.code] ?? r.code,

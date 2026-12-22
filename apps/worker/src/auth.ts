@@ -17,9 +17,36 @@ export const MAX_FAILURES_GLOBAL_HOUR = 30;
 
 const hourNow = () => Math.floor(Date.now() / 3_600_000);
 
-async function failureCount(db: D1Database, bucket: string): Promise<number> {
-  const row = await db.prepare('SELECT count FROM auth_failures WHERE bucket = ? AND window_start = ?').bind(bucket, hourNow()).first<{ count: number }>();
-  return row?.count ?? 0;
+/**
+ * Takes a guess slot before the number is checked, in one statement per bucket, so guesses sent
+ * at once cannot all slip past the limit (they used to be counted only after the lookup).
+ */
+async function claimGuess(db: D1Database, bucket: string, limit: number): Promise<boolean> {
+  const row = await db
+    .prepare(
+      `INSERT INTO auth_failures (bucket, window_start, count) VALUES (?, ?, 1)
+       ON CONFLICT(bucket, window_start) DO UPDATE SET count = count + 1 WHERE auth_failures.count < ?
+       RETURNING count`,
+    )
+    .bind(bucket, hourNow(), limit)
+    .first<{ count: number }>();
+  return !!row;
+}
+
+/** A correct number gives its slots back: only wrong guesses count. */
+async function releaseGuess(db: D1Database, buckets: string[]): Promise<void> {
+  const h = hourNow();
+  await db.batch(buckets.map((b) => db.prepare('UPDATE auth_failures SET count = MAX(0, count - 1) WHERE bucket = ? AND window_start = ?').bind(b, h)));
+}
+
+/** IPv6 addresses are grouped by their /64: one connection holds a whole /64. */
+export function ipKey(ip: string | undefined): string {
+  if (!ip) return 'unknown';
+  if (!ip.includes(':')) return ip;
+  const [head] = ip.split('::');
+  const groups = head!.split(':').filter(Boolean);
+  const full = ip.includes('::') ? [...groups, '0', '0', '0', '0'].slice(0, 4) : ip.split(':').slice(0, 4);
+  return `${full.map((g) => g.toLowerCase()).join(':')}::/64`;
 }
 
 async function recordFailure(db: D1Database, buckets: string[]): Promise<void> {
@@ -134,21 +161,22 @@ authRoutes.post('/enter', async (c) => {
     // Wrong length is a typing slip, not a guess; don't count it.
     return fail(400, 'invalid_input', 'Enter your 6-digit RepRhythm number.');
   }
-  const ipHash = await sha256Hex(`ip:${c.req.header('cf-connecting-ip') ?? 'unknown'}`);
+  const ipHash = await sha256Hex(`ip:${ipKey(c.req.header('cf-connecting-ip'))}`);
   const ipBucket = `ip:${ipHash.slice(0, 32)}`;
-  const [ipFails, globalFails] = await Promise.all([failureCount(c.env.DB, ipBucket), failureCount(c.env.DB, 'global')]);
-  if (ipFails >= MAX_FAILURES_PER_IP_HOUR || globalFails >= MAX_FAILURES_GLOBAL_HOUR) {
+  const tooMany = () => fail(429, 'rate_limited', 'Too many attempts. Please wait an hour and try again.', 3600);
+  // Each attempt holds a slot in both buckets while the number is checked (H-1, final audit).
+  if (!(await claimGuess(c.env.DB, ipBucket, MAX_FAILURES_PER_IP_HOUR))) return tooMany();
+  if (!(await claimGuess(c.env.DB, 'global', MAX_FAILURES_GLOBAL_HOUR))) {
+    await releaseGuess(c.env.DB, [ipBucket]);
     // One line the owner can find in the logs when new sign-ins are paused (no IPs, no numbers).
-    if (globalFails >= MAX_FAILURES_GLOBAL_HOUR) console.warn(JSON.stringify({ event: 'auth_global_lock' }));
-    return fail(429, 'rate_limited', 'Too many attempts. Please wait an hour and try again.', 3600);
+    console.warn(JSON.stringify({ event: 'auth_global_lock' }));
+    return tooMany();
   }
   const account = await c.env.DB.prepare("SELECT id, preferred_name, onboarded_at FROM accounts WHERE number_hash = ? AND status = 'active'")
     .bind(await numberHash(c.env, digits))
     .first<{ id: string; preferred_name: string | null; onboarded_at: string | null }>();
-  if (!account) {
-    await recordFailure(c.env.DB, [ipBucket, 'global']);
-    return fail(401, 'invalid_auth', 'We couldn’t find that number. Check it with the person who gave it to you.');
-  }
+  if (!account) return fail(401, 'invalid_auth', 'We couldn’t find that number. Check it with the person who gave it to you.');
+  await releaseGuess(c.env.DB, [ipBucket, 'global']);
   const token = await issueSession(c.env.DB, account.id);
   return c.json({ token, accountRef: await accountRef(c.env, account.id), needsName: !account.preferred_name, needsOnboarding: !account.onboarded_at });
 });

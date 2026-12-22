@@ -118,7 +118,7 @@ export const Exercise = z.object({
   media: z.object({
     pose: PoseSet.optional(),
     alt: z.object({ start: z.string().max(200), finish: z.string().max(200) }).optional(),
-    youtube: z.object({ url: z.string().url(), reviewed: z.boolean() }).optional(),
+    youtube: z.object({ url: z.string().url().regex(/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//, 'https YouTube links only'), reviewed: z.boolean() }).optional(),
   }),
 
   provenance: Provenance,

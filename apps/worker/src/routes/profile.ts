@@ -178,6 +178,9 @@ profileRoutes.post('/restrictions/:id/resolve', async (c) => {
 
 profileRoutes.post('/hidden', async (c) => {
   const { exerciseId } = await parseBody(c, z.object({ exerciseId: z.string().max(80) }));
+  if (!(await getCatalog(c.env)).view.get(exerciseId)) fail(400, 'invalid_input', 'Unknown exercise');
+  const n = await c.env.DB.prepare('SELECT COUNT(*) AS n FROM hidden_exercises WHERE account_id = ?').bind(c.get('account').id).first<{ n: number }>();
+  if ((n?.n ?? 0) >= 300) fail(400, 'invalid_input', 'Too many hidden exercises');
   await c.env.DB.prepare("INSERT INTO hidden_exercises (account_id, exercise_id, reason, created_at) VALUES (?, ?, 'dislike', ?) ON CONFLICT DO NOTHING").bind(c.get('account').id, exerciseId, nowIso()).run();
   return c.json({ ok: true });
 });
@@ -194,7 +197,7 @@ profileRoutes.delete('/hidden/:exerciseId', async (c) => {
  */
 profileRoutes.post('/programs/prepare', async (c) => {
   const { force, wait, rejectForTest } = await parseBody(c, z.object({ force: z.boolean().default(false), wait: z.boolean().default(false), rejectForTest: z.boolean().optional() }));
-  if (rejectForTest && (c.env.ENVIRONMENT === 'pilot' || !wait)) fail(400, 'invalid_input', 'Not available');
+  if (rejectForTest && ((c.env.ENVIRONMENT !== 'staging' && c.env.ENVIRONMENT !== 'test') || !wait)) fail(400, 'invalid_input', 'Not available');
   const accountId = c.get('account').id;
   const state = await loadUserState(c.env, accountId);
   if (!state.profile) fail(409, 'invalid_input', 'Finish setup first');
