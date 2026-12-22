@@ -101,8 +101,10 @@ describe('D-41 wording and home lower days', () => {
     for (const [goal, exp, d] of [['maintenance', 'intermediate', 3], ['muscle_gain', 'beginner', 5]] as const) {
       const p = plan(goal, d, exp, ctx, 45);
       expect(p.slots.length, `${goal} d${d}`).toBeGreaterThanOrEqual(3);
+      // Only a wall push-up for the upper body: full-body days, not upper days of leg work.
+      expect(p.slots.every((sl) => /full body/i.test(sl.title)), `${goal} d${d} full body`).toBe(true);
       for (const sl of p.slots) {
-        const lifts = sl.items.filter((i) => i.role !== 'warmup' && i.role !== 'conditioning');
+        const lifts = sl.items.filter((i) => i.role !== 'warmup' && i.role !== 'conditioning' && i.durationSeconds === null);
         expect(['anchor', 'primary'], `${sl.title} opens with a main lift`).toContain(lifts[0]!.role);
         expect(lifts.length, `${sl.title} lifts`).toBeGreaterThanOrEqual(3);
       }

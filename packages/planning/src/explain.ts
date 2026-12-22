@@ -6,7 +6,7 @@ import type { Experience, Goal, ProgramBody, Restriction, Target } from '@reprhy
 import { isEligible, type CatalogView, type PlanningContext } from './eligibility.js';
 import { RESTRICTION_RULES } from './policy.js';
 import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, type PriorityArea } from './priority.js';
-import { chooseTemplate, composeFromTemplate, slotSeconds } from './templates.js';
+import { chooseTemplate, upperKitThin, composeFromTemplate, slotSeconds } from './templates.js';
 import { cardioDose, restDayWalks, type StartingPointChoice } from './cardio.js';
 
 export interface WhyLine {
@@ -97,7 +97,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
   const balCov = weeklyCoverage(balanced, x.catalog, x.venue, x.daysPerWeek);
 
   // Schedule → split
-  const template = chooseTemplate(x.daysPerWeek, x.experience, x.primaryGoal);
+  const template = chooseTemplate(x.daysPerWeek, x.experience, x.primaryGoal, upperKitThin(x.gymCtx ?? x.homeCtx, x.catalog));
   const twice = MAJOR_MUSCLES.filter((m) => (cov[m]?.sessions ?? 0) >= 2).length;
   lines.push({
     kind: 'schedule',

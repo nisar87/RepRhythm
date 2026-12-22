@@ -22,6 +22,7 @@ import { repairProgram,
   blockChanges,
   blockPosition,
   templateIdFor,
+  upperKitThin,
   validateProgram,
   cardioDose,
   impactfulCardio,
@@ -189,7 +190,7 @@ export async function ensureTemplateProgram(env: Env, state: UserState, catalog:
   const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint });
   if (body.slots.length === 0 || body.slots.every((s) => s.items.length === 0)) return { program: null, created: false };
   const { date } = todayFor(state);
-  const { program, stored } = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience, p.primaryGoal), model: null, signature, release: catalog.release, startDate: state.program && state.program.body.slots.length === body.slots.length ? state.program.startDate : date });
+  const { program, stored } = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience, p.primaryGoal, upperKitThin(gymCtx ?? homeCtx, catalog.view)), model: null, signature, release: catalog.release, startDate: state.program && state.program.body.slots.length === body.slots.length ? state.program.startDate : date });
   return { program, created: stored };
 }
 

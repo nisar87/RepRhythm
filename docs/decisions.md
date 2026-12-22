@@ -297,3 +297,5 @@ Template plans rebuild to v7 on next open, keeping their start date and block po
 
 **Addendum (2026-12-22): ceilings hold when sessions repeat.** With repeats counted, a kit that can fill only leg sessions (bodyweight, no floor work, 5 days) showed legs 5 times a week, and the gate then asked for even more. The weekly trim now covers glutes (ceiling +6) and may cut a repeating session's exercise to one set, and no gate target (priority +30%) asks for more than the rules' own ceiling for that muscle (`areaCeiling`).
 
+**Addendum (2026-12-22): kits that cannot build upper days train full body.** When a kit allows fewer than two of the press and pull movements (bodyweight with no floor work leaves only a wall push-up), the week is full body (`upperKitThin`), as the coaches wrote these plans; Why names the same split. Holds do not count toward a session's three lifts, and single-set extras are dropped when a session keeps three lifts (never priority work).
+

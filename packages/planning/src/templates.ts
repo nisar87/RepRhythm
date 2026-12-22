@@ -214,7 +214,19 @@ export const TEMPLATES: Record<string, string[]> = {
   strength_ul_4: ['STR_UPPER_A', 'STR_LOWER_A', 'STR_UPPER_B', 'STR_LOWER_B'],
 };
 
-export function chooseTemplate(daysPerWeek: number, experience: Experience, primaryGoal?: Goal): string {
+/**
+ * Upper days need upper-body movements. A kit that allows fewer than two of the press and
+ * pull movements (bodyweight with no floor work: only a wall push-up) cannot build them,
+ * so the week is full body instead, as the reviewing coaches wrote it (D-42).
+ */
+export function upperKitThin(ctx: PlanningContext | null, catalog: CatalogView): boolean {
+  if (!ctx) return false;
+  const upper: MovementPattern[] = ['horizontal_push', 'vertical_push', 'horizontal_pull', 'vertical_pull'];
+  return upper.filter((pt) => catalog.all().some((e) => e.patterns.includes(pt) && e.execution.mode === 'reps' && (e.roles.includes('primary') || e.roles.includes('secondary') || e.roles.includes('anchor')) && isEligible(e, ctx))).length < 2;
+}
+
+export function chooseTemplate(daysPerWeek: number, experience: Experience, primaryGoal?: Goal, thinUpper = false): string {
+  if (thinUpper) return daysPerWeek <= 2 ? 'full_body_2' : 'full_body_3';
   if (daysPerWeek === 4 && primaryGoal === 'strength') return 'strength_ul_4';
   if (daysPerWeek <= 2) return 'full_body_2';
   if (daysPerWeek === 3) return 'full_body_3';
@@ -366,7 +378,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   // still adds its own work through the priority add-ons.
   const ISOLATION = new Set<MovementPattern>(['elbow_flexion', 'elbow_extension', 'shoulder_raise']);
   const lean = !input.goals.includes('muscle_gain');
-  const templateId = chooseTemplate(input.daysPerWeek, input.experience, input.primaryGoal);
+  const templateId = chooseTemplate(input.daysPerWeek, input.experience, input.primaryGoal, upperKitThin(input.gymCtx ?? input.homeCtx, input.catalog));
   const slotCodes = TEMPLATES[templateId]!;
   const areas = priorityAreas(input.focusAreas);
   // Specialisation (D-41): with focus areas, non-focus secondary and accessory work drops a
@@ -661,6 +673,11 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   });
   ensureMainLift(slots, input, protectedKeys);
   capWeek(slots, input, venue, focusTargets);
+  // A single set of an extra exercise is noise: drop it when the session keeps three lifts.
+  for (const slot of slots) {
+    const repLifts = () => slot.items.filter((i) => i.role !== 'warmup' && i.role !== 'conditioning' && i.durationSeconds === null).length;
+    for (const it of [...slot.items]) if (it.role === 'accessory' && it.sets === 1 && repLifts() > 3 && !protectedKeys.has(it.key) && !extraKeys.has(it.key) && !it.targets.some((t) => focusTargets.has(t))) slot.items.splice(slot.items.indexOf(it), 1);
+  }
   if (input.sessionMinutes) fitWeek(slots, input, protectedKeys, extraKeys, baseCov, venue, areas, (cardio?.minMinutesPerSession ?? 10) * 60);
 
   return {
@@ -712,7 +729,8 @@ function ensureMainLift(slots: ProgramSlot[], input: TemplateInput, protectedKey
   const ctxs = ([['gym', input.gymCtx], ['home', input.homeCtx]] as const).filter((x): x is readonly ['gym' | 'home', PlanningContext] => !!x[1]);
   const idOf = (it: ProgramItem, v: 'gym' | 'home') => (v === 'gym' ? it.gymExerciseId : it.homeExerciseId);
   const scheme = schemeFor('primary', input.experience, input.primaryGoal);
-  const lifts = (slot: ProgramSlot) => slot.items.filter((i) => i.role !== 'warmup' && i.role !== 'conditioning');
+  // Holds (a plank) are not lifts: a session needs three exercises done for reps.
+  const lifts = (slot: ProgramSlot) => slot.items.filter((i) => i.role !== 'warmup' && i.role !== 'conditioning' && i.durationSeconds === null);
   for (const slot of slots) {
     const hasMain = () => slot.items.some((i) => i.role === 'anchor' || i.role === 'primary');
     if (hasMain()) continue;
@@ -841,6 +859,6 @@ function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: Read
   }
 }
 
-export function templateIdFor(daysPerWeek: number, experience: Experience, primaryGoal?: Goal): string {
-  return `${TEMPLATE_VERSION}/${chooseTemplate(daysPerWeek, experience, primaryGoal)}`;
+export function templateIdFor(daysPerWeek: number, experience: Experience, primaryGoal?: Goal, thinUpper = false): string {
+  return `${TEMPLATE_VERSION}/${chooseTemplate(daysPerWeek, experience, primaryGoal, thinUpper)}`;
 }
