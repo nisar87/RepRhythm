@@ -12,7 +12,8 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { Exercise, FULL_GYM_PRESET, HOME_BANDS_PRESET, type Experience, type Goal, type Restriction, type RestrictionCode, type Target } from '@reprhythm/contracts';
-import { catalogView, composeFromTemplate, type PlanningContext } from '@reprhythm/planning';
+import { MAJOR_MUSCLES, PRIORITY_AREAS, catalogView, composeFromTemplate, priorityAreas, weeklyCoverage, type PlanningContext } from '@reprhythm/planning';
+import type { ProgramBody } from '@reprhythm/contracts';
 import { composeRequest } from '../src/claude.js';
 import { cardioFor, planGate, type GateProfile } from '../src/service.js';
 import { librarySignature, type LibraryScenario } from '../src/library.js';
@@ -95,7 +96,25 @@ function check(id: string, raw: unknown) {
   if (!s) return { scenario: null, body: null, problems: [`unknown scenario ${id}`] };
   const { gate, req } = brief(s);
   const r = gate.examine(raw, req.allowlist);
-  return { scenario: s, body: r.body, problems: r.problems };
+  if (!r.body) return { scenario: s, body: null, problems: r.problems };
+  const floor = maintenanceProblems(r.body as ProgramBody, gate.balanced, gate.venue, s.focus);
+  return { scenario: s, body: floor.length ? null : r.body, problems: floor };
+}
+
+/**
+ * Library plans are served with no further review, so they also keep every muscle that is not
+ * a priority at a maintaining dose: at least two-thirds of its balanced-week direct sets
+ * (about a third maintains muscle, Bickel 2011; two-thirds is the app's own floor, D-41).
+ */
+function maintenanceProblems(body: ProgramBody, balanced: ProgramBody, venue: 'gym' | 'home', focus: Target[]): string[] {
+  const pc = weeklyCoverage(body, catalog, venue);
+  const bc = weeklyCoverage(balanced, catalog, venue);
+  const prio = new Set(priorityAreas(focus).flatMap((a) => PRIORITY_AREAS[a].targets));
+  return MAJOR_MUSCLES.filter((m) => !prio.has(m)).flatMap((m) => {
+    const need = Math.ceil(((bc[m]?.direct ?? 0) * 2) / 3);
+    const has = pc[m]?.direct ?? 0;
+    return has < need ? [`${m} has ${has} direct weekly sets; keep at least ${need} (two-thirds of the balanced week's ${bc[m]?.direct ?? 0}) so it is maintained.`] : [];
+  });
 }
 
 const [cmd, arg] = process.argv.slice(2);
@@ -123,6 +142,16 @@ if (cmd === 'prep') {
   const r = check(raw.id, raw.plan);
   if (r.problems.length) { console.log(`FAIL ${raw.id}\n- ${r.problems.join('\n- ')}`); process.exit(1); }
   console.log(`PASS ${raw.id}`);
+} else if (cmd === 'checkall') {
+  let pass = 0;
+  const files = readdirSync(arg!).filter((x) => x.endsWith('.answer.json')).sort();
+  for (const f of files) {
+    const raw = JSON.parse(readFileSync(`${arg}/${f}`, 'utf8')) as { id: string; plan: unknown };
+    const r = check(raw.id, raw.plan);
+    if (r.problems.length) console.log(`FAIL ${raw.id}\n  - ${r.problems.join('\n  - ')}`);
+    else pass++;
+  }
+  console.log(`${pass} of ${files.length} answers pass`);
 } else if (cmd === 'build') {
   const entries: { signature: string; setting: 'gym' | 'home'; kit: string[]; scenario: LibraryScenario; body: unknown }[] = [];
   const failed: string[] = [];
