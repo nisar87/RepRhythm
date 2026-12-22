@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { TodayView, Workout } from '@reprhythm/contracts';
 import { greeting } from '@reprhythm/planning';
-import { api, cachedToday, getToday, loadToday, startWorkout, type LocalToday } from '../api.js';
+import { ApiError, api, cachedToday, flushOutbox, getToday, loadToday, pendingCount, startWorkout, type LocalToday } from '../api.js';
 import { WhySheet } from './WhySheet.js';
 import { ExerciseArt, TILE, TargetsLabel, muscleName, overlayTargets } from '../Art.js';
 import { TrainedMap } from '../BodyMap.js';
@@ -106,6 +106,8 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
     const before = new Set(w.items.map((i) => i.exerciseId));
     setPlaceNote(null);
     void act(async () => {
+      // Mid-workout: sets logged offline must reach the server first, so they stay with the exercise they were done on.
+      if (view.state === 'active' && (await flushOutbox(), pendingCount() > 0)) throw new ApiError(0, 'offline', 'Your logged sets haven’t synced yet. Connect to the internet, then switch place.');
       const r = await api<TodayView>('POST', `/me/days/${date}/adapt`, { setting, expectedRevision: w.revision });
       const items = r && typeof r === 'object' && 'state' in r ? r.workout?.items : undefined;
       setPlaceNote({ from, to: setting, changed: items ? items.filter((i) => !before.has(i.exerciseId)).length : null });
@@ -135,7 +137,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
         <div className="place-note" role="status">
           <span>Switched to {placeNote.to === 'gym' ? 'Gym' : 'Home'}{placeNote.changed === null ? '. Today’s exercises now fit what’s there.' : placeNote.changed === 0 ? '. Same exercises fit there.' : ` · ${placeNote.changed} ${placeNote.changed === 1 ? 'exercise' : 'exercises'} changed to fit what’s there.`}</span>
           <span className="row">
-            {view.state === 'workout' && <button className="link" disabled={busy} onClick={() => { const back = placeNote.from; setPlaceNote(null); void adapt({ setting: back }); }}>Undo</button>}
+            {(view.state === 'workout' || view.state === 'active') && <button className="link" disabled={busy} onClick={() => { const back = placeNote.from; setPlaceNote(null); void adapt({ setting: back }); }}>Undo</button>}
             <button className="link" onClick={() => setPlaceNote(null)}>OK</button>
           </span>
         </div>
@@ -158,10 +160,10 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
           </section>
 
           <div className="bento2">
-            <button className="tile sage clip" disabled={busy || view.state === 'active'} onClick={() => setSheet('place')}>
+            <button className="tile sage clip" disabled={busy} onClick={() => setSheet('place')}>
               <div className="k">Place</div>
               <div className="v">{w.setting === 'gym' ? 'Gym' : 'Home'}</div>
-              <div className="s">{view.state === 'active' ? 'In progress' : busy ? 'Updating…' : 'Change'}</div>
+              <div className="s">{busy ? 'Updating…' : 'Change'}</div>
             </button>
             <button className="tile white clip" disabled={view.state === 'active'} onClick={() => setSheet('time')}>
               <div className="k">Time</div>

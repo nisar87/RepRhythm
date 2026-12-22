@@ -107,10 +107,27 @@ async function rebuildActive(env: Env, state: UserState, row: WorkoutRow, overri
   const b = buildForDay(env, state, catalog.view, row.slot_index, week, override, row.local_date);
   if (!b) fail(400, 'invalid_input', 'No equipment saved for that setting');
   const rebuilt = new Map(b!.built.items.map((i) => [i.key, i]));
+  const moved = b!.setting !== current.setting;
+  const done = (key: string) => current.sets.filter((x) => x.itemKey === key).length;
   const items: WorkoutItem[] = [];
   for (const it of current.items) {
-    if (logged.has(it.key)) items.push(it);
-    else if (rebuilt.has(it.key)) items.push(rebuilt.get(it.key)!);
+    const next = rebuilt.get(it.key);
+    if (!logged.has(it.key)) {
+      if (next) items.push(next);
+      else {
+        // The rest of a split exercise (key + "h"/"g") follows the place too, keeping its key and sets.
+        const base = rebuilt.get(it.key.replace(/[hg]+$/, ''));
+        if (base && base.key !== it.key) items.push({ ...base, key: it.key, sets: it.sets, notes: [`The last ${it.sets} ${it.sets === 1 ? 'set' : 'sets'} of this exercise.`, ...base.notes] });
+      }
+      continue;
+    }
+    const n = done(it.key);
+    // Moving place mid-exercise (gym too busy, finish at home): the sets already done stay with the
+    // exercise they were done on, and the rest continue on the new place's version (same key + "h").
+    if (moved && n < it.sets && next && next.exerciseId !== it.exerciseId) {
+      items.push({ ...it, sets: n, notes: [...it.notes, `${n} of ${it.sets} sets here; the rest moved to ${b!.setting === 'home' ? 'home' : 'the gym'}.`] });
+      items.push({ ...next, key: `${it.key}${b!.setting === 'home' ? 'h' : 'g'}`, sets: it.sets - n, notes: [`The last ${it.sets - n} ${it.sets - n === 1 ? 'set' : 'sets'} of ${it.name}, at ${b!.setting === 'home' ? 'home' : 'the gym'}.`, ...next.notes] });
+    } else items.push(it);
   }
   const snapshot: Workout = { ...current, setting: b!.setting, minutesCap: override.minutesCap ?? null, items, droppedItems: b!.built.dropped.filter((d) => !logged.has(d.key)), explanation: b!.built.explanation, estimatedMinutes: b!.built.estimatedMinutes, sets: [] };
   await updateSnapshot(env, state.accountId, row.id, snapshot, expectedRevision);
