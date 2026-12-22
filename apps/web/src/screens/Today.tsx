@@ -238,6 +238,10 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
   const topSet = [...w.sets].sort((a, b) => (b.reps ?? 0) - (a.reps ?? 0))[0];
   const topReps = topSet?.reps ?? 0;
   const topRepsName = w.items.find((i) => i.key === topSet?.itemKey)?.name ?? '';
+  // Cardio and holds are logged as time, not reps.
+  const heldSecs = w.sets.reduce((n, x) => n + (x.durationSeconds ?? 0), 0);
+  const longest = [...w.sets].sort((a, b) => (b.durationSeconds ?? 0) - (a.durationSeconds ?? 0))[0];
+  const longestName = w.items.find((i) => i.key === longest?.itemKey)?.name ?? '';
   return (
     <>
       <section className="tile plum hero" aria-label="Workout complete">
@@ -251,15 +255,19 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
         </div>
       </section>
       <div className="bento2">
-        <div className="tile lilac"><div className="k">Sets</div><div className="v">{w.sets.length}</div><div className="s">{done} of {w.items.length} planned</div></div>
+        <div className="tile lilac"><div className="k">Sets</div><div className="v">{w.sets.length}</div><div className="s">{done} of {w.items.length} exercises</div></div>
         <div className="tile white"><div className="k">Time</div><div className="v">{minutes ?? '—'}<span style={{ fontSize: '.9rem' }}> min</span></div><div className="s">{w.setting === 'gym' ? 'at the gym' : 'at home'}</div></div>
         {volume > 0 ? (
           <div className="tile sage"><div className="k">Volume</div><div className="v">{Math.round(toShown(volume)).toLocaleString()}<span style={{ fontSize: '.9rem' }}> {loadUnit()}</span></div><div className="s">reps × weight</div></div>
+        ) : reps === 0 && heldSecs > 0 ? (
+          <div className="tile sage"><div className="k">Active time</div><div className="v">{fmtDur(heldSecs)}</div><div className="s">cardio and holds</div></div>
         ) : (
           <div className="tile sage"><div className="k">Reps</div><div className="v">{reps}</div><div className="s">in total</div></div>
         )}
         {best && best.top > 0 ? (
           <div className="tile white"><div className="k">Heaviest</div><div className="v">{fmtLoad(best.top)}</div><div className="s">{best.i.name}</div></div>
+        ) : topReps === 0 && (longest?.durationSeconds ?? 0) > 0 ? (
+          <div className="tile white"><div className="k">Longest set</div><div className="v">{fmtDur(longest!.durationSeconds!)}</div><div className="s">{longestName}</div></div>
         ) : (
           <div className="tile white"><div className="k">Best set</div><div className="v">{topReps}<span style={{ fontSize: '.9rem' }}> reps</span></div><div className="s">{topRepsName}</div></div>
         )}

@@ -262,16 +262,24 @@ const SwapBody = z.object({
 });
 
 /** The item with another exercise in its place: same slot, sets and reps; load starts fresh. */
-function swappedItem(item: WorkoutItem, to: import('@reprhythm/contracts').Exercise, note: string): WorkoutItem {
+export function swappedItem(item: WorkoutItem, to: import('@reprhythm/contracts').Exercise, note: string): WorkoutItem {
+  // The dose follows the exercise actually done: a hold swapped in for reps gets 45 seconds, and the reverse 10-15 reps.
+  const timed = to.execution.mode === 'timed';
+  const flip = item.role !== 'conditioning' && timed !== (item.durationSeconds !== null);
+  const dose = !flip ? {}
+    : timed ? { repsMin: null, repsMax: null, durationSeconds: 45, rirTarget: null }
+    : { repsMin: 10, repsMax: 15, durationSeconds: null, rirTarget: Math.max(2, item.rirTarget ?? 2) };
+  const msg = timed ? note.replace(/Choose a weight that leaves about 2 reps in reserve\./, 'Hold steady, breathing normally, for the time shown.') : note;
   return {
     ...item,
+    ...dose,
     exerciseId: to.id,
     exerciseVersion: to.version,
     name: to.name,
     loadType: to.load.type,
     suggestedLoadKg: null,
     suggestedBandLevel: null,
-    notes: [note],
+    notes: [msg],
     setup: to.instructions.setup,
     cues: to.instructions.cues,
     pose: to.media.pose ?? null,
@@ -281,7 +289,7 @@ function swappedItem(item: WorkoutItem, to: import('@reprhythm/contracts').Exerc
     earlierMainTargets: { ...(item.earlierMainTargets ?? {}), [item.exerciseId]: item.mainTargets ?? [] },
     earlierNames: { ...(item.earlierNames ?? {}), [item.exerciseId]: item.name },
     earlierExerciseIds: [...new Set([...(item.earlierExerciseIds ?? []), ...(item.substitutedFrom ? [item.substitutedFrom] : []), item.exerciseId])],
-    estimatedSeconds: itemSeconds(to, item),
+    estimatedSeconds: itemSeconds(to, { ...item, ...dose }),
     targets: to.primaryTargets,
     mainTargets: mainTargetsOf(to),
     };
