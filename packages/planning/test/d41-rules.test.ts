@@ -2,7 +2,7 @@
 /** D-41 plan rules, checked against the plans they produce. */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Exercise, FULL_GYM_PRESET, type Goal } from '@reprhythm/contracts';
+import { Exercise, FULL_GYM_PRESET, type Goal, type Restriction } from '@reprhythm/contracts';
 import { catalogView, chooseTemplate, composeFromTemplate, sessionRepeats, weeklyCoverage, MAJOR_MUSCLES, type PlanningContext } from '../src/index.js';
 import { approvedIds, asApproved } from './approved.js';
 
@@ -93,6 +93,20 @@ describe('D-41 wording and home lower days', () => {
       const c = weeklyCoverage(plan('muscle_gain', d, 'beginner', gym), catalog, 'gym', d);
       for (const m of MAJOR_MUSCLES.filter((x) => x !== 'glutes')) expect(c[m]?.direct ?? 0, `${m} d${d}`).toBeLessThanOrEqual(16);
       for (const m of ['chest', 'lats', 'quads', 'hamstrings']) expect(c[m]?.sessions ?? 0, `${m} d${d}`).toBeGreaterThanOrEqual(2);
+    }
+  });
+  it('a thin home kit (bodyweight, no floor work) still gives every session a main lift first and at least three lifts', () => {
+    const noFloor: Restriction = { id: 'r', code: 'no_floor_work', status: 'active', duration: 'ongoing', note: null, clinicianProvided: false, exerciseId: null, similarityGroup: null, startedOn: '2026-12-01', resolvedOn: null };
+    const ctx: PlanningContext = { setting: 'home', inventory: new Set(['bodyweight', 'wall', 'floor_mat']), restrictions: [noFloor], hidden: [] };
+    for (const [goal, exp, d] of [['maintenance', 'intermediate', 3], ['muscle_gain', 'beginner', 5]] as const) {
+      const p = plan(goal, d, exp, ctx, 45);
+      expect(p.slots.length, `${goal} d${d}`).toBeGreaterThanOrEqual(3);
+      for (const sl of p.slots) {
+        const lifts = sl.items.filter((i) => i.role !== 'warmup' && i.role !== 'conditioning');
+        expect(['anchor', 'primary'], `${sl.title} opens with a main lift`).toContain(lifts[0]!.role);
+        expect(lifts.length, `${sl.title} lifts`).toBeGreaterThanOrEqual(3);
+      }
+      expect(new Set(p.slots.flatMap((sl) => sl.items.map((i) => i.key))).size).toBe(p.slots.reduce((n, sl) => n + sl.items.length, 0));
     }
   });
 });

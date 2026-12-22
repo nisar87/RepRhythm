@@ -712,8 +712,10 @@ function ensureMainLift(slots: ProgramSlot[], input: TemplateInput, protectedKey
   const ctxs = ([['gym', input.gymCtx], ['home', input.homeCtx]] as const).filter((x): x is readonly ['gym' | 'home', PlanningContext] => !!x[1]);
   const idOf = (it: ProgramItem, v: 'gym' | 'home') => (v === 'gym' ? it.gymExerciseId : it.homeExerciseId);
   const scheme = schemeFor('primary', input.experience, input.primaryGoal);
+  const lifts = (slot: ProgramSlot) => slot.items.filter((i) => i.role !== 'warmup' && i.role !== 'conditioning');
   for (const slot of slots) {
-    if (slot.items.some((i) => i.role === 'anchor' || i.role === 'primary')) continue;
+    const hasMain = () => slot.items.some((i) => i.role === 'anchor' || i.role === 'primary');
+    if (hasMain()) continue;
     const promotable = slot.items
       .filter((it) => it.role === 'secondary' || it.role === 'accessory')
       .filter((it) => ctxs.every(([v]) => { const id = idOf(it, v); const e = id ? input.catalog.get(id) : undefined; return !id || (!!e && e.execution.mode === 'reps' && roleAccepts(v, 'primary', e)); }) && ctxs.some(([v]) => !!idOf(it, v)))
@@ -722,28 +724,40 @@ function ensureMainLift(slots: ProgramSlot[], input: TemplateInput, protectedKey
       Object.assign(promotable, { role: 'primary', sets: Math.max(promotable.sets, scheme.sets), repsMin: scheme.repsMin, repsMax: scheme.repsMax, rirTarget: scheme.rir, effort: scheme.effort, restSeconds: scheme.rest });
       slot.items.sort((a, b) => (b === promotable ? 1 : 0) - (a === promotable ? 1 : 0));
       protectedKeys.add(promotable.key);
-      continue;
     }
+  }
+  // A thin kit (bodyweight, no floor work) can leave a session with one or two lifts:
+  // fill it to three with main lifts for movements it does not have yet, as coaches did.
+  for (const slot of slots) {
     const kind = /lower|leg/i.test(slot.title) ? 'lower' : 'upper';
     for (const pattern of MAIN_PATTERNS[kind]) {
+      const main = slot.items.some((i) => i.role === 'anchor' || i.role === 'primary');
+      if (main && lifts(slot).length >= 3) break;
+      if (slot.items.some((i) => i.pattern === pattern)) continue;
       const picks = ctxs.map(([v, c]) => {
         const used = new Set(slot.items.map((i) => idOf(i, v)).filter((x): x is string => !!x));
-        const e = pickExercise({ role: 'primary', pattern, targets: [] } as unknown as TemplateItem, v, c, input.catalog, input.experience, used);
+        const e = pickExercise({ role: main ? 'accessory' : 'primary', pattern, targets: [] } as unknown as TemplateItem, v, c, input.catalog, input.experience, used);
         return [v, e && e.execution.mode === 'reps' ? e : null] as const;
       });
       const ref = picks.find(([, e]) => e)?.[1];
       if (!ref) continue;
-      const key = `${slot.slotCode}.${slot.items.length + 1}`;
-      slot.items.unshift({
-        key, role: 'primary', pattern, targets: ref.primaryTargets.slice(0, 3),
+      const key = `${slot.slotCode}.${Math.max(0, ...slot.items.map((i) => Number(i.key.split('.').pop()) || 0)) + 1}`;
+      const sc = main ? schemeFor('accessory', input.experience, input.primaryGoal) : scheme;
+      const item: ProgramItem = {
+        key, role: main ? 'accessory' : 'primary', pattern, targets: ref.primaryTargets.slice(0, 3),
         gymExerciseId: picks.find(([v]) => v === 'gym')?.[1]?.id ?? null,
         homeExerciseId: picks.find(([v]) => v === 'home')?.[1]?.id ?? null,
-        sets: scheme.sets, repsMin: scheme.repsMin, repsMax: scheme.repsMax, durationSeconds: null,
-        effort: scheme.effort, rirTarget: scheme.rir, restSeconds: scheme.rest, progressionRuleId: progressionRule(ref),
-      });
-      protectedKeys.add(key);
-      break;
+        sets: sc.sets, repsMin: sc.repsMin, repsMax: sc.repsMax, durationSeconds: null,
+        effort: sc.effort, rirTarget: sc.rir, restSeconds: sc.rest, progressionRuleId: progressionRule(ref),
+      };
+      // A filler is ordinary work the time fit may still remove; a main lift is kept.
+      if (main) slot.items.push(item);
+      else { slot.items.unshift(item); protectedKeys.add(key); }
     }
+    // The session opens with its main lift (after any warm-up).
+    const first = slot.items.findIndex((i) => i.role !== 'warmup');
+    const mainAt = slot.items.findIndex((i) => i.role === 'anchor' || i.role === 'primary');
+    if (first >= 0 && mainAt > first) slot.items.splice(first, 0, ...slot.items.splice(mainAt, 1));
   }
 }
 
@@ -759,9 +773,10 @@ function capWeek(slots: ProgramSlot[], input: TemplateInput, venue: 'gym' | 'hom
     if (!over) return;
     // A session that repeats within the week may go down to one set: each set then runs more than once a week.
     const repeats = sessionRepeats(slots.length, input.daysPerWeek);
-    const pick = slots.flatMap((s, si) => s.items.map((it) => ({ it, floor: repeats[si]! > 1 ? 1 : 2 })))
+    // Accessories may also go to one set: they are the smallest work in a session.
+    const pick = slots.flatMap((s, si) => s.items.map((it) => ({ it, floor: repeats[si]! > 1 || it.role === 'accessory' ? 1 : 2 })))
       // Only exercises aimed at that muscle, so a face pull is never cut to trim the upper back.
-      .filter(({ it, floor }) => it.role in rank && it.sets > floor && exerciseOf(it)?.primaryTargets[0] === over)
+      .filter(({ it, floor }) => it.role in rank && it.sets > floor && (exerciseOf(it)?.primaryTargets[0] === over || (over === 'glutes' && !!exerciseOf(it)?.primaryTargets.includes('glutes'))))
       .map(({ it }) => it)
       .sort((a, b) => rank[a.role]! - rank[b.role]! || b.sets - a.sets)[0];
     if (!pick) return;

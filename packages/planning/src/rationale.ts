@@ -37,7 +37,7 @@ export interface RationaleView {
 }
 
 const LABEL: Record<string, string> = {
-  glutes: 'Glutes', glute_med: 'Side glutes', quads: 'Quads', hamstrings: 'Hamstrings', adductors: 'Adductors', calves: 'Calves',
+  glutes: 'Glutes', glute_med: 'Side glutes', quads: 'Front thighs', hamstrings: 'Back of thighs', adductors: 'Adductors', calves: 'Calves',
   chest: 'Chest', upper_back: 'Upper back', lats: 'Lats', front_delts: 'Front delts', side_delts: 'Side delts', rear_delts: 'Rear delts',
   biceps: 'Biceps', triceps: 'Triceps', forearms: 'Forearms', abs: 'Abs', obliques: 'Obliques', lower_back: 'Lower back', traps: 'Traps',
 };

@@ -14,7 +14,7 @@ interface Reason { change: string; why: string; evidence: string[]; facts: Fact[
 interface Why { source?: string; rationale?: Reason[]; guidanceVersion?: string | null; venue: 'gym' | 'home'; profileRevision: number; firstChoices: { key: string; label: string }[]; program: { id: string; revision: number }; lines: Line[]; coverage: Cov[]; minutes: { min: number; max: number; cap: number }; sessions: { title: string; minutes: number; exercises: number; sets: number }[]; block?: number; rotation?: { from: string; to: string; day?: string | null }[] }
 
 /** Short citations ("Refalo 2023 · Singer 2024") for guidance rule ids. */
-const cite = (ids: string[]) => [...new Set(ids.map((id) => TRAINING_GUIDANCE.find((g) => g.id === id)?.cite ?? id))].join(' · ');
+const cite = (ids: string[]) => [...new Set(ids.flatMap((id) => (TRAINING_GUIDANCE.find((g) => g.id === id)?.cite ?? id).split(/\s*;\s*/)))].join(' · ');
 
 /** Small line icons, one per kind of reason. */
 function Icon({ kind }: { kind: string }) {

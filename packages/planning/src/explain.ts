@@ -195,7 +195,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
     .map((id) => (id ? x.catalog.get(id)?.name : undefined))
     .filter((n): n is string => !!n);
   if (anchors.length) {
-    lines.push({ kind: 'consistency', title: 'Same main lifts each week', detail: `${anchors.slice(0, 3).join(', ')}${anchors.length > 3 ? ` and ${anchors.length - 3} more` : ''} ${anchors.length === 1 ? 'repeats' : 'repeat'} so your progress shows. Smaller exercises change each block for a new angle.` });
+    lines.push({ kind: 'consistency', title: 'Same main lifts each week', detail: `${anchors.length > 3 ? `${anchors.slice(0, 3).join(', ')} and ${anchors.length - 3} more` : listOf(anchors)} ${anchors.length === 1 ? 'repeats' : 'repeat'} so your progress shows. Smaller exercises change each block for a new angle.` });
   }
 
   // Restrictions: what they changed, compared with the same plan without them
