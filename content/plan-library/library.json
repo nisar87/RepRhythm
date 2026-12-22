@@ -10998,7 +10998,7 @@
         ],
         "gymExerciseId": null,
         "homeExerciseId": "mini_band_standing_leg_curl",
-        "sets": 2,
+        "sets": 3,
         "repsMin": 12,
         "repsMax": 15,
         "durationSeconds": null,
@@ -37079,12 +37079,12 @@
     "lighterWeek": 5,
     "slots": [
      {
-      "slotCode": "LOWER_A",
-      "title": "Lower A: split squat",
+      "slotCode": "GLUTE_A",
+      "title": "Glutes A: Bulgarian split squat",
       "focus": "glutes_lower",
       "items": [
        {
-        "key": "LOWER_A.1",
+        "key": "GLUTE_A.1",
         "role": "anchor",
         "pattern": "lunge",
         "targets": [
@@ -37093,17 +37093,17 @@
         ],
         "gymExerciseId": null,
         "homeExerciseId": "bodyweight_bulgarian_split_squat",
-        "sets": 4,
+        "sets": 3,
         "repsMin": 10,
         "repsMax": 15,
         "durationSeconds": null,
-        "effort": "hard",
+        "effort": "moderate",
         "rirTarget": 2,
-        "restSeconds": 75,
+        "restSeconds": 90,
         "progressionRuleId": "hold_v1"
        },
        {
-        "key": "LOWER_A.2",
+        "key": "GLUTE_A.2",
         "role": "secondary",
         "pattern": "hinge",
         "targets": [
@@ -37112,36 +37112,17 @@
         ],
         "gymExerciseId": null,
         "homeExerciseId": "bodyweight_single_leg_rdl",
-        "sets": 3,
+        "sets": 2,
         "repsMin": 10,
         "repsMax": 12,
         "durationSeconds": null,
-        "effort": "hard",
+        "effort": "moderate",
         "rirTarget": 2,
         "restSeconds": 60,
         "progressionRuleId": "hold_v1"
        },
        {
-        "key": "LOWER_A.3",
-        "role": "accessory",
-        "pattern": "lunge",
-        "targets": [
-         "glutes",
-         "quads"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "bodyweight_reverse_lunge",
-        "sets": 2,
-        "repsMin": 10,
-        "repsMax": 15,
-        "durationSeconds": null,
-        "effort": "moderate",
-        "rirTarget": 3,
-        "restSeconds": 60,
-        "progressionRuleId": "hold_v1"
-       },
-       {
-        "key": "LOWER_A.4",
+        "key": "GLUTE_A.3",
         "role": "accessory",
         "pattern": "hip_abduction",
         "targets": [
@@ -37149,7 +37130,7 @@
         ],
         "gymExerciseId": null,
         "homeExerciseId": "standing_bodyweight_hip_abduction",
-        "sets": 3,
+        "sets": 2,
         "repsMin": 15,
         "repsMax": 20,
         "durationSeconds": null,
@@ -37159,7 +37140,25 @@
         "progressionRuleId": "hold_v1"
        },
        {
-        "key": "LOWER_A.5",
+        "key": "GLUTE_A.4",
+        "role": "secondary",
+        "pattern": "horizontal_push",
+        "targets": [
+         "chest"
+        ],
+        "gymExerciseId": null,
+        "homeExerciseId": "wall_push_up",
+        "sets": 3,
+        "repsMin": 15,
+        "repsMax": 25,
+        "durationSeconds": null,
+        "effort": "moderate",
+        "rirTarget": 2,
+        "restSeconds": 60,
+        "progressionRuleId": "hold_v1"
+       },
+       {
+        "key": "GLUTE_A.5",
         "role": "accessory",
         "pattern": "calf_raise",
         "targets": [
@@ -37179,12 +37178,12 @@
       ]
      },
      {
-      "slotCode": "LOWER_B",
-      "title": "Lower B: sumo squat",
+      "slotCode": "GLUTE_B",
+      "title": "Glutes B: sumo squat and step-up",
       "focus": "glutes_lower",
       "items": [
        {
-        "key": "LOWER_B.1",
+        "key": "GLUTE_B.1",
         "role": "anchor",
         "pattern": "squat",
         "targets": [
@@ -37194,17 +37193,17 @@
         ],
         "gymExerciseId": null,
         "homeExerciseId": "bodyweight_sumo_squat",
-        "sets": 4,
+        "sets": 3,
         "repsMin": 15,
         "repsMax": 20,
         "durationSeconds": null,
-        "effort": "hard",
+        "effort": "moderate",
         "rirTarget": 2,
         "restSeconds": 75,
         "progressionRuleId": "hold_v1"
        },
        {
-        "key": "LOWER_B.2",
+        "key": "GLUTE_B.2",
         "role": "secondary",
         "pattern": "step_up",
         "targets": [
@@ -37215,34 +37214,15 @@
         "homeExerciseId": "bodyweight_step_up",
         "sets": 3,
         "repsMin": 10,
-        "repsMax": 12,
+        "repsMax": 15,
         "durationSeconds": null,
-        "effort": "hard",
+        "effort": "moderate",
         "rirTarget": 2,
         "restSeconds": 60,
         "progressionRuleId": "hold_v1"
        },
        {
-        "key": "LOWER_B.3",
-        "role": "secondary",
-        "pattern": "hinge",
-        "targets": [
-         "glutes",
-         "hamstrings"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "bodyweight_single_leg_rdl",
-        "sets": 3,
-        "repsMin": 10,
-        "repsMax": 12,
-        "durationSeconds": null,
-        "effort": "moderate",
-        "rirTarget": 3,
-        "restSeconds": 60,
-        "progressionRuleId": "hold_v1"
-       },
-       {
-        "key": "LOWER_B.4",
+        "key": "GLUTE_B.3",
         "role": "accessory",
         "pattern": "hip_abduction",
         "targets": [
@@ -37260,107 +37240,7 @@
         "progressionRuleId": "hold_v1"
        },
        {
-        "key": "LOWER_B.5",
-        "role": "accessory",
-        "pattern": "horizontal_push",
-        "targets": [
-         "chest"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "wall_push_up",
-        "sets": 3,
-        "repsMin": 12,
-        "repsMax": 20,
-        "durationSeconds": null,
-        "effort": "moderate",
-        "rirTarget": 2,
-        "restSeconds": 60,
-        "progressionRuleId": "hold_v1"
-       }
-      ]
-     },
-     {
-      "slotCode": "LOWER_C",
-      "title": "Lower C: squat and step-up",
-      "focus": "glutes_lower",
-      "items": [
-       {
-        "key": "LOWER_C.1",
-        "role": "primary",
-        "pattern": "squat",
-        "targets": [
-         "quads",
-         "glutes"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "bodyweight_squat",
-        "sets": 3,
-        "repsMin": 15,
-        "repsMax": 20,
-        "durationSeconds": null,
-        "effort": "hard",
-        "rirTarget": 2,
-        "restSeconds": 75,
-        "progressionRuleId": "hold_v1"
-       },
-       {
-        "key": "LOWER_C.2",
-        "role": "secondary",
-        "pattern": "step_up",
-        "targets": [
-         "glutes",
-         "quads"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "bodyweight_step_up",
-        "sets": 3,
-        "repsMin": 10,
-        "repsMax": 12,
-        "durationSeconds": null,
-        "effort": "hard",
-        "rirTarget": 2,
-        "restSeconds": 60,
-        "progressionRuleId": "hold_v1"
-       },
-       {
-        "key": "LOWER_C.3",
-        "role": "secondary",
-        "pattern": "hinge",
-        "targets": [
-         "glutes",
-         "hamstrings"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "bodyweight_single_leg_rdl",
-        "sets": 3,
-        "repsMin": 10,
-        "repsMax": 12,
-        "durationSeconds": null,
-        "effort": "moderate",
-        "rirTarget": 2,
-        "restSeconds": 60,
-        "progressionRuleId": "hold_v1"
-       },
-       {
-        "key": "LOWER_C.4",
-        "role": "accessory",
-        "pattern": "hip_abduction",
-        "targets": [
-         "glute_med"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "standing_bodyweight_hip_abduction",
-        "sets": 3,
-        "repsMin": 15,
-        "repsMax": 20,
-        "durationSeconds": null,
-        "effort": "moderate",
-        "rirTarget": 2,
-        "restSeconds": 45,
-        "progressionRuleId": "hold_v1"
-       },
-       {
-        "key": "LOWER_C.5",
+        "key": "GLUTE_B.4",
         "role": "accessory",
         "pattern": "core_anti_extension",
         "targets": [
@@ -37371,7 +37251,7 @@
         "sets": 2,
         "repsMin": null,
         "repsMax": null,
-        "durationSeconds": 30,
+        "durationSeconds": 40,
         "effort": "moderate",
         "rirTarget": null,
         "restSeconds": 45,
@@ -37380,32 +37260,13 @@
       ]
      },
      {
-      "slotCode": "LOWER_D",
-      "title": "Lower D: split squat and lunge",
+      "slotCode": "GLUTE_C",
+      "title": "Glutes C: reverse lunge",
       "focus": "glutes_lower",
       "items": [
        {
-        "key": "LOWER_D.1",
+        "key": "GLUTE_C.1",
         "role": "primary",
-        "pattern": "lunge",
-        "targets": [
-         "quads",
-         "glutes"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "bodyweight_bulgarian_split_squat",
-        "sets": 4,
-        "repsMin": 10,
-        "repsMax": 15,
-        "durationSeconds": null,
-        "effort": "moderate",
-        "rirTarget": 3,
-        "restSeconds": 75,
-        "progressionRuleId": "hold_v1"
-       },
-       {
-        "key": "LOWER_D.2",
-        "role": "secondary",
         "pattern": "lunge",
         "targets": [
          "glutes",
@@ -37414,16 +37275,16 @@
         "gymExerciseId": null,
         "homeExerciseId": "bodyweight_reverse_lunge",
         "sets": 3,
-        "repsMin": 10,
+        "repsMin": 12,
         "repsMax": 15,
         "durationSeconds": null,
-        "effort": "hard",
+        "effort": "moderate",
         "rirTarget": 2,
-        "restSeconds": 60,
+        "restSeconds": 75,
         "progressionRuleId": "hold_v1"
        },
        {
-        "key": "LOWER_D.3",
+        "key": "GLUTE_C.2",
         "role": "secondary",
         "pattern": "hinge",
         "targets": [
@@ -37432,17 +37293,17 @@
         ],
         "gymExerciseId": null,
         "homeExerciseId": "bodyweight_single_leg_rdl",
-        "sets": 3,
+        "sets": 2,
         "repsMin": 10,
         "repsMax": 12,
         "durationSeconds": null,
-        "effort": "hard",
+        "effort": "moderate",
         "rirTarget": 2,
         "restSeconds": 60,
         "progressionRuleId": "hold_v1"
        },
        {
-        "key": "LOWER_D.4",
+        "key": "GLUTE_C.3",
         "role": "accessory",
         "pattern": "hip_abduction",
         "targets": [
@@ -37460,8 +37321,8 @@
         "progressionRuleId": "hold_v1"
        },
        {
-        "key": "LOWER_D.5",
-        "role": "accessory",
+        "key": "GLUTE_C.4",
+        "role": "secondary",
         "pattern": "horizontal_push",
         "targets": [
          "chest"
@@ -37469,73 +37330,8 @@
         "gymExerciseId": null,
         "homeExerciseId": "wall_push_up",
         "sets": 3,
-        "repsMin": 12,
-        "repsMax": 20,
-        "durationSeconds": null,
-        "effort": "moderate",
-        "rirTarget": 2,
-        "restSeconds": 60,
-        "progressionRuleId": "hold_v1"
-       }
-      ]
-     },
-     {
-      "slotCode": "LOWER_E",
-      "title": "Lower E: sumo squat and split squat",
-      "focus": "glutes_lower",
-      "items": [
-       {
-        "key": "LOWER_E.1",
-        "role": "primary",
-        "pattern": "squat",
-        "targets": [
-         "quads",
-         "glutes",
-         "adductors"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "bodyweight_sumo_squat",
-        "sets": 4,
         "repsMin": 15,
-        "repsMax": 20,
-        "durationSeconds": null,
-        "effort": "moderate",
-        "rirTarget": 3,
-        "restSeconds": 75,
-        "progressionRuleId": "hold_v1"
-       },
-       {
-        "key": "LOWER_E.2",
-        "role": "secondary",
-        "pattern": "step_up",
-        "targets": [
-         "glutes",
-         "quads"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "bodyweight_step_up",
-        "sets": 3,
-        "repsMin": 10,
-        "repsMax": 12,
-        "durationSeconds": null,
-        "effort": "hard",
-        "rirTarget": 2,
-        "restSeconds": 60,
-        "progressionRuleId": "hold_v1"
-       },
-       {
-        "key": "LOWER_E.3",
-        "role": "secondary",
-        "pattern": "lunge",
-        "targets": [
-         "quads",
-         "glutes"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "bodyweight_split_squat",
-        "sets": 3,
-        "repsMin": 10,
-        "repsMax": 15,
+        "repsMax": 25,
         "durationSeconds": null,
         "effort": "moderate",
         "rirTarget": 2,
@@ -37543,25 +37339,7 @@
         "progressionRuleId": "hold_v1"
        },
        {
-        "key": "LOWER_E.4",
-        "role": "accessory",
-        "pattern": "hip_abduction",
-        "targets": [
-         "glute_med"
-        ],
-        "gymExerciseId": null,
-        "homeExerciseId": "standing_bodyweight_hip_abduction",
-        "sets": 3,
-        "repsMin": 15,
-        "repsMax": 20,
-        "durationSeconds": null,
-        "effort": "moderate",
-        "rirTarget": 2,
-        "restSeconds": 45,
-        "progressionRuleId": "hold_v1"
-       },
-       {
-        "key": "LOWER_E.5",
+        "key": "GLUTE_C.5",
         "role": "accessory",
         "pattern": "calf_raise",
         "targets": [
@@ -37577,9 +37355,91 @@
         "rirTarget": 2,
         "restSeconds": 45,
         "progressionRuleId": "hold_v1"
+       }
+      ]
+     },
+     {
+      "slotCode": "GLUTE_D",
+      "title": "Glutes D: split squat and step-up",
+      "focus": "glutes_lower",
+      "items": [
+       {
+        "key": "GLUTE_D.1",
+        "role": "anchor",
+        "pattern": "lunge",
+        "targets": [
+         "quads",
+         "glutes"
+        ],
+        "gymExerciseId": null,
+        "homeExerciseId": "bodyweight_bulgarian_split_squat",
+        "sets": 3,
+        "repsMin": 10,
+        "repsMax": 15,
+        "durationSeconds": null,
+        "effort": "moderate",
+        "rirTarget": 2,
+        "restSeconds": 90,
+        "progressionRuleId": "hold_v1"
        },
        {
-        "key": "LOWER_E.6",
+        "key": "GLUTE_D.2",
+        "role": "secondary",
+        "pattern": "step_up",
+        "targets": [
+         "glutes",
+         "quads"
+        ],
+        "gymExerciseId": null,
+        "homeExerciseId": "bodyweight_step_up",
+        "sets": 2,
+        "repsMin": 10,
+        "repsMax": 15,
+        "durationSeconds": null,
+        "effort": "moderate",
+        "rirTarget": 2,
+        "restSeconds": 60,
+        "progressionRuleId": "hold_v1"
+       },
+       {
+        "key": "GLUTE_D.3",
+        "role": "secondary",
+        "pattern": "hinge",
+        "targets": [
+         "glutes",
+         "hamstrings"
+        ],
+        "gymExerciseId": null,
+        "homeExerciseId": "bodyweight_single_leg_rdl",
+        "sets": 2,
+        "repsMin": 10,
+        "repsMax": 12,
+        "durationSeconds": null,
+        "effort": "moderate",
+        "rirTarget": 2,
+        "restSeconds": 60,
+        "progressionRuleId": "hold_v1"
+       },
+       {
+        "key": "GLUTE_D.4",
+        "role": "accessory",
+        "pattern": "hip_abduction",
+        "targets": [
+         "glute_med"
+        ],
+        "gymExerciseId": null,
+        "homeExerciseId": "standing_bodyweight_hip_abduction",
+        "sets": 2,
+        "repsMin": 15,
+        "repsMax": 20,
+        "durationSeconds": null,
+        "effort": "moderate",
+        "rirTarget": 2,
+        "restSeconds": 45,
+        "progressionRuleId": "hold_v1"
+       },
+       {
+        "key": "GLUTE_D.5",
         "role": "accessory",
         "pattern": "core_anti_extension",
         "targets": [
@@ -37590,37 +37450,121 @@
         "sets": 2,
         "repsMin": null,
         "repsMax": null,
-        "durationSeconds": 30,
+        "durationSeconds": 40,
         "effort": "moderate",
         "rirTarget": null,
         "restSeconds": 45,
         "progressionRuleId": "timed_progression_v1"
        }
       ]
+     },
+     {
+      "slotCode": "GLUTE_E",
+      "title": "Glutes E: split squat",
+      "focus": "glutes_lower",
+      "items": [
+       {
+        "key": "GLUTE_E.1",
+        "role": "primary",
+        "pattern": "lunge",
+        "targets": [
+         "quads",
+         "glutes"
+        ],
+        "gymExerciseId": null,
+        "homeExerciseId": "bodyweight_split_squat",
+        "sets": 3,
+        "repsMin": 12,
+        "repsMax": 15,
+        "durationSeconds": null,
+        "effort": "moderate",
+        "rirTarget": 2,
+        "restSeconds": 75,
+        "progressionRuleId": "hold_v1"
+       },
+       {
+        "key": "GLUTE_E.2",
+        "role": "secondary",
+        "pattern": "hinge",
+        "targets": [
+         "glutes",
+         "hamstrings"
+        ],
+        "gymExerciseId": null,
+        "homeExerciseId": "bodyweight_single_leg_rdl",
+        "sets": 2,
+        "repsMin": 10,
+        "repsMax": 12,
+        "durationSeconds": null,
+        "effort": "moderate",
+        "rirTarget": 2,
+        "restSeconds": 60,
+        "progressionRuleId": "hold_v1"
+       },
+       {
+        "key": "GLUTE_E.3",
+        "role": "accessory",
+        "pattern": "hip_abduction",
+        "targets": [
+         "glute_med"
+        ],
+        "gymExerciseId": null,
+        "homeExerciseId": "standing_bodyweight_hip_abduction",
+        "sets": 2,
+        "repsMin": 15,
+        "repsMax": 20,
+        "durationSeconds": null,
+        "effort": "moderate",
+        "rirTarget": 2,
+        "restSeconds": 45,
+        "progressionRuleId": "hold_v1"
+       },
+       {
+        "key": "GLUTE_E.4",
+        "role": "secondary",
+        "pattern": "horizontal_push",
+        "targets": [
+         "chest"
+        ],
+        "gymExerciseId": null,
+        "homeExerciseId": "wall_push_up",
+        "sets": 3,
+        "repsMin": 15,
+        "repsMax": 25,
+        "durationSeconds": null,
+        "effort": "moderate",
+        "rirTarget": 2,
+        "restSeconds": 60,
+        "progressionRuleId": "hold_v1"
+       }
+      ]
      }
     ],
     "reasonCode": "initial_block",
-    "summary": "Five short standing bodyweight sessions a week, each led by a different single-leg glute lift, plus wall push-ups and planks, ending with a lighter week.",
+    "summary": "Five standing bodyweight sessions, each led by a single-leg glute lift, with side-glute work daily and wall push-ups to keep the upper body going, ending with a lighter week.",
     "rationale": [
      {
-      "change": "",
+      "change": "Five distinct glute-led sessions instead of a mixed rotation",
       "why": "",
       "evidence": [
-       "G-SWAP",
        "G-FREQ",
-       "G-ANCHOR"
+       "G-ANCHOR",
+       "G-PRIORITY"
       ],
       "targets": [
        "glutes",
        "quads"
       ],
-      "exerciseIds": []
+      "exerciseIds": [
+       "bodyweight_bulgarian_split_squat",
+       "bodyweight_sumo_squat",
+       "bodyweight_reverse_lunge"
+      ]
      },
      {
-      "change": "Split squats, step-ups and single-leg hinges lead the glute work",
-      "why": "Your glutes are the priority, and loading one leg at a time makes bodyweight sets hard enough to keep them strong without floor work.",
+      "change": "Single-leg squats, step-ups and hinges replace plain squats",
+      "why": "Without added load, working one leg at a time keeps sets hard enough to maintain strength, all standing with no floor work.",
       "evidence": [
-       "G-PRIORITY",
        "G-LOAD",
        "G-RIR"
       ],
@@ -37635,8 +37579,8 @@
       ]
      },
      {
-      "change": "Standing hip abduction every day",
-      "why": "Side glute work is spread across the week and adds direct priority sets while staying standing.",
+      "change": "Standing hip abduction in every session",
+      "why": "Small doses of side-glute work add priority volume across the week while costing little recovery.",
       "evidence": [
        "G-PRIORITY",
        "G-FREQ"
@@ -37649,11 +37593,24 @@
       ]
      },
      {
-      "change": "Wall push-ups and incline planks added",
-      "why": "Standing push and trunk work keeps the upper body active, since the floor-free options are limited.",
+      "change": "Moderate weekly leg volume for maintenance",
+      "why": "Your goal is to keep what you have, so leg and glute work sits a little above a balanced week rather than at the upper limit, leaving room to recover.",
+      "evidence": [
+       "G-DOSE",
+       "G-FRACT"
+      ],
+      "targets": [
+       "glutes",
+       "quads"
+      ],
+      "exerciseIds": []
+     },
+     {
+      "change": "Higher-rep wall push-ups and incline planks",
+      "why": "These are the floor-free upper-body and trunk options at home, so more reps keep them challenging enough to maintain the chest.",
       "evidence": [
        "G-START",
-       "G-FREQ"
+       "G-LOAD"
       ],
       "targets": [
        "chest",
@@ -37662,23 +37619,6 @@
       "exerciseIds": [
        "wall_push_up",
        "incline_plank"
-      ]
-     },
-     {
-      "change": "Higher reps and more reps in reserve on two-leg squats",
-      "why": "Without added load, two-leg squats need more reps to be useful, and easier days keep the frequent leg work recoverable.",
-      "evidence": [
-       "G-LOAD",
-       "G-RIR",
-       "G-AUTO"
-      ],
-      "targets": [
-       "quads",
-       "glutes"
-      ],
-      "exerciseIds": [
-       "bodyweight_squat",
-       "bodyweight_sumo_squat"
       ]
      }
     ]
