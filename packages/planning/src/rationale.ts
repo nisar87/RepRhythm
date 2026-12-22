@@ -88,9 +88,9 @@ export function cleanRationale(items: readonly RationaleItem[], program: Program
  * taken from the saved plan. `starter` is the reviewed template week for the
  * same inputs, so "starter 6 · 3 days" is the comparison Claude was asked about.
  */
-export function rationaleView(items: readonly RationaleItem[], program: ProgramBody, starter: ProgramBody | null, catalog: CatalogView, venue: 'gym' | 'home'): RationaleView[] {
-  const cov = weeklyCoverage(program, catalog, venue);
-  const base = starter ? weeklyCoverage(starter, catalog, venue) : null;
+export function rationaleView(items: readonly RationaleItem[], program: ProgramBody, starter: ProgramBody | null, catalog: CatalogView, venue: 'gym' | 'home', perWeek?: number): RationaleView[] {
+  const cov = weeklyCoverage(program, catalog, venue, perWeek);
+  const base = starter ? weeklyCoverage(starter, catalog, venue, perWeek) : null;
   const round = (n: number) => Math.round(n * 10) / 10;
   return cleanRationale(items, program)
     .map((r, i) => {

@@ -387,7 +387,7 @@ export function planGate(x: { catalog: CatalogView; gymCtx: PlanningContext | nu
   const venue = p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
   const balanced = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: [], gymCtx, homeCtx, catalog: catalogView, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint });
   const areas = priorityAreas(p.focusAreas);
-  const bc = weeklyCoverage(balanced, catalogView, venue);
+  const bc = weeklyCoverage(balanced, catalogView, venue, p.weekdays.length);
   const doseTargets = {
     venue,
     priorityAreas: areas.map((a) => ({ area: a, muscles: PRIORITY_AREAS[a].targets, balancedDirect: bc[areaKey(a)]?.direct ?? 0, minimumDirect: Math.ceil((bc[areaKey(a)]?.direct ?? 0) * 1.3), minimumSessions: 2 })),
@@ -398,7 +398,7 @@ export function planGate(x: { catalog: CatalogView; gymCtx: PlanningContext | nu
     if (!parsed.success) return { body: null, problems: parsed.error.issues.slice(0, 6).map((i) => `schema: ${i.path.join('.')} ${i.message}`), codes: ['schema'] };
     const checked = validateProgram(repairProgram(parsed.data).body, { catalog: catalogView, gymCtx, homeCtx, sessionMinutes: p.sessionMinutes, allowlist });
     if (!checked.ok) return { body: null, problems: checked.issues.slice(0, 8).map((i) => `${i.path}: ${i.message}`), codes: checked.issues.slice(0, 6).map((i) => `${i.code}@${i.path}`) };
-    const report = planQualityReport(checked.body, balanced, catalogView, venue, p.focusAreas);
+    const report = planQualityReport(checked.body, balanced, catalogView, venue, p.focusAreas, p.weekdays.length);
     // Fat-loss cardio for extra weight must be low-impact (D-35).
     const impact = cardioDose(p.goals, p.startingPoint)?.lowImpactOnly ? impactfulCardio(checked.body, catalogView) : [];
     if (impact.length) report.push({ code: 'cardio_impact', detail: `conditioning must be low-impact (walking, bike or elliptical); replace ${impact.join(', ')}` } as (typeof report)[number]);

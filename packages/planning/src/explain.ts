@@ -91,10 +91,10 @@ const sum = (parts: { sets: number }[]) => round(parts.reduce((n, p) => n + p.se
 export function explainPlan(x: WhyInput): WhyPlan {
   const lines: WhyLine[] = [];
   const ctx = x.venue === 'gym' ? x.gymCtx : x.homeCtx;
-  const cov = weeklyCoverage(x.program, x.catalog, x.venue);
+  const cov = weeklyCoverage(x.program, x.catalog, x.venue, x.daysPerWeek);
   const base = { daysPerWeek: x.daysPerWeek, experience: x.experience, primaryGoal: x.primaryGoal, goals: x.goals, gymCtx: x.gymCtx, homeCtx: x.homeCtx, catalog: x.catalog, sessionMinutes: x.sessionMinutes, startingPoint: x.startingPoint };
   const balanced = composeFromTemplate({ ...base, focusAreas: [] });
-  const balCov = weeklyCoverage(balanced, x.catalog, x.venue);
+  const balCov = weeklyCoverage(balanced, x.catalog, x.venue, x.daysPerWeek);
 
   // Schedule → split
   const template = chooseTemplate(x.daysPerWeek, x.experience, x.primaryGoal);

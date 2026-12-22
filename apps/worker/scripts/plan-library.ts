@@ -97,7 +97,7 @@ function check(id: string, raw: unknown) {
   const { gate, req } = brief(s);
   const r = gate.examine(raw, req.allowlist);
   if (!r.body) return { scenario: s, body: null, problems: r.problems };
-  const floor = maintenanceProblems(r.body as ProgramBody, gate.balanced, gate.venue, s.focus);
+  const floor = maintenanceProblems(r.body as ProgramBody, gate.balanced, gate.venue, s.focus, s.days);
   return { scenario: s, body: floor.length ? null : r.body, problems: floor };
 }
 
@@ -106,9 +106,9 @@ function check(id: string, raw: unknown) {
  * a priority at a maintaining dose: at least two-thirds of its balanced-week direct sets
  * (about a third maintains muscle, Bickel 2011; two-thirds is the app's own floor, D-41).
  */
-function maintenanceProblems(body: ProgramBody, balanced: ProgramBody, venue: 'gym' | 'home', focus: Target[]): string[] {
-  const pc = weeklyCoverage(body, catalog, venue);
-  const bc = weeklyCoverage(balanced, catalog, venue);
+function maintenanceProblems(body: ProgramBody, balanced: ProgramBody, venue: 'gym' | 'home', focus: Target[], days: number): string[] {
+  const pc = weeklyCoverage(body, catalog, venue, days);
+  const bc = weeklyCoverage(balanced, catalog, venue, days);
   const prio = new Set(priorityAreas(focus).flatMap((a) => PRIORITY_AREAS[a].targets));
   return MAJOR_MUSCLES.filter((m) => !prio.has(m)).flatMap((m) => {
     const need = Math.ceil(((bc[m]?.direct ?? 0) * 2) / 3);

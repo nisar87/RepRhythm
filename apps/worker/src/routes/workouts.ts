@@ -777,7 +777,7 @@ workoutRoutes.get('/week', async (c) => {
   const weekStart = addDays(date, -isoWeekday(date));
   const catalog = await getCatalog(c.env);
   const venue = state.profile.defaultSetting;
-  const cov = weeklyCoverage(state.program.body, catalog.view, venue);
+  const cov = weeklyCoverage(state.program.body, catalog.view, venue, state.profile.weekdays.length);
   const focus = priorityAreas(state.profile.focusAreas).map((a) => AREA_TARGET[a]);
   const keys = [...new Set([...focus, ...MAJOR_MUSCLES])];
   const done = new Map<string, number>();

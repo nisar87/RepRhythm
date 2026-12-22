@@ -162,31 +162,43 @@ export function muscleContribution(e: { patterns: readonly MovementPattern[]; pr
 }
 
 /** Weekly dose per muscle and per priority area for one venue. */
-export function weeklyCoverage(program: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home'): Record<string, MuscleDose> {
+/**
+ * Sessions run in turn on each chosen day, so with more days than sessions some
+ * repeat within a week: with `perWeek` days, session i runs floor(days / n) times,
+ * plus once more for the first (days mod n). Without `perWeek` each counts once.
+ */
+export function sessionRepeats(slots: number, perWeek?: number): number[] {
+  if (!perWeek || perWeek <= slots) return Array.from({ length: slots }, () => 1);
+  return Array.from({ length: slots }, (_, i) => Math.floor(perWeek / slots) + (i < perWeek % slots ? 1 : 0));
+}
+
+export function weeklyCoverage(program: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home', perWeek?: number): Record<string, MuscleDose> {
   const out: Record<string, MuscleDose> = {};
+  const repeats = sessionRepeats(program.slots.length, perWeek);
   const get = (t: string) => (out[t] ??= { direct: 0, indirect: 0, sessions: 0 });
   const add = (k: string, w: number, sets: number) => {
     if (w >= 1) get(k).direct += sets; else if (w > 0) get(k).indirect += sets * w;
   };
-  for (const slot of program.slots) {
+  program.slots.forEach((slot, si) => {
+    const times = repeats[si]!;
     const hit = new Set<string>();
     for (const it of slot.items) {
       const id = venue === 'gym' ? it.gymExerciseId ?? it.homeExerciseId : it.homeExerciseId ?? it.gymExerciseId;
       const e = id ? catalog.get(id) : undefined;
       if (!e || it.role === 'conditioning' || it.role === 'warmup') continue;
       const c = muscleContribution(e);
-      for (const [t, w] of Object.entries(c)) add(t, w!, it.sets);
+      for (const [t, w] of Object.entries(c)) add(t, w!, it.sets * times);
       // A session trains a muscle when it is a listed primary target (a shoulder
       // press trains the side delts that day, even though its sets count at half).
       for (const t of e.primaryTargets) hit.add(t);
       // An area counts each set once, at the best weight among its muscles.
       for (const [a, def] of Object.entries(PRIORITY_AREAS)) {
-        add(areaKey(a as PriorityArea), Math.max(0, ...def.targets.map((t) => c[t] ?? 0)), it.sets);
+        add(areaKey(a as PriorityArea), Math.max(0, ...def.targets.map((t) => c[t] ?? 0)), it.sets * times);
         if (e.primaryTargets.some((t) => def.targets.includes(t))) hit.add(areaKey(a as PriorityArea));
       }
     }
-    for (const t of hit) get(t).sessions += 1;
-  }
+    for (const t of hit) get(t).sessions += times;
+  });
   return out;
 }
 
@@ -206,15 +218,15 @@ export function areaDose(cov: Record<string, MuscleDose>, area: PriorityArea): {
  * at least +30% direct weekly sets over a balanced week across ≥2 sessions,
  * and no major muscle loses sessions below twice a week (where balanced had it).
  */
-export function planQualityIssues(program: ProgramBody, balanced: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home', focus: Target[]): string[] {
-  return planQualityReport(program, balanced, catalog, venue, focus).map((r) => r.code);
+export function planQualityIssues(program: ProgramBody, balanced: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home', focus: Target[], perWeek?: number): string[] {
+  return planQualityReport(program, balanced, catalog, venue, focus, perWeek).map((r) => r.code);
 }
 
 /** Same checks with numbers, so a designer can be told exactly what to fix. Only the first three priorities count, as everywhere else. */
-export function planQualityReport(program: ProgramBody, balanced: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home', focus: readonly Target[]): { code: string; detail: string }[] {
+export function planQualityReport(program: ProgramBody, balanced: ProgramBody, catalog: CatalogView, venue: 'gym' | 'home', focus: readonly Target[], perWeek?: number): { code: string; detail: string }[] {
   const out: { code: string; detail: string }[] = [];
-  const pc = weeklyCoverage(program, catalog, venue);
-  const bc = weeklyCoverage(balanced, catalog, venue);
+  const pc = weeklyCoverage(program, catalog, venue, perWeek);
+  const bc = weeklyCoverage(balanced, catalog, venue, perWeek);
   const direct = (c: Record<string, MuscleDose>, k: string) => c[k]?.direct ?? 0;
   for (const a of priorityAreas(focus)) {
     const k = areaKey(a);

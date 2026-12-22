@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Exercise, FULL_GYM_PRESET, type Goal } from '@reprhythm/contracts';
-import { catalogView, chooseTemplate, composeFromTemplate, weeklyCoverage, type PlanningContext } from '../src/index.js';
+import { catalogView, chooseTemplate, composeFromTemplate, sessionRepeats, weeklyCoverage, MAJOR_MUSCLES, type PlanningContext } from '../src/index.js';
 import { approvedIds, asApproved } from './approved.js';
 
 const load = (f: string) => (JSON.parse(readFileSync(new URL(`../../../content/catalog/starter/${f}.json`, import.meta.url), 'utf8')) as unknown[]).map((x) => Exercise.parse(x));
@@ -76,5 +76,23 @@ describe('D-41 wording and home lower days', () => {
     const lowerB = p.slots.find((s) => s.slotCode === 'LOWER_B')!;
     expect(lowerB.items[0]!.homeExerciseId).toBe('dumbbell_bench_hip_thrust');
     expect(lowerB.items.some((i) => i.homeExerciseId === 'goblet_squat')).toBe(true);
+  });
+  it('counts sessions that repeat within a week: five days over three sessions run two of them twice', () => {
+    expect(sessionRepeats(3, 5)).toEqual([2, 2, 1]);
+    expect(sessionRepeats(4, 4)).toEqual([1, 1, 1, 1]);
+    const p = plan('muscle_gain', 3, 'intermediate', gym);
+    const once = weeklyCoverage(p, catalog, 'gym');
+    const six = weeklyCoverage(p, catalog, 'gym', 6);
+    expect(six.chest!.direct).toBe(once.chest!.direct * 2);
+    expect(six.chest!.sessions).toBe(once.chest!.sessions * 2);
+  });
+
+  it('a beginner on five or six days alternates upper and lower days and stays under the beginner weekly ceiling', () => {
+    for (const d of [5, 6]) {
+      expect(chooseTemplate(d, 'beginner', 'muscle_gain')).toBe('upper_lower_4');
+      const c = weeklyCoverage(plan('muscle_gain', d, 'beginner', gym), catalog, 'gym', d);
+      for (const m of MAJOR_MUSCLES.filter((x) => x !== 'glutes')) expect(c[m]?.direct ?? 0, `${m} d${d}`).toBeLessThanOrEqual(16);
+      for (const m of ['chest', 'lats', 'quads', 'hamstrings']) expect(c[m]?.sessions ?? 0, `${m} d${d}`).toBeGreaterThanOrEqual(2);
+    }
   });
 });

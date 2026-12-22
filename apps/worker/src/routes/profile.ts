@@ -245,7 +245,7 @@ profileRoutes.get('/plan/why', async (c) => {
   const starter = program!.source === 'claude' || program!.source === 'library'
     ? composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint })
     : null;
-  const rationale = rationaleView(program!.body.rationale ?? [], body, starter, catalog.view, venue);
+  const rationale = rationaleView(program!.body.rationale ?? [], body, starter, catalog.view, venue, p.weekdays.length);
   const sessions = body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));
   // The plan revision lets the app check that Today shows the same plan.
   return c.json({ venue, profileRevision: state.profileRevision, source: program!.source, model: program!.model, rationale, guidanceVersion: program!.body.guidanceVersion ?? null, program: { id: program!.id, revision: program!.revision }, ...why, sessions, block, rotation });

@@ -293,3 +293,5 @@ Template plans rebuild to v7 on next open, keeping their start date and block po
 
 **Why:** the API budget is small and every call costs money. A reviewed, research-checked library plus rules tuned on it lets most people get a designed plan with zero calls. It can't hold every combination, so the rules stay the general answer.
 
+**Addendum (2026-12-22): sessions that repeat count every time.** Sessions run in turn on each chosen day. When there are more days than sessions, some run twice in a week, and every weekly dose check (template caps, the plan gate, Why, week progress, the library check) now counts each run (`sessionRepeats`). This showed that a beginner choosing 5–6 days, who got 3 full-body sessions in rotation, was really doing full body 5–6 times a week, with weekly sets well over the beginner ceiling that the old count hid. Beginners on 5–6 days now alternate upper and lower days (the 4-session upper/lower plan in rotation), so each muscle is trained 2–3 times a week within the ceiling. Coaches writing the library plans made the same choice for beginners on 6 days.
+

@@ -220,7 +220,7 @@ export function chooseTemplate(daysPerWeek: number, experience: Experience, prim
   if (daysPerWeek === 3) return 'full_body_3';
   // Four days is an upper/lower split at every level (ACSM progression models; D-41).
   if (daysPerWeek === 4) return 'upper_lower_4';
-  if (experience === 'beginner') return 'full_body_3';
+  if (experience === 'beginner') return 'upper_lower_4';
   if (daysPerWeek === 5) return 'hybrid_5';
   return 'hybrid_6';
 }
@@ -402,7 +402,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   // placed is charged at its real count, so the budget is the added dose.
   const balanced = areas.length ? composeFromTemplate({ ...input, focusAreas: [] }) : null;
   const venue: 'gym' | 'home' = input.gymCtx ? 'gym' : 'home';
-  const baseCov = balanced ? weeklyCoverage(balanced, input.catalog, venue) : null;
+  const baseCov = balanced ? weeklyCoverage(balanced, input.catalog, venue, input.daysPerWeek) : null;
   const plan = new Map<string, { add: AreaAddon[]; extraSet: AreaAddon[] }>();
   // Per-session room: the program schema allows 10 exercises, the validator 28
   // sets; keep two sets spare for "one more set" boosts.
@@ -692,7 +692,7 @@ function capWeek(slots: ProgramSlot[], input: TemplateInput, venue: 'gym' | 'hom
   const rank: Record<string, number> = { accessory: 0, secondary: 1, primary: 2 };
   const exerciseOf = (it: ProgramItem) => input.catalog.get((venue === 'gym' ? it.gymExerciseId : it.homeExerciseId) ?? it.gymExerciseId ?? it.homeExerciseId ?? '');
   for (let guard = 0; guard < 60; guard++) {
-    const cov = weeklyCoverage({ slots } as ProgramBody, input.catalog, venue);
+    const cov = weeklyCoverage({ slots } as ProgramBody, input.catalog, venue, input.daysPerWeek);
     const over = MAJOR_MUSCLES.find((m) => {
       if (m === 'glutes') return false;
       const cap = WEEKLY_CEILING[input.experience] + (focus.has(m) ? 3 : 0);
@@ -728,7 +728,7 @@ function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: Read
         guard++;
         continue;
       }
-      const cov = weeklyCoverage({ slots } as ProgramBody, input.catalog, venue);
+      const cov = weeklyCoverage({ slots } as ProgramBody, input.catalog, venue, input.daysPerWeek);
       // Never cut another major muscle, or a chosen area, below its balanced weekly dose.
       const keys = (it: ProgramItem) => [...majorsOf(it), ...areasOf(it).map(areaKey)];
       const keepsBase = (it: ProgramItem, by: number) => protectedKeys.has(it.key) || !baseCov || keys(it).every((k) => (cov[k]?.direct ?? 0) - by >= (baseCov[k]?.direct ?? 0));
