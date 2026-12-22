@@ -9,7 +9,7 @@ import { FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/cont
 import { Chips, ErrorNote, OfflineNote, Sheet, humanize, shortDate, weekdayName } from '../ui.js';
 import { EquipmentPicker, HOME_BASE, kitPayload, type PlaceKit } from '../EquipmentPicker.js';
 import { Player } from './Player.js';
-import { fmtLoad, loadUnit, setUnits, toShown } from '../units.js';
+import { fmtDur, fmtLoad, loadUnit, setUnits, toShown } from '../units.js';
 
 export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: { onWorkoutChange: (inWorkout: boolean) => void; onOpenReview?: () => void; onOpenReminders?: () => void }) {
   const [view, setView] = useState<LocalToday | null>(null);
@@ -189,7 +189,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
                 <div className="thumb"><ExerciseArt pose={i.pose} bg={TILE.lilac} frame="finish" title={i.name} /></div>
                 <div className="pv-text">
                   <b>{i.name}</b>{i.substitutedFrom ? <span className="pill" style={{ marginLeft: 6 }}>swapped</span> : i.rotatedFrom ? <span className="pill new" style={{ marginLeft: 6 }}>new this block</span> : null}
-                  <span className="muted small">{i.sets} × {i.durationSeconds ? `${i.durationSeconds}s` : `${i.repsMin === i.repsMax ? i.repsMin : `${i.repsMin}–${i.repsMax}`} reps`}</span>
+                  <span className="muted small">{i.sets} × {i.durationSeconds ? fmtDur(i.durationSeconds) : `${i.repsMin === i.repsMax ? i.repsMin : `${i.repsMin}–${i.repsMax}`} reps`}</span>
                 </div>
               </li>
             ))}
@@ -391,7 +391,7 @@ const HomeIcon = () => (
 );
 
 function recapSet(x: { reps: number | null; loadKg: number | null; bandLevel: string | null; durationSeconds: number | null }) {
-  const amount = x.durationSeconds ? `${x.durationSeconds}s` : `${x.reps ?? 0}`;
+  const amount = x.durationSeconds ? fmtDur(x.durationSeconds) : `${x.reps ?? 0}`;
   if (x.loadKg) return `${amount} × ${fmtLoad(x.loadKg)}`;
   if (x.bandLevel) return `${amount} · ${x.bandLevel}`;
   return x.durationSeconds ? amount : `${amount} reps`;

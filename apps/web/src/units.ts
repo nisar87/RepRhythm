@@ -30,3 +30,8 @@ export function localizeText(text: string, u: Units = getUnits()): string {
 }
 /** Stepper step in the shown unit: 5 lb for plates and dumbbells, 10 lb for machines. */
 export const loadStep = (machine: boolean, u: Units = getUnits()) => (u === 'imperial' ? (machine ? 10 : 5) : machine ? 5 : 2.5);
+
+/** Whole minutes read as minutes (cardio), shorter holds as seconds. */
+export function fmtDur(s: number): string {
+  return s >= 120 && s % 60 === 0 ? `${s / 60} min` : `${s}s`;
+}

@@ -4,7 +4,7 @@ import { api, dropQueuedSet, finishWorkout, newSetId, pendingCount, pendingSets,
 import { Chips, ErrorNote, Sheet, Stepper, humanize, useNow } from '../ui.js';
 import { ExerciseArt, TILE, TargetsLabel, overlayTargets } from '../Art.js';
 import { ClockPicto, EquipPicto, LimitPicto } from '../Pictos.js';
-import { fmtLoad, fromShown, loadStep, loadUnit, localizeText, toShown } from '../units.js';
+import { fmtDur, fmtLoad, fromShown, loadStep, loadUnit, localizeText, toShown } from '../units.js';
 
 interface Option { id: string; name: string; cues: string[]; why?: string | null; alt: { start: string; finish: string } | null; status: string; pose: PoseSet | null; equipment: EquipmentId[][] }
 
@@ -104,7 +104,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
               {item.rotatedFrom && !item.substitutedFrom && <p className="rot-tag">New this block · in place of {item.rotatedFrom}</p>}
               <h1 className="ex-name">{item.name}</h1>
               <p className="ex-target">
-                <span>{item.sets} × {item.durationSeconds ? `${item.durationSeconds}s` : `${item.repsMin === item.repsMax ? item.repsMin : `${item.repsMin}–${item.repsMax}`} reps`}</span>
+                <span>{item.sets} × {item.durationSeconds ? fmtDur(item.durationSeconds) : `${item.repsMin === item.repsMax ? item.repsMin : `${item.repsMin}–${item.repsMax}`} reps`}</span>
                 <span className="muted">· rest {fmtRest(item.restSeconds)}</span>
               </p>
             </div>
@@ -455,13 +455,13 @@ function FinishSheet({ workoutId, complete, onClose, onDone }: { workoutId: stri
 
 function describeSet(s: SetLog, item: WorkoutItem, short = false) {
   if (short) {
-    const amount = s.durationSeconds !== null ? `${s.durationSeconds}s` : `${s.reps ?? 0}`;
+    const amount = s.durationSeconds !== null ? fmtDur(s.durationSeconds) : `${s.reps ?? 0}`;
     if (s.loadKg !== null) return `${fmtLoad(s.loadKg)} × ${amount}`;
     if (s.bandLevel) return `${s.bandLevel} × ${amount}`;
     return s.durationSeconds !== null ? amount : `${amount} reps`;
   }
   const parts: string[] = [];
-  if (s.durationSeconds !== null) parts.push(`${s.durationSeconds}s`);
+  if (s.durationSeconds !== null) parts.push(fmtDur(s.durationSeconds));
   if (s.reps !== null) parts.push(`${s.reps} reps`);
   if (s.loadKg !== null) parts.push(`${item.loadType === 'assisted_kg' ? 'assist ' : ''}${fmtLoad(s.loadKg)}`);
   if (s.bandLevel) parts.push(`${s.bandLevel} band`);

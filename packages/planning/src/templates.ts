@@ -50,7 +50,7 @@ const SLOTS: Record<string, TemplateSlot> = {
   FULL_A: {
     slotCode: 'FULL_A', title: 'Full body A', focus: 'full_body',
     items: [
-      T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'machine_hack_squat', 'leg_press', 'goblet_squat'], ['mini_band_squat', 'bodyweight_squat']),
+      T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'machine_hack_squat', 'leg_press', 'goblet_squat'], ['goblet_squat', 'mini_band_squat', 'bodyweight_squat']),
       T('primary', 'horizontal_push', ['chest', 'triceps'], ['flat_dumbbell_press', 'machine_chest_press', 'barbell_bench_press'], ['push_up', 'incline_push_up']),
       T('primary', 'vertical_pull', ['lats', 'biceps'], ['wide_grip_lat_pulldown', 'machine_assisted_pull_up'], ['long_band_anchored_row', 'long_band_bent_over_row']),
       T('secondary', 'hip_extension', ['glutes', 'hamstrings'], ['machine_hip_thrust', 'barbell_hip_thrust'], ['mini_band_glute_bridge']),
@@ -79,7 +79,8 @@ const SLOTS: Record<string, TemplateSlot> = {
       T('secondary', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl'], ['mini_band_prone_leg_curl', 'mini_band_standing_leg_curl']),
       T('accessory', 'elbow_extension', ['triceps'], ['rope_triceps_pushdown'], ['close_grip_push_up']),
       T('accessory', 'elbow_flexion', ['biceps'], ['cable_curl', 'dumbbell_hammer_curl'], ['long_band_curl']),
-      T('accessory', 'calf_raise', ['calves'], ['machine_standing_calf_raise', 'machine_seated_calf_raise'], ['bodyweight_calf_raise']),
+      // Side delts over calves: a full-body week otherwise has one lateral raise (D-40).
+      T('accessory', 'shoulder_raise', ['side_delts'], ['cable_lateral_raise', 'dumbbell_lateral_raise'], ['long_band_lateral_raise', 'dumbbell_lateral_raise']),
     ],
   },
   UPPER_A: {
@@ -110,7 +111,7 @@ const SLOTS: Record<string, TemplateSlot> = {
   LOWER_A: {
     slotCode: 'LOWER_A', title: 'Lower A', focus: 'lower',
     items: [
-      T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'machine_hack_squat', 'leg_press', 'goblet_squat'], ['mini_band_squat', 'bodyweight_squat']),
+      T('anchor', 'squat', ['quads', 'glutes'], ['barbell_back_squat', 'machine_hack_squat', 'leg_press', 'goblet_squat'], ['goblet_squat', 'mini_band_squat', 'bodyweight_squat']),
       T('primary', 'hinge', ['hamstrings', 'glutes'], ['dumbbell_romanian_deadlift', 'barbell_romanian_deadlift'], ['bodyweight_single_leg_rdl', 'long_band_romanian_deadlift']),
       T('secondary', 'lunge', ['quads', 'glutes'], ['dumbbell_reverse_lunge', 'dumbbell_bulgarian_split_squat'], ['bodyweight_reverse_lunge', 'bodyweight_split_squat']),
       T('accessory', 'knee_flexion', ['hamstrings'], ['seated_leg_curl', 'lying_leg_curl']),
@@ -152,7 +153,7 @@ const SLOTS: Record<string, TemplateSlot> = {
   LEGS: {
     slotCode: 'LEGS', title: 'Legs', focus: 'legs',
     items: [
-      T('anchor', 'squat', ['quads', 'glutes'], ['machine_hack_squat', 'leg_press', 'barbell_back_squat', 'dumbbell_bulgarian_split_squat'], ['mini_band_squat', 'bodyweight_split_squat']),
+      T('anchor', 'squat', ['quads', 'glutes'], ['machine_hack_squat', 'leg_press', 'barbell_back_squat', 'dumbbell_bulgarian_split_squat'], ['goblet_squat', 'mini_band_squat', 'bodyweight_split_squat']),
       T('primary', 'hinge', ['hamstrings', 'glutes'], ['barbell_romanian_deadlift', 'dumbbell_romanian_deadlift'], ['long_band_romanian_deadlift', 'bodyweight_single_leg_rdl']),
       T('secondary', 'knee_extension', ['quads'], ['leg_extension'], ['seated_unloaded_knee_extension']),
       T('accessory', 'knee_flexion', ['hamstrings'], ['seated_leg_curl'], ['mini_band_prone_leg_curl', 'mini_band_standing_leg_curl']),

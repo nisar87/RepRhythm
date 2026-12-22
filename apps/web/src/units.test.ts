@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { fmtLoad, fromShown, getUnits, localizeText, setUnits, toShown } from './units.js';
+import { fmtDur, fmtLoad, fromShown, getUnits, localizeText, setUnits, toShown } from './units.js';
 
 describe('load units', () => {
   beforeEach(() => localStorage.clear());
@@ -18,5 +18,11 @@ describe('load units', () => {
     expect(localizeText('Last time: 3×12 @ 100 kg. Try 102.5 kg.')).toBe('Last time: 3×12 @ 220.5 lb. Try 226 lb.');
     setUnits('metric');
     expect(localizeText('Try 102.5 kg.')).toBe('Try 102.5 kg.');
+  });
+
+  it('shows cardio in minutes and short holds in seconds', () => {
+    expect(fmtDur(600)).toBe('10 min');
+    expect(fmtDur(45)).toBe('45s');
+    expect(fmtDur(90)).toBe('90s');
   });
 });
