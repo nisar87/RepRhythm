@@ -649,6 +649,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     });
     return { slotCode: code, title: def.title, focus: def.focus, items, ...(omitted.length ? { omitted } : {}) };
   });
+  ensureMainLift(slots, input, protectedKeys);
   capWeek(slots, input, venue, focusTargets);
   if (input.sessionMinutes) fitWeek(slots, input, protectedKeys, extraKeys, baseCov, venue, areas, (cardio?.minMinutesPerSession ?? 10) * 60);
 
@@ -687,6 +688,55 @@ export function slotSeconds(slot: ProgramSlot, catalog: CatalogView): number {
  * accessories first, never below 2 sets, and only from exercises aimed at that muscle; helper work counts at half, up to 4 sets more.
  * Focus muscles may go 3 sets higher, glutes 6 (squats, hinges and lunges all drive them).
  */
+/**
+ * Every session opens with a main lift (validator rule). When a kit or limit leaves a
+ * session without one (no loaded pull at home, no floor presses), promote the item that
+ * can be a main lift; failing that, lead the day with the best main lift the kit allows,
+ * as the reviewing coaches did (a squat or split squat on a day with no main press or pull).
+ */
+const MAIN_PATTERNS: Record<'upper' | 'lower', MovementPattern[]> = {
+  upper: ['horizontal_push', 'horizontal_pull', 'vertical_pull', 'vertical_push', 'lunge', 'squat', 'hinge', 'hip_extension'],
+  lower: ['squat', 'lunge', 'hinge', 'hip_extension', 'horizontal_push', 'horizontal_pull', 'vertical_pull', 'vertical_push'],
+};
+function ensureMainLift(slots: ProgramSlot[], input: TemplateInput, protectedKeys: Set<string>) {
+  const ctxs = ([['gym', input.gymCtx], ['home', input.homeCtx]] as const).filter((x): x is readonly ['gym' | 'home', PlanningContext] => !!x[1]);
+  const idOf = (it: ProgramItem, v: 'gym' | 'home') => (v === 'gym' ? it.gymExerciseId : it.homeExerciseId);
+  const scheme = schemeFor('primary', input.experience, input.primaryGoal);
+  for (const slot of slots) {
+    if (slot.items.some((i) => i.role === 'anchor' || i.role === 'primary')) continue;
+    const promotable = slot.items
+      .filter((it) => it.role === 'secondary' || it.role === 'accessory')
+      .filter((it) => ctxs.every(([v]) => { const id = idOf(it, v); const e = id ? input.catalog.get(id) : undefined; return !id || (!!e && e.execution.mode === 'reps' && roleAccepts(v, 'primary', e)); }) && ctxs.some(([v]) => !!idOf(it, v)))
+      .sort((a, b) => b.sets - a.sets)[0];
+    if (promotable) {
+      Object.assign(promotable, { role: 'primary', sets: Math.max(promotable.sets, scheme.sets), repsMin: scheme.repsMin, repsMax: scheme.repsMax, rirTarget: scheme.rir, effort: scheme.effort, restSeconds: scheme.rest });
+      slot.items.sort((a, b) => (b === promotable ? 1 : 0) - (a === promotable ? 1 : 0));
+      protectedKeys.add(promotable.key);
+      continue;
+    }
+    const kind = /lower|leg/i.test(slot.title) ? 'lower' : 'upper';
+    for (const pattern of MAIN_PATTERNS[kind]) {
+      const picks = ctxs.map(([v, c]) => {
+        const used = new Set(slot.items.map((i) => idOf(i, v)).filter((x): x is string => !!x));
+        const e = pickExercise({ role: 'primary', pattern, targets: [] } as unknown as TemplateItem, v, c, input.catalog, input.experience, used);
+        return [v, e && e.execution.mode === 'reps' ? e : null] as const;
+      });
+      const ref = picks.find(([, e]) => e)?.[1];
+      if (!ref) continue;
+      const key = `${slot.slotCode}.${slot.items.length + 1}`;
+      slot.items.unshift({
+        key, role: 'primary', pattern, targets: ref.primaryTargets.slice(0, 3),
+        gymExerciseId: picks.find(([v]) => v === 'gym')?.[1]?.id ?? null,
+        homeExerciseId: picks.find(([v]) => v === 'home')?.[1]?.id ?? null,
+        sets: scheme.sets, repsMin: scheme.repsMin, repsMax: scheme.repsMax, durationSeconds: null,
+        effort: scheme.effort, rirTarget: scheme.rir, restSeconds: scheme.rest, progressionRuleId: progressionRule(ref),
+      });
+      protectedKeys.add(key);
+      break;
+    }
+  }
+}
+
 function capWeek(slots: ProgramSlot[], input: TemplateInput, venue: 'gym' | 'home', focus: ReadonlySet<string>) {
   const rank: Record<string, number> = { accessory: 0, secondary: 1, primary: 2 };
   const exerciseOf = (it: ProgramItem) => input.catalog.get((venue === 'gym' ? it.gymExerciseId : it.homeExerciseId) ?? it.gymExerciseId ?? it.homeExerciseId ?? '');
