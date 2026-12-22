@@ -210,7 +210,7 @@ export function WhySheet({ workout, today, onStale, onClose }: { workout: Workou
                     <span className="cov-bar" style={{ width: `${(c.sets / max) * 100}%` }} />
                     {c.balanced !== c.sets && <span className="cov-base" style={{ left: `${(c.balanced / max) * 100}%` }} title="Balanced week" />}
                   </span>
-                  <span className="cov-n">{c.sets}<small>×{c.sessions}</small></span>
+                  <span className="cov-n">{c.sets > 0 ? <>{c.sets}<small>×{c.sessions}</small></> : <small>help only</small>}</span>
                   {c.parts && <span className="cov-parts muted small">{c.parts.map((p) => `${p.label} ${p.sets}`).join(' · ')}</span>}
                 </div>
               ))}
