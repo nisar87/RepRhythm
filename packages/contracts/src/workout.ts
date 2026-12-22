@@ -121,7 +121,7 @@ export const TodayView = z.object({
     /** 1 for the first block; blocks repeat after blockWeeks. */
     block: z.number().int().default(1),
     /** In the first week of a new block: how the previous block went (spec §6 rule 7). */
-    lastBlock: z.object({ done: z.number().int(), planned: z.number().int(), changes: z.array(z.object({ from: z.string(), to: z.string() })).max(40).default([]) }).nullable().default(null),
+    lastBlock: z.object({ done: z.number().int(), planned: z.number().int(), changes: z.array(z.object({ from: z.string(), to: z.string(), day: z.string().nullable().default(null) })).max(40).default([]) }).nullable().default(null),
   }).nullable(),
   /** Repeated schedule mismatch: a suggested schedule the person can accept (spec §7). */
   checkIn: z.object({

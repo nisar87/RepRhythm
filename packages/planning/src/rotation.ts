@@ -200,19 +200,20 @@ export function rotationFor(input: RotationInput): Record<string, RotatedItem> {
  * What changed when this block started, across all sessions (for the block review);
  * with vsPlan, what differs from the original plan this block (for Why this plan?).
  */
-export function blockChanges(input: Omit<RotationInput, 'slotIndex'>, nameOf: (id: string) => string, vsPlan = false): { from: string; to: string }[] {
+export function blockChanges(input: Omit<RotationInput, 'slotIndex'>, nameOf: (id: string) => string, vsPlan = false): { from: string; to: string; day: string | null }[] {
   if (input.block < 2) return [];
   const seen = new Set<string>();
-  const out: { from: string; to: string }[] = [];
+  const out: { from: string; to: string; day: string | null }[] = [];
   for (let s = 0; s < input.program.slots.length; s++) {
     const now = rotationFor({ ...input, slotIndex: s });
     const before = vsPlan ? {} : rotationFor({ ...input, block: input.block - 1, slotIndex: s });
     for (const item of input.program.slots[s]!.items) {
       const a = before[item.key]?.exerciseId ?? now[item.key]?.fromId ?? null;
       const b = now[item.key]?.exerciseId ?? before[item.key]?.fromId ?? null;
-      if (!a || !b || a === b || seen.has(`${a}>${b}`)) continue;
-      seen.add(`${a}>${b}`);
-      out.push({ from: nameOf(a), to: nameOf(b) });
+      const day = input.program.slots[s]!.title;
+      if (!a || !b || a === b || seen.has(`${day}:${a}>${b}`)) continue;
+      seen.add(`${day}:${a}>${b}`);
+      out.push({ from: nameOf(a), to: nameOf(b), day });
     }
   }
   return out;
