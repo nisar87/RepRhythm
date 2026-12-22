@@ -237,9 +237,11 @@ export function explainPlan(x: WhyInput): WhyPlan {
     // Arms count too: a kit with no curl leaves biceps with only the help pulls give.
     const missing = [...MAJOR_MUSCLES, 'biceps', 'triceps'].filter((m) => (cov[m]?.direct ?? 0) === 0) as Target[];
     const needsAnchor = missing.some((m) => m === 'lats' || m === 'side_delts' || m === 'upper_back');
+    const hasDb = inv.has('dumbbell');
     const tip = x.venue !== 'home' || missing.length === 0 ? ''
-      : needsAnchor ? ' Long bands with a door anchor, or dumbbells, would cover them.'
-      : ' A long band or dumbbells would cover them.';
+      : needsAnchor
+        ? hasDb ? ' A flat bench to support a one-arm row, or long bands with a door anchor, would cover them.' : ' Long bands with a door anchor, or dumbbells, would cover them.'
+        : hasDb ? ' A long band would cover them.' : ' A long band or dumbbells would cover them.';
     lines.push({
       kind: 'equipment',
       title: x.venue === 'gym' ? `Gym: ${kit}` : `Home: ${kit}`,
