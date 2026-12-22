@@ -29,7 +29,7 @@ describe('bundled plan library', () => {
     const acc = await addAccount(h);
     const body = structuredClone(PROFILE);
     Object.assign(body.profile, { goals: ['muscle_gain'], primaryGoal: 'muscle_gain', experience: 'beginner', yearsTrained: 0, weekdays: [1, 4], sessionMinutes: 30, focusAreas: [], startingPoint: 'muscular' });
-    body.equipment = [{ setting: 'gym', items: [...entry.kit], bandLevels: { mini: ['light', 'medium', 'heavy'], long: ['light', 'medium', 'heavy'] } }];
+    (body as { equipment: unknown[] }).equipment = [{ setting: 'gym', items: [...entry.kit], bandLevels: { mini: ['light', 'medium', 'heavy'], long: ['light', 'medium', 'heavy'] } }];
     const put = await h.call('PUT', '/v1/me/profile', { body, token: acc.token });
     expect(put.status).toBe(200);
     await h.call('GET', '/v1/me/today', { token: acc.token });
