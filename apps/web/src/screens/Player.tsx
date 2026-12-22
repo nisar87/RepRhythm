@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { EquipmentId, PoseSet, SetLog, TodayView, WorkoutItem } from '@reprhythm/contracts';
-import { api, dropQueuedSet, finishWorkout, newSetId, pendingCount, pendingSets, prefs, queueSet } from '../api.js';
+import { api, finishWorkout, newSetId, pendingCount, pendingSets, prefs, queueSet, removeLoggedSet } from '../api.js';
 import { Chips, ErrorNote, Sheet, Stepper, humanize, useNow } from '../ui.js';
 import { ExerciseArt, TILE, TargetsLabel, overlayTargets } from '../Art.js';
 import { ClockPicto, EquipPicto, LimitPicto } from '../Pictos.js';
@@ -59,15 +59,12 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
   };
 
   const removeSet = async (s: SetLog) => {
-    dropQueuedSet(s.id);
     setLocal((l) => l.filter((x) => x.id !== s.id));
-    if (w.sets.some((x) => x.id === s.id)) {
-      try {
-        await api('DELETE', `/me/workouts/${w.id}/sets/${s.id}`);
-        onView({ ...view, workout: { ...w, sets: w.sets.filter((x) => x.id !== s.id) } });
-      } catch (e) {
-        setError(e);
-      }
+    try {
+      await removeLoggedSet(w.id, s.id);
+      if (w.sets.some((x) => x.id === s.id)) onView({ ...view, workout: { ...w, sets: w.sets.filter((x) => x.id !== s.id) } });
+    } catch (e) {
+      setError(e);
     }
   };
 

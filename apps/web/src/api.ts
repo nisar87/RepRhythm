@@ -222,6 +222,27 @@ export function dropQueuedSet(setId: string, account = currentAccount()) {
   writeOutbox(readAll<Pending>(OUTBOX_KEY).filter((p) => !(p.set.id === setId && p.account === account)));
 }
 
+/** The set being uploaded right now, if any. */
+let sending: string | null = null;
+/** Sets removed while their upload was in flight: deleted on the server once it lands. */
+const removedWhileSending = new Set<string>();
+
+/**
+ * Removes a logged set. A set still waiting in the outbox is just dropped; any other set
+ * (already saved, or being sent right now) is deleted on the server too (final audit 1-2).
+ */
+export async function removeLoggedSet(workoutId: string, setId: string): Promise<void> {
+  const queued = readAll<Pending>(OUTBOX_KEY).some((p) => p.set.id === setId && p.account === currentAccount());
+  dropQueuedSet(setId);
+  if (sending === setId) { removedWhileSending.add(setId); return; }
+  if (queued) return;
+  try {
+    await api('DELETE', `/me/workouts/${workoutId}/sets/${setId}`);
+  } catch (e) {
+    if (!(e instanceof ApiError && e.status === 404)) throw e;
+  }
+}
+
 let flushing: Promise<number> | null = null;
 /** Send queued sets, then queued finishes. Callers during a send wait for that same send. */
 export function flushOutbox(): Promise<number> {
@@ -248,11 +269,21 @@ async function doFlush(): Promise<number> {
       // previous request was in flight. api() reads the token synchronously,
       // in the same tick as this check.
       if (p.account !== currentAccount()) break;
+      // Removed by the person since this loop read the outbox: never upload it.
+      if (!readAll<Pending>(OUTBOX_KEY).some((q) => q.set.id === p.set.id && q.account === p.account)) continue;
+      sending = p.set.id;
       try {
         await api('POST', `/me/workouts/${p.workoutId}/sets`, p.set);
+        sending = null;
+        if (removedWhileSending.delete(p.set.id)) {
+          await api('DELETE', `/me/workouts/${p.workoutId}/sets/${p.set.id}`).catch(() => undefined);
+          continue;
+        }
         rememberSent(p.workoutId, p.set);
         dropQueuedSet(p.set.id, p.account);
       } catch (e) {
+        sending = null;
+        if (removedWhileSending.delete(p.set.id)) continue;
         // An exact replay is accepted by the server, so a 409 means this set id was
         // saved with different values and retrying can never succeed: drop it too.
         if (e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 429) {

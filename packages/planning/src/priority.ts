@@ -168,7 +168,10 @@ export function muscleContribution(e: { patterns: readonly MovementPattern[]; pr
  * plus once more for the first (days mod n). Without `perWeek` each counts once.
  */
 export function sessionRepeats(slots: number, perWeek?: number): number[] {
-  if (!perWeek || perWeek <= slots) return Array.from({ length: slots }, () => 1);
+  if (!perWeek || perWeek === slots) return Array.from({ length: slots }, () => 1);
+  // Fewer days than sessions: they take turns across weeks, so each runs that share of a week
+  // (one day with sessions A and B: each runs every other week). Totals are rounded below.
+  if (perWeek < slots) return Array.from({ length: slots }, () => perWeek / slots);
   return Array.from({ length: slots }, (_, i) => Math.floor(perWeek / slots) + (i < perWeek % slots ? 1 : 0));
 }
 
@@ -199,6 +202,11 @@ export function weeklyCoverage(program: ProgramBody, catalog: CatalogView, venue
     }
     for (const t of hit) get(t).sessions += times;
   });
+  // Shares of a week (fewer days than sessions) are shown as whole sets and days, at least 1 when trained.
+  for (const d of Object.values(out)) {
+    if (!Number.isInteger(d.direct)) d.direct = d.direct > 0 ? Math.max(1, Math.round(d.direct)) : 0;
+    if (!Number.isInteger(d.sessions)) d.sessions = d.sessions > 0 ? Math.max(1, Math.round(d.sessions)) : 0;
+  }
   return out;
 }
 

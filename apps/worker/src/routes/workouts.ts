@@ -327,11 +327,18 @@ workoutRoutes.post('/days/:date/swap', async (c) => {
   const state = await loadUserState(c.env, acc.id);
   assertDate(date, state);
   let st = state;
+  let restore: (() => Promise<void>) | null = null;
   if (body.removeEquipment?.length) {
     const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
     const w = currentWorkout(state, view);
     const eq = state.equipment[w.setting];
     if (eq) {
+      // A refused swap must not leave the kit changed (final audit 5).
+      restore = async () => {
+        await c.env.DB.prepare('UPDATE equipment_settings SET data = ?, updated_at = ? WHERE account_id = ? AND setting = ?')
+          .bind(JSON.stringify(eq), nowIso(), acc.id, w.setting).run();
+        await ensureTemplateProgram(c.env, await loadUserState(c.env, acc.id), await getCatalog(c.env));
+      };
       const items = eq.items.filter((x) => !body.removeEquipment!.includes(x));
       if (items.length === 0) items.push('bodyweight');
       await c.env.DB.prepare('UPDATE equipment_settings SET data = ?, updated_at = ? WHERE account_id = ? AND setting = ?')
@@ -341,7 +348,12 @@ workoutRoutes.post('/days/:date/swap', async (c) => {
       st = await loadUserState(c.env, acc.id);
     }
   }
-  await applySwap(c.env, st, date, body.itemKey, body.exerciseId, body.expectedRevision);
+  try {
+    await applySwap(c.env, st, date, body.itemKey, body.exerciseId, body.expectedRevision);
+  } catch (e) {
+    if (restore) await restore();
+    throw e;
+  }
   return c.json(await today(c.env, acc.id, null));
 });
 
@@ -370,6 +382,7 @@ workoutRoutes.post('/days/:date/pain', async (c) => {
   if (!item) fail(404, 'not_found', 'Exercise not in this workout');
   const ex = catalog.view.get(item!.exerciseId);
   const now = nowIso();
+  const wasHidden = !!(await c.env.DB.prepare('SELECT 1 AS x FROM hidden_exercises WHERE account_id = ? AND exercise_id = ?').bind(acc.id, item!.exerciseId).first());
   const r: Restriction = { id: newId('rst_'), code: 'pain_injury', status: 'active', duration: 'temporary', note: null, clinicianProvided: false, exerciseId: item!.exerciseId, similarityGroup: ex?.similarityGroup ?? null, startedOn: date, resolvedOn: null };
   await c.env.DB.batch([
     c.env.DB.prepare('INSERT INTO restrictions (id, account_id, data, status, updated_at) VALUES (?, ?, ?, ?, ?)').bind(r.id, acc.id, JSON.stringify(r), 'active', now),
@@ -378,7 +391,14 @@ workoutRoutes.post('/days/:date/pain', async (c) => {
   state = await loadUserState(c.env, acc.id);
   const row = activeRow(state, date);
   if (body.action === 'replace' && body.replacementId) {
-    await applySwap(c.env, state, date, body.itemKey, body.replacementId, body.expectedRevision);
+    try {
+      await applySwap(c.env, state, date, body.itemKey, body.replacementId, body.expectedRevision);
+    } catch (e) {
+      // A refused replacement leaves no limit behind, so a retry does not save it twice.
+      await c.env.DB.prepare('DELETE FROM restrictions WHERE id = ? AND account_id = ?').bind(r.id, acc.id).run();
+      if (!wasHidden) await c.env.DB.prepare("DELETE FROM hidden_exercises WHERE account_id = ? AND exercise_id = ? AND reason = 'pain'").bind(acc.id, item!.exerciseId).run();
+      throw e;
+    }
   } else if (row) {
     const cur = workoutFromRow(row, state);
     const hasSets = cur.sets.some((s) => s.itemKey === body.itemKey);
