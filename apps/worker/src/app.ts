@@ -9,6 +9,8 @@
  *   /v1/review/*              catalog review (reviewer/admin)
  *   /v1/dev/*                 staging-only tooling (DEV_TOOLS_KEY)
  *   /v1/admin/decisions/ask   build-time Claude decisions (admin, staging/test only; D-36)
+ *   /.well-known/*, /oauth/*  sign-in for AI assistants (OAuth 2.1, D-45)
+ *   /mcp                      the AI assistant connector (MCP, OAuth bearer)
  */
 import { Hono } from 'hono';
 import type { AppEnv } from './env.js';
@@ -22,6 +24,9 @@ import { bodyRoutes } from './routes/body.js';
 import { devRoutes, reviewRoutes } from './routes/review.js';
 import { decisionBuildRoutes } from './routes/decisions-build.js';
 import { accountRateLimit } from './ratelimit.js';
+import { aiRoutes } from './routes/ai.js';
+import { oauthRoutes } from './mcp/oauth.js';
+import { mcpRoutes } from './mcp/server.js';
 import { ApiFailure, errorResponse, newId } from './util.js';
 
 export function createApp(): Hono<AppEnv> {
@@ -47,11 +52,16 @@ export function createApp(): Hono<AppEnv> {
   app.route('/v1/me', feedbackRoutes);
   app.route('/v1/me', reminderRoutes);
   app.route('/v1/me', bodyRoutes);
+  app.route('/v1/me', aiRoutes);
   app.route('/v1/admin/feedback', adminFeedbackRoutes);
 
   app.route('/v1/review', reviewRoutes);
   app.route('/v1/dev', devRoutes);
   app.route('/v1/admin/decisions', decisionBuildRoutes);
+
+  // AI assistant connector (D-45): OAuth discovery and sign-in, and the MCP endpoint.
+  app.route('/', oauthRoutes);
+  app.route('/', mcpRoutes);
 
   app.all('/v1/*', (c) => c.json({ error: { code: 'not_found', message: 'Not found', requestId: c.get('requestId') } }, 404));
 

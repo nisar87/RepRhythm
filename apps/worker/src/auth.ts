@@ -21,7 +21,7 @@ const hourNow = () => Math.floor(Date.now() / 3_600_000);
  * Takes a guess slot before the number is checked, in one statement per bucket, so guesses sent
  * at once cannot all slip past the limit (they used to be counted only after the lookup).
  */
-async function claimGuess(db: D1Database, bucket: string, limit: number): Promise<boolean> {
+export async function claimGuess(db: D1Database, bucket: string, limit: number): Promise<boolean> {
   const row = await db
     .prepare(
       `INSERT INTO auth_failures (bucket, window_start, count) VALUES (?, ?, 1)
@@ -34,7 +34,7 @@ async function claimGuess(db: D1Database, bucket: string, limit: number): Promis
 }
 
 /** A correct number gives its slots back: only wrong guesses count. */
-async function releaseGuess(db: D1Database, buckets: string[]): Promise<void> {
+export async function releaseGuess(db: D1Database, buckets: string[]): Promise<void> {
   const h = hourNow();
   await db.batch(buckets.map((b) => db.prepare('UPDATE auth_failures SET count = MAX(0, count - 1) WHERE bucket = ? AND window_start = ?').bind(b, h)));
 }

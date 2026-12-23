@@ -46,11 +46,35 @@ export interface UserState {
   sets: (SetLog & { workoutId: string })[];
   /** Name and role, read in the same batch so Today needs no extra round trip. */
   account: { preferredName: string | null; role: string } | null;
+  /** Exercises chosen for planned movements (D-45). */
+  pins: ExercisePin[];
+}
+
+export interface ExercisePin {
+  slotCode: string;
+  itemKey: string;
+  pattern: string;
+  exerciseId: string;
+  setting: Setting;
+}
+
+/** Item key → chosen exercise for one place, matched to the current plan by key, else by the slot's same movement. */
+export function pinsFor(state: Pick<UserState, 'pins' | 'program'>, setting: Setting): Record<string, string> {
+  const out: Record<string, string> = {};
+  const slots = state.program?.body.slots ?? [];
+  for (const pin of state.pins) {
+    if (pin.setting !== setting) continue;
+    const slot = slots.find((x) => x.slotCode === pin.slotCode);
+    if (!slot) continue;
+    const item = slot.items.find((i) => i.key === pin.itemKey && i.pattern === pin.pattern) ?? slot.items.find((i) => i.pattern === pin.pattern && !out[i.key]);
+    if (item && !out[item.key]) out[item.key] = pin.exerciseId;
+  }
+  return out;
 }
 
 export async function loadUserState(env: Env, accountId: string): Promise<UserState> {
   const db = env.DB;
-  const [p, eq, r, h, prog, w, s, a] = await db.batch([
+  const [p, eq, r, h, prog, w, s, a, pn] = await db.batch([
     db.prepare('SELECT data, revision FROM profiles WHERE account_id = ?').bind(accountId),
     db.prepare('SELECT data FROM equipment_settings WHERE account_id = ?').bind(accountId),
     db.prepare('SELECT data FROM restrictions WHERE account_id = ?').bind(accountId),
@@ -62,6 +86,7 @@ export async function loadUserState(env: Env, accountId: string): Promise<UserSt
          FROM set_logs WHERE account_id = ? AND deleted_at IS NULL ORDER BY logged_at DESC LIMIT 1500`,
     ).bind(accountId),
     db.prepare('SELECT preferred_name, role FROM accounts WHERE id = ?').bind(accountId),
+    db.prepare('SELECT slot_code, item_key, pattern, exercise_id, setting FROM exercise_pins WHERE account_id = ? ORDER BY created_at').bind(accountId),
   ]);
   const accRow = a?.results[0] as { preferred_name: string | null; role: string } | undefined;
   const profileRow = p!.results[0] as { data: string; revision: number } | undefined;
@@ -74,6 +99,7 @@ export async function loadUserState(env: Env, accountId: string): Promise<UserSt
   return {
     accountId,
     account: accRow ? { preferredName: accRow.preferred_name, role: accRow.role } : null,
+    pins: ((pn?.results ?? []) as { slot_code: string; item_key: string; pattern: string; exercise_id: string; setting: Setting }[]).map((x) => ({ slotCode: x.slot_code, itemKey: x.item_key, pattern: x.pattern, exerciseId: x.exercise_id, setting: x.setting })),
     profile: profileRow ? ProfileData.parse(JSON.parse(profileRow.data)) : null,
     profileRevision: profileRow?.revision ?? 0,
     equipment,

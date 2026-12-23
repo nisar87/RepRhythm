@@ -1,0 +1,555 @@
+/**
+ * What a connected AI assistant can do (D-45). Reads reuse the app's own routes, so the
+ * assistant sees exactly what the app shows. Every change goes through the same checks as the
+ * app: approved exercises only, equipment, limits and pain, and the plan rules decide sets and
+ * reps. Each change is logged with what undo needs, and Settings lists them with Undo.
+ *
+ * No Claude call is made here: the assistant's own app does the thinking (A15 holds).
+ */
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { Goal, ProfileData, RestrictionCode, Setting, type Exercise, type Restriction, type Target } from '@reprhythm/contracts';
+import { AREA_TARGET, PRIORITY_AREAS, blockPosition, ineligibility, patternAccepts, priorityAreas, rankedSubstitutes, type PriorityArea } from '@reprhythm/planning';
+import type { AppEnv, AuthedAccount, Env } from '../env.js';
+import { profileRoutes } from '../routes/profile.js';
+import { applyLimitsToActive, workoutRoutes } from '../routes/workouts.js';
+import { nutritionRoutes } from '../routes/nutrition.js';
+import { bodyRoutes } from '../routes/body.js';
+import { loadUserState, pinsFor, planningContext, type UserState } from '../state.js';
+import { ensureTemplateProgram, todayFor } from '../service.js';
+import { getCatalog } from '../catalog.js';
+import { ApiFailure, errorResponse, newId, nowIso } from '../util.js';
+import type { McpCaller } from './oauth.js';
+
+const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as const;
+const AREAS = Object.keys(PRIORITY_AREAS) as [PriorityArea, ...PriorityArea[]];
+const LIMIT_CODES = RestrictionCode.options.filter((x) => x !== 'pain_injury') as [string, ...string[]];
+
+const REASON: Record<string, string> = {
+  not_prescribable: 'it is not in the approved exercise list',
+  wrong_setting: 'it is not done at this place',
+  missing_equipment: 'it needs equipment that is not saved for this place',
+  hidden: 'the person hid it',
+  pain_blocked: 'the person reported pain with it or a similar movement',
+  restriction_blocked: 'it conflicts with one of the person’s limits',
+  unreviewed_for_restriction: 'it is not yet reviewed as safe for one of the person’s limits',
+  excluded: 'it is already used in this session',
+};
+
+// ---------- internal calls into the app's own routes ----------
+
+type InternalEnv = Env & { __mcpAccount: AuthedAccount };
+const internal = new Hono<AppEnv>();
+internal.use('*', async (c, next) => {
+  c.set('account', (c.env as InternalEnv).__mcpAccount);
+  c.set('requestId', 'mcp');
+  await next();
+});
+internal.route('/me', profileRoutes);
+internal.route('/me', workoutRoutes);
+internal.route('/me', nutritionRoutes);
+internal.route('/me', bodyRoutes);
+internal.onError((err, c) => (err instanceof ApiFailure ? errorResponse(c, err) : c.json({ error: { code: 'internal', message: 'Something went wrong.' } }, 500)));
+
+export interface ToolContext {
+  env: Env;
+  exec: ExecutionContext;
+  caller: McpCaller;
+  account: AuthedAccount;
+}
+
+/** Thrown for a refusal the assistant should read and act on (shown as a tool error, not a protocol error). */
+export class ToolRefusal extends Error {}
+
+async function app<T = any>(t: ToolContext, method: string, path: string, body?: unknown): Promise<T> {
+  const env: InternalEnv = { ...t.env, __mcpAccount: t.account };
+  const res = await internal.request(path, { method, headers: body === undefined ? {} : { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) }, env, t.exec);
+  const json = (await res.json().catch(() => null)) as any;
+  if (!res.ok) throw new ToolRefusal(json?.error?.message ?? `Request failed (${res.status})`);
+  return json as T;
+}
+
+async function stateOf(t: ToolContext): Promise<UserState> {
+  const s = await loadUserState(t.env, t.account.id);
+  if (!s.profile) throw new ToolRefusal('This person hasn’t finished setup in the RepRhythm app yet.');
+  return s;
+}
+
+async function logChange(t: ToolContext, kind: string, summary: string, undo: unknown): Promise<string> {
+  const id = newId('chg_');
+  await t.env.DB.prepare('INSERT INTO ai_changes (id, account_id, grant_id, client_name, kind, summary, undo, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, t.account.id, t.caller.grantId, t.caller.clientName, kind, summary.slice(0, 200), JSON.stringify(undo), nowIso()).run();
+  return id;
+}
+
+const names = (view: { get(id: string): Exercise | undefined }, ids: (string | null)[]) => Object.fromEntries(ids.filter((x): x is string => !!x).map((id) => [id, view.get(id)?.name ?? id]));
+const areaList = (focus: readonly Target[]) => priorityAreas(focus).map((a) => ({ area: a, label: PRIORITY_AREAS[a].label }));
+const placeName = (s: string) => (s === 'gym' ? 'gym' : 'home');
+
+// ---------- profile writes (schedule, goals) ----------
+
+type ProfilePatch = Partial<Pick<ProfileData, 'weekdays' | 'sessionMinutes' | 'defaultSetting' | 'goals' | 'primaryGoal' | 'focusAreas' | 'experience'>>;
+
+/** Applies fields to the saved setup with the app's own rules, rebuilds the plan, and returns what was there before. */
+export async function patchProfile(env: Env, accountId: string, patch: ProfilePatch): Promise<{ before: ProfilePatch; after: ProfilePatch }> {
+  const s = await loadUserState(env, accountId);
+  if (!s.profile) throw new ToolRefusal('Finish setup in the app first.');
+  const merged = { ...s.profile, ...patch };
+  if (patch.goals && !patch.primaryGoal && !patch.goals.includes(merged.primaryGoal)) merged.primaryGoal = patch.goals[0]!;
+  if (patch.primaryGoal && !merged.goals.includes(patch.primaryGoal)) merged.goals = [patch.primaryGoal, ...merged.goals].slice(0, 4);
+  merged.weekdays = [...new Set(merged.weekdays)].sort((a, b) => a - b);
+  const parsed = ProfileData.safeParse(merged);
+  if (!parsed.success) throw new ToolRefusal('That setup isn’t valid: ' + parsed.error.issues.map((i) => i.path.join('.')).join(', '));
+  if (!s.equipment[parsed.data.defaultSetting]) throw new ToolRefusal(`No ${placeName(parsed.data.defaultSetting)} equipment is saved. The person adds it in the app first.`);
+  const before: ProfilePatch = {};
+  const after: ProfilePatch = {};
+  for (const k of Object.keys(patch) as (keyof ProfilePatch)[]) {
+    (before as Record<string, unknown>)[k] = s.profile[k];
+    (after as Record<string, unknown>)[k] = parsed.data[k];
+  }
+  if (patch.goals || patch.primaryGoal) { before.goals = s.profile.goals; before.primaryGoal = s.profile.primaryGoal; after.goals = parsed.data.goals; after.primaryGoal = parsed.data.primaryGoal; }
+  const res = await env.DB.prepare('UPDATE profiles SET revision = revision + 1, data = ?, updated_at = ? WHERE account_id = ? AND revision = ?')
+    .bind(JSON.stringify(parsed.data), nowIso(), accountId, s.profileRevision).run();
+  if (!res.meta.changes) throw new ToolRefusal('The setup changed at the same moment. Try again.');
+  const next = await loadUserState(env, accountId);
+  await ensureTemplateProgram(env, next, await getCatalog(env));
+  return { before, after };
+}
+
+// ---------- undo ----------
+
+type Undo =
+  | { type: 'profile'; fields: ProfilePatch }
+  | { type: 'pin'; setting: 'gym' | 'home'; slotCode: string; itemKey: string; pattern: string; before: string | null }
+  | { type: 'restriction_added'; id: string }
+  | { type: 'restriction_resolved'; id: string }
+  | { type: 'hidden_added'; exerciseId: string }
+  | { type: 'hidden_removed'; exerciseId: string }
+  | { type: 'day'; date: string; before: { setting: 'gym' | 'home'; minutesCap: number | null; readiness: 'normal' | 'lighter' } };
+
+/** Reverses one logged change. Used by the app's Undo button and the assistant's undo tool. */
+export async function undoChange(env: Env, exec: ExecutionContext, account: AuthedAccount, changeId: string): Promise<string> {
+  const row = await env.DB.prepare('SELECT kind, summary, undo, undone_at FROM ai_changes WHERE id = ? AND account_id = ?').bind(changeId, account.id).first<{ kind: string; summary: string; undo: string; undone_at: string | null }>();
+  if (!row) throw new ToolRefusal('Change not found.');
+  if (row.undone_at) throw new ToolRefusal('That change was already undone.');
+  const u = JSON.parse(row.undo) as Undo;
+  const t = { env, exec, account, caller: { accountId: account.id, grantId: '', clientName: 'RepRhythm' } } as ToolContext;
+  const db = env.DB;
+  switch (u.type) {
+    case 'profile':
+      await patchProfile(env, account.id, u.fields);
+      break;
+    case 'pin':
+      if (u.before) {
+        await db.prepare('INSERT INTO exercise_pins (account_id, slot_code, item_key, pattern, exercise_id, setting, created_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(account_id, item_key, setting) DO UPDATE SET exercise_id = excluded.exercise_id, slot_code = excluded.slot_code, pattern = excluded.pattern')
+          .bind(account.id, u.slotCode, u.itemKey, u.pattern, u.before, u.setting, nowIso()).run();
+      } else {
+        await db.prepare('DELETE FROM exercise_pins WHERE account_id = ? AND item_key = ? AND setting = ?').bind(account.id, u.itemKey, u.setting).run();
+      }
+      break;
+    case 'restriction_added':
+      await app(t, 'POST', `/me/restrictions/${encodeURIComponent(u.id)}/resolve`, {});
+      break;
+    case 'restriction_resolved': {
+      const r = await db.prepare('SELECT data FROM restrictions WHERE id = ? AND account_id = ?').bind(u.id, account.id).first<{ data: string }>();
+      if (!r) throw new ToolRefusal('That limit no longer exists.');
+      const data = { ...(JSON.parse(r.data) as Restriction), status: 'active' as const, resolvedOn: null };
+      const stmts = [db.prepare("UPDATE restrictions SET data = ?, status = 'active', updated_at = ? WHERE id = ? AND account_id = ?").bind(JSON.stringify(data), nowIso(), u.id, account.id)];
+      if (data.code === 'pain_injury' && data.exerciseId) stmts.push(db.prepare("INSERT INTO hidden_exercises (account_id, exercise_id, reason, created_at) VALUES (?, ?, 'pain', ?) ON CONFLICT(account_id, exercise_id) DO UPDATE SET reason = 'pain'").bind(account.id, data.exerciseId, nowIso()));
+      await db.batch(stmts);
+      await applyLimitsToActive(env, account.id).catch(() => false);
+      break;
+    }
+    case 'hidden_added':
+      await app(t, 'DELETE', `/me/hidden/${encodeURIComponent(u.exerciseId)}`);
+      break;
+    case 'hidden_removed':
+      await app(t, 'POST', '/me/hidden', { exerciseId: u.exerciseId });
+      break;
+    case 'day': {
+      const today = await app(t, 'GET', '/me/today');
+      if (today.localDate !== u.date) throw new ToolRefusal('That day has passed, so there is nothing to undo.');
+      await app(t, 'POST', `/me/days/${u.date}/adapt`, { ...u.before, expectedRevision: today.workout?.revision ?? 0 });
+      break;
+    }
+  }
+  await db.prepare('UPDATE ai_changes SET undone_at = ? WHERE id = ? AND account_id = ?').bind(nowIso(), changeId, account.id).run();
+  return row.summary;
+}
+
+// ---------- tools ----------
+
+interface ToolDef {
+  name: string;
+  title: string;
+  description: string;
+  input: z.ZodType;
+  write: boolean;
+  run: (t: ToolContext, args: any) => Promise<unknown>;
+}
+
+const place = Setting.describe('gym or home');
+const Empty = z.object({}).strict();
+
+const tools: ToolDef[] = [
+  {
+    name: 'get_overview',
+    title: 'Overview',
+    write: false,
+    description: 'The person’s setup: name, age, height, weight, goals, priority areas, experience, training days, session length, usual place, equipment at gym and home, active limits and pain reports, hidden exercises, exercises they chose to keep, and where they are in the plan. Start here.',
+    input: Empty,
+    run: async (t) => {
+      const s = await stateOf(t);
+      const p = s.profile!;
+      const catalog = await getCatalog(t.env);
+      const { view } = catalog;
+      const { program } = await ensureTemplateProgram(t.env, s, catalog);
+      const today = todayFor(s).date;
+      const pos = program ? blockPosition(program.startDate, today < program.startDate ? program.startDate : today, program.body.blockWeeks) : null;
+      const slotTitle = (code: string) => program?.body.slots.find((x) => x.slotCode === code)?.title ?? code;
+      return {
+        name: t.account.preferredName,
+        today, timeZone: p.timeZone, units: p.units,
+        ageYears: p.ageYears, heightCm: p.heightCm, weightKg: p.weightKg, sexForEnergyEquations: p.equationSex, dailyActivity: p.baselineActivity, startingPoint: p.startingPoint,
+        goals: p.goals, mainGoal: p.primaryGoal, priorityAreas: areaList(p.focusAreas), experience: p.experience, yearsTrained: p.yearsTrained,
+        trainingDays: p.weekdays.map((d) => DAYS[d]), sessionMinutes: p.sessionMinutes, usualPlace: p.defaultSetting,
+        equipment: { gym: s.equipment.gym?.items ?? null, home: s.equipment.home?.items ?? null },
+        activeLimits: s.restrictions.filter((r) => r.status === 'active').map((r) => ({ id: r.id, kind: r.code, duration: r.duration, note: r.note, fromDoctor: r.clinicianProvided, exercise: r.exerciseId ? view.get(r.exerciseId)?.name ?? r.exerciseId : null, since: r.startedOn })),
+        hiddenExercises: s.hidden.filter((h) => h.reason === 'dislike').map((h) => ({ id: h.exerciseId, name: view.get(h.exerciseId)?.name ?? h.exerciseId })),
+        chosenExercises: s.pins.map((x) => ({ session: slotTitle(x.slotCode), slotCode: x.slotCode, itemKey: x.itemKey, place: x.setting, exercise: view.get(x.exerciseId)?.name ?? x.exerciseId, exerciseId: x.exerciseId })),
+        plan: program ? { source: program.source, startDate: program.startDate, blockWeeks: program.body.blockWeeks, block: pos?.block, weekOfBlock: pos?.week, lighterWeek: program.body.lighterWeek, sessions: program.body.slots.map((x) => x.title) } : null,
+      };
+    },
+  },
+  {
+    name: 'get_plan',
+    title: 'Weekly plan',
+    write: false,
+    description: 'The week’s sessions in order, the days each falls on, and every exercise with sets, reps or time, rest, reps-in-reserve target and main muscles. Each exercise has slotCode and key: use them with find_exercises and choose_exercise. Optionally for the other place.',
+    input: z.object({ place: place.optional() }).strict(),
+    run: async (t, a: { place?: 'gym' | 'home' }) => {
+      const r = await app(t, 'GET', `/me/plan/sheet${a.place ? `?setting=${a.place}` : ''}`);
+      return {
+        startDate: r.startDate, blockWeeks: r.blockWeeks,
+        sessions: r.sessions.map((x: any) => ({
+          slotCode: x.slotCode, title: x.title, days: x.weekdays.map((d: number) => DAYS[d]), place: x.setting, minutes: x.minutes,
+          exercises: x.items.map((i: any) => ({ key: i.key, exerciseId: i.exerciseId, name: i.name, role: i.role, sets: i.sets, reps: i.durationSeconds ? null : `${i.repsMin}-${i.repsMax}`, seconds: i.durationSeconds, restSeconds: i.restSeconds, repsInReserve: i.rirTarget, muscles: i.mainTargets })),
+        })),
+      };
+    },
+  },
+  {
+    name: 'get_today',
+    title: 'Today',
+    write: false,
+    description: 'Today: rest day or the workout (exercises, sets, reps, suggested loads, sets already logged), the place, whether it was made lighter or shorter, and the next training day.',
+    input: Empty,
+    run: async (t) => {
+      const v = await app(t, 'GET', '/me/today');
+      const w = v.workout;
+      return {
+        date: v.localDate, state: v.state, readiness: v.readiness,
+        workout: w ? { title: w.title, place: w.setting, status: w.status, minutes: w.estimatedMinutes, shortenedTo: w.minutesCap, exercises: w.items.filter((i: any) => i.role !== 'warmup').map((i: any) => ({ key: i.key, name: i.name, sets: i.sets, reps: i.durationSeconds ? null : `${i.repsMin}-${i.repsMax}`, seconds: i.durationSeconds, suggestedKg: i.suggestedLoadKg, suggestedBand: i.suggestedBandLevel, notes: i.notes })), setsLogged: (w.sets ?? []).length, notDone: w.droppedItems } : null,
+        next: v.nextTraining,
+      };
+    },
+  },
+  {
+    name: 'get_history',
+    title: 'Workout history',
+    write: false,
+    description: 'Past workouts, newest first: date, session, place, completed/partial/skipped, exercises done, number of sets, how hard it felt. Page back with before (a date).',
+    input: z.object({ limit: z.number().int().min(1).max(30).optional(), before: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }).strict(),
+    run: async (t, a: { limit?: number; before?: string }) => {
+      const q = new URLSearchParams({ limit: String(a.limit ?? 20), ...(a.before ? { before: a.before } : {}) });
+      const r = await app(t, 'GET', `/me/history?${q}`);
+      return { workouts: r.items.map((w: any) => ({ date: w.localDate, session: w.title, place: w.setting, status: w.status, effort: w.effort, sets: w.setCount, exercises: w.exercises })), olderBefore: r.nextBefore };
+    },
+  },
+  {
+    name: 'get_workout_sets',
+    title: 'Sets of one day',
+    write: false,
+    description: 'Every set logged on one date: exercise, reps, weight (kg), band, seconds, reps in reserve.',
+    input: z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).strict(),
+    run: async (t, a: { date: string }) => {
+      const rows = await t.env.DB.prepare(
+        `SELECT s.exercise_id, s.set_index, s.reps, s.load_kg, s.band_level, s.duration_s, s.rir FROM set_logs s JOIN workouts w ON w.id = s.workout_id
+          WHERE s.account_id = ? AND w.local_date = ? AND s.deleted_at IS NULL ORDER BY s.logged_at`,
+      ).bind(t.account.id, a.date).all<{ exercise_id: string; set_index: number; reps: number | null; load_kg: number | null; band_level: string | null; duration_s: number | null; rir: number | null }>();
+      const { view } = await getCatalog(t.env);
+      return { date: a.date, sets: rows.results.map((r) => ({ exercise: view.get(r.exercise_id)?.name ?? r.exercise_id, set: r.set_index, reps: r.reps, kg: r.load_kg, band: r.band_level, seconds: r.duration_s, repsInReserve: r.rir })) };
+    },
+  },
+  {
+    name: 'get_progress',
+    title: 'Progress',
+    write: false,
+    description: 'Strength trend per exercise (best set per session, estimated 1-rep max), this week’s sets per muscle against the plan, sessions done over the last six weeks, and body weight / waist logs.',
+    input: Empty,
+    run: async (t) => {
+      const [strength, week, consistency, body] = await Promise.all([app(t, 'GET', '/me/strength'), app(t, 'GET', '/me/week'), app(t, 'GET', '/me/consistency'), app(t, 'GET', '/me/body-logs')]);
+      return { strength: strength.exercises, thisWeek: week, lastSixWeeks: consistency.weeks, bodyLogs: body };
+    },
+  },
+  {
+    name: 'get_nutrition',
+    title: 'Food targets',
+    write: false,
+    description: 'Daily calories, protein, carbs and fat targets, maintenance calories and the goal adjustment, water, and recovery guidance the app gives this person.',
+    input: Empty,
+    run: async (t) => app(t, 'GET', '/me/nutrition'),
+  },
+  {
+    name: 'find_exercises',
+    title: 'Find allowed exercises',
+    write: false,
+    description: 'Approved exercises this person can do at a place with their equipment and limits. Give slotCode and key from get_plan to get only those that fit that planned movement (what choose_exercise accepts). Filter by muscle or by words in the name. Use this before suggesting exercises.',
+    input: z.object({ place: place.optional(), slotCode: z.string().max(40).optional(), key: z.string().max(40).optional(), muscle: z.string().max(40).optional(), search: z.string().max(60).optional(), includeNotAllowed: z.boolean().optional() }).strict(),
+    run: async (t, a: { place?: 'gym' | 'home'; slotCode?: string; key?: string; muscle?: string; search?: string; includeNotAllowed?: boolean }) => {
+      const s = await stateOf(t);
+      const where = a.place ?? s.profile!.defaultSetting;
+      const ctx = planningContext(s, where);
+      if (!ctx) throw new ToolRefusal(`No ${where} equipment is saved for this person.`);
+      const { view } = await getCatalog(t.env);
+      const item = a.key ? s.program?.body.slots.find((x) => x.slotCode === a.slotCode || !a.slotCode)?.items.find((i) => i.key === a.key) : undefined;
+      if (a.key && !item) throw new ToolRefusal('That key is not in the current plan. Use get_plan for slotCode and key.');
+      const words = (a.search ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+      const out: unknown[] = [];
+      for (const e of view.all()) {
+        if (!e.settings.includes(where)) continue;
+        if (item && !patternAccepts(where, item.pattern, e)) continue;
+        if (a.muscle && !e.primaryTargets.some((m) => m.includes(a.muscle!.toLowerCase().replace(/ /g, '_')))) continue;
+        if (words.length && !words.every((w) => e.name.toLowerCase().includes(w))) continue;
+        const why = ineligibility(e, ctx);
+        if (why && !a.includeNotAllowed) continue;
+        out.push({ exerciseId: e.id, name: e.name, allowed: !why, ...(why ? { notAllowedBecause: REASON[why] ?? why } : {}), muscles: e.primaryTargets, movement: e.patterns, equipment: e.equipment, level: e.level });
+        if (out.length >= 40) break;
+      }
+      return { place: where, ...(item ? { plannedMovement: item.pattern, plannedMuscles: item.targets } : {}), exercises: out };
+    },
+  },
+  {
+    name: 'choose_exercise',
+    title: 'Choose an exercise',
+    write: true,
+    description: 'Use this exercise for one planned movement from now on (kept through plan rebuilds and block changes). The app accepts it only if it is approved, possible with the equipment at that place, safe with the person’s limits and pain, and trains the same movement. Sets and reps stay with the plan rules. Refusals say why and offer the closest allowed options.',
+    input: z.object({ slotCode: z.string().max(40), key: z.string().max(40), exerciseId: z.string().max(80), place: place.optional() }).strict(),
+    run: async (t, a: { slotCode: string; key: string; exerciseId: string; place?: 'gym' | 'home' }) => {
+      const s = await stateOf(t);
+      const catalog = await getCatalog(t.env);
+      const { program } = await ensureTemplateProgram(t.env, s, catalog);
+      const slot = program?.body.slots.find((x) => x.slotCode === a.slotCode);
+      const item = slot?.items.find((i) => i.key === a.key);
+      if (!slot || !item) throw new ToolRefusal('That slotCode/key is not in the current plan. Call get_plan and use its slotCode and key.');
+      const where = a.place ?? s.profile!.defaultSetting;
+      const ctx = planningContext({ ...s, program: program! }, where);
+      if (!ctx) throw new ToolRefusal(`No ${where} equipment is saved for this person.`);
+      const e = catalog.view.get(a.exerciseId);
+      const current = catalog.view.get(item.gymExerciseId ?? item.homeExerciseId ?? '') ?? null;
+      const options = () => current ? rankedSubstitutes({ from: current, role: item.role, ctx: { ...ctx, exclude: new Set(slot.items.map((i) => i.gymExerciseId ?? '').concat(slot.items.map((i) => i.homeExerciseId ?? ''))) }, catalog: catalog.view, limit: 5 }).map((o) => ({ exerciseId: o.exercise.id, name: o.exercise.name })) : [];
+      const refuse = (why: string) => { throw new ToolRefusal(JSON.stringify({ accepted: false, reason: why, closestAllowed: options() })); };
+      if (!e) return refuse('That exercise is not in RepRhythm’s approved list.');
+      const why = ineligibility(e, { ...ctx, hidden: ctx.hidden });
+      if (why) return refuse(`Not allowed: ${REASON[why] ?? why}.`);
+      if (!patternAccepts(where, item.pattern, e)) return refuse(`It trains a different movement. This spot in “${slot.title}” is for ${item.pattern.replace(/_/g, ' ')} (${item.targets.join(', ')}).`);
+      const pinned = pinsFor({ ...s, program: program! }, where);
+      const usedElsewhere = slot.items.some((i) => i.key !== item.key && (pinned[i.key] === e.id || i.gymExerciseId === e.id || i.homeExerciseId === e.id));
+      if (usedElsewhere) return refuse(`It is already in “${slot.title}”.`);
+      const before = s.pins.find((x) => x.itemKey === item.key && x.setting === where)?.exerciseId ?? null;
+      await t.env.DB.prepare('INSERT INTO exercise_pins (account_id, slot_code, item_key, pattern, exercise_id, setting, created_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(account_id, item_key, setting) DO UPDATE SET exercise_id = excluded.exercise_id, slot_code = excluded.slot_code, pattern = excluded.pattern, created_at = excluded.created_at')
+        .bind(t.account.id, slot.slotCode, item.key, item.pattern, e.id, where, nowIso()).run();
+      const change = await logChange(t, 'exercise', `${slot.title}: ${e.name} (${where})`, { type: 'pin', setting: where, slotCode: slot.slotCode, itemKey: item.key, pattern: item.pattern, before } satisfies Undo);
+      return { accepted: true, changeId: change, session: slot.title, place: where, exercise: e.name, replaces: before ? catalog.view.get(before)?.name ?? before : current?.name ?? null, note: 'Sets, reps and rest follow the plan rules. The person can undo this in Settings → AI assistants.' };
+    },
+  },
+  {
+    name: 'clear_exercise_choice',
+    title: 'Clear a chosen exercise',
+    write: true,
+    description: 'Go back to the plan’s own pick for one planned movement.',
+    input: z.object({ key: z.string().max(40), place: place.optional() }).strict(),
+    run: async (t, a: { key: string; place?: 'gym' | 'home' }) => {
+      const s = await stateOf(t);
+      const where = a.place ?? s.profile!.defaultSetting;
+      const pin = s.pins.find((x) => x.itemKey === a.key && x.setting === where);
+      if (!pin) throw new ToolRefusal('No chosen exercise there.');
+      await t.env.DB.prepare('DELETE FROM exercise_pins WHERE account_id = ? AND item_key = ? AND setting = ?').bind(t.account.id, a.key, where).run();
+      const { view } = await getCatalog(t.env);
+      const change = await logChange(t, 'exercise', `Back to the plan’s pick instead of ${view.get(pin.exerciseId)?.name ?? pin.exerciseId}`, { type: 'pin', setting: where, slotCode: pin.slotCode, itemKey: pin.itemKey, pattern: pin.pattern, before: pin.exerciseId } satisfies Undo);
+      return { ok: true, changeId: change };
+    },
+  },
+  {
+    name: 'update_schedule',
+    title: 'Change days, time or place',
+    write: true,
+    description: 'Change training days (weekday names), session length in minutes (15-150), or usual place (gym/home). The app rebuilds the plan with its rules; fewer days or minutes means less volume, chosen by the rules.',
+    input: z.object({ trainingDays: z.array(z.enum(DAYS)).min(1).max(7).optional(), sessionMinutes: z.number().int().min(15).max(150).optional(), usualPlace: place.optional() }).strict(),
+    run: async (t, a: { trainingDays?: (typeof DAYS)[number][]; sessionMinutes?: number; usualPlace?: 'gym' | 'home' }) => {
+      const patch: ProfilePatch = {};
+      if (a.trainingDays) patch.weekdays = a.trainingDays.map((d) => DAYS.indexOf(d));
+      if (a.sessionMinutes) patch.sessionMinutes = a.sessionMinutes;
+      if (a.usualPlace) patch.defaultSetting = a.usualPlace;
+      if (!Object.keys(patch).length) throw new ToolRefusal('Nothing to change.');
+      const { before, after } = await patchProfile(t.env, t.account.id, patch);
+      const parts = [after.weekdays && `days ${after.weekdays.map((d) => DAYS[d]!.slice(0, 3)).join(', ')}`, after.sessionMinutes && `${after.sessionMinutes} min`, after.defaultSetting && `usually at ${after.defaultSetting}`].filter(Boolean);
+      const change = await logChange(t, 'schedule', `Schedule: ${parts.join(' · ')}`, { type: 'profile', fields: before } satisfies Undo);
+      return { ok: true, changeId: change, now: parts, tip: 'Call get_plan to see the rebuilt plan.' };
+    },
+  },
+  {
+    name: 'update_goals',
+    title: 'Change goals or priorities',
+    write: true,
+    description: `Change the main goal (${Goal.options.join(', ')}), other goals, or up to three priority areas (${AREAS.join(', ')}; first gets room first; arms = biceps, legs = front thighs). The plan rules set the extra sets for priorities within safe limits.`,
+    input: z.object({ mainGoal: Goal.optional(), goals: z.array(Goal).min(1).max(4).optional(), priorityAreas: z.array(z.enum(AREAS)).max(3).optional() }).strict(),
+    run: async (t, a: { mainGoal?: z.infer<typeof Goal>; goals?: z.infer<typeof Goal>[]; priorityAreas?: PriorityArea[] }) => {
+      const patch: ProfilePatch = {};
+      if (a.goals) patch.goals = [...new Set(a.goals)];
+      if (a.mainGoal) patch.primaryGoal = a.mainGoal;
+      if (a.priorityAreas) patch.focusAreas = [...new Set(a.priorityAreas)].map((x) => AREA_TARGET[x]);
+      if (!Object.keys(patch).length) throw new ToolRefusal('Nothing to change.');
+      const { before, after } = await patchProfile(t.env, t.account.id, patch);
+      const parts = [after.primaryGoal && `main goal ${after.primaryGoal.replace('_', ' ')}`, after.focusAreas && `priorities: ${areaList(after.focusAreas).map((x) => x.label).join(', ') || 'none'}`].filter(Boolean);
+      const change = await logChange(t, 'goals', `Goals: ${parts.join(' · ')}`, { type: 'profile', fields: before } satisfies Undo);
+      return { ok: true, changeId: change, now: parts, tip: 'Call get_plan to see the rebuilt plan.' };
+    },
+  },
+  {
+    name: 'report_pain',
+    title: 'Report pain with an exercise',
+    write: true,
+    description: 'The person feels pain with an exercise: it and similar movements stop being used until they say it is better (clear_limit). Today’s workout adapts too. For a medical condition use add_limit. Pain that is sharp or lasting needs a clinician.',
+    input: z.object({ exerciseId: z.string().max(80), note: z.string().max(280).optional() }).strict(),
+    run: async (t, a: { exerciseId: string; note?: string }) => {
+      const s = await stateOf(t);
+      const { view } = await getCatalog(t.env);
+      const e = view.get(a.exerciseId);
+      if (!e) throw new ToolRefusal('Unknown exercise. Use the exerciseId from get_plan or get_today.');
+      const id = newId('rst_');
+      const r: Restriction = { id, code: 'pain_injury', status: 'active', duration: 'temporary', note: a.note?.trim() || null, clinicianProvided: false, exerciseId: e.id, similarityGroup: e.similarityGroup ?? null, startedOn: todayFor(s).date, resolvedOn: null };
+      const now = nowIso();
+      await t.env.DB.batch([
+        t.env.DB.prepare('INSERT INTO restrictions (id, account_id, data, status, updated_at) VALUES (?, ?, ?, ?, ?)').bind(id, t.account.id, JSON.stringify(r), 'active', now),
+        t.env.DB.prepare("INSERT INTO hidden_exercises (account_id, exercise_id, reason, created_at) VALUES (?, ?, 'pain', ?) ON CONFLICT(account_id, exercise_id) DO UPDATE SET reason = 'pain'").bind(t.account.id, e.id, now),
+      ]);
+      await applyLimitsToActive(t.env, t.account.id).catch(() => false);
+      const change = await logChange(t, 'pain', `Pain with ${e.name}: it and similar movements paused`, { type: 'restriction_added', id } satisfies Undo);
+      return { ok: true, changeId: change, limitId: id, paused: e.name, tip: 'Call get_plan to see what replaces it.' };
+    },
+  },
+  {
+    name: 'add_limit',
+    title: 'Add a health limit',
+    write: true,
+    description: `Add a limit the plan must respect: ${LIMIT_CODES.join(', ')}. The plan avoids exercises that conflict with it.`,
+    input: z.object({ kind: z.enum(LIMIT_CODES), duration: z.enum(['temporary', 'ongoing']), note: z.string().max(280).optional(), fromDoctor: z.boolean().optional() }).strict(),
+    run: async (t, a: { kind: string; duration: 'temporary' | 'ongoing'; note?: string; fromDoctor?: boolean }) => {
+      const r = await app(t, 'POST', '/me/restrictions', { code: a.kind, duration: a.duration, note: a.note?.trim() || null, clinicianProvided: a.fromDoctor ?? false });
+      const change = await logChange(t, 'limit', `Limit added: ${a.kind.replace(/_/g, ' ')}`, { type: 'restriction_added', id: r.restriction.id } satisfies Undo);
+      return { ok: true, changeId: change, limitId: r.restriction.id };
+    },
+  },
+  {
+    name: 'clear_limit',
+    title: 'Clear a limit or pain report',
+    write: true,
+    description: 'The person says a pain or limit is better: end it (ids from get_overview activeLimits).',
+    input: z.object({ limitId: z.string().max(60) }).strict(),
+    run: async (t, a: { limitId: string }) => {
+      const r = await app(t, 'POST', `/me/restrictions/${encodeURIComponent(a.limitId)}/resolve`, {});
+      const change = await logChange(t, 'limit', `Limit cleared: ${r.restriction.code.replace(/_/g, ' ')}`, { type: 'restriction_resolved', id: a.limitId } satisfies Undo);
+      return { ok: true, changeId: change };
+    },
+  },
+  {
+    name: 'hide_exercise',
+    title: 'Never suggest an exercise',
+    write: true,
+    description: 'The person dislikes an exercise: the plan stops using it.',
+    input: z.object({ exerciseId: z.string().max(80) }).strict(),
+    run: async (t, a: { exerciseId: string }) => {
+      await app(t, 'POST', '/me/hidden', { exerciseId: a.exerciseId });
+      const { view } = await getCatalog(t.env);
+      const change = await logChange(t, 'hidden', `Hidden: ${view.get(a.exerciseId)?.name ?? a.exerciseId}`, { type: 'hidden_added', exerciseId: a.exerciseId } satisfies Undo);
+      return { ok: true, changeId: change };
+    },
+  },
+  {
+    name: 'unhide_exercise',
+    title: 'Allow a hidden exercise again',
+    write: true,
+    description: 'Let the plan use an exercise the person hid earlier.',
+    input: z.object({ exerciseId: z.string().max(80) }).strict(),
+    run: async (t, a: { exerciseId: string }) => {
+      await app(t, 'DELETE', `/me/hidden/${encodeURIComponent(a.exerciseId)}`);
+      const { view } = await getCatalog(t.env);
+      const change = await logChange(t, 'hidden', `Allowed again: ${view.get(a.exerciseId)?.name ?? a.exerciseId}`, { type: 'hidden_removed', exerciseId: a.exerciseId } satisfies Undo);
+      return { ok: true, changeId: change };
+    },
+  },
+  {
+    name: 'adjust_today',
+    title: 'Adjust today',
+    write: true,
+    description: 'Only today: go lighter (one set fewer, further from failure), shorten to some minutes (the app drops the least important work first), or train at the other place.',
+    input: z.object({ lighter: z.boolean().optional(), minutes: z.number().int().min(10).max(180).nullable().optional(), place: place.optional() }).strict(),
+    run: async (t, a: { lighter?: boolean; minutes?: number | null; place?: 'gym' | 'home' }) => {
+      const v = await app(t, 'GET', '/me/today');
+      if (!v.workout) throw new ToolRefusal('There is no workout today.');
+      const before = { setting: v.workout.setting, minutesCap: v.workout.minutesCap ?? null, readiness: v.readiness ?? 'normal' };
+      const body: Record<string, unknown> = { expectedRevision: v.workout.revision ?? 0 };
+      if (a.lighter !== undefined) body.readiness = a.lighter ? 'lighter' : 'normal';
+      if (a.minutes !== undefined) body.minutesCap = a.minutes;
+      if (a.place) body.setting = a.place;
+      const after = await app(t, 'POST', `/me/days/${v.localDate}/adapt`, body);
+      const parts = [a.lighter !== undefined && (a.lighter ? 'lighter' : 'normal effort'), a.minutes && `${a.minutes} min`, a.place && `at ${a.place}`].filter(Boolean);
+      const change = await logChange(t, 'today', `Today: ${parts.join(' · ')}`, { type: 'day', date: v.localDate, before } satisfies Undo);
+      return { ok: true, changeId: change, today: { title: after.workout?.title, minutes: after.workout?.estimatedMinutes, exercises: after.workout?.items.filter((i: any) => i.role !== 'warmup').map((i: any) => `${i.name} ${i.sets}×${i.durationSeconds ? `${i.durationSeconds}s` : `${i.repsMin}-${i.repsMax}`}`) } };
+    },
+  },
+  {
+    name: 'list_changes',
+    title: 'Changes made by assistants',
+    write: false,
+    description: 'Recent plan changes made through AI assistants, newest first, with ids for undo_change.',
+    input: Empty,
+    run: async (t) => {
+      const rows = await t.env.DB.prepare('SELECT id, client_name, summary, created_at, undone_at FROM ai_changes WHERE account_id = ? ORDER BY created_at DESC LIMIT 30').bind(t.account.id).all();
+      return { changes: rows.results };
+    },
+  },
+  {
+    name: 'undo_change',
+    title: 'Undo a change',
+    write: true,
+    description: 'Undo one change made by an assistant (id from list_changes or the change’s changeId).',
+    input: z.object({ changeId: z.string().max(60) }).strict(),
+    run: async (t, a: { changeId: string }) => ({ ok: true, undone: await undoChange(t.env, t.exec, t.account, a.changeId) }),
+  },
+];
+
+export const TOOLS = tools;
+export const toolByName = new Map(tools.map((x) => [x.name, x]));
+
+export function toolList() {
+  return tools.map((x) => ({
+    name: x.name,
+    title: x.title,
+    description: x.description,
+    inputSchema: z.toJSONSchema(x.input, { target: 'draft-2020-12' }),
+    annotations: { title: x.title, readOnlyHint: !x.write, destructiveHint: false, idempotentHint: !x.write, openWorldHint: false },
+  }));
+}
+
+/** Used when the person turns the connector on: a short note the assistant gets when it connects. */
+export const INSTRUCTIONS = [
+  'RepRhythm is this person’s workout app. Its plan rules (research-based, approved exercises only) decide sets, reps and rest.',
+  'Start with get_overview and get_plan. Before suggesting exercises, call find_exercises so you only suggest ones the app allows.',
+  'Changes are checked by the app; a refusal explains why and gives allowed options. Tell the person what changed; each change can be undone in the app (Settings → AI assistants).',
+  'Weekdays are named; places are gym or home; weights are kg. Never give medical diagnoses; for sharp or lasting pain, suggest a clinician.',
+].join(' ');
+
+export type { Undo };
+export { names };

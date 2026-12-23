@@ -43,7 +43,7 @@ import type { Env } from './env.js';
 import { exercisesByIdAnyStatus, getCatalog } from './catalog.js';
 import { composeWithClaude, PROMPT_VERSION } from './claude.js';
 import { libraryCandidates, librarySignature } from './library.js';
-import { historyLookup, historyRecords, planningContext, type DayOverride, type UserState, type WorkoutRow } from './state.js';
+import { historyLookup, historyRecords, pinsFor, planningContext, type DayOverride, type UserState, type WorkoutRow } from './state.js';
 import { canonical, fail, newId, nowIso, sha256Hex } from './util.js';
 
 type Profile = NonNullable<UserState['profile']>;
@@ -642,6 +642,7 @@ export function buildForDay(env: Env, state: UserState, catalog: CatalogView, sl
     experience: p.experience,
     units: p.units,
     rotation,
+    pins: pinsFor(state, setting),
   });
   return { built, setting };
 }

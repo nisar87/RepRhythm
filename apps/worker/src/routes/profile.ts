@@ -285,13 +285,16 @@ profileRoutes.get('/plan/sheet', async (c) => {
     days.set(slot, [...(days.get(slot) ?? []), wd]);
   }
   const order = [...Array(n).keys()].map((i) => (first + i) % n);
+  // ?setting=home shows the plan as it would run at the other place (the AI connector asks for both).
+  const asked = Setting.safeParse(c.req.query('setting'));
+  const override = asked.success ? { setting: asked.data } : {};
   const sessions = order.map((slot) => {
-    const b = buildForDay(c.env, s, catalog.view, slot, week, {}, from);
+    const b = buildForDay(c.env, s, catalog.view, slot, week, override, from);
     const items = (b?.built.items ?? []).filter((i) => i.role !== 'warmup').map((i) => ({
       name: i.name, role: i.role, sets: i.sets, repsMin: i.repsMin, repsMax: i.repsMax, durationSeconds: i.durationSeconds, restSeconds: i.restSeconds,
-      rirTarget: i.rirTarget, pose: i.pose, alt: i.alt, mainTargets: i.mainTargets, loadType: i.loadType,
+      rirTarget: i.rirTarget, pose: i.pose, alt: i.alt, mainTargets: i.mainTargets, loadType: i.loadType, key: i.key, exerciseId: i.exerciseId,
     }));
-    return { title: program!.body.slots[slot]!.title, weekdays: days.get(slot) ?? [], minutes: b?.built.estimatedMinutes ?? null, setting: b?.setting ?? p.defaultSetting, items };
+    return { slotCode: program!.body.slots[slot]!.slotCode, title: program!.body.slots[slot]!.title, weekdays: days.get(slot) ?? [], minutes: b?.built.estimatedMinutes ?? null, setting: b?.setting ?? p.defaultSetting, items };
   });
   return c.json({
     name: state.account?.preferredName ?? null, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
@@ -316,7 +319,7 @@ profileRoutes.delete('/account', async (c) => {
     if ((admins?.n ?? 0) <= 1) fail(409, 'forbidden', 'This is the only admin account, so it can’t be deleted.');
   }
   await db.prepare("UPDATE accounts SET status = 'deleting', updated_at = ? WHERE id = ?").bind(nowIso(), id).run();
-  const tables = ['body_logs', 'reminder_dispatches', 'push_subscriptions', 'reminder_settings', 'feedback', 'nutrition_snapshots', 'set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions'];
+  const tables = ['body_logs', 'reminder_dispatches', 'push_subscriptions', 'reminder_settings', 'feedback', 'nutrition_snapshots', 'set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions', 'exercise_pins', 'ai_changes', 'oauth_tokens', 'oauth_codes', 'oauth_grants'];
   await db.batch([
     ...tables.map((t) => db.prepare(`DELETE FROM ${t} WHERE account_id = ?`).bind(id)),
     db.prepare("UPDATE catalog_reviews SET reviewer_account_id = 'deleted' WHERE reviewer_account_id = ?").bind(id),

@@ -44,6 +44,8 @@ export interface BuildInput {
   units?: 'metric' | 'imperial';
   /** This block's rotated exercises (D-39): item key → exercise id and the one it takes over from. */
   rotation?: Readonly<Record<string, { exerciseId: string; fromId: string }>>;
+  /** Exercises the person chose to keep for a planned movement (D-45): item key → exercise id. Beat rotation; today's swaps beat them. */
+  pins?: Readonly<Record<string, string>>;
 }
 
 export interface BuiltWorkout {
@@ -128,13 +130,19 @@ export function restrictionCues(e: Exercise, restrictions: readonly Restriction[
 
 export function resolveItemExercise(
   item: ProgramItem,
-  input: Pick<BuildInput, 'ctx' | 'catalog' | 'swaps' | 'rotation'>,
+  input: Pick<BuildInput, 'ctx' | 'catalog' | 'swaps' | 'rotation' | 'pins'>,
 ): { exercise: Exercise | null; substitutedFrom: string | null; reason: string | null; rotatedFrom?: string } {
   const { ctx, catalog } = input;
   const swapped = input.swaps?.[item.key];
   if (swapped) {
     const e = catalog.get(swapped);
     if (e && isEligible(e, ctx)) return { exercise: e, substitutedFrom: item.gymExerciseId ?? item.homeExerciseId, reason: null };
+  }
+  // A chosen exercise is used only while it is still allowed here (approved, kit, limits); otherwise the plan's own pick.
+  const pinned = input.pins?.[item.key];
+  if (pinned) {
+    const e = catalog.get(pinned);
+    if (e && isEligible(e, ctx)) return { exercise: e, substitutedFrom: null, reason: null };
   }
   const rotated = input.rotation?.[item.key];
   if (rotated) {

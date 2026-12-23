@@ -26,6 +26,8 @@ export interface Harness {
   env: Env;
   waits: Promise<unknown>[];
   call: (method: string, path: string, opts?: { body?: unknown; token?: string; headers?: Record<string, string> }) => Promise<{ status: number; json: any }>;
+  /** The raw response, for form posts, redirects and HTML. */
+  fetch: (path: string, init?: RequestInit) => Promise<Response>;
 }
 
 export function harness(overrides: Partial<Env> = {}): Harness {
@@ -40,7 +42,8 @@ export function harness(overrides: Partial<Env> = {}): Harness {
     const res = await app.request(path, { method, headers, body: opts.body === undefined ? undefined : JSON.stringify(opts.body) }, env, ctx);
     return { status: res.status, json: await res.json().catch(() => null) };
   };
-  return { db, env, waits, call };
+  const fetch: Harness['fetch'] = (path, init = {}) => Promise.resolve(app.request(path, init, env, ctx));
+  return { db, env, waits, call, fetch };
 }
 
 export function seedCatalog(h: Harness): void {

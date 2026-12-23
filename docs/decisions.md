@@ -322,3 +322,20 @@ Source: both coach panels gave a biceps priority 7–8 direct sets at 4 days, an
 lifters even without one; the app gave a 6-day, 45-minute biceps priority only 7 (3 without).
 Effect: that case now gets 10 over three days; coach agreement unchanged (88.2 / 89.5 general, 88.1
 age-body); library 115/115. Template version templates-v9.
+
+## D-45 AI assistant connector (MCP) (2026-12-23)
+
+A person can connect Claude, ChatGPT or another MCP client to their own account and talk about their
+training; the assistant can read everything and ask for plan changes. The app stays in charge.
+- Off by default, turned on per person in Settings → AI assistants. Turning it off disconnects every app.
+- Sign-in is OAuth 2.1 with PKCE and dynamic registration, on our own page, with the person's 6-digit
+  number (same guess limits as the app). Redirects only to claude.ai / claude.com / chatgpt.com /
+  openai.com hosts or loopback. Tokens are hashed; access 1 h, refresh 60 days and rotated.
+- The MCP endpoint (/mcp, Streamable HTTP, JSON only, stateless) acts as an ordinary user, never admin,
+  and cannot call /v1. Reads reuse the app's routes. Rate limits: 300 calls and 40 changes an hour.
+- Changes go through the app's checks: schedule, goals and priorities rebuild with the plan rules;
+  a chosen exercise ("pin") is accepted only if approved, possible with the place's kit, clear of limits
+  and pain, the same movement, and not already in that session. Pins survive rebuilds and block rotation
+  while still allowed; today's swaps still win. Sets and reps always come from the rules.
+- Every change is logged and can be undone from Settings or by the assistant.
+- No Claude call is made by RepRhythm (A15 holds); the person's own AI account does the thinking.

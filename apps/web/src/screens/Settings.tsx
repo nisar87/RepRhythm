@@ -5,6 +5,7 @@ import type { Me } from '../App.js';
 import { Chips, ErrorNote, Sheet, humanize, shortDate } from '../ui.js';
 import { Onboarding, areasFromTargets, type ProfileDraft } from './Onboarding.js';
 import { PlanSheet } from './PlanSheet.js';
+import { AiAssistants } from './AiAssistants.js';
 import { bandSel } from '../EquipmentPicker.js';
 import { currentSubscription, pushSupport, subscribeThisDevice, unsubscribeThisDevice } from '../push.js';
 
@@ -141,6 +142,8 @@ export function SettingsScreen({ me, onSignOut, onOpenReview, onEditingChange }:
 
       <Reminders />
 
+      <AiAssistants />
+
       <div className="card">
         <div className="spread"><span><b>Feedback</b><br /><span className="muted small">Something wrong, missing or confusing?</span></span><button className="feedback-btn" onClick={() => setFeedback(true)}>Send feedback</button></div>
       </div>
@@ -181,6 +184,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview, onEditingChange }:
           <ul className="privacy-list">
             <li><b>Stored for you.</b> Your profile, equipment, limits, workouts, body log and nutrition settings are kept in your account so the app can plan and show progress. Only you see them.</li>
             <li><b>Designing your plan.</b> Claude, an AI model, sees only your goals, priority areas, experience level, days and session length, limit types (for example “high blood pressure”), the exercises that fit your kit and a short summary of recent lifts. Never your name, number, dates, notes or body measurements. Everyday use (today’s workout, swaps, shortening) never calls it.</li>
+            <li><b>AI assistants.</b> Off until you turn them on. An AI app you connect (Claude, ChatGPT) can read your whole account, including body measurements and notes, and ask for plan changes; RepRhythm checks each change and lists it with Undo. It runs on your own AI account. Disconnect it any time.</li>
             <li><b>Pictures.</b> Exercise pictures are drawings made by the app. Nothing is filmed or uploaded.</li>
             <li><b>Reminders.</b> Off until you turn them on; the lock screen shows only a short generic line.</li>
             <li><b>Your copy and removal.</b> “Download my data” saves everything as a file. “Delete my account” removes it all from the app.</li>

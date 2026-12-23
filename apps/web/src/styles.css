@@ -546,3 +546,13 @@ button.destructive:disabled { background: var(--line); color: var(--muted); opac
 .ps-pdf .ps-ex { grid-template-columns: 96px 1fr auto; }
 .ps-pdf .ps-rules { grid-template-columns: repeat(3, 1fr); }
 .ps-pdf .ps-title { font-size: 1.9rem; }
+
+/* Settings → AI assistants */
+.ai-card .ai-link { display: flex; gap: 8px; align-items: center; margin: 12px 0 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 8px 8px 12px; }
+.ai-card .ai-link code { flex: 1; min-width: 0; font-family: var(--mono); font-size: .8rem; overflow-wrap: anywhere; }
+.ai-card .ai-link button { flex: none; }
+.ai-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ai-steps li { display: grid; grid-template-columns: 70px 1fr; gap: 8px; font-size: .85rem; line-height: 1.35; }
+.ai-steps li span { color: var(--muted); }
+.ai-h { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 2px; }
+.ai-changes .undone { text-decoration: line-through; color: var(--muted); }
