@@ -22,7 +22,7 @@ import { GENERIC_WARMUP_SECONDS, itemSeconds } from './duration.js';
 import { cardioDose, lowImpactContext, type StartingPointChoice } from './cardio.js';
 import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, sessionRepeats, weeklyCeiling, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
 
-export const TEMPLATE_VERSION = 'templates-v8';
+export const TEMPLATE_VERSION = 'templates-v9';
 
 interface TemplateItem {
   role: Role;
@@ -563,7 +563,10 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     const muscles = new Set(a.addons.map((x) => x.targets[0]));
     // The muscle with less work in a balanced week goes first (stable for ties).
     const addons = [...a.addons].sort((x, y) => (baseCov?.[x.targets[0]!]?.direct ?? 0) - (baseCov?.[y.targets[0]!]?.direct ?? 0));
-    return { a, addons, budget: Math.min(9, Math.max(4, Math.ceil(baseDirect * 0.5))), round: 0, perRound: muscles.size > 1 ? 1 : 2, relevant: slotCodes.filter((c) => a.slots.includes(slotDef(c).focus)) };
+    // At least the direct dose the coach panels gave a priority area (8 sets a week for experienced,
+    // 6 for intermediate lifters), so a thin balanced week still ends up clearly above it.
+    const floor = (input.experience === 'experienced' ? 8 : input.experience === 'intermediate' ? 6 : 0) - baseDirect;
+    return { a, addons, budget: Math.min(9, Math.max(4, Math.ceil(baseDirect * 0.5), floor)), round: 0, perRound: muscles.size > 1 ? 1 : 2, relevant: slotCodes.filter((c) => a.slots.includes(slotDef(c).focus)) };
   });
   // Work for one area often trains another chosen area too (lunges: thighs and
   // glutes); it counts toward both, so overlapping areas do not pile up sets.
@@ -600,6 +603,31 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
           placed += 1;
           spend(add, 1);
         }
+      }
+    }
+  }
+  // Top-up: a chosen muscle still below the direct dose the coach panels gave a priority area
+  // (8 sets a week for experienced, 6 for intermediate lifters) gets more, while time allows.
+  const least = !specialise ? 0 : input.experience === 'experienced' ? 8 : input.experience === 'intermediate' ? 6 : 0;
+  const addedFor = (m: string) => [...plan].reduce((t, [c, e]) => t
+    + e.add.filter((x) => x.targets[0] === m).reduce((u, x) => u + costOf(c, x), 0)
+    + e.extraSet.filter((x) => x.targets[0] === m).length, 0);
+  for (const q of queue) {
+    for (const add of q.addons) {
+      const m = add.targets[0]!;
+      // Only the muscle the person chose (Arms chosen for biceps: not triceps too).
+      if (!(input.focusAreas ?? []).includes(m as Target) || !kitCan(add)) continue;
+      for (let guard = 0; guard < 4 && (baseCov?.[m]?.direct ?? 0) + addedFor(m) < least; guard++) {
+        const gap = least - (baseCov?.[m]?.direct ?? 0) - addedFor(m);
+        // A day that has no work for this muscle yet spreads it over more days.
+        const trains = (c: string) => slotDef(c).items.some((d) => d.targets[0] === m) || (plan.get(c)?.add ?? []).some((x) => x.targets[0] === m);
+        const host = q.relevant.filter((c) => trains(c) && canExtraSet(c, add)).sort((x, y) => room.get(x)!.added - room.get(y)!.added)[0];
+        // A set or two short: one more set on an exercise already there. Further off: a new exercise.
+        if (gap <= 2 && host) { extraSet(host, add); continue; }
+        const fresh = q.relevant.filter((c) => !trains(c) && fits(c, add)).sort((x, y) => usedSecs(x) - usedSecs(y));
+        if (fresh.length) { place(fresh[0]!, add); continue; }
+        if (!host) break;
+        extraSet(host, add);
       }
     }
   }

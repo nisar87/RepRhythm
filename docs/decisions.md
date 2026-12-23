@@ -311,3 +311,14 @@ Two independent coach reviews (trainer + physician brief, ACSM older-adult and o
 - home-only band and (trained) bodyweight leg work: 12–20 reps, only in time the session has spare after priorities.
 
 Agreement with the coach panels (same scoring as D-42): age/body profiles 82.6 → 88.1; the original 20 profiles 88.5 → 88.9. The two coaches agree with each other at about 94, which is the practical ceiling. Under-55s with a BMI under 30 get the same plan as before. The plan signature carries only the band (gentle, mild, bmi30), so other people's plans are not rebuilt by this; TEMPLATE_VERSION moved to v8 for the band-rep and straining rules.
+
+## D-44 Priority muscle minimum dose (2026-12-23)
+
+A chosen priority muscle that is still under 8 direct sets a week (experienced) or 6 (intermediate)
+after the usual priority add-ons gets topped up: one more set on an exercise already there when it is
+a set or two short, otherwise a new exercise on a day that doesn't train it yet, while time allows.
+Only the exact muscle chosen counts (Arms chosen for biceps doesn't add triceps).
+Source: both coach panels gave a biceps priority 7–8 direct sets at 4 days, and about 8 to experienced
+lifters even without one; the app gave a 6-day, 45-minute biceps priority only 7 (3 without).
+Effect: that case now gets 10 over three days; coach agreement unchanged (88.2 / 89.5 general, 88.1
+age-body); library 115/115. Template version templates-v9.
