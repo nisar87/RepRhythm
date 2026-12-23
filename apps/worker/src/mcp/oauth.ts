@@ -160,8 +160,11 @@ async function readAuthorize(env: Env, q: Record<string, string | undefined>): P
   return { ok: true, client, p: { clientId: client.id, redirectUri, state: (q.state ?? '').slice(0, 500), challenge: q.code_challenge } };
 }
 
-function page(c: Context<AppEnv>, body: string, formAction: string[] = [], status: 200 | 400 | 401 | 403 | 429 = 200) {
-  c.header('content-security-policy', `default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'self' ${formAction.join(' ')}; frame-ancestors 'none'; base-uri 'none'`);
+// No form-action: browsers apply it to every redirect after the form, so the AI app's own
+// onward hop (to its app or another page) would be blocked and leave the person on this page.
+// The form only posts here, the page runs no script, and the redirect goes only to a registered address.
+function page(c: Context<AppEnv>, body: string, status: 200 | 400 | 401 | 403 | 429 = 200) {
+  c.header('content-security-policy', `default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'`);
   c.header('x-frame-options', 'DENY');
   c.header('cache-control', 'no-store');
   c.header('referrer-policy', 'no-referrer');
@@ -182,7 +185,6 @@ label{display:block;font-weight:700;margin:14px 0 6px}input[type=text]{width:100
 
 function consentPage(c: Context<AppEnv>, client: ClientRow, p: AuthorizeParams, error?: string) {
   const hidden = (n: string, v: string) => `<input type="hidden" name="${n}" value="${esc(v)}">`;
-  const redirectOrigin = new URL(p.redirectUri).origin;
   return page(c, `<div class="brand">RepRhythm</div>
 <h1>Connect ${esc(client.name)}?</h1>
 <p>It will be able to:</p>
@@ -197,26 +199,26 @@ ${hidden('client_id', p.clientId)}${hidden('redirect_uri', p.redirectUri)}${hidd
 <input id="n" name="number" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="••• •••" required autofocus>
 ${error ? `<div class="err" role="alert">${esc(error)}</div>` : ''}
 <div class="row"><button class="no" name="decision" value="deny" formnovalidate>Cancel</button><button class="go" name="decision" value="allow">Allow</button></div>
-</form>`, [redirectOrigin], error ? 400 : 200);
+</form>`, error ? 400 : 200);
 }
 
 oauthRoutes.get('/oauth/authorize', async (c) => {
   const r = await readAuthorize(c.env, c.req.query());
-  if (!r.ok) return r.redirect ? c.redirect(r.redirect, 302) : page(c, `<div class="brand">RepRhythm</div><h1>Can’t connect</h1><p>${esc(r.message)}</p>`, [], 400);
+  if (!r.ok) return r.redirect ? c.redirect(r.redirect, 302) : page(c, `<div class="brand">RepRhythm</div><h1>Can’t connect</h1><p>${esc(r.message)}</p>`, 400);
   return consentPage(c, r.client, r.p);
 });
 
 oauthRoutes.post('/oauth/authorize', async (c) => {
   const form = Object.fromEntries([...(await c.req.formData()).entries()].map(([k, v]) => [k, typeof v === 'string' ? v : ''])) as Record<string, string>;
   const r = await readAuthorize(c.env, form);
-  if (!r.ok) return r.redirect ? c.redirect(r.redirect, 302) : page(c, `<div class="brand">RepRhythm</div><h1>Can’t connect</h1><p>${esc(r.message)}</p>`, [], 400);
+  if (!r.ok) return r.redirect ? c.redirect(r.redirect, 302) : page(c, `<div class="brand">RepRhythm</div><h1>Can’t connect</h1><p>${esc(r.message)}</p>`, 400);
   const { p, client } = r;
   const back = (params: Record<string, string>) => {
     const u = new URL(p.redirectUri);
     for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
     if (p.state) u.searchParams.set('state', p.state);
     u.searchParams.set('iss', originOf(c));
-    return c.redirect(u.toString(), 302);
+    return c.redirect(u.toString(), 303);
   };
   if (form.decision !== 'allow') return back({ error: 'access_denied' });
 

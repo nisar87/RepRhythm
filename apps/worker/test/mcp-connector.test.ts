@@ -34,7 +34,8 @@ async function token(h: Harness, body: Record<string, string>) {
 async function connect(h: Harness) {
   const client = (await register(h)).json.client_id as string;
   const res = await authorize(h, client);
-  expect(res.status).toBe(302);
+  // 303 after the form, and no form-action rule: it would block the AI app's own onward redirect.
+  expect(res.status).toBe(303);
   const code = new URL(res.headers.get('location')!).searchParams.get('code')!;
   const t = await token(h, { grant_type: 'authorization_code', code, client_id: client, redirect_uri: REDIRECT, code_verifier: VERIFIER });
   expect(t.status).toBe(200);
@@ -77,6 +78,7 @@ describe('AI connector: sign-in', () => {
     const page = await h.fetch(`/oauth/authorize?${new URLSearchParams({ client_id: client, redirect_uri: REDIRECT, response_type: 'code', code_challenge: await pkceS256(VERIFIER), code_challenge_method: 'S256', state: 's' })}`);
     expect(page.status).toBe(200);
     expect(page.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
+    expect(page.headers.get('content-security-policy')).not.toContain('form-action');
     expect(await page.text()).toContain('Connect Claude?');
     expect(await (await authorize(h, client)).text()).toContain('First turn on');
     await h.call('PUT', '/v1/me/ai', { token: acc.token, body: { enabled: true } });
