@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { api, clearDevice, flushOutbox, getToken, pendingCount, prefetchToday, setSession, setSignedOutHandler } from './api.js';
+import { api, clearDevice, dropPrefetch, flushOutbox, getToken, pendingCount, prefetchToday, setSession, setSignedOutHandler } from './api.js';
 import { KEYS, adoptAccountRef, legacyAccountTag, retagPending } from './local.js';
 import { unsubscribeThisDevice } from './push.js';
 import { EnterNumber, NameStep } from './screens/Enter.js';
@@ -82,7 +82,7 @@ export function App() {
     );
   }
   if (me.needsName) return <main><NameStep onDone={(preferredName) => setMe({ ...me, preferredName, needsName: false })} /></main>;
-  if (me.needsOnboarding) return <main><Onboarding name={me.preferredName ?? ''} onDone={() => setMe({ ...me, needsOnboarding: false })} /></main>;
+  if (me.needsOnboarding) return <main><Onboarding name={me.preferredName ?? ''} onDone={() => { dropPrefetch(); setMe({ ...me, needsOnboarding: false }); }} /></main>;
 
   const signOut = async () => {
     // Send anything logged offline first; if it still can't go, say so before it is deleted.

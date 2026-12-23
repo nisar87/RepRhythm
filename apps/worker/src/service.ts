@@ -695,7 +695,7 @@ export function plannedWorkout(state: UserState, date: string, tz: string, slotI
     // The chosen time is an upper limit: say so when the full dose needs clearly less, so a short day isn't read as missing work.
     // Over the chosen time: say so plainly rather than let the estimate contradict the setting (final audit 3).
     explanation: minutesCap === null && state.profile && state.profile.sessionMinutes - built.estimatedMinutes >= 10
-      ? [...built.explanation, `Takes about ${built.estimatedMinutes} of your ${state.profile.sessionMinutes} min: that is the full dose for your goal, nothing is padded.`]
+      ? [...built.explanation, `About ${built.estimatedMinutes} of your ${state.profile.sessionMinutes} min. That’s everything your goal needs today, with no filler.`]
       : minutesCap === null && state.profile && built.estimatedMinutes - state.profile.sessionMinutes >= 3
         ? [...built.explanation, `Takes about ${built.estimatedMinutes} min, a little over your ${state.profile.sessionMinutes}: main lifts need their rests. Tap the time tile to shorten today if you need to.`]
         : built.explanation,

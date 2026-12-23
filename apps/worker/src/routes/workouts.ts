@@ -160,6 +160,12 @@ async function rebuildActive(env: Env, state: UserState, row: WorkoutRow, overri
     if (moved && !rest && n < it.sets && next && next.exerciseId !== it.exerciseId) {
       items.push({ ...it, sets: n, notes: [...it.notes.filter((x) => !x.includes(MOVED)), `${n} of ${it.sets} sets done at ${place(current.setting)}; ${MOVED} ${place(b!.setting)}.`] });
       items.push(carry(it, { ...next, key: `${it.key}${b!.setting === 'home' ? 'h' : 'g'}`, sets: it.sets - n, notes: [`The last ${it.sets - n} ${it.sets - n === 1 ? 'set' : 'sets'} of ${it.name}, at ${place(b!.setting)}.`, ...next.notes] }));
+    } else if (!rest && next && next.exerciseId === it.exerciseId && it.notes.some((x) => x.includes(MOVED))) {
+      // Back where its remaining sets can be done again.
+      items.push({ ...it, sets: Math.max(it.sets, next.sets), notes: it.notes.filter((x) => !x.includes(MOVED)) });
+    } else if (moved && !rest && n < it.sets && !next) {
+      // Nothing like it at the new place: the sets done stay, the rest is left out (UX audit B1).
+      items.push({ ...it, sets: n, notes: [...it.notes.filter((x) => !x.includes(MOVED)), `${n} of ${it.sets} sets done at ${place(current.setting)}; ${MOVED} ${place(b!.setting)} with the next exercise.`] });
     } else items.push(it);
   }
   // Exercises the earlier place couldn't do come back when this place can (audit B2).
@@ -295,11 +301,11 @@ function exercisePreview(e: import('@reprhythm/contracts').Exercise) {
 }
 
 const ItemKeyParam = z.string().min(1).max(40);
-const SwapOptionsQuery = z.object({ itemKey: ItemKeyParam, missing: z.string().max(400).optional() });
+const SwapOptionsQuery = z.object({ itemKey: ItemKeyParam, missing: z.string().max(400).optional(), busy: z.enum(['1']).optional() });
 
 workoutRoutes.get('/days/:date/swap-options', async (c) => {
   const dateParam = c.req.param('date');
-  const { itemKey, missing: missingRaw } = parseQuery(c, SwapOptionsQuery);
+  const { itemKey, missing: missingRaw, busy } = parseQuery(c, SwapOptionsQuery);
   const acc = c.get('account');
   const state = await loadUserState(c.env, acc.id);
   const date = activeDay(state, dateParam);
@@ -315,7 +321,10 @@ workoutRoutes.get('/days/:date/swap-options', async (c) => {
   const uses = usedEquipment(from!, ctx.inventory);
   const missing = new Set((missingRaw ?? '').split(',').filter((x) => uses.includes(x as EquipmentId)));
   const inventory = missing.size ? new Set([...ctx.inventory].filter((x) => !missing.has(x))) : ctx.inventory;
-  const options = rankedSubstitutes({ from: from!, role: item!.role, ctx: { ...ctx, inventory, exclude: usedToday(w.items) }, catalog: catalog.view, limit: 4 });
+  // Busy or broken today: not the same machine with another grip (UX audit B4).
+  const station = new Set(uses.filter((x) => !['dumbbell', 'flat_bench', 'adjustable_bench', 'mini_loop_band', 'long_loop_band', 'tube_band_handles', 'chair'].includes(x)));
+  const all = rankedSubstitutes({ from: from!, role: item!.role, ctx: { ...ctx, inventory, exclude: usedToday(w.items) }, catalog: catalog.view, limit: busy && station.size ? 12 : 4 });
+  const options = (busy && station.size ? all.filter((o) => !usedEquipment(o.exercise, inventory).some((x) => station.has(x))) : all).slice(0, 4);
   return c.json({ itemKey, setting: w.setting, uses, options: options.map((o) => ({ ...exercisePreview(o.exercise), why: o.why })) });
 });
 
@@ -502,7 +511,11 @@ workoutRoutes.get('/days/:date/pain-options', async (c) => {
   const from = catalog.view.get(item!.exerciseId)!;
   const ctx = await contextFor(c.env, state, w.setting);
   const blocked: Restriction = { id: 'preview', code: 'pain_injury', status: 'active', duration: 'temporary', note: null, clinicianProvided: false, exerciseId: from.id, similarityGroup: from.similarityGroup, startedOn: date, resolvedOn: null };
-  const options = rankedSubstitutes({ from, role: item!.role, ctx: { ...ctx, restrictions: [...ctx.restrictions, blocked], exclude: usedToday(w.items) }, catalog: catalog.view, limit: 3 });
+  // A different movement first: the same pattern loads the sore joint the same way (UX audit B3).
+  const ranked = rankedSubstitutes({ from, role: item!.role, ctx: { ...ctx, restrictions: [...ctx.restrictions, blocked], exclude: usedToday(w.items) }, catalog: catalog.view, limit: 12 });
+  const samePattern = (e: { patterns: readonly string[] }) => e.patterns.includes(from.patterns[0]!);
+  const other = ranked.filter((o) => !samePattern(o.exercise));
+  const options = (other.length ? other : ranked).slice(0, 3);
   return c.json({ itemKey, options: options.map((o) => ({ ...exercisePreview(o.exercise), why: o.why })) });
 });
 

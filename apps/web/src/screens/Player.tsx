@@ -64,12 +64,15 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
   const lastLog = useRef(0);
   const item = w.items[idx];
   if (!item) return null;
-  const itemSets = allSets.filter((s) => s.itemKey === item.key).sort((a, b) => a.setIndex - b.setIndex);
+  const onKey = allSets.filter((s) => s.itemKey === item.key);
+  // Sets done on the exercise this one replaced (a swap or "This hurts") don't count toward it (UX audit B2).
+  const itemSets = onKey.filter((s) => s.exerciseId === item.exerciseId).sort((a, b) => a.setIndex - b.setIndex);
+  const before = onKey.filter((s) => s.exerciseId !== item.exerciseId);
 
   const logSet = (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => {
     if (Date.now() - lastLog.current < 800) return false;
     lastLog.current = Date.now();
-    const set: SetLog = { ...s, id: newSetId(), itemKey: item.key, exerciseId: item.exerciseId, setIndex: itemSets.length, loggedAt: new Date().toISOString() };
+    const set: SetLog = { ...s, id: newSetId(), itemKey: item.key, exerciseId: item.exerciseId, setIndex: onKey.length ? Math.max(...onKey.map((x) => x.setIndex)) + 1 : 0, loggedAt: new Date().toISOString() };
     queueSet(w.id, set);
     setLocal((l) => [...l, set]);
     if (prefs.restTimer && itemSets.length + 1 < item.sets) setRestEnd(Date.now() + item.restSeconds * 1000);
@@ -128,7 +131,14 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
             <button className="swap-btn" onClick={() => setSheet('swap')} aria-label={`Swap ${item.name}`}>⇄ Swap</button>
           </div>
           {/* Setup and safety cues sit above the picture so the logging panel never covers them (final UX audit H1). */}
-          {(item.setup[0] || item.cues[0]) && <p className="setup-cue">{shortCue(item.setup[0] ?? item.cues[0]!)}</p>}
+          {/* On short phones the picture sits beside the setup line, so the logging panel covers neither (UX audit B5). */}
+          <div className="cue-art">
+            {(item.setup[0] || item.cues[0]) && <p className="setup-cue">{shortCue(item.setup[0] ?? item.cues[0]!)}</p>}
+            <div className="art-tile">
+              <ExerciseArt pose={item.pose} targets={overlayTargets(item)} bg={TILE.lilac} layout="row" title={item.alt ? `${item.alt.start}. ${item.alt.finish}` : item.name} />
+              {item.pose && <TargetsLabel targets={overlayTargets(item)} />}
+            </div>
+          </div>
           {item.notes.length > 0 && (
             <div className="cues" role="note" aria-label="Notes for this exercise">
               {item.notes.map((n, k) => <div key={k} className="cue safety"><span aria-hidden="true">!</span><span>{localizeText(n)}</span></div>)}
@@ -137,10 +147,6 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
           <div className="row" style={{ justifyContent: 'space-between', margin: '2px 0 6px' }}>
             <button className="ghost" onClick={() => setSheet('info')}>How to do it</button>
             <button className="ghost" onClick={() => setSheet('pain')}>This hurts</button>
-          </div>
-          <div className="art-tile">
-            <ExerciseArt pose={item.pose} targets={overlayTargets(item)} bg={TILE.lilac} layout="row" title={item.alt ? `${item.alt.start}. ${item.alt.finish}` : item.name} />
-            {item.pose && <TargetsLabel targets={overlayTargets(item)} />}
           </div>
 
 
@@ -179,6 +185,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
                   );
                 })}
               </div>
+              {before.length > 0 && <p className="muted small" style={{ margin: '0 0 6px' }}>{before.length} {before.length === 1 ? 'set' : 'sets'} done on {item.earlierNames[before[0]!.exerciseId] ?? 'the earlier exercise'} before the change.</p>}
               <SetEntry key={`${item.key}-${item.exerciseId}-${itemSets.length}`} item={item} last={itemSets.at(-1) ?? null} setNumber={itemSets.length + 1} total={item.sets} onLog={logSet} />
               <div className="row" style={{ justifyContent: 'space-between', marginTop: 4, alignItems: 'center' }}>
                 <button className="ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>Previous</button>
@@ -256,7 +263,7 @@ function SetEntry({ item, last: prev, setNumber, total, onLog }: { item: Workout
       <div className="inputs">
         {kg && (
           <div>
-            <div className="lbl">{item.loadType === 'assisted_kg' ? 'Assist' : 'Weight'} {loadUnit()}</div>
+            <div className="lbl">{item.loadType === 'assisted_kg' ? 'Assist' : 'Weight'} {loadUnit()}{item.loadType === 'external_kg' && /dumbbell/i.test(item.name) ? ' per dumbbell' : ''}</div>
             <Stepper value={load === null ? null : toShown(load)} onChange={(v) => setLoad(fromShown(v))} step={loadStep(item.loadType === 'machine_kg')} label={loadUnit() === 'lb' ? 'pounds' : 'kilograms'} />
           </div>
         )}
@@ -360,7 +367,7 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
   const missingKey = missing.join(',');
   useEffect(() => {
     const path = mode === 'swap' ? 'swap-options' : 'pain-options';
-    const q = mode === 'swap' && reason === 'missing' && missingKey ? `&missing=${encodeURIComponent(missingKey)}` : '';
+    const q = mode === 'swap' && reason === 'missing' && missingKey ? `&missing=${encodeURIComponent(missingKey)}` : mode === 'swap' && reason === 'today' ? '&busy=1' : '';
     setOptions(null);
     api<{ options: Option[]; uses?: EquipmentId[]; setting?: 'gym' | 'home' }>('GET', `/me/days/${view.localDate}/${path}?itemKey=${encodeURIComponent(item.key)}${q}`)
       .then((r) => {
@@ -369,7 +376,7 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
         if (r.setting) setSetting(r.setting);
       })
       .catch((e) => { setError(e); setOptions([]); });
-  }, [mode, view.localDate, item.key, reason === 'missing' ? missingKey : '']); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mode, view.localDate, item.key, reason === 'missing' ? missingKey : reason === 'today' ? 'busy' : '']); // eslint-disable-line react-hooks/exhaustive-deps
 
   const [picked, setPicked] = useState<string | null>(null);
   const choose = async (exerciseId: string | null) => {

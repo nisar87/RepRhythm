@@ -95,9 +95,9 @@ export function NutritionScreen() {
         </div>
         <div className="tile lilac">
           <DropIcon />
-          <div className="k">Drinks</div>
+          <div className="k">Water and drinks</div>
           <div className="v">{r.fluids.litresLow === r.fluids.litresHigh ? r.fluids.litresLow : `${r.fluids.litresLow}–${r.fluids.litresHigh}`} L</div>
-          <div className="s">a day, more when training · general estimate</div>
+          <div className="s">a day, more in hot weather and on training days</div>
           {r.limits?.fluids && <Limit text={r.limits.fluids} />}
         </div>
       </div>

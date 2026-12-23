@@ -126,6 +126,10 @@ export function prefetchToday() {
   prefetched = { at: Date.now(), p: getToday() };
   prefetched.p.catch(() => undefined);
 }
+/** Forget an early Today request: after onboarding or naming it describes a state that is gone (UX audit B6). */
+export function dropPrefetch() {
+  prefetched = null;
+}
 /** The prefetched Today if it is fresh (started in the last 20 s), else a new request. */
 export function loadToday(): Promise<LocalToday> {
   const p = prefetched && Date.now() - prefetched.at < 20_000 ? prefetched.p : null;

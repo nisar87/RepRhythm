@@ -180,6 +180,14 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
       )}
 
       {view.state === 'done' && w && <Finished view={view} workout={w} onChanged={load} />}
+      {/* Anything else (a plan still being set up): never a blank screen. */}
+      {(view.state === 'needs_name' || view.state === 'needs_onboarding') && (
+        <section className="tile white hero">
+          <h1 style={{ marginTop: 0 }}>Getting your plan ready</h1>
+          <p className="muted">This takes a moment.</p>
+          <button className="primary" disabled={busy} onClick={() => void load()}>Show today’s workout</button>
+        </section>
+      )}
 
       {view.state === 'rest' && (
         <>
@@ -201,7 +209,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
           {view.nextTraining && (
             <div className="bento2">
               <div className="tile white"><div className="k">Up next</div><div className="v v-fit">{view.nextTraining.title}</div><div className="s">{weekdayName(view.nextTraining.localDate)}</div></div>
-              {!w && <button className="tile white" disabled={busy} onClick={() => adapt({ trainAnyway: true })}><div className="k">Feeling good?</div><div className="v">Train</div><div className="s">anyway</div></button>}
+              {!w && <button className="tile white" disabled={busy} onClick={() => adapt({ trainAnyway: true })}><div className="k">Feeling good?</div><div className="v">Train today</div></button>}
             </div>
           )}
         </>

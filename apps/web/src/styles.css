@@ -132,6 +132,15 @@ button.tile { width: 100%; text-align: left; border: 0; min-height: 0; font-weig
 /* Exercise screen */
 .player .art-tile { background: var(--lilac); }
 .player .art-tile svg { max-height: min(360px, 34vh); }
+.cue-art { display: flex; flex-direction: column; }
+.cue-art .art-tile { margin: 4px 0 8px; }
+@media (max-height: 780px) {
+  .cue-art { flex-direction: row; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .cue-art .setup-cue { flex: 1; margin: 0; }
+  .cue-art .art-tile { flex: 0 0 132px; margin: 0; padding: 6px; }
+  .player .cue-art .art-tile svg { max-height: 92px; }
+  .cue-art .art-tile .targets-label, .cue-art .art-tile p { display: none; }
+}
 .setup-cue { margin: 0 2px 6px; font-size: .95rem; font-weight: 650; color: var(--muted); }
 .ex-name { font-family: var(--display); font-stretch: 106%; font-weight: 800; font-size: 1.6rem; line-height: 1.08; margin: 4px 0 2px; }
 .ex-target { margin: 0; font-family: var(--mono); font-size: 1.05rem; font-weight: 600; color: var(--blue); }

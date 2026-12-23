@@ -1,3 +1,4 @@
+import { useState } from 'react';
 /** Front and back body you can tap to pick priority areas. */
 import type { Target } from '@reprhythm/contracts';
 import { MAX_PRIORITIES, PRIORITY_AREAS, type PriorityArea } from '@reprhythm/planning';
@@ -65,12 +66,16 @@ function Figure({ shapes, side, value, onToggle }: { shapes: Shape[]; side: stri
 export const AREA_ORDER: PriorityArea[] = ['glutes', 'legs', 'hamstrings', 'calves', 'chest', 'back', 'shoulders', 'arms', 'core'];
 
 export function BodyMap({ value, onChange, max = MAX_PRIORITIES }: { value: PriorityArea[]; onChange: (v: PriorityArea[]) => void; max?: number }) {
+  const [full, setFull] = useState(false);
+  // A 4th pick doesn't silently drop the first (UX audit B10).
   const toggle = (a: PriorityArea) => {
-    if (value.includes(a)) onChange(value.filter((x) => x !== a));
-    else onChange([...value, a].slice(-max));
+    if (value.includes(a)) { setFull(false); onChange(value.filter((x) => x !== a)); }
+    else if (value.length >= max) setFull(true);
+    else onChange([...value, a]);
   };
   return (
     <div>
+      {full && <p className="note-soft" role="status">Up to {max === 3 ? 'three' : max}. Tap one to remove it first.</p>}
       <div className="bodymap">
         <Figure shapes={FRONT} side="Front" value={value} onToggle={toggle} />
         <Figure shapes={BACK} side="Back" value={value} onToggle={toggle} />
