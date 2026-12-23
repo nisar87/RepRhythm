@@ -9,6 +9,7 @@ import { FULL_GYM_PRESET, type EquipmentId, type Setting } from '@reprhythm/cont
 import { Chips, ErrorNote, LoadFailed, OfflineNote, Sheet, humanize, shortDate, weekdayName } from '../ui.js';
 import { EquipmentPicker, HOME_BASE, kitPayload, type PlaceKit } from '../EquipmentPicker.js';
 import { Player } from './Player.js';
+import { PlanSheet } from './PlanSheet.js';
 import { fmtDur, fmtLoad, fmtSet, loadUnit, setUnits, toShown } from '../units.js';
 
 export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: { onWorkoutChange: (inWorkout: boolean) => void; onOpenReview?: () => void; onOpenReminders?: () => void }) {
@@ -23,7 +24,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
   const [blockDismissed, setBlockSeen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [sheet, setSheet] = useState<null | 'list' | 'time' | 'place' | 'why'>(null);
+  const [sheet, setSheet] = useState<null | 'list' | 'time' | 'place' | 'why' | 'plan'>(null);
   const [finishing, setFinishing] = useState(false);
 
   // Only the newest request may set the view: an older, slower answer must not overwrite it.
@@ -174,6 +175,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
           </div>
           <div className="why-row">
             <button className="ghost" onClick={() => setSheet('why')}>Why this plan?</button>
+            <button className="ghost" onClick={() => setSheet('plan')}>Save or share plan</button>
             {view.program && <PlanStatus programId={view.program.id} source={view.program.source} onChanged={load} />}
           </div>
         </>
@@ -212,6 +214,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
               {!w && <button className="tile white" disabled={busy} onClick={() => adapt({ trainAnyway: true })}><div className="k">Feeling good?</div><div className="v">Train today</div></button>}
             </div>
           )}
+          {view.program && <div className="why-row"><button className="ghost" onClick={() => setSheet('plan')}>See, save or share your plan</button></div>}
         </>
       )}
 
@@ -257,6 +260,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
       )}
       <ErrorNote error={error} />
 
+      {sheet === 'plan' && <PlanSheet onClose={() => setSheet(null)} />}
       {sheet === 'why' && w && <WhySheet workout={w} today={[...w.explanation, ...droppedLines(w.droppedItems)]} onStale={load} onClose={() => setSheet(null)} />}
       {sheet === 'list' && w && (
         <Sheet onClose={() => setSheet(null)}>

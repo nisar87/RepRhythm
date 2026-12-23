@@ -13,6 +13,8 @@
     "@reprhythm/contracts": "workspace:*",
     "@reprhythm/mannequin": "workspace:*",
     "@reprhythm/planning": "workspace:*",
+    "jspdf": "^3.0.4",
+    "modern-screenshot": "^4.7.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

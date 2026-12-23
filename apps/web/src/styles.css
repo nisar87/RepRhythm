@@ -465,3 +465,84 @@ button.destructive-link { background: none; border: 0; padding: 12px 0; min-heig
 button.destructive { background: #B3261E; color: #fff; border: 0; font-weight: 800; }
 button.destructive:disabled { background: var(--line); color: var(--muted); opacity: 1; }
 .splash { min-height: 60dvh; display: grid; place-items: center; }
+
+/* Plan sheet: the week's plan to read, save as PDF or share. */
+.ps-wrap { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: max(10px, env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom)); }
+.ps-bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 10px; align-items: center; justify-content: space-between; max-width: 760px; margin: 0 auto 10px; padding: 6px 0; background: var(--bg); }
+.ps-bar .ghost { padding-left: 0; }
+.ps-bar .ps-save { width: auto; min-height: 48px; font-size: 1rem; padding: 0 18px; }
+.ps { max-width: 760px; margin: 0 auto; }
+.ps-block { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 0 0 12px; box-shadow: var(--shadow); }
+.ps-cover { background: var(--plum); color: #fff; border: 0; position: relative; overflow: hidden; }
+.ps-cover::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: var(--acc); opacity: .95; }
+.ps-brand { font-family: var(--display); font-stretch: 118%; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; color: var(--acc); position: relative; z-index: 1; }
+.ps-title { color: #fff; font-size: 1.9rem; margin: 6px 0 12px; max-width: 80%; position: relative; z-index: 1; }
+.ps-chips { display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
+.ps-chips span { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 5px 11px; font-size: .82rem; font-weight: 600; }
+.ps-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 16px; position: relative; z-index: 1; }
+.ps-day { border-radius: 10px; padding: 8px 3px; text-align: center; background: rgba(255,255,255,.06); color: rgba(255,255,255,.55); min-width: 0; }
+.ps-day b { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
+.ps-day span { display: block; font-size: .68rem; line-height: 1.2; margin-top: 4px; overflow-wrap: anywhere; }
+.ps-day.on { background: #fff; color: var(--ink); }
+.ps-day.on b { color: var(--blue); }
+.ps-day.on span { font-weight: 700; }
+.ps-h { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.ps-macros { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 6px; }
+.ps-macros .m { border-radius: 12px; background: var(--lilac); padding: 10px 8px; text-align: center; }
+.ps-macros .m b { display: block; font-family: var(--display); font-stretch: 112%; font-weight: 900; font-size: 1.45rem; line-height: 1.1; }
+.ps-macros .m b small { font-size: .8rem; font-weight: 700; margin-left: 1px; }
+.ps-macros .m span { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.ps-macros .m.kcal { background: var(--acc); }
+.ps-macros .m.kcal span { color: var(--ink); }
+.ps-rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; }
+.ps-rules .r { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.ps-rules .r b { flex: 0 0 auto; min-width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--sage); color: var(--blue); font-family: var(--display); font-stretch: 112%; font-weight: 900; font-size: 1.05rem; padding: 0 6px; }
+.ps-rules .r span { font-size: .78rem; line-height: 1.25; color: var(--muted); font-weight: 600; }
+.ps-sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 4px; }
+.ps-sh h2 { margin: 2px 0 0; font-size: 1.45rem; }
+.ps-days { font-family: var(--mono); font-size: .78rem; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; }
+.ps-meta { text-align: right; font-size: .78rem; color: var(--muted); font-weight: 600; line-height: 1.35; }
+.ps-list { list-style: none; margin: 0; padding: 0; }
+.ps-ex { display: grid; grid-template-columns: 112px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ps-ex:last-child { border-bottom: 0; padding-bottom: 0; }
+.ps-art { border-radius: 12px; padding: 4px; height: 72px; display: grid; place-items: center; overflow: hidden; }
+.ps-art svg { width: 100%; height: 64px; display: block; }
+.ps-name { font-weight: 700; line-height: 1.25; font-size: .98rem; display: flex; gap: 8px; align-items: baseline; }
+.ps-n { flex: 0 0 auto; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.ps-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; padding-left: 22px; }
+.ps-tags span { font-size: .7rem; font-weight: 600; color: var(--muted); background: var(--bg); border-radius: 999px; padding: 2px 8px; text-transform: capitalize; }
+.ps-tags span.lead { background: var(--peach); color: var(--warn-ink); }
+.ps-dose { text-align: right; white-space: nowrap; }
+.ps-dose b { display: block; font-family: var(--mono); font-weight: 600; font-size: 1.12rem; }
+.ps-dose span { font-size: .72rem; color: var(--muted); font-weight: 600; }
+.ps-foot { background: transparent; border: 0; box-shadow: none; text-align: center; font-size: .75rem; color: var(--muted); padding: 6px; }
+@media (max-width: 420px) {
+  .ps-cover::after { width: 110px; height: 110px; right: -38px; top: -44px; }
+  .ps-macros .m { padding: 9px 2px; }
+  .ps-macros .m b { font-size: 1.1rem; }
+  .ps-macros .m.kcal b { font-size: .98rem; letter-spacing: -.01em; }
+  .ps-macros .m span { font-size: .62rem; }
+  .ps-name { font-size: .92rem; }
+  .ps-dose b { font-size: 1rem; }
+  .ps-ex { grid-template-columns: 84px 1fr auto; gap: 10px; }
+  .ps-art { height: 58px; }
+  .ps-art svg { height: 52px; }
+  .ps-rules { grid-template-columns: 1fr; }
+  .ps-title { font-size: 1.6rem; }
+}
+/* Drawn for the PDF at a fixed A4 width, the same on every phone; compact so two sessions share a page. */
+.ps-pdf .ps-block { width: 720px; box-shadow: none; padding: 14px 18px; }
+.ps-pdf .ps-ex { grid-template-columns: 96px 1fr auto; gap: 12px; padding: 5px 0; }
+.ps-pdf .ps-art { height: 50px; padding: 2px; }
+.ps-pdf .ps-art svg { height: 46px; }
+.ps-pdf .ps-name { font-size: .95rem; }
+.ps-pdf .ps-dose b { font-size: 1.05rem; }
+.ps-pdf .ps-tags { margin-top: 3px; }
+.ps-pdf .ps-sh { padding-bottom: 8px; }
+.ps-pdf .ps-cover::after { width: 160px; height: 160px; right: -40px; top: -40px; }
+.ps-pdf .ps-macros .m { padding: 10px 8px; }
+.ps-pdf .ps-macros .m b { font-size: 1.45rem; }
+.ps-pdf .ps-macros .m span { font-size: .72rem; }
+.ps-pdf .ps-ex { grid-template-columns: 96px 1fr auto; }
+.ps-pdf .ps-rules { grid-template-columns: repeat(3, 1fr); }
+.ps-pdf .ps-title { font-size: 1.9rem; }

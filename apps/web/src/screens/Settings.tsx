@@ -4,6 +4,7 @@ import { api, prefs } from '../api.js';
 import type { Me } from '../App.js';
 import { Chips, ErrorNote, Sheet, humanize, shortDate } from '../ui.js';
 import { Onboarding, areasFromTargets, type ProfileDraft } from './Onboarding.js';
+import { PlanSheet } from './PlanSheet.js';
 import { bandSel } from '../EquipmentPicker.js';
 import { currentSubscription, pushSupport, subscribeThisDevice, unsubscribeThisDevice } from '../push.js';
 
@@ -37,6 +38,7 @@ function toDraft(p: ProfileResponse): ProfileDraft {
 export function SettingsScreen({ me, onSignOut, onOpenReview, onEditingChange }: { me: Me; onSignOut: () => void; onOpenReview?: () => void; onEditingChange?: (editing: boolean) => void }) {
   const [data, setData] = useState<ProfileResponse | null>(null);
   const [editing, setEditing] = useState(false);
+  const [planOpen, setPlanOpen] = useState(false);
   // The setup editor has its own Back/Save bar; the tab bar would cover it.
   useEffect(() => { onEditingChange?.(editing); return () => onEditingChange?.(false); }, [editing, onEditingChange]);
   const [error, setError] = useState<unknown>(null);
@@ -68,6 +70,8 @@ export function SettingsScreen({ me, onSignOut, onOpenReview, onEditingChange }:
     );
   }
 
+  if (planOpen) return <PlanSheet onClose={() => setPlanOpen(false)} />;
+
   const pains = data?.restrictions.filter((r) => r.status === 'active' && r.code === 'pain_injury') ?? [];
   const dislikes = data?.hidden.filter((h) => h.reason === 'dislike') ?? [];
   const limits = data?.restrictions.filter((r) => r.status === 'active' && r.code !== 'pain_injury') ?? [];
@@ -82,6 +86,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview, onEditingChange }:
             {data.profile.weekdays.length} days a week · {data.profile.sessionMinutes} min · usually {data.profile.defaultSetting === 'gym' ? 'at the gym' : 'at home'}
           </p>
         )}
+        {data && <button className="full" style={{ marginTop: 10 }} onClick={() => setPlanOpen(true)}>Save or share my plan (PDF)</button>}
       </div>
 
       {pains.length > 0 && (

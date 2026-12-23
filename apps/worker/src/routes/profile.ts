@@ -1,10 +1,10 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { EquipmentSetting, normalizeAccountNumber, ProfileData, RestrictionInput, Setting, type Restriction } from '@reprhythm/contracts';
-import { PRIORITY_AREAS, blockChanges, blockPosition, rotatedBody, composeFromTemplate, explainPlan, rationaleView, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
+import { PRIORITY_AREAS, addDays, isoWeekday, nextSlotIndex, blockChanges, blockPosition, rotatedBody, composeFromTemplate, explainPlan, rationaleView, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
-import { historyLookup, loadUserState, planningContext } from '../state.js';
-import { ensureTemplateProgram, generationStatus, personOf, personaliseProgram, todayFor } from '../service.js';
+import { historyLookup, historyRecords, loadUserState, planningContext } from '../state.js';
+import { buildForDay, ensureTemplateProgram, generationStatus, personOf, personaliseProgram, todayFor } from '../service.js';
 import { getCatalog } from '../catalog.js';
 import { applyLimitsToActive } from './workouts.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
@@ -255,6 +255,48 @@ profileRoutes.get('/plan/why', async (c) => {
   const sessions = body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));
   // The plan revision lets the app check that Today shows the same plan.
   return c.json({ venue, profileRevision: state.profileRevision, source: program!.source, model: program!.model, rationale, guidanceVersion: program!.body.guidanceVersion ?? null, program: { id: program!.id, revision: program!.revision }, ...why, sessions, block, rotation });
+});
+
+/**
+ * The week's plan as a sheet to save or share (PDF): each session with the exercises, sets,
+ * reps, rest and pictures Today would show, at the usual place. No Claude calls.
+ */
+profileRoutes.get('/plan/sheet', async (c) => {
+  const state = await loadUserState(c.env, c.get('account').id);
+  if (!state.profile) fail(409, 'invalid_input', 'Finish setup first');
+  const catalog = await getCatalog(c.env);
+  const { program } = await ensureTemplateProgram(c.env, state, catalog);
+  if (!program) fail(409, 'unsupported_scenario', 'No approved exercises fit your equipment yet');
+  const s = { ...state, program: program! };
+  const p = s.profile!;
+  const today = todayFor(s).date;
+  const from = program!.startDate > today ? program!.startDate : today;
+  const week = blockPosition(program!.startDate, from, program!.body.blockWeeks).week;
+  const n = program!.body.slots.length;
+  // Which days each session falls on in the coming week, starting from the next one due.
+  const first = nextSlotIndex({ startDate: program!.startDate, slotCount: n, blockWeeks: program!.body.blockWeeks }, historyRecords(s), from);
+  const days = new Map<number, number[]>();
+  let k = 0;
+  for (let d = 0; d < 7; d++) {
+    const date = addDays(from, d);
+    const wd = isoWeekday(date);
+    if (!p.weekdays.includes(wd)) continue;
+    const slot = (first + k++) % n;
+    days.set(slot, [...(days.get(slot) ?? []), wd]);
+  }
+  const order = [...Array(n).keys()].map((i) => (first + i) % n);
+  const sessions = order.map((slot) => {
+    const b = buildForDay(c.env, s, catalog.view, slot, week, {}, from);
+    const items = (b?.built.items ?? []).filter((i) => i.role !== 'warmup').map((i) => ({
+      name: i.name, role: i.role, sets: i.sets, repsMin: i.repsMin, repsMax: i.repsMax, durationSeconds: i.durationSeconds, restSeconds: i.restSeconds,
+      rirTarget: i.rirTarget, pose: i.pose, alt: i.alt, mainTargets: i.mainTargets, loadType: i.loadType,
+    }));
+    return { title: program!.body.slots[slot]!.title, weekdays: days.get(slot) ?? [], minutes: b?.built.estimatedMinutes ?? null, setting: b?.setting ?? p.defaultSetting, items };
+  });
+  return c.json({
+    name: state.account?.preferredName ?? null, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
+    weekdays: p.weekdays, sessionMinutes: p.sessionMinutes, startDate: program!.startDate, blockWeeks: program!.body.blockWeeks, sessions,
+  });
 });
 
 /** Self-service deletion: disables first, then purges everything owned. */
