@@ -275,3 +275,97 @@ describe('AI connector: MCP', () => {
     }
   });
 });
+
+describe('AI connector: extra exercises (D-46)', () => {
+  it('adds a wrist curl at the end of a session as a short finisher, previews without saving, and undoes', async () => {
+    const { h, acc } = await setup();
+    const { access } = await connect(h);
+    const session = (await tool(h, access, 'get_plan')).data.sessions[0];
+    const preview = await tool(h, access, 'add_extra_exercise', { slotCode: session.slotCode, exerciseId: 'dumbbell_wrist_curl', preview: true });
+    expect(preview.data).toMatchObject({ accepted: true, saved: false, dose: { sets: 2, reps: '12-20' } });
+    expect((await tool(h, access, 'get_plan')).data.sessions[0].exercises.some((e: any) => e.exerciseId === 'dumbbell_wrist_curl')).toBe(false);
+
+    const added = await tool(h, access, 'add_extra_exercise', { slotCode: session.slotCode, exerciseId: 'dumbbell_wrist_curl' });
+    expect(added.isError).toBe(false);
+    // Only the gym has dumbbells in this kit, so home is skipped with the reason.
+    expect(added.data.added.map((x: any) => x.place)).toEqual(['gym']);
+    expect(added.data.skipped[0].place).toBe('home');
+    const after = (await tool(h, access, 'get_plan')).data.sessions[0].exercises;
+    const last = after[after.length - 1];
+    expect(last).toMatchObject({ exerciseId: 'dumbbell_wrist_curl', sets: 2 });
+    expect(after.filter((e: any) => e.exerciseId === 'dumbbell_wrist_curl')).toHaveLength(1);
+
+    // The same exercise twice, or a third extra, is refused.
+    expect((await tool(h, access, 'add_extra_exercise', { slotCode: session.slotCode, exerciseId: 'dumbbell_wrist_curl', place: 'gym' })).text).toContain('already in');
+    expect((await tool(h, access, 'add_extra_exercise', { slotCode: session.slotCode, exerciseId: 'barbell_wrist_curl', place: 'gym' })).isError).toBe(false);
+    expect((await tool(h, access, 'add_extra_exercise', { slotCode: session.slotCode, exerciseId: 'dumbbell_reverse_wrist_curl', place: 'gym' })).text).toContain('already has 2 extras');
+
+    // Undo in the app takes it out again.
+    expect((await h.call('POST', `/v1/me/ai/changes/${added.data.changeIds[0]}/undo`, { token: acc.token })).status).toBe(200);
+    const undone = (await tool(h, access, 'get_plan')).data.sessions[0].exercises;
+    expect(undone.some((e: any) => e.exerciseId === 'dumbbell_wrist_curl')).toBe(false);
+    expect(undone.some((e: any) => e.exerciseId === 'barbell_wrist_curl')).toBe(true);
+    // Removing works too, and its undo puts it back.
+    const removed = await tool(h, access, 'remove_extra_exercise', { slotCode: session.slotCode, exerciseId: 'barbell_wrist_curl' });
+    expect((await tool(h, access, 'get_plan')).data.sessions[0].exercises.some((e: any) => e.exerciseId === 'barbell_wrist_curl')).toBe(false);
+    await h.call('POST', `/v1/me/ai/changes/${removed.data.changeIds[0]}/undo`, { token: acc.token });
+    expect((await tool(h, access, 'get_plan')).data.sessions[0].exercises.some((e: any) => e.exerciseId === 'barbell_wrist_curl')).toBe(true);
+  });
+
+  it('refuses main lifts and missing equipment; drops extras first when time is short', async () => {
+    const { h, acc } = await setup();
+    const { access } = await connect(h);
+    const session = (await tool(h, access, 'get_plan')).data.sessions[0];
+    const main = await tool(h, access, 'add_extra_exercise', { slotCode: session.slotCode, exerciseId: 'barbell_back_squat' });
+    expect(main.isError).toBe(true);
+    expect(main.text).toContain('Only accessory exercises');
+    expect((await tool(h, access, 'add_extra_exercise', { slotCode: session.slotCode, exerciseId: 'ez_bar_reverse_curl' })).text).toContain('Not added');
+    // A Smith row needs a Smith machine this gym does not have.
+    const plan = (await tool(h, access, 'get_plan')).data;
+    const row = plan.sessions.flatMap((s: any) => s.exercises.map((e: any) => ({ ...e, slotCode: s.slotCode }))).find((e: any) => e.movement === 'horizontal_pull' || /row/i.test(e.name));
+    if (row) expect(JSON.parse((await tool(h, access, 'choose_exercise', { slotCode: row.slotCode, key: row.key, exerciseId: 'smith_machine_bent_over_row' })).text).accepted).toBe(false);
+
+    expect((await tool(h, access, 'add_extra_exercise', { slotCode: session.slotCode, exerciseId: 'dumbbell_wrist_curl', place: 'gym' })).isError).toBe(false);
+    // Short on time: the extra goes before any planned work.
+    const today = (await h.call('GET', '/v1/me/today', { token: acc.token })).json;
+    if (today.workout?.slotCode === session.slotCode || today.slotCode === session.slotCode) {
+      expect((await tool(h, access, 'adjust_today', { minutes: 30 })).isError).toBe(false);
+      const short = (await h.call('GET', '/v1/me/today', { token: acc.token })).json;
+      expect(short.workout.items.some((i: any) => i.exerciseId === 'dumbbell_wrist_curl')).toBe(false);
+    }
+  });
+});
+
+describe('AI connector: working weights (D-47) and previews', () => {
+  it('saves a current weight in the app’s convention, uses it for the first suggestion, and undoes', async () => {
+    const { h, acc } = await setup();
+    const { access } = await connect(h);
+    const today = (await h.call('GET', '/v1/me/today', { token: acc.token })).json;
+    const bar = today.workout.items.find((i: any) => i.exerciseId === 'flat_dumbbell_press');
+    expect(bar.suggestedLoadKg).toBeNull();
+    const saved = await tool(h, access, 'set_working_weight', { exerciseId: bar.exerciseId, weightKg: 30, reps: 8 });
+    expect(saved.data).toMatchObject({ savedKg: 30, savedAs: 'per dumbbell', reps: 8 });
+    const after = (await h.call('GET', '/v1/me/today', { token: acc.token })).json.workout.items.find((i: any) => i.key === bar.key);
+    expect(after.suggestedLoadKg).toBeGreaterThanOrEqual(28);
+    expect(after.suggestedLoadKg).toBeLessThanOrEqual(32);
+    // Barbell plates per side: both sides plus the 20 kg bar.
+    expect((await tool(h, access, 'set_working_weight', { exerciseId: 'barbell_bench_press', weightKg: 40, reps: 6, loadType: 'per_side' })).data.savedKg).toBe(100);
+    // Dumbbells are stored per dumbbell: a 40 kg total for a two-dumbbell curl is 20 each.
+    expect((await tool(h, access, 'set_working_weight', { exerciseId: 'dumbbell_curl', weightKg: 40, reps: 10, loadType: 'total' })).data.savedKg).toBe(20);
+    expect((await tool(h, access, 'set_working_weight', { exerciseId: 'push_up', weightKg: 10, reps: 10 })).isError).toBe(true);
+    await h.call('POST', `/v1/me/ai/changes/${saved.data.changeId}/undo`, { token: acc.token });
+    const undone = (await h.call('GET', '/v1/me/today', { token: acc.token })).json.workout.items.find((i: any) => i.key === bar.key);
+    expect(undone.suggestedLoadKg).toBe(bar.suggestedLoadKg);
+  });
+
+  it('choose_exercise with preview checks without saving', async () => {
+    const { h } = await setup();
+    const { access } = await connect(h);
+    const session = (await tool(h, access, 'get_plan')).data.sessions[0];
+    const ex = session.exercises.find((e: any) => e.role !== 'conditioning');
+    const other = ((await tool(h, access, 'find_exercises', { slotCode: session.slotCode, key: ex.key })).data.exercises as any[]).find((o) => !session.exercises.some((e: any) => e.exerciseId === o.exerciseId));
+    const p = await tool(h, access, 'choose_exercise', { slotCode: session.slotCode, key: ex.key, exerciseId: other.exerciseId, preview: true });
+    expect(p.data).toMatchObject({ accepted: true, saved: false });
+    expect((await tool(h, access, 'get_plan')).data.sessions[0].exercises.find((e: any) => e.key === ex.key).exerciseId).toBe(ex.exerciseId);
+  });
+});

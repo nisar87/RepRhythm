@@ -339,3 +339,32 @@ training; the assistant can read everything and ask for plan changes. The app st
   while still allowed; today's swaps still win. Sets and reps always come from the rules.
 - Every change is logged and can be undone from Settings or by the assistant.
 - No Claude call is made by RepRhythm (A15 holds); the person's own AI account does the thinking.
+
+## D-46 Extra exercises and catalog batch 13 (2026-12-23)
+
+- An assistant can add up to 2 approved **accessory** exercises to the end of a session
+  (`add_extra_exercise`, stored as `exercise_pins` rows with pattern `extra`). Main lifts are refused:
+  they change the plan's balance, so they go through `choose_exercise` instead.
+- Dose comes from the rules: 2 sets, 12–20 reps for wrist work (small muscles, light loads) or 10–15
+  otherwise, 2 reps in reserve, 60 s rest. Extras go last and are dropped first when time is short.
+- Refused when not approved, not possible with the place's kit or limits, already in the session, or
+  when it would take a main muscle past the plan's weekly direct-set ceiling (`weeklyCeiling`).
+  `preview: true` checks without saving (also on `choose_exercise`).
+- New movement patterns `wrist_flexion` and `wrist_extension` (forearms). No template slot uses them,
+  so wrist work enters a plan only when a person adds it.
+- Batch 13 (release catalog-r353): Smith row, EZ-bar reverse curl, dumbbell and barbell wrist curls,
+  dumbbell reverse wrist curl, single-leg press, incline dumbbell curl. Independent coach/physio review;
+  the single-leg press keeps the leg press's bracing and breath-hold tags (pressure comes from effort,
+  not total load).
+- Not changed, with reasons: hip thrusts do not replace squat, hinge or lunge slots (they train glutes
+  but little quad or hamstring; glute priority already adds a hip-extension slot). No "no squats" limit:
+  reporting pain on a squat already pauses its similarity group and keeps the leg press. A lower-back
+  limit needs a clinically reviewed mapping first. "Arms" already counts biceps and triceps.
+
+## D-47 Working weights (2026-12-23)
+
+- `set_working_weight` saves a person's current load and reps for an exercise (`working_weights`).
+  It stands in as "last time" only while no sets are logged for that exercise; logged sets then decide.
+- Stored in the app's convention: dumbbell work per dumbbell (a two-dumbbell total is halved), bar
+  work as the total (plates per side × 2 + bar; 20 kg barbell, 10 kg EZ bar, Smith bar weight must be
+  given). Undo restores the previous value.

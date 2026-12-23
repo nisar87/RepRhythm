@@ -21233,5 +21233,1258 @@
     "review": {
       "status": "draft"
     }
+  },
+  {
+    "id": "smith_machine_bent_over_row",
+    "version": 1,
+    "familyId": "smith_row",
+    "name": "Smith Machine Bent-Over Row",
+    "aliases": [
+      "Smith row"
+    ],
+    "description": "Barbell bent-over row with the bar running in a Smith machine, so the bar path is fixed.",
+    "patterns": [
+      "horizontal_pull"
+    ],
+    "primaryTargets": [
+      "lats",
+      "upper_back"
+    ],
+    "secondaryTargets": [
+      "biceps",
+      "rear_delts",
+      "lower_back"
+    ],
+    "equipment": [
+      [
+        "smith_machine"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 30
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "heavy_bracing",
+      "breath_hold_risk",
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "row_bent_over",
+    "substitutions": [
+      {
+        "to": "machine_chest_supported_row",
+        "why": "Supported row without the hinge."
+      },
+      {
+        "to": "seated_cable_row",
+        "why": "Seated cable row; no hinge to hold."
+      },
+      {
+        "to": "one_arm_dumbbell_row",
+        "why": "Bench-supported one-arm row."
+      },
+      {
+        "to": "barbell_bent_over_row",
+        "why": "Same row with a free barbell."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Set the safety stops just below the bar’s lowest point, hooks at knee height. Stand close, mid-foot under the bar.",
+        "Grip just outside shoulder-width, palms facing you, then twist the bar off the hooks.",
+        "Soften the knees and hinge at the hips until your torso is about 45 degrees, back flat."
+      ],
+      "cues": [
+        "The bar runs straight up and down, so keep the same hinge and pull it to your lower ribs.",
+        "Breathe out as you pull; lower under control to straight arms, then rack it by twisting the bar back onto the hooks."
+      ],
+      "mistakes": [
+        "Standing up more each rep to heave the bar.",
+        "Rounding the lower back.",
+        "Standing too far back, so you reach forward and your lower back takes the strain."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Hinged at about 45 degrees in a Smith machine, arms straight holding the bar.",
+        "finish": "Bar pulled to the lower ribs while the torso stays hinged."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 48,
+          "head": 38,
+          "nearArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "farArm": {
+            "upper": 2,
+            "lower": 2
+          },
+          "nearLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 48,
+          "head": 38,
+          "nearArm": {
+            "upper": -73.8,
+            "lower": 26.5
+          },
+          "farArm": {
+            "upper": -73.8,
+            "lower": 26.5
+          },
+          "nearLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 22,
+            "lower": -4,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "rack",
+            "attach": "fixed",
+            "at": {
+              "x": 16,
+              "y": 0
+            },
+            "height": 144
+          },
+          {
+            "type": "barbell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms long",
+          "finish": "Row"
+        },
+        "depth": 7,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "ez_bar_reverse_curl",
+    "version": 1,
+    "familyId": "reverse_curl",
+    "name": "EZ-Bar Reverse Curl",
+    "aliases": [
+      "Reverse-grip curl"
+    ],
+    "description": "Curl with an EZ bar held palms down. Trains the top of the forearm (brachioradialis) and the brachialis with the biceps.",
+    "patterns": [
+      "elbow_flexion"
+    ],
+    "primaryTargets": [
+      "forearms",
+      "biceps"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "ez_bar"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 20
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "forearm_extensor",
+    "substitutions": [
+      {
+        "to": "dumbbell_hammer_curl",
+        "why": "Neutral-grip curl; also trains the forearm."
+      },
+      {
+        "to": "ez_bar_curl",
+        "why": "Same bar with palms up."
+      },
+      {
+        "to": "cable_curl",
+        "why": "Curl with constant cable tension."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Stand tall holding an EZ bar on its outer angled grips, palms facing down, arms straight."
+      ],
+      "cues": [
+        "Curl the bar up with elbows by your sides and wrists straight, in line with the forearms.",
+        "Lower slowly to straight arms. Use a lighter weight than for a normal curl."
+      ],
+      "mistakes": [
+        "Wrists dropping or bending as the bar rises.",
+        "Swinging the torso to start the lift."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall, arms straight down holding an EZ bar palms down in front of the thighs.",
+        "finish": "Bar curled to shoulder height with palms still facing down, elbows by the sides."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 4,
+            "lower": 10
+          },
+          "farArm": {
+            "upper": 4,
+            "lower": 10
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 145
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 145
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "ez_bar",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms down",
+          "finish": "Reverse curl"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "dumbbell_wrist_curl",
+    "version": 1,
+    "familyId": "wrist_curl",
+    "name": "Dumbbell Wrist Curl",
+    "aliases": [],
+    "description": "Seated wrist curl with dumbbells, forearms resting on the thighs, palms up. Trains the forearm flexors.",
+    "patterns": [
+      "wrist_flexion"
+    ],
+    "primaryTargets": [
+      "forearms"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "dumbbell"
+      ],
+      [
+        "flat_bench",
+        "adjustable_bench",
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": false,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "wrist_extension_load",
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "wrist_curl",
+    "substitutions": [
+      {
+        "to": "barbell_wrist_curl",
+        "why": "Same movement with a barbell."
+      },
+      {
+        "to": "dumbbell_hammer_curl",
+        "why": "Curl that also trains the forearm, with no wrist bending."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Sit on the end of a bench or a sturdy chair and lean forward.",
+        "Rest your forearms along your thighs, palms up, so your wrists are just past your knees, a light dumbbell in each hand."
+      ],
+      "cues": [
+        "Let the dumbbells lower slowly as far as is comfortable, keeping hold of them.",
+        "Curl your wrists up as far as they go; only your hands move."
+      ],
+      "mistakes": [
+        "Lifting the forearms off the thighs.",
+        "Letting the dumbbells roll onto the fingertips with a heavy weight."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Seated, leaning forward, forearms on the thighs, palms up, hands lowered toward the floor holding dumbbells.",
+        "finish": "Same position with the wrists curled up, forearms still on the thighs."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 32,
+          "head": 30,
+          "nearArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 35
+          },
+          "farArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 35
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 32,
+          "head": 30,
+          "nearArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 135
+          },
+          "farArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 135
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -12,
+              "y": 42
+            },
+            "length": 56
+          },
+          {
+            "type": "dumbbell",
+            "attach": "near_hand",
+            "angle": 90,
+            "size": 9
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Wrists down",
+          "finish": "Curl up"
+        },
+        "depth": 2,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "barbell_wrist_curl",
+    "version": 1,
+    "familyId": "wrist_curl",
+    "name": "Barbell Wrist Curl",
+    "aliases": [],
+    "description": "Seated wrist curl with a barbell, forearms resting on the thighs, palms up. Trains the forearm flexors.",
+    "patterns": [
+      "wrist_flexion"
+    ],
+    "primaryTargets": [
+      "forearms"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "barbell",
+        "ez_bar"
+      ],
+      [
+        "flat_bench",
+        "adjustable_bench"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": false,
+      "setupSeconds": 20
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "wrist_extension_load",
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "wrist_curl",
+    "substitutions": [
+      {
+        "to": "dumbbell_wrist_curl",
+        "why": "Same movement with dumbbells."
+      },
+      {
+        "to": "dumbbell_hammer_curl",
+        "why": "Curl that also trains the forearm, with no wrist bending."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Sit on the end of a bench and lean forward.",
+        "Rest your forearms along your thighs, palms up, hands shoulder-width on a light barbell, wrists just past your knees."
+      ],
+      "cues": [
+        "Let the bar lower slowly as far as is comfortable, keeping hold of it.",
+        "Curl your wrists up as far as they go; only your hands move."
+      ],
+      "mistakes": [
+        "Lifting the forearms off the thighs.",
+        "Using so much weight the bar rolls out of the fingers."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Seated, leaning forward, forearms on the thighs, palms up, holding a barbell with the hands lowered.",
+        "finish": "Same position with the wrists curled up, bar raised."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 32,
+          "head": 30,
+          "nearArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 35
+          },
+          "farArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 35
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 32,
+          "head": 30,
+          "nearArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 135
+          },
+          "farArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 135
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -12,
+              "y": 42
+            },
+            "length": 56
+          },
+          {
+            "type": "barbell",
+            "attach": "hands",
+            "size": 12
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Wrists down",
+          "finish": "Curl up"
+        },
+        "depth": 2,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "dumbbell_reverse_wrist_curl",
+    "version": 1,
+    "familyId": "reverse_wrist_curl",
+    "name": "Dumbbell Reverse Wrist Curl",
+    "aliases": [],
+    "description": "Seated wrist curl with palms down. Trains the forearm extensors on the back of the forearm.",
+    "patterns": [
+      "wrist_extension"
+    ],
+    "primaryTargets": [
+      "forearms"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "dumbbell"
+      ],
+      [
+        "flat_bench",
+        "adjustable_bench",
+        "chair"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 2.5,
+      "perSide": false,
+      "setupSeconds": 15
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [
+      "wrist_extension_load"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "forearm_extensor",
+    "substitutions": [
+      {
+        "to": "ez_bar_reverse_curl",
+        "why": "Palms-down curl; also trains the back of the forearm."
+      },
+      {
+        "to": "dumbbell_hammer_curl",
+        "why": "Neutral-grip curl that also trains the forearm; works at home."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Sit on the end of a bench or a sturdy chair and lean forward.",
+        "Rest your forearms along your thighs, palms down, wrists just past your knees, a light dumbbell in each hand."
+      ],
+      "cues": [
+        "Lower the backs of your hands slowly, then lift them as high as they go.",
+        "Use a light weight: this side of the forearm is much weaker."
+      ],
+      "mistakes": [
+        "Lifting the forearms off the thighs.",
+        "Bouncing the weight up."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Seated, leaning forward, forearms on the thighs, palms down, hands lowered holding light dumbbells.",
+        "finish": "Same position with the backs of the hands lifted."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 32,
+          "head": 30,
+          "nearArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 45
+          },
+          "farArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 45
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 50
+          },
+          "torso": 32,
+          "head": 30,
+          "nearArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 125
+          },
+          "farArm": {
+            "upper": -15.5,
+            "lower": 72.6,
+            "end": 125
+          },
+          "nearLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 90,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "flat_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -12,
+              "y": 42
+            },
+            "length": 56
+          },
+          {
+            "type": "dumbbell",
+            "attach": "near_hand",
+            "angle": 90,
+            "size": 8
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Hands down",
+          "finish": "Lift back"
+        },
+        "depth": 2,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "single_leg_press",
+    "version": 1,
+    "familyId": "leg_press",
+    "name": "Single-Leg Press",
+    "aliases": [
+      "One-leg leg press"
+    ],
+    "description": "Leg press with one leg at a time: hard leg work with much less total weight on the machine.",
+    "patterns": [
+      "squat"
+    ],
+    "primaryTargets": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryTargets": [
+      "adductors"
+    ],
+    "equipment": [
+      [
+        "leg_press"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "secondary",
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 45
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 5
+    },
+    "demandTags": [
+      "heavy_bracing",
+      "breath_hold_risk",
+      "deep_knee_flexion",
+      "deep_hip_flexion"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "leg_press_machine",
+    "substitutions": [
+      {
+        "to": "leg_press",
+        "why": "Both legs on the same machine."
+      },
+      {
+        "to": "leg_extension",
+        "why": "Quads only, no hip bend."
+      },
+      {
+        "to": "dumbbell_bulgarian_split_squat",
+        "why": "One-leg work with dumbbells."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Sit with your back and hips flat on the pad and both feet on the platform.",
+        "Unrack with both feet, release the safety handles, then rest one foot on the frame.",
+        "Start with about a third of your two-leg weight."
+      ],
+      "cues": [
+        "Lower until the knee bends about 90 degrees, hips flat on the pad. Press up without locking the knee.",
+        "Breathe out as you press; never hold your breath on a hard rep.",
+        "Do all reps, then switch legs. Put both feet back and reset the safety handles before you get out."
+      ],
+      "mistakes": [
+        "Hips lifting off the pad at the bottom.",
+        "Knee caving inward."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Reclined on a 45-degree leg press, one foot on the platform with the leg nearly straight.",
+        "finish": "Knee bent about 90 degrees with the platform lowered."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 46
+          },
+          "torso": -52,
+          "head": -32,
+          "nearArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "farArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "nearLeg": {
+            "upper": 131.3,
+            "lower": 131.3,
+            "end": 216
+          },
+          "farLeg": {
+            "upper": 177.2,
+            "lower": 89.4,
+            "end": 216
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 46
+          },
+          "torso": -52,
+          "head": -32,
+          "nearArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "farArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "nearLeg": {
+            "upper": 177.2,
+            "lower": 89.4,
+            "end": 216
+          },
+          "farLeg": {
+            "upper": 177.2,
+            "lower": 89.4,
+            "end": 216
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 30,
+              "y": 38
+            },
+            "angle": 52,
+            "length": 42
+          },
+          {
+            "type": "machine_pad",
+            "attach": "feet",
+            "at": {
+              "x": -0.8751796986563329,
+              "y": 14.814994448026628
+            },
+            "size": 7,
+            "anchor": {
+              "x": 121.35254915624212,
+              "y": 144.16778784387097
+            }
+          },
+          {
+            "type": "plate",
+            "attach": "feet",
+            "at": {
+              "x": 23.385582862918525,
+              "y": 12.046348582104512
+            },
+            "size": 13
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 4,
+              "y": 44
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "One leg long",
+          "finish": "Lower"
+        },
+        "depth": 5,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "incline_dumbbell_curl",
+    "version": 1,
+    "familyId": "incline_curl",
+    "name": "Incline Dumbbell Curl",
+    "aliases": [],
+    "description": "Curl lying back on an incline bench with the arms hanging behind the body, which trains the biceps at a long length.",
+    "patterns": [
+      "elbow_flexion"
+    ],
+    "primaryTargets": [
+      "biceps"
+    ],
+    "secondaryTargets": [
+      "forearms"
+    ],
+    "equipment": [
+      [
+        "dumbbell"
+      ],
+      [
+        "adjustable_bench"
+      ]
+    ],
+    "settings": [
+      "gym",
+      "home"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3.5,
+      "perSide": false,
+      "setupSeconds": 20
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "biceps_curl",
+    "substitutions": [
+      {
+        "to": "dumbbell_curl",
+        "why": "Standing curl with dumbbells."
+      },
+      {
+        "to": "cable_curl",
+        "why": "Curl with constant cable tension."
+      },
+      {
+        "to": "ez_bar_curl",
+        "why": "Curl with an EZ bar."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Set an adjustable bench to about 45 to 60 degrees and sit back against it, feet flat.",
+        "Let your arms hang straight down, palms forward, a dumbbell in each hand."
+      ],
+      "cues": [
+        "Curl up while your upper arms stay hanging; do not let the elbows swing forward.",
+        "Lower slowly all the way to straight arms.",
+        "If the front of your shoulder aches, sit more upright."
+      ],
+      "mistakes": [
+        "Shoulders rolling forward off the bench.",
+        "Elbows moving forward to finish the curl."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Reclined on an incline bench, arms hanging straight down behind the torso line holding dumbbells.",
+        "finish": "Dumbbells curled up while the upper arms still hang down."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -40,
+          "head": -20,
+          "nearArm": {
+            "upper": 0,
+            "lower": 4
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 4
+          },
+          "nearLeg": {
+            "upper": 80.2,
+            "lower": 19.4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 80.2,
+            "lower": 19.4,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -40,
+          "head": -20,
+          "nearArm": {
+            "upper": 0,
+            "lower": 130
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 130
+          },
+          "nearLeg": {
+            "upper": 80.2,
+            "lower": 19.4,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 80.2,
+            "lower": 19.4,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "incline_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -6,
+              "y": 46
+            },
+            "angle": 40,
+            "length": 80
+          },
+          {
+            "type": "dumbbell",
+            "attach": "hands",
+            "angle": 90,
+            "size": 10
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms hang",
+          "finish": "Curl"
+        },
+        "depth": 6,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
   }
 ]

@@ -434,7 +434,7 @@ export function personAdjust(slots: ProgramSlot[], input: TemplateInput, phase: 
   }
 }
 
-function progressionRule(e: Exercise | null): ProgressionRuleId {
+export function progressionRule(e: Exercise | null): ProgressionRuleId {
   if (!e) return 'reps_then_load_v1';
   if (e.execution.mode === 'timed') return 'timed_progression_v1';
   if (e.load.type === 'band_level') return 'band_progression_v1';

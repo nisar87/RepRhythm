@@ -1,10 +1,10 @@
 {
   "records": {
-    "total": 1121,
+    "total": 1128,
     "byStatus": {
       "imported": 887,
       "approved": 233,
-      "draft": 1
+      "draft": 8
     },
     "prescribable": 233
   },
@@ -120,13 +120,13 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 9,
-        "draft": 0,
+        "draft": 3,
         "checked": 0,
-        "approved": 9
+        "approved": 6
       },
       "matchingAnyStatus": 18,
       "distinctSimilarityGroups": 11,
-      "eligibleApprovedPrescribable": 9,
+      "eligibleApprovedPrescribable": 6,
       "passes": true,
       "diagnosis": "pass",
       "sampleIds": [
@@ -416,11 +416,11 @@
         "imported": 50,
         "draft": 0,
         "checked": 0,
-        "approved": 8
+        "approved": 10
       },
-      "matchingAnyStatus": 58,
-      "distinctSimilarityGroups": 19,
-      "eligibleApprovedPrescribable": 8,
+      "matchingAnyStatus": 60,
+      "distinctSimilarityGroups": 20,
+      "eligibleApprovedPrescribable": 10,
       "passes": true,
       "diagnosis": "pass",
       "sampleIds": [
@@ -730,13 +730,13 @@
       "minAlternatives": 3,
       "matchingByStatus": {
         "imported": 6,
-        "draft": 0,
+        "draft": 3,
         "checked": 0,
-        "approved": 10
+        "approved": 7
       },
       "matchingAnyStatus": 16,
       "distinctSimilarityGroups": 8,
-      "eligibleApprovedPrescribable": 10,
+      "eligibleApprovedPrescribable": 7,
       "passes": true,
       "diagnosis": "pass",
       "sampleIds": [
@@ -991,13 +991,13 @@
       "minAlternatives": 2,
       "matchingByStatus": {
         "imported": 1,
-        "draft": 0,
+        "draft": 1,
         "checked": 0,
-        "approved": 3
+        "approved": 2
       },
       "matchingAnyStatus": 4,
       "distinctSimilarityGroups": 3,
-      "eligibleApprovedPrescribable": 3,
+      "eligibleApprovedPrescribable": 2,
       "passes": true,
       "diagnosis": "pass",
       "sampleIds": [
@@ -1555,9 +1555,9 @@
     "elbow_flexion": {
       "barbell": 18,
       "trap_bar": 0,
-      "ez_bar": 7,
+      "ez_bar": 8,
       "smith": 0,
-      "dumbbell": 34,
+      "dumbbell": 35,
       "kettlebell": 2,
       "machine": 0,
       "cable": 13,
@@ -1636,7 +1636,7 @@
       "barbell": 12,
       "trap_bar": 0,
       "ez_bar": 0,
-      "smith": 1,
+      "smith": 2,
       "dumbbell": 7,
       "kettlebell": 6,
       "machine": 4,
@@ -1799,7 +1799,7 @@
       "smith": 4,
       "dumbbell": 7,
       "kettlebell": 8,
-      "machine": 8,
+      "machine": 9,
       "cable": 2,
       "mini_band": 3,
       "long_band": 3,
@@ -1855,6 +1855,38 @@
       "cardio_machine": 0,
       "other_implement": 0,
       "bodyweight": 6
+    },
+    "wrist_extension": {
+      "barbell": 0,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 1,
+      "kettlebell": 0,
+      "machine": 0,
+      "cable": 0,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 0
+    },
+    "wrist_flexion": {
+      "barbell": 1,
+      "trap_bar": 0,
+      "ez_bar": 0,
+      "smith": 0,
+      "dumbbell": 1,
+      "kettlebell": 0,
+      "machine": 0,
+      "cable": 0,
+      "mini_band": 0,
+      "long_band": 0,
+      "suspension": 0,
+      "cardio_machine": 0,
+      "other_implement": 0,
+      "bodyweight": 0
     }
   },
   "loopBands": {

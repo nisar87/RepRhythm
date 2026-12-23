@@ -193,6 +193,8 @@ export const PATTERN_TARGETS: Partial<Record<MovementPattern, Target[]>> = {
   vertical_pull: ['lats'],
   elbow_flexion: ['biceps'],
   elbow_extension: ['triceps'],
+  wrist_flexion: ['forearms'],
+  wrist_extension: ['forearms'],
   shoulder_raise: ['side_delts'],
   rear_delt: ['rear_delts'],
   shoulder_rotation: ['rear_delts'],

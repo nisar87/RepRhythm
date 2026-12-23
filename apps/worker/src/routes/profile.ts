@@ -319,7 +319,7 @@ profileRoutes.delete('/account', async (c) => {
     if ((admins?.n ?? 0) <= 1) fail(409, 'forbidden', 'This is the only admin account, so it can’t be deleted.');
   }
   await db.prepare("UPDATE accounts SET status = 'deleting', updated_at = ? WHERE id = ?").bind(nowIso(), id).run();
-  const tables = ['body_logs', 'reminder_dispatches', 'push_subscriptions', 'reminder_settings', 'feedback', 'nutrition_snapshots', 'set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions', 'exercise_pins', 'ai_changes', 'oauth_tokens', 'oauth_codes', 'oauth_grants'];
+  const tables = ['body_logs', 'reminder_dispatches', 'push_subscriptions', 'reminder_settings', 'feedback', 'nutrition_snapshots', 'set_logs', 'workouts', 'day_overrides', 'programs', 'hidden_exercises', 'restrictions', 'equipment_settings', 'profiles', 'operations', 'generation_requests', 'device_sessions', 'exercise_pins', 'working_weights', 'ai_changes', 'oauth_tokens', 'oauth_codes', 'oauth_grants'];
   await db.batch([
     ...tables.map((t) => db.prepare(`DELETE FROM ${t} WHERE account_id = ?`).bind(id)),
     db.prepare("UPDATE catalog_reviews SET reviewer_account_id = 'deleted' WHERE reviewer_account_id = ?").bind(id),

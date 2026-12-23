@@ -137,7 +137,7 @@ export interface MuscleDose {
 const PRIME: Partial<Record<MovementPattern, Target[]>> = {
   horizontal_push: ['chest'], vertical_push: ['front_delts'],
   horizontal_pull: ['upper_back', 'lats'], vertical_pull: ['lats', 'upper_back'],
-  elbow_flexion: ['biceps'], elbow_extension: ['triceps'],
+  elbow_flexion: ['biceps'], elbow_extension: ['triceps'], wrist_flexion: ['forearms'], wrist_extension: ['forearms'],
   shoulder_raise: ['side_delts'], rear_delt: ['rear_delts'], scapular: ['upper_back', 'traps'], shoulder_rotation: ['rear_delts'],
   squat: ['quads', 'glutes'], lunge: ['quads', 'glutes'], step_up: ['quads', 'glutes'], hinge: ['hamstrings', 'glutes'],
   hip_extension: ['glutes'], hip_abduction: ['glute_med'], hip_adduction: ['adductors'],

@@ -16,7 +16,7 @@ import { GENERIC_WARMUP_SECONDS, itemSeconds, type Prescription } from './durati
 import { suggestNext, type ExerciseHistoryEntry } from './progression.js';
 import { cautionFor } from './decisions.js';
 import { RESTRICTION_RULES } from './policy.js';
-import { patternAccepts } from './templates.js';
+import { patternAccepts, progressionRule } from './templates.js';
 import { muscleContribution } from './priority.js';
 import type { GapEvent } from './gaps.js';
 import type { Experience } from '@reprhythm/contracts';
@@ -46,6 +46,27 @@ export interface BuildInput {
   rotation?: Readonly<Record<string, { exerciseId: string; fromId: string }>>;
   /** Exercises the person chose to keep for a planned movement (D-45): item key → exercise id. Beat rotation; today's swaps beat them. */
   pins?: Readonly<Record<string, string>>;
+  /** Extra exercises the person added to this session (D-46): appended last, dosed as a short finisher. */
+  extras?: readonly { key: string; exerciseId: string }[];
+}
+
+/** Most extras one session takes (D-46). */
+export const MAX_EXTRAS_PER_SESSION = 2;
+
+/**
+ * The planned dose of an added extra (D-46): an accessory finisher of 2 sets, 12–20 reps for wrist
+ * work (small muscles, light loads) and 10–15 otherwise, 2 reps in reserve, 60 s rest. It goes last
+ * and is the first thing dropped when the session must be shortened.
+ */
+export function extraItem(key: string, e: Exercise): ProgramItem {
+  const timed = e.execution.mode === 'timed';
+  const wrist = e.patterns.some((p) => p === 'wrist_flexion' || p === 'wrist_extension');
+  return {
+    key, role: 'accessory', pattern: e.patterns[0]!, targets: e.primaryTargets.slice(0, 3),
+    gymExerciseId: e.id, homeExerciseId: e.id, sets: 2,
+    repsMin: timed ? null : wrist ? 12 : 10, repsMax: timed ? null : wrist ? 20 : 15, durationSeconds: timed ? 45 : null,
+    effort: 'moderate', rirTarget: timed ? null : 2, restSeconds: 60, progressionRuleId: progressionRule(e),
+  };
 }
 
 export interface BuiltWorkout {
@@ -183,7 +204,7 @@ const PATTERN_TEXT: Partial<Record<string, string>> = {
   squat: 'Squat', hinge: 'Hip hinge', lunge: 'Lunge', step_up: 'Step-up', hip_extension: 'Hip extension', hip_abduction: 'Hip abduction',
   hip_adduction: 'Hip adduction', knee_flexion: 'Leg curl', knee_extension: 'Leg extension', calf_raise: 'Calf raise',
   horizontal_push: 'Chest press', vertical_push: 'Overhead press', horizontal_pull: 'Row', vertical_pull: 'Pulldown',
-  elbow_flexion: 'Biceps', elbow_extension: 'Triceps', shoulder_raise: 'Shoulder raise', rear_delt: 'Rear delts',
+  elbow_flexion: 'Biceps', elbow_extension: 'Triceps', wrist_flexion: 'Wrist curl', wrist_extension: 'Reverse wrist curl', shoulder_raise: 'Shoulder raise', rear_delt: 'Rear delts',
   shoulder_rotation: 'Shoulder rotation', scapular: 'Shoulder blades', core_anti_extension: 'Core', core_flexion: 'Core',
   core_rotation: 'Core', core_anti_rotation: 'Core', core_lateral: 'Core', carry: 'Carry', conditioning: 'Cardio', mobility: 'Mobility',
 };
@@ -284,6 +305,27 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       explanation.push(`${exercise.name} replaces ${from?.name ?? substitutedFrom} — ${REASON_TEXT[reason ?? ''] ?? 'compatible option'}.`);
     }
     items.push(make(item, exercise, substitutedFrom, false, rotatedFrom ?? null));
+  }
+
+  // Extras the person added (D-46): only while allowed here, never a stand-in, never twice in a session.
+  for (const x of (input.extras ?? []).slice(0, MAX_EXTRAS_PER_SESSION)) {
+    const e = input.catalog.get(x.exerciseId);
+    if (!e) continue;
+    if (input.removed?.has(x.key)) {
+      dropped.push({ key: x.key, name: e.name, reason: 'Removed today' });
+      continue;
+    }
+    const swappedId = input.swaps?.[x.key];
+    const swapped = swappedId ? input.catalog.get(swappedId) : undefined;
+    const inUse = new Set([...(input.ctx.exclude ?? []), ...items.map((i) => i.exerciseId)]);
+    const pick = swapped && isEligible(swapped, input.ctx) && !inUse.has(swapped.id) ? swapped : isEligible(e, input.ctx) && !inUse.has(e.id) ? e : null;
+    if (!pick) {
+      dropped.push({ key: x.key, name: e.name, reason: inUse.has(e.id) ? 'Already in this session' : 'Not possible here with this equipment and your limits' });
+      continue;
+    }
+    const it = make(extraItem(x.key, e), pick, pick.id === e.id ? null : e.id, false);
+    it.notes.push('Extra you added: dropped first when time is short.');
+    items.push(it);
   }
 
   // Keep the planned dose when an exercise has no option here: its sets move to

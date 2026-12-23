@@ -94,6 +94,8 @@ export const MOVEMENT_PATTERNS = [
   'vertical_pull',
   'elbow_flexion',
   'elbow_extension',
+  'wrist_flexion',
+  'wrist_extension',
   'shoulder_raise',
   'rear_delt',
   'shoulder_rotation',

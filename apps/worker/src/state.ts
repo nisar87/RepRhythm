@@ -48,6 +48,8 @@ export interface UserState {
   account: { preferredName: string | null; role: string } | null;
   /** Exercises chosen for planned movements (D-45). */
   pins: ExercisePin[];
+  /** Starting weights saved by an assistant (D-47): "last time" until real sets are logged. */
+  workingWeights: { exerciseId: string; loadKg: number; reps: number; setOn: string }[];
 }
 
 export interface ExercisePin {
@@ -58,12 +60,23 @@ export interface ExercisePin {
   setting: Setting;
 }
 
+/** Pins with this pattern are extras the person added to a session (D-46), not choices for a planned movement. */
+export const EXTRA = 'extra';
+
+/** Extras added to one session for one place, in the order they were added. */
+export function extrasFor(state: Pick<UserState, 'pins'>, setting: Setting, slotCode: string): { key: string; exerciseId: string }[] {
+  return state.pins
+    .filter((p) => p.pattern === EXTRA && p.setting === setting && p.slotCode === slotCode)
+    .sort((a, b) => a.itemKey.localeCompare(b.itemKey))
+    .map((p) => ({ key: p.itemKey, exerciseId: p.exerciseId }));
+}
+
 /** Item key → chosen exercise for one place, matched to the current plan by key, else by the slot's same movement. */
 export function pinsFor(state: Pick<UserState, 'pins' | 'program'>, setting: Setting): Record<string, string> {
   const out: Record<string, string> = {};
   const slots = state.program?.body.slots ?? [];
   for (const pin of state.pins) {
-    if (pin.setting !== setting) continue;
+    if (pin.setting !== setting || pin.pattern === EXTRA) continue;
     const slot = slots.find((x) => x.slotCode === pin.slotCode);
     if (!slot) continue;
     const item = slot.items.find((i) => i.key === pin.itemKey && i.pattern === pin.pattern) ?? slot.items.find((i) => i.pattern === pin.pattern && !out[i.key]);
@@ -74,7 +87,7 @@ export function pinsFor(state: Pick<UserState, 'pins' | 'program'>, setting: Set
 
 export async function loadUserState(env: Env, accountId: string): Promise<UserState> {
   const db = env.DB;
-  const [p, eq, r, h, prog, w, s, a, pn] = await db.batch([
+  const [p, eq, r, h, prog, w, s, a, pn, ww] = await db.batch([
     db.prepare('SELECT data, revision FROM profiles WHERE account_id = ?').bind(accountId),
     db.prepare('SELECT data FROM equipment_settings WHERE account_id = ?').bind(accountId),
     db.prepare('SELECT data FROM restrictions WHERE account_id = ?').bind(accountId),
@@ -87,6 +100,7 @@ export async function loadUserState(env: Env, accountId: string): Promise<UserSt
     ).bind(accountId),
     db.prepare('SELECT preferred_name, role FROM accounts WHERE id = ?').bind(accountId),
     db.prepare('SELECT slot_code, item_key, pattern, exercise_id, setting FROM exercise_pins WHERE account_id = ? ORDER BY created_at').bind(accountId),
+    db.prepare('SELECT exercise_id, load_kg, reps, set_on FROM working_weights WHERE account_id = ?').bind(accountId),
   ]);
   const accRow = a?.results[0] as { preferred_name: string | null; role: string } | undefined;
   const profileRow = p!.results[0] as { data: string; revision: number } | undefined;
@@ -99,6 +113,7 @@ export async function loadUserState(env: Env, accountId: string): Promise<UserSt
   return {
     accountId,
     account: accRow ? { preferredName: accRow.preferred_name, role: accRow.role } : null,
+    workingWeights: ((ww?.results ?? []) as { exercise_id: string; load_kg: number; reps: number; set_on: string }[]).map((x) => ({ exerciseId: x.exercise_id, loadKg: x.load_kg, reps: x.reps, setOn: x.set_on })),
     pins: ((pn?.results ?? []) as { slot_code: string; item_key: string; pattern: string; exercise_id: string; setting: Setting }[]).map((x) => ({ slotCode: x.slot_code, itemKey: x.item_key, pattern: x.pattern, exerciseId: x.exercise_id, setting: x.setting })),
     profile: profileRow ? ProfileData.parse(JSON.parse(profileRow.data)) : null,
     profileRevision: profileRow?.revision ?? 0,
@@ -177,6 +192,9 @@ export function historyLookup(state: UserState): (exerciseId: string) => Exercis
     }
     const list = [...groups.values()].sort((a, b) => (a.localDate < b.localDate ? 1 : -1));
     for (const g of list) g.sets.sort((a, b) => a.setIndex - b.setIndex);
+    // No logged sets yet: a saved starting weight stands in as last time (D-47).
+    const ww = list.length ? undefined : (state.workingWeights ?? []).find((x) => x.exerciseId === exerciseId);
+    if (ww) list.push({ workoutId: 'working_weight', localDate: ww.setOn, effortFeedback: null, sets: [{ id: 'working_weight', itemKey: '', exerciseId, setIndex: 0, reps: ww.reps, loadKg: ww.loadKg, bandLevel: null, durationSeconds: null, rir: null, loggedAt: `${ww.setOn}T00:00:00.000Z` }] });
     cache.set(exerciseId, list);
     return list;
   };
