@@ -78,8 +78,20 @@ function plannedDone(s: Workout, logged: Set<string>): number {
   return Math.round(s.estimatedMinutes * share);
 }
 
+/**
+ * A workout still in progress from an earlier day (training past midnight) is the one the day
+ * routes act on: the app asks with today's date, the workout belongs to yesterday (audit B1).
+ */
+function activeDay(state: UserState, date: string): string {
+  const { date: t } = todayFor(state);
+  const carried = state.workouts.find((w) => w.status === 'active' && w.local_date < t);
+  return carried && (date === t || date === carried.local_date) ? carried.local_date : date;
+}
+
 function assertDate(date: string, state: UserState, allowPastDays = 0): void {
   if (!LocalDate.safeParse(date).success) fail(400, 'invalid_input', 'Bad date');
+  // The carried workout's own day may still be changed.
+  if (state.workouts.some((w) => w.status === 'active' && w.local_date === date)) allowPastDays = Math.max(allowPastDays, 2);
   const { date: t } = todayFor(state);
   const diff = daysBetween(date, t);
   if (diff < 0 || diff > allowPastDays) fail(400, 'invalid_input', 'That day can’t be changed here');
@@ -110,26 +122,57 @@ async function rebuildActive(env: Env, state: UserState, row: WorkoutRow, overri
   const moved = b!.setting !== current.setting;
   const done = (key: string) => current.sets.filter((x) => x.itemKey === key).length;
   const items: WorkoutItem[] = [];
+  const place = (s: 'gym' | 'home') => (s === 'home' ? 'home' : 'the gym');
+  const MOVED = 'the rest continue at';
+  // A replaced exercise stays recognised, so a set logged against it offline is accepted and named right.
+  const carry = (from: WorkoutItem, to: WorkoutItem): WorkoutItem => to.exerciseId === from.exerciseId ? to : {
+    ...to,
+    earlierExerciseIds: [...new Set([...from.earlierExerciseIds, from.exerciseId, ...to.earlierExerciseIds])],
+    earlierNames: { ...from.earlierNames, ...to.earlierNames, [from.exerciseId]: from.name },
+  };
+  const baseKey = (key: string) => key.replace(/[hg]+$/, '');
   for (const it of current.items) {
+    const bk = baseKey(it.key);
+    if (bk !== it.key) {
+      // The rest of a split exercise.
+      if (logged.has(it.key)) { items.push(it); continue; }
+      const head = current.items.find((x) => x.key === bk);
+      const base = rebuilt.get(bk);
+      // Back at the place it started: the rest merges into the first part (below).
+      if (head && base && base.exerciseId === head.exerciseId) continue;
+      if (base) items.push(carry(it, { ...base, key: it.key, sets: it.sets, notes: [`The last ${it.sets} ${it.sets === 1 ? 'set' : 'sets'} of ${head?.name ?? base.name}, at ${place(b!.setting)}.`, ...base.notes] }));
+      continue;
+    }
     const next = rebuilt.get(it.key);
     if (!logged.has(it.key)) {
-      if (next) items.push(next);
-      else {
-        // The rest of a split exercise (key + "h"/"g") follows the place too, keeping its key and sets.
-        const base = rebuilt.get(it.key.replace(/[hg]+$/, ''));
-        if (base && base.key !== it.key) items.push({ ...base, key: it.key, sets: it.sets, notes: [`The last ${it.sets} ${it.sets === 1 ? 'set' : 'sets'} of this exercise.`, ...base.notes] });
-      }
+      if (next) items.push(carry(it, next));
       continue;
     }
     const n = done(it.key);
+    const rest = current.items.find((x) => x.key !== it.key && baseKey(x.key) === it.key);
+    if (rest && !logged.has(rest.key) && next && next.exerciseId === it.exerciseId) {
+      // Switched back (or Undo): the exercise is whole again.
+      items.push({ ...it, sets: it.sets + rest.sets, notes: it.notes.filter((x) => !x.includes(MOVED)) });
+      continue;
+    }
     // Moving place mid-exercise (gym too busy, finish at home): the sets already done stay with the
-    // exercise they were done on, and the rest continue on the new place's version (same key + "h").
-    if (moved && n < it.sets && next && next.exerciseId !== it.exerciseId) {
-      items.push({ ...it, sets: n, notes: [...it.notes, `${n} of ${it.sets} sets here; the rest moved to ${b!.setting === 'home' ? 'home' : 'the gym'}.`] });
-      items.push({ ...next, key: `${it.key}${b!.setting === 'home' ? 'h' : 'g'}`, sets: it.sets - n, notes: [`The last ${it.sets - n} ${it.sets - n === 1 ? 'set' : 'sets'} of ${it.name}, at ${b!.setting === 'home' ? 'home' : 'the gym'}.`, ...next.notes] });
+    // exercise they were done on, and the rest continue on the new place's version (same key + "h"/"g").
+    if (moved && !rest && n < it.sets && next && next.exerciseId !== it.exerciseId) {
+      items.push({ ...it, sets: n, notes: [...it.notes.filter((x) => !x.includes(MOVED)), `${n} of ${it.sets} sets done at ${place(current.setting)}; ${MOVED} ${place(b!.setting)}.`] });
+      items.push(carry(it, { ...next, key: `${it.key}${b!.setting === 'home' ? 'h' : 'g'}`, sets: it.sets - n, notes: [`The last ${it.sets - n} ${it.sets - n === 1 ? 'set' : 'sets'} of ${it.name}, at ${place(b!.setting)}.`, ...next.notes] }));
     } else items.push(it);
   }
-  const snapshot: Workout = { ...current, setting: b!.setting, minutesCap: override.minutesCap ?? null, items, droppedItems: b!.built.dropped.filter((d) => !logged.has(d.key)), explanation: b!.built.explanation, estimatedMinutes: b!.built.estimatedMinutes, sets: [] };
+  // Exercises the earlier place couldn't do come back when this place can (audit B2).
+  // Each goes back where the plan has it: after the exercise that comes before it in the new build.
+  b!.built.items.forEach((bi, idx) => {
+    if (items.some((x) => baseKey(x.key) === bi.key) || logged.has(bi.key)) return;
+    const prev = b!.built.items.slice(0, idx).map((x) => x.key).reverse().find((k) => items.some((x) => baseKey(x.key) === k));
+    const at = prev ? items.map((x) => baseKey(x.key)).lastIndexOf(prev) + 1 : 0;
+    items.splice(at, 0, bi);
+  });
+  // Time still to go: the sets not done yet, plus a few minutes to settle in.
+  const left = items.reduce((t, i) => t + (i.estimatedSeconds * Math.max(0, i.sets - done(i.key))) / Math.max(1, i.sets), 0);
+  const snapshot: Workout = { ...current, setting: b!.setting, minutesCap: override.minutesCap ?? null, items, droppedItems: b!.built.dropped.filter((d) => !logged.has(d.key) && !items.some((x) => x.key === d.key)), explanation: b!.built.explanation, estimatedMinutes: current.sets.length ? Math.max(5, Math.round(left / 60) + 3) : b!.built.estimatedMinutes, sets: [] };
   await updateSnapshot(env, state.accountId, row.id, snapshot, expectedRevision);
 }
 
@@ -188,9 +231,10 @@ const AdaptBody = z.object({
 
 workoutRoutes.post('/days/:date/adapt', async (c) => {
   const body = await parseBody(c, AdaptBody);
-  const date = c.req.param('date');
+  const dateParam = c.req.param('date');
   const acc = c.get('account');
   const state = await loadUserState(c.env, acc.id);
+  const date = activeDay(state, dateParam);
   assertDate(date, state);
   const ov = await getOverride(c.env, acc.id, date);
   const next: DayOverride & { trainAnyway?: boolean } = { ...ov.data };
@@ -216,11 +260,21 @@ workoutRoutes.post('/days/:date/adapt', async (c) => {
 
 /** Undo today's adaptations while no work is recorded. */
 workoutRoutes.post('/days/:date/reset', async (c) => {
-  const date = c.req.param('date');
+  const dateParam = c.req.param('date');
   const acc = c.get('account');
   const state = await loadUserState(c.env, acc.id);
+  const date = activeDay(state, dateParam);
   assertDate(date, state);
-  if (state.workouts.some((w) => w.local_date === date)) fail(409, 'revision_conflict', 'This workout has already started');
+  // A day started by mistake, or skipped by mistake, can be put back while nothing is logged (audit B4/B5).
+  const rows = state.workouts.filter((w) => w.local_date === date);
+  if (rows.some((w) => (w.status !== 'active' && w.status !== 'skipped') || workoutFromRow(w, state).sets.length > 0)) fail(409, 'revision_conflict', 'This workout has sets logged, so it can’t be undone');
+  for (const w of rows) {
+    // Removed sets go with it; a live set (logged meanwhile on another phone) keeps the workout.
+    await c.env.DB.batch([
+      c.env.DB.prepare('DELETE FROM set_logs WHERE workout_id = ? AND account_id = ? AND deleted_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM set_logs s2 WHERE s2.workout_id = ? AND s2.deleted_at IS NULL)').bind(w.id, acc.id, w.id),
+      c.env.DB.prepare("DELETE FROM workouts WHERE id = ? AND account_id = ? AND status IN ('active', 'skipped') AND NOT EXISTS (SELECT 1 FROM set_logs WHERE workout_id = workouts.id)").bind(w.id, acc.id),
+    ]);
+  }
   await c.env.DB.prepare('DELETE FROM day_overrides WHERE account_id = ? AND local_date = ?').bind(acc.id, date).run();
   return c.json(await today(c.env, acc.id, null));
 });
@@ -244,10 +298,11 @@ const ItemKeyParam = z.string().min(1).max(40);
 const SwapOptionsQuery = z.object({ itemKey: ItemKeyParam, missing: z.string().max(400).optional() });
 
 workoutRoutes.get('/days/:date/swap-options', async (c) => {
-  const date = c.req.param('date');
+  const dateParam = c.req.param('date');
   const { itemKey, missing: missingRaw } = parseQuery(c, SwapOptionsQuery);
   const acc = c.get('account');
   const state = await loadUserState(c.env, acc.id);
+  const date = activeDay(state, dateParam);
   const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
   const w = currentWorkout(state, { ...view, state: view.state });
   if (w.localDate !== date) fail(400, 'invalid_input', 'Only today can be swapped');
@@ -340,9 +395,10 @@ async function applySwap(env: Env, state: UserState, date: string, itemKey: stri
 
 workoutRoutes.post('/days/:date/swap', async (c) => {
   const body = await parseBody(c, SwapBody);
-  const date = c.req.param('date');
+  const dateParam = c.req.param('date');
   const acc = c.get('account');
   const state = await loadUserState(c.env, acc.id);
+  const date = activeDay(state, dateParam);
   assertDate(date, state);
   let st = state;
   let restore: (() => Promise<void>) | null = null;
@@ -389,9 +445,10 @@ const PainBody = z.object({
  */
 workoutRoutes.post('/days/:date/pain', async (c) => {
   const body = await parseBody(c, PainBody);
-  const date = c.req.param('date');
+  const dateParam = c.req.param('date');
   const acc = c.get('account');
   let state = await loadUserState(c.env, acc.id);
+  const date = activeDay(state, dateParam);
   assertDate(date, state);
   const catalog = await getCatalog(c.env);
   const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
@@ -431,10 +488,11 @@ workoutRoutes.post('/days/:date/pain', async (c) => {
 
 workoutRoutes.get('/days/:date/pain-options', async (c) => {
   // Compatible replacements once the painful exercise's group is blocked (preview before confirming).
-  const date = c.req.param('date');
+  const dateParam = c.req.param('date');
   const { itemKey } = parseQuery(c, z.object({ itemKey: ItemKeyParam }));
   const acc = c.get('account');
   const state = await loadUserState(c.env, acc.id);
+  const date = activeDay(state, dateParam);
   const view = await deriveToday(c.env, state, INTERNAL_NAME, false, null);
   const w = currentWorkout(state, view);
   if (w.localDate !== date) fail(400, 'invalid_input', 'Only today');
@@ -508,7 +566,7 @@ const SetBody = z.object({
   id: z.string().min(8).max(64),
   itemKey: z.string().max(40),
   exerciseId: z.string().max(80),
-  setIndex: z.number().int().min(0).max(20),
+  setIndex: z.number().int().min(0).max(50),
   reps: z.number().int().min(0).max(200).nullable(),
   loadKg: z.number().min(0).max(500).nullable(),
   bandLevel: z.string().max(24).nullable(),
@@ -604,7 +662,7 @@ workoutRoutes.post('/workouts/:id/sets', async (c) => {
 workoutRoutes.delete('/workouts/:id/sets/:setId', async (c) => {
   const acc = c.get('account');
   await ownedWorkout(c.env, acc.id, c.req.param('id'));
-  await c.env.DB.prepare('UPDATE set_logs SET deleted_at = ? WHERE id = ? AND account_id = ? AND deleted_at IS NULL').bind(nowIso(), c.req.param('setId'), acc.id).run();
+  await c.env.DB.prepare('UPDATE set_logs SET deleted_at = ? WHERE id = ? AND account_id = ? AND workout_id = ? AND deleted_at IS NULL').bind(nowIso(), c.req.param('setId'), acc.id, c.req.param('id')).run();
   return c.json({ ok: true });
 });
 
@@ -615,8 +673,11 @@ workoutRoutes.post('/workouts/:id/finish', async (c) => {
   const acc = c.get('account');
   const w = await ownedWorkout(c.env, acc.id, c.req.param('id'));
   if (w.status !== 'active') return c.json({ ok: true, status: w.status }); // idempotent repeat
-  await c.env.DB.prepare("UPDATE workouts SET status = ?, effort_feedback = ?, finished_at = ?, revision = revision + 1, updated_at = ? WHERE id = ? AND account_id = ? AND status = 'active'").bind(body.status, body.effort, nowIso(), nowIso(), w.id, acc.id).run();
-  return c.json({ ok: true, status: body.status });
+  // Finished with nothing logged: that's a skipped day, not a session done (audit B5), so the plan doesn't move on.
+  const live = await c.env.DB.prepare('SELECT COUNT(*) AS n FROM set_logs WHERE workout_id = ? AND account_id = ? AND deleted_at IS NULL').bind(w.id, acc.id).first<{ n: number }>();
+  const status = body.status === 'partial' && !live?.n ? 'skipped' : body.status;
+  await c.env.DB.prepare("UPDATE workouts SET status = ?, effort_feedback = ?, finished_at = ?, revision = revision + 1, updated_at = ? WHERE id = ? AND account_id = ? AND status = 'active'").bind(status, body.effort, nowIso(), nowIso(), w.id, acc.id).run();
+  return c.json({ ok: true, status });
 });
 
 workoutRoutes.post('/workouts/:id/effort', async (c) => {

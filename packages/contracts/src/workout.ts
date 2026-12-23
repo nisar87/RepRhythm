@@ -54,7 +54,7 @@ export const SetLog = z.object({
   id: z.string(),
   itemKey: z.string(),
   exerciseId: z.string(),
-  setIndex: z.number().int().min(0).max(20),
+  setIndex: z.number().int().min(0).max(50),
   reps: z.number().int().min(0).max(200).nullable(),
   loadKg: z.number().min(0).max(500).nullable(),
   bandLevel: z.string().max(24).nullable(),

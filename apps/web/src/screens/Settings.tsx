@@ -79,7 +79,7 @@ export function SettingsScreen({ me, onSignOut, onOpenReview, onEditingChange }:
         <div className="spread"><b>{me.preferredName}</b><button onClick={() => setEditing(true)} disabled={!data}>Edit my setup</button></div>
         {data && (
           <p className="muted small" style={{ marginBottom: 0 }}>
-            {data.profile.weekdays.length} days a week · {data.profile.sessionMinutes} min · usually {data.profile.defaultSetting}
+            {data.profile.weekdays.length} days a week · {data.profile.sessionMinutes} min · usually {data.profile.defaultSetting === 'gym' ? 'at the gym' : 'at home'}
           </p>
         )}
       </div>

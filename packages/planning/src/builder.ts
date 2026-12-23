@@ -207,6 +207,22 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
         suggestion.loadKg = snapped;
       }
     }
+    // A lighter week or a "go lighter" day never adds load or a harder band (audit B6):
+    // the same weight as last time (about 10% less in the lighter week), and no "try more" note.
+    const light = !standIn && ((input.program.lighterWeek !== null && input.week === input.program.lighterWeek) || readiness === 'lighter');
+    if (light) {
+      const prev = input.historyFor(exercise.id).find((h) => h.sets.length > 0);
+      const lastLoads = prev?.sets.map((x) => x.loadKg).filter((n): n is number => n !== null) ?? [];
+      const lastBand = prev?.sets.map((x) => x.bandLevel).find((b): b is string => !!b) ?? null;
+      if (suggestion.loadKg !== null && lastLoads.length) {
+        const top = Math.max(...lastLoads);
+        const cap = readiness === 'lighter' ? top : Math.round(top * 0.9 * 2) / 2;
+        suggestion.loadKg = Math.min(suggestion.loadKg, cap);
+      }
+      if (lastBand && suggestion.bandLevel && suggestion.bandLevel !== lastBand) suggestion.bandLevel = lastBand;
+      suggestion.notes = suggestion.notes.filter((n) => !/\btry\b|one more rep/i.test(n));
+      if (suggestion.loadKg !== null && lastLoads.length) suggestion.notes.push(`Today: ${fmtKgText(suggestion.loadKg)} or a little less — easy, clean reps.`);
+    }
     const notes = [...suggestion.notes, ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];
     const rir = item.rirTarget === null ? null : Math.max(standIn ? 2 : 0, item.rirTarget);
     return {

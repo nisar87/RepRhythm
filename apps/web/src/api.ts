@@ -350,7 +350,7 @@ async function doFlush(): Promise<number> {
         if (e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 429) {
           dropQueuedSet(p.set.id, p.account);
           // Never lose a set quietly: the workout screen tells the person to log it again.
-          if (e.status !== 409) window.dispatchEvent(new CustomEvent('rr:set-rejected'));
+          if (e.status !== 409) window.dispatchEvent(new CustomEvent('rr:set-rejected', { detail: e.message }));
         }
         else break;
       }

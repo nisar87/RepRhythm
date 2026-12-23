@@ -35,7 +35,28 @@ describe('switching place mid-workout (gym too busy, finish at home)', () => {
     expect(back.status).toBe(200);
     const bv = back.json as View;
     expect(bv.workout.setting).toBe('gym');
-    expect(bv.workout.items.find((i) => i.key === `${first.key}h`)?.sets).toBe(first.sets - 1);
     expect(new Set(bv.workout.items.map((i) => i.key)).size).toBe(bv.workout.items.length);
+    // Back at the gym: the exercise is whole again and nothing the gym plan has is missing.
+    const whole = bv.workout.items.find((i) => i.key === first.key)!;
+    expect(whole.sets).toBe(first.sets);
+    expect(bv.workout.items.some((i) => i.key === `${first.key}h`)).toBe(false);
+    expect(bv.workout.items.map((i) => i.key)).toEqual(v.workout.items.map((i) => i.key));
+  });
+
+  it('a workout carried past midnight can still be swapped, eased for pain and moved', async () => {
+    const h = harness();
+    const acc = await onboarded(h);
+    const t0 = (await h.call('GET', '/v1/me/today', { token: acc.token })).json as View;
+    expect((await h.call('POST', `/v1/me/days/${t0.localDate}/start`, { token: acc.token, body: {} })).status).toBe(200);
+    const y = new Date(Date.parse(`${t0.localDate}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+    h.db.sqlite.prepare("UPDATE workouts SET local_date = ?, snapshot = json_set(snapshot, '$.localDate', ?)").run(y, y);
+    const v = (await h.call('GET', '/v1/me/today', { token: acc.token })).json as View;
+    expect(v.state).toBe('active');
+    const item = v.workout.items.find((i) => i.sets >= 2)!;
+    expect((await h.call('GET', `/v1/me/days/${t0.localDate}/swap-options?itemKey=${item.key}`, { token: acc.token })).status).toBe(200);
+    expect((await h.call('GET', `/v1/me/days/${t0.localDate}/pain-options?itemKey=${item.key}`, { token: acc.token })).status).toBe(200);
+    const moved = await h.call('POST', `/v1/me/days/${t0.localDate}/adapt`, { token: acc.token, body: { setting: 'home', expectedRevision: v.workout.revision } });
+    expect(moved.status).toBe(200);
+    expect((moved.json as View).workout.setting).toBe('home');
   });
 });

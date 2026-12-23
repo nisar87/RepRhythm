@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { TodayView, Workout } from '@reprhythm/contracts';
 import { greeting } from '@reprhythm/planning';
-import { ApiError, api, cachedToday, flushOutbox, getToday, loadToday, pendingCount, startWorkout, type LocalToday } from '../api.js';
+import { ApiError, api, cacheToday, cachedToday, flushOutbox, getToday, loadToday, pendingCount, startWorkout, type LocalToday } from '../api.js';
 import { WhySheet } from './WhySheet.js';
 import { ExerciseArt, TILE, TargetsLabel, muscleName, overlayTargets } from '../Art.js';
 import { TrainedMap } from '../BodyMap.js';
@@ -77,7 +77,8 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
     setError(null);
     try {
       const r = await fn();
-      if (r && typeof r === 'object' && 'state' in r) setView(r as TodayView);
+      // Saved on the phone too, so a later offline open shows what the server now has (audit B3).
+      if (r && typeof r === 'object' && 'state' in r) { setView(r as TodayView); cacheToday(r as TodayView); }
       else await load();
     } catch (e) {
       setError(e);
@@ -150,7 +151,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
             {heroItem?.pose && <ExerciseArt pose={heroItem.pose} targets={overlayTargets(heroItem)} bg={TILE.lilac} frame="finish" title={heroItem.name} />}
             {heroItem?.pose && <TargetsLabel lead={heroItem.name} targets={overlayTargets(heroItem)} />}
             <h1>{w.title}</h1>
-            <p className="hero-meta">{w.items.length} exercises · {w.items.reduce((n, i) => n + i.sets, 0)} sets · about {w.estimatedMinutes} min</p>
+            <p className="hero-meta">{count(w.items.length, 'exercise')} · {count(w.items.reduce((n, i) => n + i.sets, 0), 'set')} · about {w.estimatedMinutes} min{view.state === 'active' && w.sets.length ? ' to go' : ''}</p>
             {view.state === 'active' ? (
               <button className="primary" onClick={() => setPlaying(true)}>Continue workout</button>
             ) : (
@@ -165,7 +166,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
               <div className="v">{w.setting === 'gym' ? 'Gym' : 'Home'}</div>
               <div className="s">{busy ? 'Updating…' : 'Change'}</div>
             </button>
-            <button className="tile white clip" disabled={view.state === 'active'} onClick={() => setSheet('time')}>
+            <button className="tile white clip" disabled={busy} onClick={() => setSheet('time')}>
               <div className="k">Time</div>
               <div className="v">{w.estimatedMinutes}<span style={{ fontSize: '.9rem' }}> min</span></div>
               <div className="s">{w.minutesCap ? 'Shortened' : 'Shorten'}</div>
@@ -184,8 +185,18 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
         <>
           <section className="tile sage hero">
             <div className="k">Today</div>
-            <h1 style={{ marginTop: 8 }}>Rest day</h1>
-            <p style={{ marginTop: 0 }}>Recovery is part of the plan.</p>
+            {w?.status === 'skipped' ? (
+              <>
+                <h1 style={{ marginTop: 8 }}>Skipped today</h1>
+                <p style={{ marginTop: 0 }}>Your next session picks up where you left off.</p>
+                {w.sets.length === 0 && <button className="ghost full" disabled={busy} onClick={() => void act(() => api('POST', `/me/days/${date}/reset`, {}))}>Train after all</button>}
+              </>
+            ) : (
+              <>
+                <h1 style={{ marginTop: 8 }}>Rest day</h1>
+                <p style={{ marginTop: 0 }}>Recovery is part of the plan.</p>
+              </>
+            )}
           </section>
           {view.nextTraining && (
             <div className="bento2">
@@ -242,7 +253,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
       {sheet === 'list' && w && (
         <Sheet onClose={() => setSheet(null)}>
           <h2 style={{ marginTop: 0 }}>{w.title}</h2>
-          <p className="muted small" style={{ marginTop: -6 }}>{w.items.length} exercises · about {w.estimatedMinutes} min · {w.setting === 'gym' ? 'Gym' : 'Home'}</p>
+          <p className="muted small" style={{ marginTop: -6 }}>{count(w.items.length, 'exercise')} · about {w.estimatedMinutes} min · {w.setting === 'gym' ? 'Gym' : 'Home'}</p>
           <ul className="preview">
             <li className="pv-warm">
               <div className="thumb warm-thumb" aria-hidden="true"><b>5</b><small>min</small></div>
@@ -269,19 +280,21 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
               <button className="ghost" disabled={busy} onClick={() => act(() => api('POST', `/me/days/${date}/reset`, {}))}>{view.extraDay ? 'Rest instead' : 'Undo changes'}</button>
             </div>
           )}
-          {view.state === 'workout' && (
+          {(view.state === 'workout' || view.state === 'active') && (
             <details className="why-more wk-actions">
-              <summary>Workout actions<span className="muted small">Energy today, done or skip</span></summary>
+              <summary>Workout actions<span className="muted small">{view.state === 'active' ? 'Energy today, or cancel' : 'Energy today, done or skip'}</span></summary>
               <label>Energy today</label>
               <Chips disabled={busy} value={view.readiness} onChange={(readiness) => adapt({ readiness })} options={[{ value: 'normal', label: 'Normal' }, { value: 'lighter', label: 'Go lighter' }]} />
-              <button className="ghost" disabled={busy} onClick={() => { setSheet(null); void act(() => api('POST', `/me/days/${date}/record`, { status: 'completed' })); }}>Done, without logging</button>
-              <button className="ghost skip" disabled={busy} onClick={() => { setSheet(null); void act(() => api('POST', `/me/days/${date}/record`, { status: 'skipped' })); }}>Skip today</button>
+              {view.state === 'workout' && <button className="ghost" disabled={busy} onClick={() => { setSheet(null); void act(() => api('POST', `/me/days/${date}/record`, { status: 'completed' })); }}>Mark as done (no sets logged)</button>}
+              {view.state === 'workout' && <button className="ghost skip" disabled={busy} onClick={() => { if (!window.confirm('Skip today’s workout? Your next session picks up where you left off.')) return; setSheet(null); void act(() => api('POST', `/me/days/${date}/record`, { status: 'skipped' })); }}>Skip today</button>}
+              {/* Started by mistake: with nothing logged, it goes back to not started (audit B5). */}
+              {view.state === 'active' && w.sets.length === 0 && pendingCount() === 0 && <button className="ghost skip" disabled={busy} onClick={() => { setSheet(null); void act(() => api('POST', `/me/days/${date}/reset`, {})); }}>Cancel workout (nothing logged yet)</button>}
             </details>
           )}
           <button className="full" onClick={() => setSheet(null)}>Close</button>
         </Sheet>
       )}
-      {sheet === 'place' && w && <PlaceSheet current={w.setting} busy={busy} onClose={() => setSheet(null)} onPick={(setting) => { setSheet(null); switchPlace(setting); }} />}
+      {sheet === 'place' && w && <PlaceSheet current={w.setting} busy={busy} active={view.state === 'active'} onClose={() => setSheet(null)} onPick={(setting) => { setSheet(null); switchPlace(setting); }} />}
       {sheet === 'time' && w && (
         <Sheet onClose={() => setSheet(null)}>
           <h2 style={{ marginTop: 0 }}>How much time do you have?</h2>
@@ -296,12 +309,18 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
 function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: Workout; onChanged: () => void }) {
   const [effort, setEffort] = useState(w.effortFeedback);
   // Each set is converted to the shown unit before adding, so 135 lb × 8 reads 1,080 lb, not a kg round-trip.
-  const volume = w.sets.reduce((s, x) => s + (x.reps ?? 0) * (x.loadKg ? Math.round(toShown(x.loadKg) * 10) / 10 : 0), 0);
+  // Machine assistance is help, not weight lifted (audit B10).
+  const assisted = new Set(w.items.filter((i) => i.loadType === 'assisted_kg').map((i) => i.key));
+  const lifted = w.sets.filter((x) => !assisted.has(x.itemKey));
+  const volume = lifted.reduce((s, x) => s + (x.reps ?? 0) * (x.loadKg ? Math.round(toShown(x.loadKg) * 10) / 10 : 0), 0);
+  // An exercise split by a mid-workout place switch counts once (key + "h"/"g").
+  const base = (k: string) => k.replace(/[hg]+$/, '');
+  const exercises = new Set(w.items.map((i) => base(i.key))).size;
   const minutes = w.startedAt && w.finishedAt ? Math.max(1, Math.round((Date.parse(w.finishedAt) - Date.parse(w.startedAt)) / 60000)) : null;
-  const done = new Set(w.sets.map((s) => s.itemKey)).size;
+  const done = new Set(w.sets.map((s) => base(s.itemKey))).size;
   const partial = w.status === 'partial';
   const best = w.items
-    .map((i) => ({ i, top: Math.max(0, ...w.sets.filter((s) => s.itemKey === i.key).map((s) => s.loadKg ?? 0)) }))
+    .map((i) => ({ i, top: Math.max(0, ...lifted.filter((s) => s.itemKey === i.key).map((s) => s.loadKg ?? 0)) }))
     .sort((a, b) => b.top - a.top)[0];
   const reps = w.sets.reduce((n, x) => n + (x.reps ?? 0), 0);
   const topSet = [...w.sets].sort((a, b) => (b.reps ?? 0) - (a.reps ?? 0))[0];
@@ -319,13 +338,13 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
             {/* The same words as History and the finish sheet: Done / Partly done (final UX audit H5). */}
             <div className="k">{partial ? 'Partly done' : 'Workout done'}</div>
             <h1 className="fit-title" style={{ marginTop: 8, marginBottom: 4 }}>{w.title}</h1>
-            <div style={{ opacity: 0.85 }}>{w.oneTap && w.sets.length === 0 ? 'Marked as done' : partial ? `${done} of ${w.items.length} exercises. That still counts.` : 'Nice work. That counts.'}</div>
+            <div style={{ opacity: 0.85 }}>{w.oneTap && w.sets.length === 0 ? 'Marked as done' : partial ? `${done} of ${exercises} exercises. That still counts.` : 'Nice work. That counts.'}</div>
           </div>
           <div className="badge" aria-hidden="true">✓</div>
         </div>
       </section>
       <div className="bento2">
-        <div className="tile lilac"><div className="k">Sets</div><div className="v">{w.sets.length}</div><div className="s">{done} of {w.items.length} exercises</div></div>
+        <div className="tile lilac"><div className="k">Sets</div><div className="v">{w.sets.length}</div><div className="s">{done} of {exercises} exercises</div></div>
         <div className="tile white"><div className="k">Time</div><div className="v">{minutes ?? '—'}<span style={{ fontSize: '.9rem' }}> min</span></div><div className="s">{w.setting === 'gym' ? 'at the gym' : 'at home'}</div></div>
         {volume > 0 ? (
           <div className="tile sage"><div className="k">Volume</div><div className="v">{Math.round(volume).toLocaleString()}<span style={{ fontSize: '.9rem' }}> {loadUnit()}</span></div><div className="s">reps × weight</div></div>
@@ -365,7 +384,7 @@ function Finished({ view, workout: w, onChanged }: { view: LocalToday; workout: 
               );
             })}
           </ul>
-          {done < w.items.length && <p className="muted small" style={{ margin: '8px 4px 0' }}>Not done today: {w.items.filter((i) => !w.sets.some((x) => x.itemKey === i.key)).map((i) => i.name).join(', ')}</p>}
+          {done < exercises && <p className="muted small" style={{ margin: '8px 4px 0' }}>Not done today: {w.items.filter((i) => !w.sets.some((x) => base(x.itemKey) === base(i.key)) && i.key === base(i.key)).map((i) => i.name).join(', ')}</p>}
         </>
       )}
       {!effort && (
@@ -405,7 +424,10 @@ function MusclesTrained({ muscles }: { muscles: Workout['musclesTrained'] }) {
 interface EquipmentInfo { gym: { items: EquipmentId[] } | null; home: { items: EquipmentId[] } | null }
 
 /** Gym / Home picker. A place without saved equipment is set up right here. */
-function PlaceSheet({ current, busy, onClose, onPick }: { current: Setting; busy: boolean; onClose: () => void; onPick: (s: Setting) => void }) {
+/** "1 exercise", "3 sets". */
+const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+function PlaceSheet({ current, busy, active, onClose, onPick }: { current: Setting; busy: boolean; active: boolean; onClose: () => void; onPick: (s: Setting) => void }) {
   const [eq, setEq] = useState<EquipmentInfo | null>(null);
   const [setup, setSetup] = useState<Setting | null>(null);
   const [kit, setKit] = useState<PlaceKit>({ items: [], mini: [], long: [] });
@@ -445,14 +467,14 @@ function PlaceSheet({ current, busy, onClose, onPick }: { current: Setting; busy
         <>
           <h2 style={{ marginTop: 0 }}>Where are you training today?</h2>
           <div className="stack">{option('gym', 'Gym', <GymIcon />)}{option('home', 'Home', <HomeIcon />)}</div>
-          <p className="muted small">Today’s exercises change to match what’s there. Your plan stays the same.</p>
+          <p className="muted small">{active ? 'Sets you’ve done stay as they are; the rest switch to what’s there.' : 'Today’s exercises change to match what’s there. Your plan stays the same.'}</p>
         </>
       ) : (
         <>
           <h2 style={{ marginTop: 0 }}>What do you have at {setup === 'home' ? 'home' : 'the gym'}?</h2>
           <p className="muted small" style={{ marginTop: -6 }}>Tap what you have. Change it any time in Settings.</p>
           <EquipmentPicker setting={setup} value={kit} onChange={setKit} />
-          <button className="primary" style={{ marginTop: 14 }} disabled={saving || kit.items.length === 0} onClick={() => void save()}>{saving ? 'Saving…' : `Save and train at ${setup}`}</button>
+          <button className="primary" style={{ marginTop: 14 }} disabled={saving || kit.items.length === 0} onClick={() => void save()}>{saving ? 'Saving…' : `Save and train ${setup === 'home' ? 'at home' : 'at the gym'}`}</button>
           <button className="ghost full" onClick={() => setSetup(null)}>Back</button>
         </>
       )}

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { EquipmentId, PoseSet, SetLog, TodayView, WorkoutItem } from '@reprhythm/contracts';
-import { api, finishWorkout, newSetId, pendingCount, pendingSets, prefs, queueSet, removeLoggedSet } from '../api.js';
+import { api, cacheToday, finishWorkout, newSetId, pendingCount, pendingSets, prefs, queueSet, removeLoggedSet } from '../api.js';
 import { Chips, ErrorNote, Sheet, Stepper, humanize, useNow } from '../ui.js';
 import { ExerciseArt, TILE, TargetsLabel, overlayTargets } from '../Art.js';
 import { ClockPicto, EquipPicto, LimitPicto } from '../Pictos.js';
@@ -18,14 +18,33 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
     return first < 0 ? 0 : first;
   });
   const [local, setLocal] = useState<SetLog[]>(() => pendingSets(w.id));
-  const [restEnd, setRestEndState] = useState<number | null>(() => Number(localStorage.getItem(REST_KEY)) || null);
+  // A rest left running from an earlier session (closed mid-rest yesterday) is ignored (audit B11).
+  const [restEnd, setRestEndState] = useState<number | null>(() => { const t = Number(localStorage.getItem(REST_KEY)) || null; return t && t > Date.now() - 10 * 60_000 ? t : null; });
   const [sheet, setSheet] = useState<null | 'swap' | 'pain' | 'finish' | 'info'>(null);
   const [error, setError] = useState<unknown>(null);
   const [extra, setExtra] = useState(false);
 
+  // Keep the screen on during the workout, so the rest timer stays visible (audit G5). Browsers
+  // release the lock when the app goes to the background; it is asked for again on return.
+  useEffect(() => {
+    type Lock = { release: () => Promise<void> };
+    const wl = (navigator as Navigator & { wakeLock?: { request: (t: 'screen') => Promise<Lock> } }).wakeLock;
+    if (!wl) return;
+    let lock: Lock | null = null;
+    let gone = false;
+    const take = () => { if (document.visibilityState === 'visible') wl.request('screen').then((l) => { if (gone) void l.release(); else lock = l; }).catch(() => undefined); };
+    take();
+    document.addEventListener('visibilitychange', take);
+    return () => { gone = true; document.removeEventListener('visibilitychange', take); void lock?.release().catch(() => undefined); };
+  }, []);
+
   // The server refused a queued set (impossible numbers): drop its chip and say so.
   useEffect(() => {
-    const onRejected = () => { setLocal(pendingSets(w.id)); setError(new Error('A set couldn’t be saved: its numbers were out of range. Please log it again.')); };
+    const onRejected = (ev: Event) => {
+      const why = (ev as CustomEvent<string | undefined>).detail?.replace(/\.$/, '');
+      setLocal(pendingSets(w.id));
+      setError(new Error(`A set couldn’t be saved${why ? `: ${why}` : ''}. Log it again if you still need it.`));
+    };
     window.addEventListener('rr:set-rejected', onRejected);
     return () => window.removeEventListener('rr:set-rejected', onRejected);
   }, [w.id]);
@@ -70,6 +89,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
 
   const applyView = (v: TodayView) => {
     onView(v);
+    cacheToday(v);
     if (v.workout && idx >= v.workout.items.length) setIdx(Math.max(0, v.workout.items.length - 1));
     setSheet(null);
   };
@@ -189,6 +209,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
         <FinishSheet
           workoutId={w.id}
           complete={w.items.every((i) => allSets.some((s) => s.itemKey === i.key))}
+          nothing={allSets.length === 0}
           onClose={() => setSheet(null)}
           onDone={() => { setRestEnd(null); onExit(true); }}
         />
@@ -436,7 +457,7 @@ function SwapSheet({ view, item, mode, onClose, onView }: { view: TodayView; ite
   );
 }
 
-function FinishSheet({ workoutId, complete, onClose, onDone }: { workoutId: string; complete: boolean; onClose: () => void; onDone: () => void }) {
+function FinishSheet({ workoutId, complete, nothing, onClose, onDone }: { workoutId: string; complete: boolean; nothing: boolean; onClose: () => void; onDone: () => void }) {
   const [effort, setEffort] = useState<'easy' | 'about_right' | 'too_hard' | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
@@ -452,12 +473,16 @@ function FinishSheet({ workoutId, complete, onClose, onDone }: { workoutId: stri
   };
   return (
     <Sheet onClose={onClose}>
-      <h2 style={{ marginTop: 0 }}>{complete ? 'Finish workout' : 'Finish early?'}</h2>
-      {!complete && <p className="muted">Some exercises have no sets logged. That’s fine — it’s saved as <b>Partly done</b>, and it still counts.</p>}
-      <label id="finish-effort">How did it feel?</label>
-      <Chips label="How did it feel?" value={effort} onChange={setEffort} options={[{ value: 'easy', label: 'Easy' }, { value: 'about_right', label: 'About right' }, { value: 'too_hard', label: 'Too hard' }]} />
+      <h2 style={{ marginTop: 0 }}>{complete ? 'Finish workout' : nothing ? 'End without logging?' : 'Finish early?'}</h2>
+      {nothing
+        ? <p className="muted">Nothing is logged yet, so today is saved as <b>skipped</b> and your next session picks up this workout. Started by mistake? Close this, go back to Today and use <b>Cancel workout</b>.</p>
+        : !complete && <p className="muted">Some exercises have no sets logged. That’s fine — it’s saved as <b>Partly done</b>, and it still counts.</p>}
+      {!nothing && <>
+        <label id="finish-effort">How did it feel?</label>
+        <Chips label="How did it feel?" value={effort} onChange={setEffort} options={[{ value: 'easy', label: 'Easy' }, { value: 'about_right', label: 'About right' }, { value: 'too_hard', label: 'Too hard' }]} />
+      </>}
       <ErrorNote error={error} />
-      <div style={{ marginTop: 16 }}><button className="primary" disabled={busy} onClick={finish}>Save workout</button></div>
+      <div style={{ marginTop: 16 }}><button className="primary" disabled={busy} onClick={finish}>{nothing ? 'Save as skipped' : 'Save workout'}</button></div>
       <button className="ghost full" onClick={onClose}>Keep going</button>
     </Sheet>
   );
@@ -484,7 +509,7 @@ function SyncNote() {
     return () => { window.removeEventListener('rr-sync', upd); window.removeEventListener('online', upd); window.removeEventListener('offline', upd); clearInterval(t); };
   }, []);
   if (!n) return null;
-  const what = n === 1 ? '1 set' : `${n} items`;
+  const what = n === 1 ? '1 change' : `${n} changes`;
   return <p className="sync-note" role="status">{navigator.onLine ? `Saving ${what}…` : `${what} saved on this phone · will sync when online`}</p>;
 }
 
