@@ -101,7 +101,7 @@ export as well: `npx wrangler d1 export DB --remote --env pilot --output backup.
 ## First pilot deploy
 
 Done on 2026-12-20: database `reprhythm-pilot` (APAC location, nearest to Pakistan); it now holds release
-catalog-r352 (loaded 2026-12-21), and the Worker is at https://reprhythm-pilot.reprhythm.workers.dev. The steps, for a rebuild:
+catalog-r353 (loaded 2026-12-23), and the Worker is at https://reprhythm-pilot.reprhythm.workers.dev. The steps, for a rebuild:
 
 
 1. `cd apps/worker && npx wrangler d1 create reprhythm-pilot --location apac`, and put the printed id in place of
@@ -150,7 +150,7 @@ npx tsx scripts/plan-library.ts rules           # how the rule plans fare agains
 npx tsx scripts/plan-library.ts build <dir>     # bundle passing answers into src/library.generated.ts
 ```
 
-Rebuild after a new catalog release (the briefs use `content/releases/catalog-r352.json`), a guidance change or a gate change, then run the tests and deploy. Live use re-checks every library plan for the person's own kit and limits, so a stale entry is skipped rather than served.
+Rebuild after a new catalog release (the briefs use `content/releases/catalog-r352.json`; r353 only added batch 13), a guidance change or a gate change, then run the tests and deploy. Live use re-checks every library plan for the person's own kit and limits, so a stale entry is skipped rather than served.
 
 
 ## Production readiness (final audit, 2026-12-22)
