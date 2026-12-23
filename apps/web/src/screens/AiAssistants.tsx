@@ -30,6 +30,7 @@ export function AiAssistants() {
   if (!s) return error ? <div className="card"><b>AI assistants</b><ErrorNote error={error} /></div> : null;
   const toggle = (on: boolean) => {
     if (!on && s.connections.length && !window.confirm('Turn off? Every connected AI app is disconnected.')) return;
+    setS({ ...s, enabled: on });
     void act(() => api('PUT', '/me/ai', { enabled: on }));
   };
   const copy = async () => {

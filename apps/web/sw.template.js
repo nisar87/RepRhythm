@@ -29,8 +29,9 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
-  // Network only: other origins, non-GET, and the private API.
+  // Network only: other origins, non-GET, the private API, and AI-assistant sign-in (never the app shell).
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/v1/') || url.pathname === '/v1') return;
+  if (url.pathname.startsWith('/oauth/') || url.pathname.startsWith('/.well-known/') || url.pathname === '/mcp') return;
 
   // Pages: network first so a new deploy shows up at once; the shell offline.
   // A stalled connection never rejects, so after NAV_TIMEOUT_MS the cached shell answers instead
