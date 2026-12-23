@@ -9,14 +9,15 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { Goal, ProfileData, RestrictionCode, Setting, type Exercise, type Restriction, type Target } from '@reprhythm/contracts';
-import { AREA_TARGET, MAX_EXTRAS_PER_SESSION, PRIORITY_AREAS, areaForTarget, blockPosition, ineligibility, muscleContribution, patternAccepts, priorityAreas, rankedSubstitutes, sessionRepeats, weeklyCeiling, type PriorityArea } from '@reprhythm/planning';
+import { AREA_TARGET, CONTROL_NOTE, MAX_EXTRAS_PER_SESSION, PRIORITY_AREAS, areaForTarget, blockPosition, ineligibility, muscleContribution, patternAccepts, priorityAreas, rankedSubstitutes, sessionRepeats, weeklyCeiling, type PriorityArea } from '@reprhythm/planning';
 import type { AppEnv, AuthedAccount, Env } from '../env.js';
 import { profileRoutes } from '../routes/profile.js';
 import { applyLimitsToActive, workoutRoutes } from '../routes/workouts.js';
 import { nutritionRoutes } from '../routes/nutrition.js';
 import { bodyRoutes } from '../routes/body.js';
 import { EXTRA, extrasFor, loadUserState, pinsFor, planningContext, type UserState } from '../state.js';
-import { buildForDay, ensureTemplateProgram, todayFor } from '../service.js';
+import { buildForDay, ensureTemplateProgram, previewProgram, todayFor } from '../service.js';
+import { planSheet } from '../sheet.js';
 import { getCatalog } from '../catalog.js';
 import { ApiFailure, errorResponse, newId, nowIso } from '../util.js';
 import type { McpCaller } from './oauth.js';
@@ -88,19 +89,63 @@ const placeName = (s: string) => (s === 'gym' ? 'gym' : 'home');
 
 // ---------- profile writes (schedule, goals) ----------
 
-type ProfilePatch = Partial<Pick<ProfileData, 'weekdays' | 'sessionMinutes' | 'defaultSetting' | 'goals' | 'primaryGoal' | 'focusAreas' | 'experience'>>;
+type ProfilePatch = Partial<Pick<ProfileData, 'weekdays' | 'sessionMinutes' | 'defaultSetting' | 'goals' | 'primaryGoal' | 'focusAreas' | 'experience' | 'weekStartsOn'>>;
 
-/** Applies fields to the saved setup with the app's own rules, rebuilds the plan, and returns what was there before. */
-export async function patchProfile(env: Env, accountId: string, patch: ProfilePatch): Promise<{ before: ProfilePatch; after: ProfilePatch }> {
-  const s = await loadUserState(env, accountId);
-  if (!s.profile) throw new ToolRefusal('Finish setup in the app first.');
-  const merged = { ...s.profile, ...patch };
+/** The saved setup with a patch applied by the app's own rules (goal order, day order), checked but not saved. */
+function mergePatch(s: UserState, patch: ProfilePatch): ProfileData {
+  const merged = { ...s.profile!, ...patch };
   if (patch.goals && !patch.primaryGoal && !patch.goals.includes(merged.primaryGoal)) merged.primaryGoal = patch.goals[0]!;
   if (patch.primaryGoal && !merged.goals.includes(patch.primaryGoal)) merged.goals = [patch.primaryGoal, ...merged.goals].slice(0, 4);
   merged.weekdays = [...new Set(merged.weekdays)].sort((a, b) => a - b);
   const parsed = ProfileData.safeParse(merged);
   if (!parsed.success) throw new ToolRefusal('That setup isn’t valid: ' + parsed.error.issues.map((i) => i.path.join('.')).join(', '));
   if (!s.equipment[parsed.data.defaultSetting]) throw new ToolRefusal(`No ${placeName(parsed.data.defaultSetting)} equipment is saved. The person adds it in the app first.`);
+  return parsed.data;
+}
+
+type Sheet = ReturnType<typeof planSheet>;
+const doseText = (i: Sheet['sessions'][number]['items'][number]) =>
+  `${i.sets} × ${i.durationSeconds ? `${i.durationSeconds}s` : i.repsMin === i.repsMax ? i.repsMin : `${i.repsMin}-${i.repsMax}`}${i.perSide ? ' per side' : ''}${i.rirTarget !== null ? `, ${i.rirTarget} in reserve` : ''}`;
+
+/** What a change would do to the plan, session by session, without saving anything. */
+async function previewChange(t: ToolContext, change: (s: UserState) => UserState) {
+  const s = await stateOf(t);
+  const catalog = await getCatalog(t.env);
+  const { program } = await ensureTemplateProgram(t.env, s, catalog);
+  const next = change(s);
+  const nextProgram = await previewProgram(t.env, next, catalog);
+  if (!program || !nextProgram) return { preview: true, saved: false, note: 'No plan can be built with that change: no approved exercise fits.' };
+  const before = planSheet(t.env, { ...s, program }, catalog.view);
+  const after = planSheet(t.env, { ...next, program: nextProgram }, catalog.view);
+  const codes = (x: Sheet) => x.sessions.map((y) => y.slotCode).sort().join();
+  if (codes(before) !== codes(after)) {
+    return {
+      preview: true, saved: false, splitChanges: true,
+      sessionsBefore: before.sessions.map((x) => x.title),
+      sessionsAfter: after.sessions.map((x) => ({ title: x.title, days: x.weekdays.map((d) => DAYS[d]), minutes: x.minutes, exercises: x.items.map((i) => `${i.name}: ${doseText(i)}`) })),
+    };
+  }
+  const changed = [];
+  for (const sa of after.sessions) {
+    const sb = before.sessions.find((x) => x.slotCode === sa.slotCode)!;
+    const keys = [...new Set([...sb.items.map((i) => i.key), ...sa.items.map((i) => i.key)])];
+    const changes = keys.flatMap((k) => {
+      const b = sb.items.find((i) => i.key === k);
+      const a = sa.items.find((i) => i.key === k);
+      const bt = b ? `${b.name}: ${doseText(b)}` : null;
+      const at = a ? `${a.name}: ${doseText(a)}` : null;
+      return bt === at ? [] : [{ before: bt ?? 'nothing', after: at ?? 'removed' }];
+    });
+    if (changes.length || sb.minutes !== sa.minutes) changed.push({ session: sa.title, minutesBefore: sb.minutes, minutesAfter: sa.minutes, changes });
+  }
+  return { preview: true, saved: false, splitChanges: false, changedSessions: changed, ...(changed.length ? {} : { note: 'The plan’s exercises and doses stay the same.' }) };
+}
+
+/** Applies fields to the saved setup with the app's own rules, rebuilds the plan, and returns what was there before. */
+export async function patchProfile(env: Env, accountId: string, patch: ProfilePatch): Promise<{ before: ProfilePatch; after: ProfilePatch }> {
+  const s = await loadUserState(env, accountId);
+  if (!s.profile) throw new ToolRefusal('Finish setup in the app first.');
+  const parsed = { data: mergePatch(s, patch) };
   const before: ProfilePatch = {};
   const after: ProfilePatch = {};
   for (const k of Object.keys(patch) as (keyof ProfilePatch)[]) {
@@ -242,7 +287,7 @@ const tools: ToolDef[] = [
         startDate: r.startDate, blockWeeks: r.blockWeeks,
         sessions: r.sessions.map((x: any) => ({
           slotCode: x.slotCode, title: x.title, days: x.weekdays.map((d: number) => DAYS[d]), place: x.setting, minutes: x.minutes,
-          exercises: x.items.map((i: any) => ({ key: i.key, exerciseId: i.exerciseId, name: i.name, role: i.role, sets: i.sets, reps: i.durationSeconds ? null : `${i.repsMin}-${i.repsMax}`, seconds: i.durationSeconds, restSeconds: i.restSeconds, repsInReserve: i.rirTarget, muscles: i.mainTargets })),
+          exercises: x.items.map((i: any) => ({ key: i.key, exerciseId: i.exerciseId, name: i.name, role: i.role, sets: i.sets, reps: i.durationSeconds ? null : `${i.repsMin}-${i.repsMax}${i.perSide ? ' per side' : ''}`, seconds: i.durationSeconds, perSide: i.perSide, restSeconds: i.restSeconds, repsInReserve: i.rirTarget, ...(i.rirTarget === null && !i.durationSeconds && i.notes?.includes(CONTROL_NOTE) ? { effort: 'slow, controlled reps' } : {}), muscles: i.mainTargets })),
         })),
       };
     },
@@ -294,11 +339,12 @@ const tools: ToolDef[] = [
     name: 'get_progress',
     title: 'Progress',
     write: false,
-    description: 'Strength trend per exercise (best set per session, estimated 1-rep max), this week’s sets per muscle against the plan, sessions done over the last six weeks, and body weight / waist logs.',
+    description: 'Strength trend per exercise (best set per session, estimated 1-rep max), this week’s sets per muscle against the plan (every muscle the plan trains; priority marks every muscle of a priority area), sessions done per week over the last six weeks, and body weight / waist logs. Weeks start on the person’s chosen day (weekStartsOn) and count no days before the plan starts.',
     input: Empty,
     run: async (t) => {
       const [strength, week, consistency, body] = await Promise.all([app(t, 'GET', '/me/strength'), app(t, 'GET', '/me/week'), app(t, 'GET', '/me/consistency'), app(t, 'GET', '/me/body-logs')]);
-      return { strength: strength.exercises, thisWeek: week, lastSixWeeks: consistency.weeks, bodyLogs: body };
+      const s = await stateOf(t);
+      return { weekStartsOn: DAYS[s.profile!.weekStartsOn ?? 0], planStarts: s.program?.startDate ?? null, strength: strength.exercises, thisWeek: week, lastSixWeeks: consistency.weeks, bodyLogs: body };
     },
   },
   {
@@ -313,9 +359,9 @@ const tools: ToolDef[] = [
     name: 'find_exercises',
     title: 'Find allowed exercises',
     write: false,
-    description: 'Approved exercises this person can do at a place with their equipment and limits. Give slotCode and key from get_plan to get only those that fit that planned movement (what choose_exercise accepts). Filter by muscle or by words in the name. Use this before suggesting exercises.',
-    input: z.object({ place: place.optional(), slotCode: z.string().max(40).optional(), key: z.string().max(40).optional(), muscle: z.string().max(40).optional(), search: z.string().max(60).optional(), includeNotAllowed: z.boolean().optional() }).strict(),
-    run: async (t, a: { place?: 'gym' | 'home'; slotCode?: string; key?: string; muscle?: string; search?: string; includeNotAllowed?: boolean }) => {
+    description: 'Approved exercises this person can do at a place with their equipment and limits. Give slotCode and key from get_plan to get only those that fit that planned movement (what choose_exercise accepts). Filter by muscle (main muscles only, or also secondary with includeSecondary) or by words in the name. Results come in pages: total says how many match, and nextCursor (when truncated) gets the next page. Use this before suggesting exercises.',
+    input: z.object({ place: place.optional(), slotCode: z.string().max(40).optional(), key: z.string().max(40).optional(), muscle: z.string().max(40).optional(), includeSecondary: z.boolean().optional(), search: z.string().max(60).optional(), includeNotAllowed: z.boolean().optional(), limit: z.number().int().min(1).max(100).optional(), cursor: z.string().max(10).optional() }).strict(),
+    run: async (t, a: { place?: 'gym' | 'home'; slotCode?: string; key?: string; muscle?: string; includeSecondary?: boolean; search?: string; includeNotAllowed?: boolean; limit?: number; cursor?: string }) => {
       const s = await stateOf(t);
       const where = a.place ?? s.profile!.defaultSetting;
       const ctx = planningContext(s, where);
@@ -328,14 +374,18 @@ const tools: ToolDef[] = [
       for (const e of view.all()) {
         if (!e.settings.includes(where)) continue;
         if (item && !patternAccepts(where, item.pattern, e)) continue;
-        if (a.muscle && !e.primaryTargets.some((m) => m.includes(a.muscle!.toLowerCase().replace(/ /g, '_')))) continue;
+        const want = a.muscle?.toLowerCase().replace(/ /g, '_');
+        if (want && ![...e.primaryTargets, ...(a.includeSecondary ? e.secondaryTargets : [])].some((m) => m.includes(want))) continue;
         if (words.length && !words.every((w) => e.name.toLowerCase().includes(w))) continue;
         const why = ineligibility(e, ctx);
         if (why && !a.includeNotAllowed) continue;
-        out.push({ exerciseId: e.id, name: e.name, allowed: !why, ...(why ? { notAllowedBecause: REASON[why] ?? why } : {}), muscles: e.primaryTargets, movement: e.patterns, equipment: e.equipment, level: e.level });
-        if (out.length >= 40) break;
+        out.push({ exerciseId: e.id, name: e.name, allowed: !why, ...(why ? { notAllowedBecause: REASON[why] ?? why } : {}), muscles: e.primaryTargets, alsoWorks: e.secondaryTargets, movement: e.patterns, roles: e.roles, equipment: e.equipment, level: e.level });
       }
-      return { place: where, ...(item ? { plannedMovement: item.pattern, plannedMuscles: item.targets } : {}), exercises: out };
+      const start = Math.max(0, Number.parseInt(a.cursor ?? '0', 10) || 0);
+      const size = a.limit ?? 50;
+      const page = out.slice(start, start + size);
+      const truncated = start + size < out.length;
+      return { place: where, ...(item ? { plannedMovement: item.pattern, plannedMuscles: item.targets } : {}), total: out.length, returned: page.length, truncated, ...(truncated ? { nextCursor: String(start + size) } : {}), exercises: page };
     },
   },
   {
@@ -394,9 +444,9 @@ const tools: ToolDef[] = [
     name: 'add_extra_exercise',
     title: 'Add an extra exercise to a session',
     write: true,
-    description: 'Add one approved accessory exercise (for example a wrist curl for the forearms) to the end of one session, for the places it is possible. At most 2 extras per session. The app refuses it if it is not approved, not possible with the equipment or limits, already in the session, or would push a muscle past the plan’s weekly set limit. It is dosed by the plan rules as a short finisher (2 sets) and is the first thing dropped when time is short. Use choose_exercise instead to change a planned exercise. Set preview to true to see the result without saving.',
-    input: z.object({ slotCode: z.string().max(40), exerciseId: z.string().max(80), place: place.optional(), preview: z.boolean().optional() }).strict(),
-    run: async (t, a: { slotCode: string; exerciseId: string; place?: 'gym' | 'home'; preview?: boolean }) => {
+    description: 'Add one approved accessory exercise (for example a wrist curl for the forearms) to the end of one session, for the places it is possible. At most 2 extras per session. The app refuses it if it is not approved, not possible with the equipment or limits, already in the session, would push a muscle past the plan’s weekly set limit, or would make the session longer than the person’s session length (unless allowLonger). It is dosed by the plan rules as a short finisher (2 sets) and is the first thing dropped when time is short. Use choose_exercise instead to change a planned exercise. Set preview to true to see the result without saving.',
+    input: z.object({ slotCode: z.string().max(40), exerciseId: z.string().max(80), place: place.optional(), preview: z.boolean().optional(), allowLonger: z.boolean().optional() }).strict(),
+    run: async (t, a: { slotCode: string; exerciseId: string; place?: 'gym' | 'home'; preview?: boolean; allowLonger?: boolean }) => {
       const s = await stateOf(t);
       const catalog = await getCatalog(t.env);
       const { program } = await ensureTemplateProgram(t.env, s, catalog);
@@ -407,14 +457,34 @@ const tools: ToolDef[] = [
       const e = catalog.view.get(a.exerciseId);
       const places = (a.place ? [a.place] : (['gym', 'home'] as const).filter((p) => planningContext(st, p))) as ('gym' | 'home')[];
       if (!places.length) throw new ToolRefusal('No equipment is saved for this person.');
+      // Closest allowed extras: accessories for the same muscles, not already in this session.
       const others = (where: 'gym' | 'home') => {
         const ctx = planningContext(st, where);
         if (!ctx || !e) return [];
-        return catalog.view.all().filter((x) => x.id !== e.id && x.roles.includes('accessory') && x.primaryTargets.some((m) => e.primaryTargets.includes(m)) && !ineligibility(x, ctx)).slice(0, 5).map((x) => ({ exerciseId: x.id, name: x.name }));
+        const inSession = new Set(buildForDay(t.env, st, catalog.view, slotIndex, 1, { setting: where })?.built.items.map((i) => i.exerciseId) ?? []);
+        return catalog.view.all().filter((x) => x.id !== e.id && !inSession.has(x.id) && x.roles.includes('accessory') && x.primaryTargets.some((m) => e.primaryTargets.includes(m)) && !ineligibility(x, ctx)).slice(0, 5).map((x) => ({ exerciseId: x.id, name: x.name }));
       };
       const refuse = (why: string, where: 'gym' | 'home' = places[0]!) => { throw new ToolRefusal(JSON.stringify({ accepted: false, reason: why, closestAllowed: others(where) })); };
       if (!e) return refuse('That exercise is not in RepRhythm’s approved list.');
-      if (!e.roles.includes('accessory')) return refuse('Only accessory exercises can be added as extras. A main lift changes the plan’s balance: use choose_exercise to put it in place of a planned exercise.');
+      if (!e.roles.includes('accessory')) {
+        // Say where it can go instead: planned movements that accept it, else the priority that adds a slot for it.
+        const fits: { slotCode: string; key: string; session: string; replaces: string; place: string }[] = [];
+        for (const where of places) {
+          const ctx = planningContext(st, where);
+          if (!ctx || ineligibility(e, ctx)) continue;
+          program!.body.slots.forEach((sl, i) => {
+            const b = buildForDay(t.env, st, catalog.view, i, 1, { setting: where });
+            for (const it of sl.items) if (patternAccepts(where, it.pattern, e)) fits.push({ slotCode: sl.slotCode, key: it.key, session: sl.title, replaces: b?.built.items.find((x) => x.key === it.key)?.name ?? it.pattern, place: where });
+          });
+        }
+        const area = e.primaryTargets.map((m) => areaForTarget(m)).find((x): x is PriorityArea => !!x && !priorityAreas(s.profile!.focusAreas ?? []).includes(x));
+        const next = fits.length
+          ? `Use choose_exercise to put it in place of a planned exercise: ${fits.slice(0, 4).map((f) => `${f.session} ${f.key} (now ${f.replaces}, ${f.place})`).join('; ')}.`
+          : area
+            ? `No planned movement takes it. Add the ${area} priority with update_goals (preview first): the plan rules then give ${area} their own work.`
+            : 'No planned movement in this plan takes it.';
+        return refuse(`Only accessory exercises can be added as extras; a main lift changes the plan’s balance. ${next}`);
+      }
       const p = s.profile!;
       const repeats = sessionRepeats(program!.body.slots.length, p.weekdays.length);
       const priority = new Set(priorityAreas(p.focusAreas ?? []));
@@ -447,7 +517,9 @@ const tools: ToolDef[] = [
         if (over) { skipped.push({ place: where, reason: `${over.replace(/_/g, ' ')} would pass the plan’s weekly limit (${weekly[over]} direct sets a week now)` }); continue; }
         const free = [1, 2].map((n) => `${slot.slotCode}.x${n}`).find((k) => !mine.some((x) => x.key === k))!;
         const after = buildForDay(t.env, { ...st, pins: [...st.pins, { slotCode: slot.slotCode, itemKey: free, pattern: EXTRA, exerciseId: e.id, setting: where }] }, catalog.view, slotIndex, 1, { setting: where });
-        added.push({ place: where, minutesBefore: now.built.estimatedMinutes, minutesAfter: after?.built.estimatedMinutes ?? now.built.estimatedMinutes });
+        const minutesAfter = after?.built.estimatedMinutes ?? now.built.estimatedMinutes;
+        if (minutesAfter > p.sessionMinutes && !a.allowLonger) { skipped.push({ place: where, reason: `“${slot.title}” would go from ${now.built.estimatedMinutes} to ${minutesAfter} min, past the ${p.sessionMinutes}-min session length (set allowLonger to accept, or raise the session length with update_schedule)` }); continue; }
+        added.push({ place: where, minutesBefore: now.built.estimatedMinutes, minutesAfter, ...(minutesAfter > p.sessionMinutes ? { overSessionLength: true } : {}) });
         rows.push({ where, key: free });
       }
       if (!rows.length) return refuse(`Not added: ${skipped.map((x) => `${x.place}: ${x.reason}`).join('; ')}.`);
@@ -523,19 +595,55 @@ const tools: ToolDef[] = [
     },
   },
   {
+    name: 'list_working_weights',
+    title: 'Saved working weights',
+    write: false,
+    description: 'The current weights saved with set_working_weight, and whether logged sets have taken over for each exercise.',
+    input: Empty,
+    run: async (t) => {
+      const s = await stateOf(t);
+      const { view } = await getCatalog(t.env);
+      return {
+        weights: s.workingWeights.map((w) => {
+          const e = view.get(w.exerciseId);
+          const dumbbells = e && e.equipment.flat().includes('dumbbell') && !e.equipment.flat().some((k) => k === 'barbell' || k === 'ez_bar' || k === 'smith_machine' || k === 'trap_bar');
+          return { exerciseId: w.exerciseId, name: e?.name ?? w.exerciseId, kg: w.loadKg, savedAs: dumbbells ? 'per dumbbell' : 'total', reps: w.reps, savedOn: w.setOn, inUse: !s.sets.some((x) => x.exerciseId === w.exerciseId) };
+        }),
+      };
+    },
+  },
+  {
+    name: 'clear_working_weight',
+    title: 'Clear a saved working weight',
+    write: true,
+    description: 'Remove a weight saved with set_working_weight. Logged sets are not touched.',
+    input: z.object({ exerciseId: z.string().max(80) }).strict(),
+    run: async (t, a: { exerciseId: string }) => {
+      const s = await stateOf(t);
+      const w = s.workingWeights.find((x) => x.exerciseId === a.exerciseId);
+      if (!w) throw new ToolRefusal('No weight is saved for that exercise. Use list_working_weights.');
+      await t.env.DB.prepare('DELETE FROM working_weights WHERE account_id = ? AND exercise_id = ?').bind(t.account.id, w.exerciseId).run();
+      const { view } = await getCatalog(t.env);
+      const change = await logChange(t, 'weight', `${view.get(w.exerciseId)?.name ?? w.exerciseId}: saved weight cleared`, { type: 'working_weight', exerciseId: w.exerciseId, before: { loadKg: w.loadKg, reps: w.reps, setOn: w.setOn } } satisfies Undo);
+      return { ok: true, changeId: change };
+    },
+  },
+  {
     name: 'update_schedule',
     title: 'Change days, time or place',
     write: true,
-    description: 'Change training days (weekday names), session length in minutes (15-150), or usual place (gym/home). The app rebuilds the plan with its rules; fewer days or minutes means less volume, chosen by the rules.',
-    input: z.object({ trainingDays: z.array(z.enum(DAYS)).min(1).max(7).optional(), sessionMinutes: z.number().int().min(15).max(150).optional(), usualPlace: place.optional() }).strict(),
-    run: async (t, a: { trainingDays?: (typeof DAYS)[number][]; sessionMinutes?: number; usualPlace?: 'gym' | 'home' }) => {
+    description: 'Change training days (weekday names), session length in minutes (15-150), usual place (gym/home), or the day the person’s week starts on (weekly counts in get_progress only). The app rebuilds the plan with its rules; fewer days or minutes means less volume, chosen by the rules. Set preview to true to see what would change, session by session, without saving.',
+    input: z.object({ trainingDays: z.array(z.enum(DAYS)).min(1).max(7).optional(), sessionMinutes: z.number().int().min(15).max(150).optional(), usualPlace: place.optional(), weekStartsOn: z.enum(DAYS).optional(), preview: z.boolean().optional() }).strict(),
+    run: async (t, a: { trainingDays?: (typeof DAYS)[number][]; sessionMinutes?: number; usualPlace?: 'gym' | 'home'; weekStartsOn?: (typeof DAYS)[number]; preview?: boolean }) => {
       const patch: ProfilePatch = {};
       if (a.trainingDays) patch.weekdays = a.trainingDays.map((d) => DAYS.indexOf(d));
       if (a.sessionMinutes) patch.sessionMinutes = a.sessionMinutes;
       if (a.usualPlace) patch.defaultSetting = a.usualPlace;
+      if (a.weekStartsOn) patch.weekStartsOn = DAYS.indexOf(a.weekStartsOn);
       if (!Object.keys(patch).length) throw new ToolRefusal('Nothing to change.');
+      if (a.preview) return previewChange(t, (s) => ({ ...s, profile: mergePatch(s, patch) }));
       const { before, after } = await patchProfile(t.env, t.account.id, patch);
-      const parts = [after.weekdays && `days ${after.weekdays.map((d) => DAYS[d]!.slice(0, 3)).join(', ')}`, after.sessionMinutes && `${after.sessionMinutes} min`, after.defaultSetting && `usually at ${after.defaultSetting}`].filter(Boolean);
+      const parts = [after.weekdays && `days ${after.weekdays.map((d) => DAYS[d]!.slice(0, 3)).join(', ')}`, after.sessionMinutes && `${after.sessionMinutes} min`, after.defaultSetting && `usually at ${after.defaultSetting}`, after.weekStartsOn != null && `week starts ${DAYS[after.weekStartsOn]}`].filter(Boolean);
       const change = await logChange(t, 'schedule', `Schedule: ${parts.join(' · ')}`, { type: 'profile', fields: before } satisfies Undo);
       return { ok: true, changeId: change, now: parts, tip: 'Call get_plan to see the rebuilt plan.' };
     },
@@ -544,14 +652,15 @@ const tools: ToolDef[] = [
     name: 'update_goals',
     title: 'Change goals or priorities',
     write: true,
-    description: `Change the main goal (${Goal.options.join(', ')}), other goals, or up to three priority areas (${AREAS.join(', ')}; first gets room first; ${AREAS.map((a) => `${a} = ${PRIORITY_AREAS[a].targets.join(' + ').replace(/_/g, ' ')}`).join('; ')}). The plan rules set the extra sets for priorities within safe limits.`,
-    input: z.object({ mainGoal: Goal.optional(), goals: z.array(Goal).min(1).max(4).optional(), priorityAreas: z.array(z.enum(AREAS)).max(3).optional() }).strict(),
-    run: async (t, a: { mainGoal?: z.infer<typeof Goal>; goals?: z.infer<typeof Goal>[]; priorityAreas?: PriorityArea[] }) => {
+    description: `Change the main goal (${Goal.options.join(', ')}), other goals, or up to three priority areas (${AREAS.join(', ')}; first gets room first; ${AREAS.map((a) => `${a} = ${PRIORITY_AREAS[a].targets.join(' + ').replace(/_/g, ' ')}`).join('; ')}). The plan rules set the extra sets for priorities within safe limits. Set preview to true to see what would change without saving.`,
+    input: z.object({ mainGoal: Goal.optional(), goals: z.array(Goal).min(1).max(4).optional(), priorityAreas: z.array(z.enum(AREAS)).max(3).optional(), preview: z.boolean().optional() }).strict(),
+    run: async (t, a: { mainGoal?: z.infer<typeof Goal>; goals?: z.infer<typeof Goal>[]; priorityAreas?: PriorityArea[]; preview?: boolean }) => {
       const patch: ProfilePatch = {};
       if (a.goals) patch.goals = [...new Set(a.goals)];
       if (a.mainGoal) patch.primaryGoal = a.mainGoal;
       if (a.priorityAreas) patch.focusAreas = [...new Set(a.priorityAreas)].map((x) => AREA_TARGET[x]);
       if (!Object.keys(patch).length) throw new ToolRefusal('Nothing to change.');
+      if (a.preview) return previewChange(t, (s) => ({ ...s, profile: mergePatch(s, patch) }));
       const { before, after } = await patchProfile(t.env, t.account.id, patch);
       const parts = [after.primaryGoal && `main goal ${after.primaryGoal.replace('_', ' ')}`, after.focusAreas && `priorities: ${areaList(after.focusAreas).map((x) => x.label).join(', ') || 'none'}`].filter(Boolean);
       const change = await logChange(t, 'goals', `Goals: ${parts.join(' · ')}`, { type: 'profile', fields: before } satisfies Undo);
@@ -585,9 +694,15 @@ const tools: ToolDef[] = [
     name: 'add_limit',
     title: 'Add a health limit',
     write: true,
-    description: `Add a limit the plan must respect: ${LIMIT_CODES.join(', ')}. The plan avoids exercises that conflict with it.`,
-    input: z.object({ kind: z.enum(LIMIT_CODES), duration: z.enum(['temporary', 'ongoing']), note: z.string().max(280).optional(), fromDoctor: z.boolean().optional() }).strict(),
-    run: async (t, a: { kind: string; duration: 'temporary' | 'ongoing'; note?: string; fromDoctor?: boolean }) => {
+    description: `Add a limit the plan must respect: ${LIMIT_CODES.join(', ')}. The plan avoids exercises that conflict with it, and some limits also keep more reps in reserve on every lift. Set preview to true to see exactly what would change without saving.`,
+    input: z.object({ kind: z.enum(LIMIT_CODES), duration: z.enum(['temporary', 'ongoing']), note: z.string().max(280).optional(), fromDoctor: z.boolean().optional(), preview: z.boolean().optional() }).strict(),
+    run: async (t, a: { kind: string; duration: 'temporary' | 'ongoing'; note?: string; fromDoctor?: boolean; preview?: boolean }) => {
+      if (a.preview) {
+        return previewChange(t, (s) => {
+          const r: Restriction = { id: 'preview', code: a.kind as Restriction['code'], status: 'active', duration: a.duration, note: null, clinicianProvided: a.fromDoctor ?? false, exerciseId: null, similarityGroup: null, startedOn: todayFor(s).date, resolvedOn: null };
+          return { ...s, restrictions: [...s.restrictions, r] };
+        });
+      }
       const r = await app(t, 'POST', '/me/restrictions', { code: a.kind, duration: a.duration, note: a.note?.trim() || null, clinicianProvided: a.fromDoctor ?? false });
       const change = await logChange(t, 'limit', `Limit added: ${a.kind.replace(/_/g, ' ')}`, { type: 'restriction_added', id: r.restriction.id } satisfies Undo);
       return { ok: true, changeId: change, limitId: r.restriction.id };
@@ -690,6 +805,7 @@ export const INSTRUCTIONS = [
   'RepRhythm is this person’s workout app. Its plan rules (research-based, approved exercises only) decide sets, reps and rest.',
   'Start with get_overview and get_plan. Before suggesting exercises, call find_exercises so you only suggest ones the app allows.',
   'To change a planned exercise use choose_exercise; to add a small accessory (for example forearm work) to the end of a session use add_extra_exercise (preview: true shows it without saving).',
+  'Before a change that can touch many exercises (add_limit, update_goals, update_schedule), call it with preview: true and show the person what would change.',
   'Changes are checked by the app; a refusal explains why and gives allowed options. Tell the person what changed; each change can be undone in the app (Settings → AI assistants).',
   'Weekdays are named; places are gym or home; weights are kg. Never give medical diagnoses; for sharp or lasting pain, suggest a clinician.',
 ].join(' ');

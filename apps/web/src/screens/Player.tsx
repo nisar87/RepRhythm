@@ -126,7 +126,7 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
               {item.rotatedFrom && !item.substitutedFrom && <p className="rot-tag">New this block · in place of {item.rotatedFrom}</p>}
               <h1 className="ex-name">{item.name}</h1>
               <p className="ex-target">
-                <span>{item.sets} × {item.durationSeconds ? fmtDur(item.durationSeconds) : `${item.repsMin === item.repsMax ? item.repsMin : `${item.repsMin}–${item.repsMax}`} reps`}</span>
+                <span>{item.sets} × {item.durationSeconds ? fmtDur(item.durationSeconds) : `${item.repsMin === item.repsMax ? item.repsMin : `${item.repsMin}–${item.repsMax}`} reps`}{item.perSide ? ' per side' : ''}</span>
                 <span className="muted">· rest {fmtRest(item.restSeconds)}</span>
               </p>
             </div>

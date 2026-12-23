@@ -1,12 +1,12 @@
 {
   "records": {
-    "total": 1128,
+    "total": 1135,
     "byStatus": {
       "imported": 887,
-      "approved": 233,
+      "approved": 240,
       "draft": 8
     },
-    "prescribable": 233
+    "prescribable": 240
   },
   "scenarioSummary": {
     "P0": {
@@ -200,11 +200,11 @@
         "imported": 13,
         "draft": 0,
         "checked": 0,
-        "approved": 5
+        "approved": 6
       },
-      "matchingAnyStatus": 18,
+      "matchingAnyStatus": 19,
       "distinctSimilarityGroups": 8,
-      "eligibleApprovedPrescribable": 5,
+      "eligibleApprovedPrescribable": 6,
       "passes": true,
       "diagnosis": "pass",
       "sampleIds": [
@@ -389,11 +389,11 @@
         "imported": 13,
         "draft": 0,
         "checked": 0,
-        "approved": 4
+        "approved": 5
       },
-      "matchingAnyStatus": 17,
+      "matchingAnyStatus": 18,
       "distinctSimilarityGroups": 9,
-      "eligibleApprovedPrescribable": 4,
+      "eligibleApprovedPrescribable": 5,
       "passes": true,
       "diagnosis": "pass",
       "sampleIds": [
@@ -416,11 +416,11 @@
         "imported": 50,
         "draft": 0,
         "checked": 0,
-        "approved": 10
+        "approved": 11
       },
-      "matchingAnyStatus": 60,
+      "matchingAnyStatus": 61,
       "distinctSimilarityGroups": 20,
-      "eligibleApprovedPrescribable": 10,
+      "eligibleApprovedPrescribable": 11,
       "passes": true,
       "diagnosis": "pass",
       "sampleIds": [
@@ -1415,7 +1415,7 @@
       "smith": 2,
       "dumbbell": 4,
       "kettlebell": 0,
-      "machine": 6,
+      "machine": 7,
       "cable": 0,
       "mini_band": 0,
       "long_band": 2,
@@ -1560,7 +1560,7 @@
       "dumbbell": 35,
       "kettlebell": 2,
       "machine": 0,
-      "cable": 13,
+      "cable": 14,
       "mini_band": 0,
       "long_band": 2,
       "suspension": 0,
@@ -1649,10 +1649,10 @@
       "bodyweight": 2
     },
     "horizontal_push": {
-      "barbell": 21,
+      "barbell": 22,
       "trap_bar": 0,
       "ez_bar": 3,
-      "smith": 5,
+      "smith": 6,
       "dumbbell": 19,
       "kettlebell": 5,
       "machine": 10,
@@ -1736,7 +1736,7 @@
       "dumbbell": 9,
       "kettlebell": 0,
       "machine": 2,
-      "cable": 4,
+      "cable": 5,
       "mini_band": 0,
       "long_band": 3,
       "suspension": 0,
@@ -1745,7 +1745,7 @@
       "bodyweight": 2
     },
     "scapular": {
-      "barbell": 6,
+      "barbell": 7,
       "trap_bar": 0,
       "ez_bar": 0,
       "smith": 2,
@@ -1832,7 +1832,7 @@
       "dumbbell": 2,
       "kettlebell": 0,
       "machine": 2,
-      "cable": 13,
+      "cable": 14,
       "mini_band": 1,
       "long_band": 4,
       "suspension": 0,

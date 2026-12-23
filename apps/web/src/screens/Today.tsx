@@ -279,7 +279,7 @@ export function TodayScreen({ onWorkoutChange, onOpenReview, onOpenReminders }: 
                 <div className="thumb"><ExerciseArt pose={i.pose} bg={TILE.lilac} frame="finish" title={i.name} /></div>
                 <div className="pv-text">
                   <b>{i.name}</b>{i.substitutedFrom ? <span className="pill" style={{ marginLeft: 6 }}>swapped</span> : i.rotatedFrom ? <span className="pill new" style={{ marginLeft: 6 }}>new this block</span> : null}
-                  <span className="muted small">{i.sets} × {i.durationSeconds ? fmtDur(i.durationSeconds) : `${i.repsMin === i.repsMax ? i.repsMin : `${i.repsMin}–${i.repsMax}`} reps`}</span>
+                  <span className="muted small">{i.sets} × {i.durationSeconds ? fmtDur(i.durationSeconds) : `${i.repsMin === i.repsMax ? i.repsMin : `${i.repsMin}–${i.repsMax}`} reps`}{i.perSide ? ' per side' : ''}</span>
                 </div>
               </li>
             ))}

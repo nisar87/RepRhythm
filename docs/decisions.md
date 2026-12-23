@@ -368,3 +368,29 @@ training; the assistant can read everything and ask for plan changes. The app st
 - Stored in the app's convention: dumbbell work per dumbbell (a two-dumbbell total is halved), bar
   work as the total (plates per side × 2 + bar; 20 kg barbell, 10 kg EZ bar, Smith bar weight must be
   given). Undo restores the previous value.
+
+## D-48 Round 2 from an assistant's plan review (2026-12-24)
+
+- **Weeks:** one rule for every weekly count (`weekStartOf`): the person picks the first day of
+  their week (`weekStartsOn`, Settings or `update_schedule`; Monday when unset). This week and the
+  six-week history use the same calendar weeks, and days before the plan starts are not planned.
+- **This week's muscles:** every muscle the plan trains is listed; every muscle of a priority area is
+  marked (arms = biceps and triceps).
+- **Side delts:** lateral raises no longer make way as the third weekly isolation slot, keep their
+  sets under specialisation, and keep two sessions a week when time is trimmed. No compound lift
+  trains the side delts fully (overhead pressing about half, incline and flat pressing barely), and
+  10+ weekly sets grow muscle better than under 5 (Schoenfeld 2017; Pelland 2024, fractional
+  counting). Six-day intermediate plan: 4 → 9 direct sets a week with a priority, all sessions within
+  45 min. When a muscle is over its weekly ceiling and no exercise aimed at it can lose a set, helper
+  accessories (rear-delt flies for the upper back) give one instead. Templates v10.
+- **Core stability reps** (anti-extension, anti-rotation, side work): no reps-in-reserve target; slow,
+  controlled reps instead (they are limited by control, not fatigue). One-side and alternating
+  exercises say "per side" in the app, the PDF and the assistant.
+- **Assistant tools:** previews for add_limit, update_goals and update_schedule (built in memory,
+  never stored); find_exercises pages (total, truncated, nextCursor; secondary muscles optional);
+  add_extra_exercise names where a main lift can go (a planned movement or the priority that adds
+  it), leaves out exercises already in the session, and refuses to pass the session length unless
+  allowLonger; list_working_weights and clear_working_weight (undoable).
+- **Batch 14** (catalog-r354): incline barbell bench press, Smith incline press, single-arm cable
+  pulldown, cable rear delt fly, rope hammer curl, calf press on the leg press, barbell shrug.
+  Independent review; the incline presses carry the bench press's tags and pain group.

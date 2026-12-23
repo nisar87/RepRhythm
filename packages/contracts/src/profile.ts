@@ -27,6 +27,8 @@ export const ProfileData = z.object({
   experience: Experience,
   yearsTrained: z.number().int().min(0).max(60).nullable().default(null),
   weekdays: z.array(Weekday).min(1).max(7),
+  /** First day of the person's week for weekly counts (0 = Monday … 6 = Sunday); null = Monday. */
+  weekStartsOn: Weekday.nullable().default(null),
   sessionMinutes: z.number().int().min(15).max(150),
   defaultSetting: Setting,
   timeZone: TimeZone,

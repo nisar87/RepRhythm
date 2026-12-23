@@ -87,6 +87,17 @@ export function SettingsScreen({ me, onSignOut, onOpenReview, onEditingChange }:
             {data.profile.weekdays.length} days a week · {data.profile.sessionMinutes} min · usually {data.profile.defaultSetting === 'gym' ? 'at the gym' : 'at home'}
           </p>
         )}
+        {data && (
+          <label className="spread small" style={{ marginTop: 10 }}>
+            <span>My week starts on</span>
+            <select
+              value={data.profile.weekStartsOn ?? 0}
+              onChange={(e) => api('POST', '/me/profile/week-start', { weekStartsOn: Number(e.target.value), expectedRevision: data.revision }).then(load).catch(setError)}
+            >
+              {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d, i) => <option key={d} value={i}>{d}</option>)}
+            </select>
+          </label>
+        )}
         {data && <button className="full" style={{ marginTop: 10 }} onClick={() => setPlanOpen(true)}>Save or share my plan (PDF)</button>}
       </div>
 

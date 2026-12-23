@@ -20,9 +20,9 @@ import type {
 import { isEligible, lighterStandIn, type CatalogView, type PlanningContext } from './eligibility.js';
 import { GENERIC_WARMUP_SECONDS, itemSeconds } from './duration.js';
 import { cardioDose, lowImpactContext, type StartingPointChoice } from './cardio.js';
-import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, sessionRepeats, weeklyCeiling, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
+import { MAJOR_MUSCLES, PRIORITY_AREAS, muscleContribution, areaKey, priorityAreas, weeklyCoverage, sessionRepeats, weeklyCeiling, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
 
-export const TEMPLATE_VERSION = 'templates-v9';
+export const TEMPLATE_VERSION = 'templates-v10';
 
 interface TemplateItem {
   role: Role;
@@ -453,16 +453,20 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   const areas = priorityAreas(input.focusAreas);
   // Specialisation (D-41): with focus areas, non-focus secondary and accessory work drops a
   // set (never below 2), so the focus work fits. Every muscle keeps its twice-weekly work at
-  // a maintaining dose (Bickel 2011: about a third of the volume maintains muscle).
+  // a maintaining dose (Bickel 2011: about a third of the volume maintains muscle). Lateral
+  // raises keep their sets: short, low-fatigue sets for a muscle presses barely train.
   const focusTargets = new Set<string>(areas.flatMap((a) => PRIORITY_AREAS[a].targets));
   const specialise = areas.length > 0 && input.goals.includes('muscle_gain') && input.experience !== 'beginner';
   const repeatDrop = new Set<string>();
   // Isolation work twice a week gets most of the frequency benefit (Schoenfeld 2016);
-  // a third weekly lateral raise, curl or rear-delt fly makes way in six-day weeks.
+  // a third weekly curl, pushdown or rear-delt fly makes way in six-day weeks. Lateral raises
+  // stay: no compound lift trains the side delts fully (overhead pressing about half, incline and
+  // flat pressing barely), so two raise sessions leave them near 6 sets a week, under the 10+
+  // that grows muscle best (Schoenfeld 2017; Pelland 2024, fractional counting).
   const isoCount = new Map<string, number>();
   for (const c of slotCodes) {
     SLOTS[c]!.items.forEach((t, i) => {
-      if (t.role !== 'accessory' || !['shoulder_raise', 'elbow_flexion', 'elbow_extension', 'rear_delt'].includes(t.pattern)) return;
+      if (t.role !== 'accessory' || !['elbow_flexion', 'elbow_extension', 'rear_delt'].includes(t.pattern)) return;
       const n = (isoCount.get(t.pattern) ?? 0) + 1;
       isoCount.set(t.pattern, n);
       if (n > 2) repeatDrop.add(`${c}.${i}`);
@@ -509,7 +513,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
     const sets = b ? b.items.reduce((n, x) => n + x.sets, 0) : 0;
     const perSet = sets ? secs / sets : 150;
     // Specialisation trims a set from non-focus work: that time goes to the focus area.
-    const trimmed = specialise && b ? b.items.filter((x) => (x.role === 'secondary' || x.role === 'accessory') && x.sets > 2 && !x.targets.some((m) => focusTargets.has(m))).length : 0;
+    const trimmed = specialise && b ? b.items.filter((x) => (x.role === 'secondary' || x.role === 'accessory') && x.pattern !== 'shoulder_raise' && x.sets > 2 && !x.targets.some((m) => focusTargets.has(m))).length : 0;
     return [c, { secs: secs - trimmed * perSet, perSet }];
   }));
   const usedSecs = (c: string) => baseTime.get(c)!.secs + room.get(c)!.added * baseTime.get(c)!.perSet;
@@ -758,7 +762,7 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
         targets: d.targets.slice(0, 3),
         gymExerciseId: gym?.id ?? null,
         homeExerciseId: home?.id ?? null,
-        sets: d.role === 'conditioning' ? 1 : Math.min(5, s.sets + (boost.get(i) ?? 0)) - (specialise && i < def.items.length && !priorityDefs.has(i) && (d.role === 'secondary' || d.role === 'accessory') && !d.targets.some((m) => focusTargets.has(m)) && s.sets + (boost.get(i) ?? 0) > 2 ? 1 : 0),
+        sets: d.role === 'conditioning' ? 1 : Math.min(5, s.sets + (boost.get(i) ?? 0)) - (specialise && i < def.items.length && !priorityDefs.has(i) && (d.role === 'secondary' || d.role === 'accessory') && d.pattern !== 'shoulder_raise' && !d.targets.some((m) => focusTargets.has(m)) && s.sets + (boost.get(i) ?? 0) > 2 ? 1 : 0),
         repsMin: timed ? null : s.repsMin,
         repsMax: timed ? null : s.repsMax,
         durationSeconds: timed ? (d.role === 'conditioning' ? (cardio?.minutesPerSession ?? 10) * 60 : 45) : null,
@@ -898,7 +902,11 @@ function capWeek(slots: ProgramSlot[], input: TemplateInput, venue: 'gym' | 'hom
       // Only exercises aimed at that muscle, so a face pull is never cut to trim the upper back.
       .filter(({ it, floor }) => it.role in rank && it.sets > floor && (exerciseOf(it)?.primaryTargets[0] === over || (over === 'glutes' && !!exerciseOf(it)?.primaryTargets.includes('glutes'))))
       .map(({ it }) => it)
-      .sort((a, b) => rank[a.role]! - rank[b.role]! || b.sets - a.sets)[0];
+      .sort((a, b) => rank[a.role]! - rank[b.role]! || b.sets - a.sets)[0]
+      // Otherwise accessory work that trains it as a helper (rear-delt flies for the upper back).
+      ?? slots.flatMap((s) => s.items)
+        .filter((it) => it.role === 'accessory' && it.sets > 2 && ((e) => !!e && (muscleContribution(e)[over] ?? 0) > 0)(exerciseOf(it)))
+        .sort((a, b) => b.sets - a.sets)[0];
     if (!pick) return;
     pick.sets -= 1;
   }
@@ -930,9 +938,10 @@ function fitWeek(slots: ProgramSlot[], input: TemplateInput, protectedKeys: Read
       const keepsBase = (it: ProgramItem, by: number) => protectedKeys.has(it.key) || !baseCov || keys(it).every((k) => (cov[k]?.direct ?? 0) - by >= (baseCov[k]?.direct ?? 0));
       // How far the item's areas are above a balanced week; extras are cut from the largest surplus first.
       const surplus = (it: ProgramItem) => Math.min(...areasOf(it).map((a) => (cov[areaKey(a)]?.direct ?? 0) - (baseCov?.[areaKey(a)]?.direct ?? 0)), 99);
+      // Lateral raises keep two sessions a week: presses barely train the side delts.
       const removable = slot.items
         .map((it, idx) => ({ it, idx }))
-        .filter(({ it }) => (it.role === 'accessory' || it.role === 'conditioning') && !protectedKeys.has(it.key) && (it.role === 'conditioning' || weeklyCount(it.pattern) > 1) && !onlySource(it) && keepsBase(it, it.sets))
+        .filter(({ it }) => (it.role === 'accessory' || it.role === 'conditioning') && !protectedKeys.has(it.key) && (it.role === 'conditioning' || weeklyCount(it.pattern) > (it.pattern === 'shoulder_raise' ? 2 : 1)) && !onlySource(it) && keepsBase(it, it.sets))
         .sort((a, b) => rank[a.it.role]! - rank[b.it.role]! || b.idx - a.idx);
       if (removable[0] && slot.items.length > 3) {
         slot.items.splice(removable[0].idx, 1);

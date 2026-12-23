@@ -47,6 +47,8 @@ export const WorkoutItem = z.object({
   targets: z.array(Target).default([]),
   /** Muscles this lift trains most directly (prime movers among the reviewed targets): drawn in red with a "Targets" label. */
   mainTargets: z.array(Target).default([]),
+  /** Reps or time count for each side (one-side and alternating exercises). */
+  perSide: z.boolean().default(false),
 });
 export type WorkoutItem = z.infer<typeof WorkoutItem>;
 

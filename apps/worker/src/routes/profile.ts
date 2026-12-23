@@ -1,11 +1,12 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { EquipmentSetting, normalizeAccountNumber, ProfileData, RestrictionInput, Setting, type Restriction } from '@reprhythm/contracts';
-import { PRIORITY_AREAS, addDays, isoWeekday, nextSlotIndex, blockChanges, blockPosition, rotatedBody, composeFromTemplate, explainPlan, rationaleView, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
+import { PRIORITY_AREAS, blockChanges, blockPosition, rotatedBody, composeFromTemplate, explainPlan, rationaleView, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
-import { historyLookup, historyRecords, loadUserState, planningContext } from '../state.js';
-import { buildForDay, ensureTemplateProgram, generationStatus, personOf, personaliseProgram, todayFor } from '../service.js';
+import { historyLookup, loadUserState, planningContext } from '../state.js';
+import { ensureTemplateProgram, generationStatus, personOf, personaliseProgram, todayFor } from '../service.js';
 import { getCatalog } from '../catalog.js';
+import { planSheet } from '../sheet.js';
 import { applyLimitsToActive } from './workouts.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
 import { numberHash } from '../auth.js';
@@ -45,6 +46,11 @@ profileRoutes.put('/profile', async (c) => {
   // The setup form loads and edits units and the optional body inputs too, so what it sends is saved
   // as is: a changed unit sticks and a cleared height stays cleared.
   const stmts: D1PreparedStatement[] = [];
+  // The setup form does not edit the week's first day: keep the saved one.
+  if (body.profile.weekStartsOn === null && body.expectedRevision > 0) {
+    const old = (await loadUserState(c.env, acc.id)).profile;
+    if (old?.weekStartsOn != null) body.profile.weekStartsOn = old.weekStartsOn;
+  }
   if (body.expectedRevision === 0) {
     stmts.push(db.prepare('INSERT INTO profiles (account_id, revision, data, updated_at) VALUES (?, 1, ?, ?)').bind(acc.id, JSON.stringify(body.profile), now));
   } else {
@@ -112,6 +118,18 @@ profileRoutes.post('/profile/schedule', async (c) => {
   const { program } = await ensureTemplateProgram(c.env, next, await getCatalog(c.env));
   // A new day count is a new plan; personalise it in the background like any setup change.
   return c.json({ revision: next.profileRevision, weekdays, programId: program?.id ?? null });
+});
+
+/** The first day of the person's week, for weekly counts only (the plan does not change). */
+profileRoutes.post('/profile/week-start', async (c) => {
+  const body = await parseBody(c, z.object({ weekStartsOn: z.number().int().min(0).max(6), expectedRevision: z.number().int().min(1) }));
+  const acc = c.get('account');
+  const current = (await loadUserState(c.env, acc.id)).profile;
+  if (!current) return fail(409, 'invalid_input', 'Finish setup first');
+  const res = await c.env.DB.prepare('UPDATE profiles SET revision = revision + 1, data = ?, updated_at = ? WHERE account_id = ? AND revision = ?')
+    .bind(JSON.stringify({ ...current, weekStartsOn: body.weekStartsOn }), nowIso(), acc.id, body.expectedRevision).run();
+  if (!res.meta.changes) fail(409, 'revision_conflict', 'Your profile changed on another device. Reload and try again.');
+  return c.json({ revision: body.expectedRevision + 1, weekStartsOn: body.weekStartsOn });
 });
 
 /**
@@ -269,33 +287,9 @@ profileRoutes.get('/plan/sheet', async (c) => {
   if (!program) fail(409, 'unsupported_scenario', 'No approved exercises fit your equipment yet');
   const s = { ...state, program: program! };
   const p = s.profile!;
-  const today = todayFor(s).date;
-  const from = program!.startDate > today ? program!.startDate : today;
-  const week = blockPosition(program!.startDate, from, program!.body.blockWeeks).week;
-  const n = program!.body.slots.length;
-  // Which days each session falls on in the coming week, starting from the next one due.
-  const first = nextSlotIndex({ startDate: program!.startDate, slotCount: n, blockWeeks: program!.body.blockWeeks }, historyRecords(s), from);
-  const days = new Map<number, number[]>();
-  let k = 0;
-  for (let d = 0; d < 7; d++) {
-    const date = addDays(from, d);
-    const wd = isoWeekday(date);
-    if (!p.weekdays.includes(wd)) continue;
-    const slot = (first + k++) % n;
-    days.set(slot, [...(days.get(slot) ?? []), wd]);
-  }
-  const order = [...Array(n).keys()].map((i) => (first + i) % n);
   // ?setting=home shows the plan as it would run at the other place (the AI connector asks for both).
   const asked = Setting.safeParse(c.req.query('setting'));
-  const override = asked.success ? { setting: asked.data } : {};
-  const sessions = order.map((slot) => {
-    const b = buildForDay(c.env, s, catalog.view, slot, week, override, from);
-    const items = (b?.built.items ?? []).filter((i) => i.role !== 'warmup').map((i) => ({
-      name: i.name, role: i.role, sets: i.sets, repsMin: i.repsMin, repsMax: i.repsMax, durationSeconds: i.durationSeconds, restSeconds: i.restSeconds,
-      rirTarget: i.rirTarget, pose: i.pose, alt: i.alt, mainTargets: i.mainTargets, loadType: i.loadType, key: i.key, exerciseId: i.exerciseId,
-    }));
-    return { slotCode: program!.body.slots[slot]!.slotCode, title: program!.body.slots[slot]!.title, weekdays: days.get(slot) ?? [], minutes: b?.built.estimatedMinutes ?? null, setting: b?.setting ?? p.defaultSetting, items };
-  });
+  const { sessions } = planSheet(c.env, s, catalog.view, asked.success ? asked.data : undefined);
   return c.json({
     name: state.account?.preferredName ?? null, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
     weekdays: p.weekdays, sessionMinutes: p.sessionMinutes, startDate: program!.startDate, blockWeeks: program!.body.blockWeeks, sessions,

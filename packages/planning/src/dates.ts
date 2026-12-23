@@ -37,6 +37,11 @@ export function isoWeekday(date: string): number {
   return (toUtcNoon(date).getUTCDay() + 6) % 7;
 }
 
+/** The first day of the week holding `date`, for a week that begins on `startsOn` (0 = Monday … 6 = Sunday). */
+export function weekStartOf(date: string, startsOn: number | null | undefined): string {
+  return addDays(date, -((isoWeekday(date) - (startsOn ?? 0) + 7) % 7));
+}
+
 export type GreetingPart = 'morning' | 'afternoon' | 'evening' | 'night';
 
 /** 05–11 morning, 12–16 afternoon, 17–21 evening, otherwise night. */

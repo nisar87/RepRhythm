@@ -202,13 +202,33 @@ export async function ensureTemplateProgram(env: Env, state: UserState, catalog:
   const current = state.program;
   const outdatedTemplate = current?.source === 'template' && !(current.templateId ?? '').startsWith(`${TEMPLATE_VERSION}/`);
   if (current && current.inputSignature === signature && !outdatedTemplate && unpublishedIds(current, catalog.view).length === 0) return { program: current, created: false };
+  const draft = composeTemplate(env, state, catalog.view);
+  if (!draft) return { program: null, created: false };
+  const { program, stored } = await storeProgram(env, state, draft.body, { source: 'template', templateId: draft.templateId, model: null, signature, release: catalog.release, startDate: draft.startDate });
+  return { program, created: stored };
+}
+
+function composeTemplate(env: Env, state: UserState, catalog: CatalogView): { body: ProgramBody; templateId: string; startDate: string } | null {
   const p = state.profile!;
   const { gymCtx, homeCtx } = contexts(env, state);
-  const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint, ...personOf(p) });
-  if (body.slots.length === 0 || body.slots.every((s) => s.items.length === 0)) return { program: null, created: false };
+  const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint, ...personOf(p) });
+  if (body.slots.length === 0 || body.slots.every((s) => s.items.length === 0)) return null;
   const { date } = todayFor(state);
-  const { program, stored } = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience, p.primaryGoal, upperKitThin(gymCtx ?? homeCtx, catalog.view)), model: null, signature, release: catalog.release, startDate: state.program && state.program.body.slots.length === body.slots.length ? state.program.startDate : date });
-  return { program, created: stored };
+  return { body, templateId: templateIdFor(p.weekdays.length, p.experience, p.primaryGoal, upperKitThin(gymCtx ?? homeCtx, catalog)), startDate: state.program && state.program.body.slots.length === body.slots.length ? state.program.startDate : date };
+}
+
+/**
+ * The program a changed setup would get, built in memory and never stored (previews). The same as
+ * ensureTemplateProgram's choice: the current program when its inputs are unchanged.
+ */
+export async function previewProgram(env: Env, state: UserState, catalog: { view: CatalogView; release: string }): Promise<Program | null> {
+  const signature = await programSignature(state);
+  const current = state.program;
+  const outdatedTemplate = current?.source === 'template' && !(current.templateId ?? '').startsWith(`${TEMPLATE_VERSION}/`);
+  if (current && current.inputSignature === signature && !outdatedTemplate && unpublishedIds(current, catalog.view).length === 0) return current;
+  const draft = composeTemplate(env, state, catalog.view);
+  if (!draft) return null;
+  return { id: 'preview', revision: 0, status: 'active', source: 'template', templateId: draft.templateId, model: null, promptVersion: null, catalogRelease: catalog.release, policyVersion: POLICY_VERSION, inputSignature: signature, startDate: draft.startDate, body: draft.body, createdAt: nowIso() };
 }
 
 export type PrepareOutcome =

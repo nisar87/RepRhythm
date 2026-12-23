@@ -22486,5 +22486,1291 @@
     "review": {
       "status": "draft"
     }
+  },
+  {
+    "id": "incline_barbell_bench_press",
+    "version": 1,
+    "familyId": "incline_press",
+    "name": "Incline Barbell Bench Press",
+    "aliases": [
+      "Incline bench press"
+    ],
+    "description": "Barbell press on a bench set to about 30 degrees, from a rack. More upper-chest and front-shoulder work than the flat bench.",
+    "patterns": [
+      "horizontal_push"
+    ],
+    "primaryTargets": [
+      "chest",
+      "front_delts",
+      "triceps"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "barbell"
+      ],
+      [
+        "squat_rack"
+      ],
+      [
+        "adjustable_bench"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "intermediate",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 60
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "breath_hold_risk",
+      "heavy_bracing",
+      "lying_supine"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "bench_press_barbell",
+    "substitutions": [
+      {
+        "to": "incline_dumbbell_press",
+        "why": "Same incline press with dumbbells."
+      },
+      {
+        "to": "machine_incline_chest_press",
+        "why": "Incline press on a guided machine."
+      },
+      {
+        "to": "flat_dumbbell_press",
+        "why": "Flat press with dumbbells at loads that rarely need a breath-hold."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Set the bench to about 30 degrees in a rack, bar just below arm’s reach; set the safety arms.",
+        "Grip slightly wider than shoulder-width, feet flat, shoulder blades back and down.",
+        "Unrack with straight arms over the upper chest."
+      ],
+      "cues": [
+        "Lower the bar to the upper chest, elbows about 45 degrees from your sides.",
+        "Press up over the shoulders. Breathe out as you press."
+      ],
+      "mistakes": [
+        "Bench set too steep, so it turns into a shoulder press.",
+        "Bouncing the bar off the chest."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on a 30-degree bench, bar held over the upper chest with arms straight.",
+        "finish": "Bar lowered to the upper chest, elbows bent."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -60,
+          "head": -40,
+          "nearArm": {
+            "upper": 137.3,
+            "lower": 177.2
+          },
+          "farArm": {
+            "upper": 137.3,
+            "lower": 177.2
+          },
+          "nearLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -60,
+          "head": -40,
+          "nearArm": {
+            "upper": 48.2,
+            "lower": 180.6
+          },
+          "farArm": {
+            "upper": 48.2,
+            "lower": 180.6
+          },
+          "nearLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "incline_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -6,
+              "y": 46
+            },
+            "angle": 60,
+            "length": 80
+          },
+          {
+            "type": "rack",
+            "attach": "fixed",
+            "at": {
+              "x": -14,
+              "y": 0
+            },
+            "height": 150
+          },
+          {
+            "type": "barbell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms straight",
+          "finish": "Lower"
+        },
+        "depth": 8,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "smith_machine_incline_press",
+    "version": 1,
+    "familyId": "incline_press",
+    "name": "Smith Machine Incline Press",
+    "aliases": [
+      "Smith incline bench"
+    ],
+    "description": "Incline press with the bar running in a Smith machine. The fixed bar path and hooks make it easier to stop safely.",
+    "patterns": [
+      "horizontal_push"
+    ],
+    "primaryTargets": [
+      "chest",
+      "front_delts",
+      "triceps"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "smith_machine"
+      ],
+      [
+        "adjustable_bench"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "primary",
+      "secondary"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 45
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "breath_hold_risk",
+      "lying_supine"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "bench_press_barbell",
+    "substitutions": [
+      {
+        "to": "incline_dumbbell_press",
+        "why": "Free incline press with dumbbells."
+      },
+      {
+        "to": "machine_incline_chest_press",
+        "why": "Incline press on a guided machine."
+      },
+      {
+        "to": "machine_chest_press",
+        "why": "Guided machine press; easy to stop safely and breathe."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Set the bench to about 30 degrees so the bar lowers to your upper chest; set the safety stops just above your chest.",
+        "Grip slightly wider than shoulder-width and twist the bar off the hooks."
+      ],
+      "cues": [
+        "Lower the bar to the upper chest under control, elbows about 45 degrees from your sides.",
+        "Press up and breathe out. Twist the bar back onto the hooks to finish."
+      ],
+      "mistakes": [
+        "Bench placed so the bar lands on the neck or mid-chest.",
+        "Locking the elbows hard at the top."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Lying on a 30-degree bench in a Smith machine, bar held up over the upper chest.",
+        "finish": "Bar lowered to the upper chest."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -60,
+          "head": -40,
+          "nearArm": {
+            "upper": 137.3,
+            "lower": 177.2
+          },
+          "farArm": {
+            "upper": 137.3,
+            "lower": 177.2
+          },
+          "nearLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 55
+          },
+          "torso": -60,
+          "head": -40,
+          "nearArm": {
+            "upper": 48.2,
+            "lower": 180.6
+          },
+          "farArm": {
+            "upper": 48.2,
+            "lower": 180.6
+          },
+          "nearLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 77.8,
+            "lower": 25.6,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "incline_bench",
+            "attach": "fixed",
+            "at": {
+              "x": -6,
+              "y": 46
+            },
+            "angle": 60,
+            "length": 80
+          },
+          {
+            "type": "rack",
+            "attach": "fixed",
+            "at": {
+              "x": 30,
+              "y": 0
+            },
+            "height": 160
+          },
+          {
+            "type": "barbell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms straight",
+          "finish": "Lower"
+        },
+        "depth": 8,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "single_arm_cable_pulldown",
+    "version": 1,
+    "familyId": "lat_pulldown",
+    "name": "Single-Arm Cable Pulldown",
+    "aliases": [
+      "One-arm lat pulldown"
+    ],
+    "description": "Lat pulldown with one handle, one arm at a time. Lets each side work through a long range.",
+    "patterns": [
+      "vertical_pull"
+    ],
+    "primaryTargets": [
+      "lats"
+    ],
+    "secondaryTargets": [
+      "upper_back",
+      "biceps"
+    ],
+    "equipment": [
+      [
+        "lat_pulldown",
+        "cable_station",
+        "dual_cable_crossover"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "secondary",
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "unilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": true,
+      "setupSeconds": 25
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "lat_pulldown",
+    "substitutions": [
+      {
+        "to": "close_grip_lat_pulldown",
+        "why": "Both arms on the same machine."
+      },
+      {
+        "to": "wide_grip_lat_pulldown",
+        "why": "Wide-grip pulldown."
+      },
+      {
+        "to": "straight_arm_pulldown",
+        "why": "Lats with straight arms."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Fix a single handle at the top pulley and sit facing it.",
+        "Hold the handle with one arm straight overhead."
+      ],
+      "cues": [
+        "Pull the elbow down to your side, toward the hip; keep the chest up.",
+        "Let the arm rise all the way under control. Do all reps, then switch arms."
+      ],
+      "mistakes": [
+        "Twisting the torso to move the weight.",
+        "Shrugging the shoulder up at the top."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Seated facing a high pulley, one arm reaching up holding a single handle.",
+        "finish": "Handle pulled down with the elbow beside the ribs."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": -12,
+          "head": -6,
+          "nearArm": {
+            "upper": 164,
+            "lower": 170
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 60
+          },
+          "nearLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 58
+          },
+          "torso": -18,
+          "head": -4,
+          "nearArm": {
+            "upper": -0.9,
+            "lower": 133.8
+          },
+          "farArm": {
+            "upper": 6,
+            "lower": 60
+          },
+          "nearLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 78.8,
+            "lower": 8.9,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 82,
+              "y": 0
+            },
+            "height": 200
+          },
+          {
+            "type": "cable",
+            "attach": "fixed",
+            "at": {
+              "x": 10,
+              "y": 238
+            },
+            "anchor": {
+              "x": 82,
+              "y": 194
+            }
+          },
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 18,
+              "y": 50
+            },
+            "angle": -1,
+            "length": 40
+          },
+          {
+            "type": "machine_pad",
+            "attach": "knees",
+            "anchor": {
+              "x": 68,
+              "y": 72
+            }
+          },
+          {
+            "type": "cable",
+            "attach": "near_hand",
+            "anchor": {
+              "x": 10,
+              "y": 238
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "One arm up",
+          "finish": "Elbow to side"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "cable_rear_delt_fly",
+    "version": 1,
+    "familyId": "rear_delt_fly",
+    "name": "Cable Rear Delt Fly",
+    "aliases": [
+      "Cable reverse fly"
+    ],
+    "description": "Standing between two cables at shoulder height, pull the handles out and back with nearly straight arms. Trains the rear delts with steady tension.",
+    "patterns": [
+      "rear_delt"
+    ],
+    "primaryTargets": [
+      "rear_delts"
+    ],
+    "secondaryTargets": [
+      "upper_back"
+    ],
+    "equipment": [
+      [
+        "dual_cable_crossover"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 25
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "rear_delt_fly",
+    "substitutions": [
+      {
+        "to": "machine_rear_delt_fly",
+        "why": "Same movement on the reverse pec deck."
+      },
+      {
+        "to": "dumbbell_rear_delt_fly",
+        "why": "Chest-supported dumbbell version."
+      },
+      {
+        "to": "face_pull",
+        "why": "Rope pull to the face; also works the rear delts."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Set both pulleys at shoulder height. Hold the left handle in your right hand, the right in your left.",
+        "Step back to the middle with arms straight in front, crossed at the wrists."
+      ],
+      "cues": [
+        "Sweep the arms out and back to the sides, elbows soft, until they are in line with the body.",
+        "Return slowly to crossed. Keep the shoulders down."
+      ],
+      "mistakes": [
+        "Turning it into a row by bending the elbows.",
+        "Arching the back to finish."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing between two cables, arms straight in front at shoulder height, crossed.",
+        "finish": "Arms swept out to the sides in line with the body."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 88,
+            "lower": 92
+          },
+          "farArm": {
+            "upper": 86,
+            "lower": 90
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": -84,
+            "lower": -80,
+            "projected": true
+          },
+          "farArm": {
+            "upper": -80,
+            "lower": -76,
+            "projected": true
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 96,
+              "y": 0
+            },
+            "height": 180
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 90,
+              "y": 146
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms crossed",
+          "finish": "Arms out"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "rope_hammer_curl",
+    "version": 1,
+    "familyId": "hammer_curl",
+    "name": "Rope Hammer Curl",
+    "aliases": [
+      "Cable rope hammer curl"
+    ],
+    "description": "Curl a rope from a low pulley with the palms facing each other. Trains the brachialis and forearm along with the biceps.",
+    "patterns": [
+      "elbow_flexion"
+    ],
+    "primaryTargets": [
+      "biceps",
+      "forearms"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "cable_station",
+        "dual_cable_crossover"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 20
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 2.5
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "hammer_curl",
+    "substitutions": [
+      {
+        "to": "dumbbell_hammer_curl",
+        "why": "Same curl with dumbbells."
+      },
+      {
+        "to": "cable_curl",
+        "why": "Palms-up cable curl."
+      },
+      {
+        "to": "ez_bar_reverse_curl",
+        "why": "Palms-down curl for the forearm."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Attach a rope to a low pulley and stand close, holding the ends with palms facing each other."
+      ],
+      "cues": [
+        "Curl up with elbows by your sides, keeping the palms facing in.",
+        "Lower slowly to straight arms."
+      ],
+      "mistakes": [
+        "Elbows drifting forward.",
+        "Leaning back to lift."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing at a low pulley, arms straight down holding a rope with palms facing each other.",
+        "finish": "Rope curled to shoulder height, elbows by the sides."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 4,
+            "lower": 12
+          },
+          "farArm": {
+            "upper": 4,
+            "lower": 12
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 8,
+            "lower": 145
+          },
+          "farArm": {
+            "upper": 8,
+            "lower": 145
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "weight_stack",
+            "attach": "fixed",
+            "at": {
+              "x": 66,
+              "y": 0
+            },
+            "height": 130
+          },
+          {
+            "type": "cable",
+            "attach": "hands",
+            "anchor": {
+              "x": 52,
+              "y": 10
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Arms down",
+          "finish": "Hammer curl"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "leg_press_calf_press",
+    "version": 1,
+    "familyId": "calf_press",
+    "name": "Calf Press on the Leg Press",
+    "aliases": [
+      "Leg press calf raise"
+    ],
+    "description": "Calf raise on the leg press: legs straight, balls of the feet on the bottom edge of the platform, push with the ankles only.",
+    "patterns": [
+      "calf_raise"
+    ],
+    "primaryTargets": [
+      "calves"
+    ],
+    "secondaryTargets": [],
+    "equipment": [
+      [
+        "leg_press"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 40
+    },
+    "load": {
+      "type": "machine_kg",
+      "increment": 5
+    },
+    "demandTags": [],
+    "demandTagsReviewed": false,
+    "similarityGroup": "calf_raise",
+    "substitutions": [
+      {
+        "to": "machine_seated_calf_raise",
+        "why": "Calf raise on a seated machine."
+      },
+      {
+        "to": "machine_standing_calf_raise",
+        "why": "Calf raise on a standing machine."
+      },
+      {
+        "to": "bodyweight_calf_raise",
+        "why": "Calf raise on a step."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Sit in the leg press and put the balls of your feet on the bottom edge of the platform, heels hanging.",
+        "Press the sled up with straight legs, release the handles and set the safety stops if it has them."
+      ],
+      "cues": [
+        "Let the platform push your toes back into a deep stretch, then press it away with your ankles.",
+        "Knees stay straight but not locked."
+      ],
+      "mistakes": [
+        "Feet sliding off the edge.",
+        "Bending the knees to move the weight.",
+        "Bouncing out of the bottom stretch."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Reclined in a leg press, legs straight, toes pulled back with the platform lowered.",
+        "finish": "Ankles pointed, pressing the platform away with the toes."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "side",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 46
+          },
+          "torso": -52,
+          "head": -32,
+          "nearArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "farArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "nearLeg": {
+            "upper": 131.3,
+            "lower": 131.3,
+            "end": 236
+          },
+          "farLeg": {
+            "upper": 131.3,
+            "lower": 131.3,
+            "end": 236
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "pelvis",
+            "x": 0,
+            "y": 46
+          },
+          "torso": -52,
+          "head": -32,
+          "nearArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "farArm": {
+            "upper": 22.7,
+            "lower": 79.3
+          },
+          "nearLeg": {
+            "upper": 131.3,
+            "lower": 131.3,
+            "end": 181
+          },
+          "farLeg": {
+            "upper": 131.3,
+            "lower": 131.3,
+            "end": 181
+          }
+        },
+        "props": [
+          {
+            "type": "machine_seat",
+            "attach": "fixed",
+            "at": {
+              "x": 30,
+              "y": 38
+            },
+            "angle": 52,
+            "length": 42
+          },
+          {
+            "type": "machine_pad",
+            "attach": "feet",
+            "at": {
+              "x": -0.8751796986563329,
+              "y": 14.814994448026628
+            },
+            "size": 7,
+            "anchor": {
+              "x": 121.35254915624212,
+              "y": 144.16778784387097
+            }
+          },
+          {
+            "type": "plate",
+            "attach": "feet",
+            "at": {
+              "x": 23.385582862918525,
+              "y": 12.046348582104512
+            },
+            "size": 13
+          },
+          {
+            "type": "machine_handle",
+            "attach": "fixed",
+            "at": {
+              "x": 4,
+              "y": 44
+            }
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Toes back",
+          "finish": "Ankles pointed"
+        },
+        "depth": 5,
+        "motion": "feet"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
+  },
+  {
+    "id": "barbell_shrug",
+    "version": 1,
+    "familyId": "shrug",
+    "name": "Barbell Shrug",
+    "aliases": [],
+    "description": "Stand holding a barbell at arm’s length and lift the shoulders straight up toward the ears. Trains the upper traps.",
+    "patterns": [
+      "scapular"
+    ],
+    "primaryTargets": [
+      "traps"
+    ],
+    "secondaryTargets": [
+      "forearms"
+    ],
+    "equipment": [
+      [
+        "barbell"
+      ],
+      [
+        "squat_rack"
+      ]
+    ],
+    "settings": [
+      "gym"
+    ],
+    "roles": [
+      "accessory"
+    ],
+    "level": "beginner",
+    "execution": {
+      "laterality": "bilateral",
+      "mode": "reps",
+      "secondsPerRep": 3,
+      "perSide": false,
+      "setupSeconds": 40
+    },
+    "load": {
+      "type": "external_kg",
+      "increment": 2.5
+    },
+    "demandTags": [
+      "grip_intensive"
+    ],
+    "demandTagsReviewed": false,
+    "similarityGroup": "shrug",
+    "substitutions": [
+      {
+        "to": "dumbbell_shrug",
+        "why": "Same shrug with dumbbells."
+      },
+      {
+        "to": "low_cable_shrug",
+        "why": "Shrug at a low cable."
+      }
+    ],
+    "instructions": {
+      "setup": [
+        "Set the bar in a rack at mid-thigh height. Grip it just outside the thighs and stand up with it."
+      ],
+      "cues": [
+        "Lift the shoulders straight up toward the ears, pause, then lower slowly.",
+        "Arms stay straight; do not roll the shoulders."
+      ],
+      "mistakes": [
+        "Bending the elbows to pull.",
+        "Jerking the bar with the legs."
+      ]
+    },
+    "media": {
+      "alt": {
+        "start": "Standing tall holding a barbell at arm’s length, shoulders relaxed.",
+        "finish": "Shoulders lifted toward the ears."
+      },
+      "pose": {
+        "schemaVersion": 1,
+        "view": "front",
+        "facing": "right",
+        "ground": "fixed",
+        "start": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "finish": {
+          "anchor": {
+            "joint": "nearHeel",
+            "x": 0,
+            "y": 0
+          },
+          "torso": 0,
+          "shoulderLift": 8,
+          "nearArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "farArm": {
+            "upper": 0,
+            "lower": 0
+          },
+          "nearLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          },
+          "farLeg": {
+            "upper": 0,
+            "lower": 0,
+            "end": 90
+          }
+        },
+        "props": [
+          {
+            "type": "barbell",
+            "attach": "hands"
+          }
+        ],
+        "motionChecked": false,
+        "labels": {
+          "start": "Shoulders low",
+          "finish": "Shoulders up"
+        },
+        "depth": 0,
+        "motion": "hands"
+      }
+    },
+    "provenance": {
+      "source": "manual",
+      "license": "Original (RepRhythm)",
+      "draftedBy": "claude-agent",
+      "promptVersion": "starter-v1"
+    },
+    "review": {
+      "status": "draft"
+    }
   }
 ]

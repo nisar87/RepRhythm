@@ -12,7 +12,7 @@ import { historyRecords, loadUserState, planningContext, type DayOverride, type 
 import { recordGaps } from '../gaps.js';
 import { buildForDay, deriveToday, ensureTemplateProgram, getOverride, plannedWorkout, todayFor, trainedFor, workoutFromRow } from '../service.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
-import { AREA_TARGET, MAJOR_MUSCLES, isEligible, restrictionCues, isoWeekday, itemSeconds, mainTargetsOf, priorityAreas, sessionEnergyRange, weeklyCoverage } from '@reprhythm/planning';
+import { PRIORITY_AREAS, weekStartOf, MAJOR_MUSCLES, isEligible, restrictionCues, isoWeekday, itemSeconds, mainTargetsOf, priorityAreas, sessionEnergyRange, weeklyCoverage } from '@reprhythm/planning';
 
 /** Internal lookups need the day's workout, not the name prompt. */
 const INTERNAL_NAME = '_';
@@ -896,12 +896,13 @@ workoutRoutes.get('/week', async (c) => {
   const state = await loadUserState(c.env, acc.id);
   if (!state.profile || !state.program) return c.json({ weekStart: null, sessions: { done: 0, planned: 0, left: 0 }, muscles: [] });
   const { date } = todayFor(state);
-  const weekStart = addDays(date, -isoWeekday(date));
+  const weekStart = weekStartOf(date, state.profile.weekStartsOn);
   const catalog = await getCatalog(c.env);
   const venue = state.profile.defaultSetting;
   const cov = weeklyCoverage(state.program.body, catalog.view, venue, state.profile.weekdays.length);
-  const focus = priorityAreas(state.profile.focusAreas).map((a) => AREA_TARGET[a]);
-  const keys = [...new Set([...focus, ...MAJOR_MUSCLES])];
+  // Every muscle of a priority area counts as priority (arms = biceps and triceps).
+  const focus: string[] = priorityAreas(state.profile.focusAreas).flatMap((a) => [...PRIORITY_AREAS[a].targets]);
+  const NOT_MUSCLES = new Set(['cardio', 'full_body', 'mobility']);
   const done = new Map<string, number>();
   let sessionsDone = 0;
   for (const row of state.workouts.filter((w) => w.local_date >= weekStart && w.local_date <= date && (w.status === 'completed' || w.status === 'partial'))) {
@@ -913,9 +914,12 @@ workoutRoutes.get('/week', async (c) => {
     const day = addDays(weekStart, d);
     // The whole week's schedule, as the muscle targets are (final audit: "1 of 2" with 3 planned).
     if (!state.profile.weekdays.includes(isoWeekday(day))) continue;
+    // Days before the plan starts are not planned days.
+    if (day < state.program.startDate) continue;
     planned++;
     if (day > date || (day === date && !state.workouts.some((w) => w.local_date === day && w.status !== 'active'))) left++;
   }
+  const keys = [...new Set([...focus, ...MAJOR_MUSCLES, ...Object.keys(cov), ...done.keys()])].filter((t) => !NOT_MUSCLES.has(t));
   const muscles = keys
     .map((t) => ({ target: t, done: done.get(t) ?? 0, planned: Math.round(cov[t]?.direct ?? 0), priority: focus.includes(t) }))
     .filter((m) => m.planned > 0 || m.done > 0);
@@ -930,9 +934,11 @@ workoutRoutes.get('/consistency', async (c) => {
   if (!state.profile || !state.program) return c.json({ weeks: [] });
   const { date } = todayFor(state);
   const weeks: { weekStart: string; planned: number; done: number; partial: number; skipped: number }[] = [];
+  // Calendar weeks on the person's week start, newest first (this week so far, then five full weeks).
+  const thisWeek = weekStartOf(date, state.profile.weekStartsOn);
   for (let k = 0; k < 6; k++) {
-    const end = addDays(date, -7 * k);
-    const start = addDays(end, -6);
+    const start = addDays(thisWeek, -7 * k);
+    const end = addDays(start, 6);
     let planned = 0;
     for (let d = 0; d < 7; d++) {
       const day = addDays(start, d);

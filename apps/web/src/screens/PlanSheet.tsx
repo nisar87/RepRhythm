@@ -5,7 +5,7 @@ import { ExerciseArt, TILE, muscleName } from '../Art.js';
 import { ErrorNote, WEEKDAYS } from '../ui.js';
 
 /** The week's plan as a sheet to read, save as PDF or send to someone. */
-type Item = { name: string; role: string; sets: number; repsMin: number | null; repsMax: number | null; durationSeconds: number | null; restSeconds: number; rirTarget: number | null; pose: PoseSet | null; alt: { start: string; finish: string } | null; mainTargets: Target[] };
+type Item = { name: string; role: string; sets: number; repsMin: number | null; repsMax: number | null; durationSeconds: number | null; restSeconds: number; rirTarget: number | null; pose: PoseSet | null; alt: { start: string; finish: string } | null; mainTargets: Target[]; perSide?: boolean };
 type Session = { title: string; weekdays: number[]; minutes: number | null; setting: 'gym' | 'home'; items: Item[] };
 export type SheetData = { name: string | null; goals: Goal[]; primaryGoal: Goal; experience: string; focusAreas: Target[]; weekdays: number[]; sessionMinutes: number; startDate: string; blockWeeks: number; sessions: Session[] };
 type Nutrition = { targets: { available: true; kcal: number; proteinG: number; carbsG: number; fatG: number } | { available: false }; recovery?: { fluids?: { litresLow: number; litresHigh: number } } };
@@ -14,9 +14,10 @@ const GOAL: Record<Goal, string> = { muscle_gain: 'Build muscle', strength: 'Get
 const ROLE: Record<string, string> = { anchor: 'Main lift', primary: 'Main lift', conditioning: 'Cardio' };
 const TINTS = [TILE.lilac, TILE.sage, TILE.peach];
 
-export const dose = (i: Pick<Item, 'sets' | 'repsMin' | 'repsMax' | 'durationSeconds'>) => {
-  if (i.durationSeconds) return `${i.sets} × ${i.durationSeconds >= 60 && i.durationSeconds % 60 === 0 ? `${i.durationSeconds / 60} min` : `${i.durationSeconds}s`}`;
-  return `${i.sets} × ${i.repsMin === i.repsMax ? i.repsMin : `${i.repsMin}–${i.repsMax}`}`;
+export const dose = (i: Pick<Item, 'sets' | 'repsMin' | 'repsMax' | 'durationSeconds'> & { perSide?: boolean }) => {
+  const side = i.perSide ? ' per side' : '';
+  if (i.durationSeconds) return `${i.sets} × ${i.durationSeconds >= 60 && i.durationSeconds % 60 === 0 ? `${i.durationSeconds / 60} min` : `${i.durationSeconds}s`}${side}`;
+  return `${i.sets} × ${i.repsMin === i.repsMax ? i.repsMin : `${i.repsMin}–${i.repsMax}`}${side}`;
 };
 /** The seven weekdays (0 = Monday) starting from the plan's first day, so a week can begin on Saturday. */
 export const weekFrom = (startDate: string) => {

@@ -40,9 +40,11 @@ describe('D-41 plan rules', () => {
     expect(six.slots.filter((s) => ['LOWER_A', 'LOWER_B', 'LEGS'].includes(s.slotCode))).toHaveLength(2);
   });
 
-  it('isolation work appears at most twice a week', () => {
+  it('arm and rear-delt isolation appears at most twice a week; lateral raises keep three sessions (D-48)', () => {
     const six = plan('muscle_gain', 6, 'experienced', gym);
-    for (const iso of ['shoulder_raise', 'elbow_flexion', 'elbow_extension', 'rear_delt']) expect(patterns(six).filter((p) => p === iso).length, iso).toBeLessThanOrEqual(2);
+    for (const iso of ['elbow_flexion', 'elbow_extension', 'rear_delt']) expect(patterns(six).filter((p) => p === iso).length, iso).toBeLessThanOrEqual(2);
+    // Presses barely train the side delts, so three raise sessions keep them near 9 direct sets a week.
+    expect(patterns(six).filter((p) => p === 'shoulder_raise').length).toBe(3);
   });
 
   it('home with dumbbells and a bench gets loaded presses and rows, not push-ups', () => {

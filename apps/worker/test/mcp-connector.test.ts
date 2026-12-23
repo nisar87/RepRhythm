@@ -1,4 +1,5 @@
 /** AI assistant connector (D-45): OAuth sign-in, MCP tools, checked changes and undo. */
+import { addDays, isoWeekday } from '@reprhythm/planning';
 import { describe, expect, it } from 'vitest';
 import { harness, onboarded, type Harness } from './helpers/harness.js';
 import { numberHash } from '../src/auth.js';
@@ -367,5 +368,96 @@ describe('AI connector: working weights (D-47) and previews', () => {
     const p = await tool(h, access, 'choose_exercise', { slotCode: session.slotCode, key: ex.key, exerciseId: other.exerciseId, preview: true });
     expect(p.data).toMatchObject({ accepted: true, saved: false });
     expect((await tool(h, access, 'get_plan')).data.sessions[0].exercises.find((e: any) => e.key === ex.key).exerciseId).toBe(ex.exerciseId);
+  });
+});
+
+describe('AI connector: round 2 fixes (D-48)', () => {
+  it('weeks start on the chosen day in both views, and days before the plan starts are not planned', async () => {
+    const { h, acc } = await setup();
+    const { access } = await connect(h);
+    expect((await tool(h, access, 'update_schedule', { weekStartsOn: 'saturday' })).data.ok).toBe(true);
+    const row = h.db.sqlite.prepare("SELECT id, start_date FROM programs WHERE account_id = ? AND status = 'active'").get(acc.id) as { id: string; start_date: string };
+    const start = addDays(row.start_date, 3);
+    h.db.sqlite.prepare('UPDATE programs SET start_date = ? WHERE id = ?').run(start, row.id);
+    const p = (await tool(h, access, 'get_progress')).data;
+    expect(p.weekStartsOn).toBe('saturday');
+    expect(isoWeekday(p.thisWeek.weekStart)).toBe(5);
+    expect(p.lastSixWeeks[0].weekStart).toBe(p.thisWeek.weekStart);
+    for (const w of p.lastSixWeeks) expect(isoWeekday(w.weekStart)).toBe(5);
+    const profile = (await h.call('GET', '/v1/me/profile', { token: acc.token })).json.profile;
+    const expected = [0, 1, 2, 3, 4, 5, 6].map((d) => addDays(p.thisWeek.weekStart, d)).filter((d) => d >= start && profile.weekdays.includes(isoWeekday(d))).length;
+    expect(p.thisWeek.sessions.planned).toBe(expected);
+    // Every muscle the plan trains is listed, and every muscle of a priority area is marked.
+    expect(p.thisWeek.muscles.map((m: any) => m.target)).toEqual(expect.arrayContaining(['triceps', 'side_delts']));
+  });
+
+  it('find_exercises pages with total, truncated and a cursor', async () => {
+    const { h } = await setup();
+    const { access } = await connect(h);
+    const first = (await tool(h, access, 'find_exercises', { limit: 5 })).data;
+    expect(first.returned).toBe(5);
+    expect(first.total).toBeGreaterThan(5);
+    expect(first.truncated).toBe(true);
+    const next = (await tool(h, access, 'find_exercises', { limit: 5, cursor: first.nextCursor })).data;
+    expect(next.exercises[0].exerciseId).not.toBe(first.exercises[0].exerciseId);
+    const all = (await tool(h, access, 'find_exercises', { limit: 100 })).data;
+    expect(all.returned).toBe(Math.min(100, all.total));
+  });
+
+  it('add_extra_exercise: a main lift gets a next step, closest options skip the session, and length is kept', async () => {
+    const { h } = await setup();
+    const { access } = await connect(h);
+    const plan = (await tool(h, access, 'get_plan')).data;
+    const s0 = plan.sessions[0];
+    const main = await tool(h, access, 'add_extra_exercise', { slotCode: s0.slotCode, exerciseId: 'barbell_back_squat' });
+    expect(main.isError).toBe(true);
+    expect(JSON.parse(main.text).reason).toMatch(/choose_exercise to put it in place of|Add the .* priority with update_goals|No planned movement/);
+    const twice = await tool(h, access, 'add_extra_exercise', { slotCode: s0.slotCode, exerciseId: s0.exercises.find((e: any) => e.role === 'accessory')?.exerciseId ?? 'dumbbell_curl', place: 'gym' });
+    if (twice.isError) for (const o of JSON.parse(twice.text).closestAllowed) expect(s0.exercises.map((e: any) => e.exerciseId)).not.toContain(o.exerciseId);
+    // A 15-minute session has no room: refused, then accepted with allowLonger.
+    await tool(h, access, 'update_schedule', { sessionMinutes: 15 });
+    const short = (await tool(h, access, 'get_plan')).data.sessions[0];
+    const over = await tool(h, access, 'add_extra_exercise', { slotCode: short.slotCode, exerciseId: 'dumbbell_wrist_curl', place: 'gym' });
+    expect(over.isError).toBe(true);
+    expect(JSON.parse(over.text).reason).toMatch(/past the 15-min session length/);
+    const ok = await tool(h, access, 'add_extra_exercise', { slotCode: short.slotCode, exerciseId: 'dumbbell_wrist_curl', place: 'gym', allowLonger: true, preview: true });
+    expect(ok.data.added[0].overSessionLength).toBe(true);
+  });
+
+  it('previews on add_limit, update_goals and update_schedule save nothing and show the changes', async () => {
+    const { h, acc } = await setup();
+    const { access } = await connect(h);
+    const before = (await tool(h, access, 'get_plan')).data;
+    const lim = (await tool(h, access, 'add_limit', { kind: 'avoid_heavy_straining', duration: 'ongoing', preview: true })).data;
+    expect(lim).toMatchObject({ preview: true, saved: false });
+    expect(lim.changedSessions.length).toBeGreaterThan(0);
+    const goals = (await tool(h, access, 'update_goals', { priorityAreas: ['glutes'], preview: true })).data;
+    expect(goals.saved).toBe(false);
+    const sched = (await tool(h, access, 'update_schedule', { trainingDays: ['monday', 'wednesday', 'friday'], preview: true })).data;
+    expect(sched.splitChanges).toBe(true);
+    expect(sched.sessionsAfter).toHaveLength(3);
+    expect((await tool(h, access, 'get_plan')).data).toEqual(before);
+    expect((await h.call('GET', '/v1/me/profile', { token: acc.token })).json.restrictions.filter((r: any) => r.status === 'active')).toHaveLength(0);
+    expect((await tool(h, access, 'list_changes')).data.changes ?? []).toHaveLength(0);
+  });
+
+  it('saved weights can be listed and cleared, with undo', async () => {
+    const { h, acc } = await setup();
+    const { access } = await connect(h);
+    await tool(h, access, 'set_working_weight', { exerciseId: 'flat_dumbbell_press', weightKg: 30, reps: 8 });
+    const list = (await tool(h, access, 'list_working_weights')).data.weights;
+    expect(list).toEqual([expect.objectContaining({ exerciseId: 'flat_dumbbell_press', kg: 30, savedAs: 'per dumbbell', reps: 8, inUse: true })]);
+    const cleared = (await tool(h, access, 'clear_working_weight', { exerciseId: 'flat_dumbbell_press' })).data;
+    expect((await tool(h, access, 'list_working_weights')).data.weights).toEqual([]);
+    await h.call('POST', `/v1/me/ai/changes/${cleared.changeId}/undo`, { token: acc.token });
+    expect((await tool(h, access, 'list_working_weights')).data.weights).toHaveLength(1);
+  });
+
+  it('plan says per side for one-side work and slow controlled reps for core stability', async () => {
+    const { h } = await setup();
+    const { access } = await connect(h);
+    const all = (await tool(h, access, 'get_plan')).data.sessions.flatMap((s: any) => s.exercises);
+    for (const e of all.filter((x: any) => x.perSide && x.reps)) expect(e.reps).toMatch(/per side$/);
+    for (const e of all.filter((x: any) => x.effort === 'slow, controlled reps')) expect(e.repsInReserve).toBeNull();
   });
 });

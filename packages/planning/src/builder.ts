@@ -209,6 +209,9 @@ const PATTERN_TEXT: Partial<Record<string, string>> = {
   core_rotation: 'Core', core_anti_rotation: 'Core', core_lateral: 'Core', carry: 'Carry', conditioning: 'Cardio', mobility: 'Mobility',
 };
 
+const STABILITY = new Set(['core_anti_extension', 'core_anti_rotation', 'core_lateral']);
+export const CONTROL_NOTE = 'Slow, controlled reps: stop the set when you can no longer keep your back and hips still.';
+
 export function buildWorkout(input: BuildInput): BuiltWorkout {
   const slot = input.program.slots[input.slotIndex % input.program.slots.length]!;
   const readiness = input.readiness ?? 'normal';
@@ -252,8 +255,10 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       suggestion.notes = suggestion.notes.filter((n) => !/\btry\b|one more rep/i.test(n));
       if (suggestion.loadKg !== null && lastLoads.length) suggestion.notes.push(`Today: ${fmtKgText(suggestion.loadKg)} or a little less — easy, clean reps.`);
     }
-    const notes = [...suggestion.notes, ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];
-    const rir = item.rirTarget === null ? null : Math.max(standIn ? 2 : 0, item.rirTarget);
+    // Core-stability drills are limited by control, not by fatigue: no reps-in-reserve target, slow reps instead.
+    const control = exercise.execution.mode === 'reps' && exercise.patterns.some((x) => STABILITY.has(x));
+    const notes = [...suggestion.notes, ...(control ? [CONTROL_NOTE] : []), ...(p.note ? [p.note] : []), ...restrictionCues(exercise, input.ctx.restrictions)];
+    const rir = item.rirTarget === null || control ? null : Math.max(standIn ? 2 : 0, item.rirTarget);
     return {
       key: item.key,
       role: standIn ? 'accessory' : item.role,
@@ -284,6 +289,7 @@ export function buildWorkout(input: BuildInput): BuiltWorkout {
       estimatedSeconds: itemSeconds(exercise, p),
       targets: exercise.primaryTargets,
       mainTargets: mainTargetsOf(exercise),
+      perSide: exercise.execution.laterality !== 'bilateral' || exercise.execution.perSide,
     };
   };
   for (const item of slot.items) {
