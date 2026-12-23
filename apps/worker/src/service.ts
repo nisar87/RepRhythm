@@ -770,7 +770,8 @@ export async function deriveToday(env: Env, state: UserState, preferredName: str
     return { ...base, state: st, workout: w, program: programInfo, reconciliation, nextTraining };
   }
   const ov = await getOverride(env, state.accountId, date);
-  if (day.kind === 'rest' && !ov.data.setting && !ov.data.minutesCap && !(ov.data as { trainAnyway?: boolean }).trainAnyway) {
+  // Before the plan's first day nothing is due yet; Train today still works.
+  if ((day.kind === 'rest' || (date < program.startDate && program.startDate > todayFor(state).date)) && !ov.data.setting && !ov.data.minutesCap && !(ov.data as { trainAnyway?: boolean }).trainAnyway) {
     return { ...base, state: 'rest', program: programInfo, reconciliation, nextTraining };
   }
   const b = buildForDay(env, state, catalog.view, day.slotIndex, day.week, ov.data, date);

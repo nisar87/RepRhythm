@@ -87,9 +87,10 @@ export function resolveDay(
   }
 
   let nextTrainingDate: string | null = null;
-  for (let d = 1; d <= 7; d++) {
+  // The first scheduled day on or after the plan's start (a plan can start a few days ahead).
+  for (let d = 1; d <= 60; d++) {
     const date = addDays(today, d);
-    if (weekdays.includes(isoWeekday(date))) {
+    if (date >= program.startDate && weekdays.includes(isoWeekday(date))) {
       nextTrainingDate = date;
       break;
     }
