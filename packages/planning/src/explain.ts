@@ -6,7 +6,7 @@ import type { Experience, Goal, ProgramBody, Restriction, Target } from '@reprhy
 import { isEligible, type CatalogView, type PlanningContext } from './eligibility.js';
 import { RESTRICTION_RULES } from './policy.js';
 import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, type PriorityArea } from './priority.js';
-import { chooseTemplate, upperKitThin, composeFromTemplate, slotSeconds } from './templates.js';
+import { chooseTemplate, upperKitThin, composeFromTemplate, personNote, slotSeconds } from './templates.js';
 import { cardioDose, restDayWalks, type StartingPointChoice } from './cardio.js';
 
 export interface WhyLine {
@@ -31,6 +31,8 @@ export interface WhyInput {
   homeCtx: PlanningContext | null;
   /** Self-described starting point: with a fat-loss goal it sets the cardio dose. */
   startingPoint?: StartingPointChoice;
+  ageYears?: number;
+  bmi?: number | null;
 }
 
 /**
@@ -92,7 +94,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
   const lines: WhyLine[] = [];
   const ctx = x.venue === 'gym' ? x.gymCtx : x.homeCtx;
   const cov = weeklyCoverage(x.program, x.catalog, x.venue, x.daysPerWeek);
-  const base = { daysPerWeek: x.daysPerWeek, experience: x.experience, primaryGoal: x.primaryGoal, goals: x.goals, gymCtx: x.gymCtx, homeCtx: x.homeCtx, catalog: x.catalog, sessionMinutes: x.sessionMinutes, startingPoint: x.startingPoint };
+  const base = { daysPerWeek: x.daysPerWeek, experience: x.experience, primaryGoal: x.primaryGoal, goals: x.goals, gymCtx: x.gymCtx, homeCtx: x.homeCtx, catalog: x.catalog, sessionMinutes: x.sessionMinutes, startingPoint: x.startingPoint, ageYears: x.ageYears, bmi: x.bmi };
   const balanced = composeFromTemplate({ ...base, focusAreas: [] });
   const balCov = weeklyCoverage(balanced, x.catalog, x.venue, x.daysPerWeek);
 
@@ -121,7 +123,7 @@ export function explainPlan(x: WhyInput): WhyPlan {
   lines.push({
     kind: 'goal',
     title: `${GOAL[x.primaryGoal]}, ${EXPERIENCE[x.experience]}`,
-    detail: `Main lifts use ${lo}–${hi} reps, stopping about ${rir} rep${rir === 1 ? '' : 's'} before failure.${cardioSentence(x)}`,
+    detail: `Main lifts use ${lo}–${hi} reps, stopping about ${rir} rep${rir === 1 ? '' : 's'} before failure.${cardioSentence(x)}${personNote(x.ageYears, x.bmi) ? ` ${personNote(x.ageYears, x.bmi)}` : ''}`,
   });
 
   // Priority areas: the same ones the plan builder used (at most three).

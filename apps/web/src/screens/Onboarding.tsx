@@ -419,7 +419,7 @@ function BodyStep({ d, set }: { d: ProfileDraft; set: (p: Partial<ProfileDraft>)
             <button type="button" className={imp ? 'on' : ''} aria-pressed={imp} onClick={() => { setFi(fromCm(d.heightCm)); set({ units: 'imperial' }); }}>ft · lb</button>
           </div>
         </div>
-        <p className="muted small" style={{ margin: '6px 0 0' }}>Used only for your calorie and drinks guide. Optional.</p>
+        <p className="muted small" style={{ margin: '6px 0 0' }}>Optional. Used for your calorie and drinks guide, and to set a gentler dose from 55, or with a BMI of 30 or more.</p>
         <div className="row wrap" style={{ gap: 14, marginTop: 8 }}>
           {imp ? (
             <span className="row"><NumBox id="ft" width={56} label="Height, feet" value={ft} unit="ft" onChange={(v) => setFtIn(v, inch)} /><NumBox id="in" width={56} label="Height, inches" value={inch} unit="in" onChange={(v) => setFtIn(ft, v)} /></span>

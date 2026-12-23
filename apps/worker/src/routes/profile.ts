@@ -4,7 +4,7 @@ import { EquipmentSetting, normalizeAccountNumber, ProfileData, RestrictionInput
 import { PRIORITY_AREAS, blockChanges, blockPosition, rotatedBody, composeFromTemplate, explainPlan, rationaleView, localDateInZone, priorityAreas, putPriorityFirst, slotSeconds, type PriorityArea } from '@reprhythm/planning';
 import type { AppEnv } from '../env.js';
 import { historyLookup, loadUserState, planningContext } from '../state.js';
-import { ensureTemplateProgram, generationStatus, personaliseProgram, todayFor } from '../service.js';
+import { ensureTemplateProgram, generationStatus, personOf, personaliseProgram, todayFor } from '../service.js';
 import { getCatalog } from '../catalog.js';
 import { applyLimitsToActive } from './workouts.js';
 import { fail, newId, nowIso, parseBody } from '../util.js';
@@ -245,11 +245,11 @@ profileRoutes.get('/plan/why', async (c) => {
   const rotation = venueCtx ? blockChanges({ ...rot, ctx: venueCtx }, (id) => catalog.view.get(id)?.name ?? id) : [];
   const why = explainPlan({
     program: body, catalog: catalog.view, goals: p.goals, primaryGoal: p.primaryGoal, experience: p.experience, focusAreas: p.focusAreas,
-    daysPerWeek: p.weekdays.length, sessionMinutes: p.sessionMinutes, venue, gymCtx, homeCtx, startingPoint: p.startingPoint,
+    daysPerWeek: p.weekdays.length, sessionMinutes: p.sessionMinutes, venue, gymCtx, homeCtx, startingPoint: p.startingPoint, ...personOf(p),
   });
   // "Designed for you": Claude's reasons, with numbers and pictures taken from the saved plan.
   const starter = program!.source === 'claude' || program!.source === 'library'
-    ? composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint })
+    ? composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint, ...personOf(p) })
     : null;
   const rationale = rationaleView(program!.body.rationale ?? [], body, starter, catalog.view, venue, p.weekdays.length);
   const sessions = body.slots.map((s) => ({ title: s.title, minutes: Math.round(slotSeconds(s, catalog.view) / 60), exercises: s.items.length, sets: s.items.reduce((n, i) => n + i.sets, 0) }));

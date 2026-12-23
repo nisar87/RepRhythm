@@ -299,3 +299,15 @@ Template plans rebuild to v7 on next open, keeping their start date and block po
 
 **Addendum (2026-12-22): kits that cannot build upper days train full body.** When a kit allows fewer than two of the press and pull movements (bodyweight with no floor work leaves only a wall push-up), the week is full body (`upperKitThin`), as the coaches wrote these plans; Why names the same split. Holds do not count toward a session's three lifts, and single-set extras are dropped when a session keeps three lifts (never priority work).
 
+
+## D-43 Age and body size shape the dose (2026-12-23)
+
+Two independent coach reviews (trainer + physician brief, ACSM older-adult and obesity guidance) of 12 new profiles that differ by age, height and weight agreed on changes the template missed. The builder now applies them after the template (`personAdjust`, templates.ts), to template and library plans alike:
+
+- from 60, or from 50 with a BMI of 30+: about 2 sets an exercise, 10–15 reps (strength main lifts 3 sets of 5–8), at least 2 reps in reserve;
+- 55–59: no exercise above 3 sets, accessories at 2;
+- BMI 30+: at least 2 reps in reserve on every set;
+- avoiding heavy straining: no exercise above 3 sets;
+- home-only band and (trained) bodyweight leg work: 12–20 reps, only in time the session has spare after priorities.
+
+Agreement with the coach panels (same scoring as D-42): age/body profiles 82.6 → 88.1; the original 20 profiles 88.5 → 88.9. The two coaches agree with each other at about 94, which is the practical ceiling. Under-55s with a BMI under 30 get the same plan as before. The plan signature carries only the band (gentle, mild, bmi30), so other people's plans are not rebuilt by this; TEMPLATE_VERSION moved to v8 for the band-rep and straining rules.

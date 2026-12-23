@@ -36,6 +36,8 @@ import { repairProgram,
   findSubstitutes,
   pickExercise,
   areaCeiling,
+  bodyMassIndex,
+  personAdjust,
 } from '@reprhythm/planning';
 import type { Env } from './env.js';
 import { exercisesByIdAnyStatus, getCatalog } from './catalog.js';
@@ -71,6 +73,20 @@ export function fitCardioDose<B extends { slots: { items: { role: string; durati
 }
 
 /** Inputs whose change makes the program itself stale (D2). Equipment and weekday moves are handled by the builder. */
+/** Age and BMI for the plan builder (D-43). */
+export function personOf(p: { ageYears?: number; heightCm?: number | null; weightKg?: number | null }): { ageYears?: number; bmi: number | null } {
+  return { ageYears: p.ageYears, bmi: bodyMassIndex(p.heightCm, p.weightKg) };
+}
+
+/** Only the bands that change a plan, so most people's signatures stay the same (D-43). */
+function personBand(p: { ageYears: number; heightCm: number | null; weightKg: number | null }): string | null {
+  const { bmi } = personOf(p);
+  const age = p.ageYears;
+  const b = bmi ?? 0;
+  const parts = [age >= 60 || (age >= 50 && b >= 30) ? 'gentle' : age >= 55 ? 'mild' : null, b >= 30 ? 'bmi30' : null].filter(Boolean);
+  return parts.length ? parts.join('+') : null;
+}
+
 export async function programSignature(state: UserState): Promise<string> {
   const p = state.profile!;
   return sha256Hex(
@@ -85,6 +101,7 @@ export async function programSignature(state: UserState): Promise<string> {
       days: p.weekdays.length,
       minutes: Math.round(p.sessionMinutes / 15) * 15,
       settings: [state.equipment.gym ? 'gym' : null, state.equipment.home ? 'home' : null],
+      ...(personBand(p) ? { person: personBand(p) } : {}),
       // Only a cardio dose above the earlier default is an input, so existing plans keep their signature (D-35).
       ...(cardioLevel(p) !== null ? { cardio: cardioLevel(p) } : {}),
     }),
@@ -187,7 +204,7 @@ export async function ensureTemplateProgram(env: Env, state: UserState, catalog:
   if (current && current.inputSignature === signature && !outdatedTemplate && unpublishedIds(current, catalog.view).length === 0) return { program: current, created: false };
   const p = state.profile!;
   const { gymCtx, homeCtx } = contexts(env, state);
-  const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint });
+  const body = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint, ...personOf(p) });
   if (body.slots.length === 0 || body.slots.every((s) => s.items.length === 0)) return { program: null, created: false };
   const { date } = todayFor(state);
   const { program, stored } = await storeProgram(env, state, body, { source: 'template', templateId: templateIdFor(p.weekdays.length, p.experience, p.primaryGoal, upperKitThin(gymCtx ?? homeCtx, catalog.view)), model: null, signature, release: catalog.release, startDate: state.program && state.program.body.slots.length === body.slots.length ? state.program.startDate : date });
@@ -373,7 +390,7 @@ export async function claimRepairCall(env: Env, accountId: string, reqId: string
  * kept, accurate failed status) can be checked end to end.
  */
 /** Plan inputs the gate needs: the person's training choices and kit, nothing identifying. */
-export type GateProfile = Pick<NonNullable<UserState['profile']>, 'weekdays' | 'experience' | 'primaryGoal' | 'goals' | 'focusAreas' | 'sessionMinutes' | 'defaultSetting' | 'startingPoint'>;
+export type GateProfile = Pick<NonNullable<UserState['profile']>, 'weekdays' | 'experience' | 'primaryGoal' | 'goals' | 'focusAreas' | 'sessionMinutes' | 'defaultSetting' | 'startingPoint'> & Partial<Pick<NonNullable<UserState['profile']>, 'ageYears' | 'heightCm' | 'weightKg'>>;
 
 /**
  * The bar every designed plan must clear, live or from the library (D-42): schema, approved
@@ -387,7 +404,7 @@ export function planGate(x: { catalog: CatalogView; gymCtx: PlanningContext | nu
   const catalogView = catalog;
   // Same bar as the template: priorities get real extra work and nothing loses coverage.
   const venue = p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : 'home';
-  const balanced = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: [], gymCtx, homeCtx, catalog: catalogView, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint });
+  const balanced = composeFromTemplate({ daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: [], gymCtx, homeCtx, catalog: catalogView, sessionMinutes: p.sessionMinutes, startingPoint: p.startingPoint, ...personOf(p) });
   const areas = priorityAreas(p.focusAreas);
   const bc = weeklyCoverage(balanced, catalogView, venue, p.weekdays.length);
   const doseTargets = {
@@ -449,7 +466,7 @@ export async function fromLibrary(env: Env, state: UserState, catalog: { view: C
   const venue = p.defaultSetting === 'home' && homeCtx ? 'home' : gymCtx ? 'gym' : homeCtx ? 'home' : null;
   const ctx = venue === 'gym' ? gymCtx : homeCtx;
   if (!venue || !ctx) return null;
-  const key = librarySignature({ goal: p.primaryGoal, goals: p.goals, experience: p.experience, days: p.weekdays.length, minutes: p.sessionMinutes, limits: state.restrictions.filter((r) => r.status === 'active').map((r) => r.code), focus: p.focusAreas, startingPoint: p.startingPoint });
+  const key = librarySignature({ goal: p.primaryGoal, goals: p.goals, experience: p.experience, days: p.weekdays.length, minutes: p.sessionMinutes, limits: state.restrictions.filter((r) => r.status === 'active').map((r) => r.code), focus: p.focusAreas, startingPoint: p.startingPoint, ...personOf(p) });
   const candidates = libraryCandidates(key, venue, ctx.inventory);
   if (!candidates.length) return null;
   const { examine } = planGate({ catalog: catalog.view, gymCtx, homeCtx, profile: p });
@@ -457,7 +474,10 @@ export async function fromLibrary(env: Env, state: UserState, catalog: { view: C
   const allow = new Set([gymCtx, homeCtx].flatMap((c2) => (c2 ? catalog.view.all().filter((e) => isEligible(e, c2)).map((e) => e.id) : [])));
   const other = venue === 'gym' ? homeCtx : gymCtx;
   for (const c of candidates) {
-    const body = other ? fillOtherPlace(c.body, venue === 'gym' ? 'home' : 'gym', other, catalog.view, p.experience) : c.body;
+    const filled = structuredClone(other ? fillOtherPlace(c.body, venue === 'gym' ? 'home' : 'gym', other, catalog.view, p.experience) : c.body);
+    // Library plans are written per scenario, not per person: age and body size apply here too (D-43).
+    personAdjust(filled.slots, { daysPerWeek: p.weekdays.length, experience: p.experience, primaryGoal: p.primaryGoal, goals: p.goals, focusAreas: p.focusAreas, gymCtx, homeCtx, catalog: catalog.view, ...personOf(p) });
+    const body = filled;
     const r = examine(body, allow);
     if (!r.body) continue;
     const saved = await storeProgram(env, state, { ...r.body, guidanceVersion: GUIDANCE_VERSION }, { source: 'library', templateId: null, model: null, signature, release: catalog.release, startDate });

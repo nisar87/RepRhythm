@@ -22,7 +22,7 @@ import { GENERIC_WARMUP_SECONDS, itemSeconds } from './duration.js';
 import { cardioDose, lowImpactContext, type StartingPointChoice } from './cardio.js';
 import { MAJOR_MUSCLES, PRIORITY_AREAS, areaKey, priorityAreas, weeklyCoverage, sessionRepeats, weeklyCeiling, type AreaAddon, type MuscleDose, type PriorityArea } from './priority.js';
 
-export const TEMPLATE_VERSION = 'templates-v7';
+export const TEMPLATE_VERSION = 'templates-v8';
 
 interface TemplateItem {
   role: Role;
@@ -362,6 +362,76 @@ export interface TemplateInput {
   sessionMinutes?: number;
   /** The person's own starting-point choice; with a fat-loss goal it sets the cardio dose (D-35). */
   startingPoint?: StartingPointChoice;
+  /** Age in years; from 55 the dose is trimmed, from 60 sets and loads are kept moderate (ACSM older adults). */
+  ageYears?: number;
+  /** Body-mass index, when height and weight are known; 30 or more keeps every set short of grinding. */
+  bmi?: number | null;
+  /** Internal: leave band and bodyweight reps as the template has them. */
+  skipRepsPhase?: boolean;
+}
+
+/** Body-mass index from metric height and weight, or null when either is missing. */
+export function bodyMassIndex(heightCm: number | null | undefined, weightKg: number | null | undefined): number | null {
+  return heightCm && weightKg ? Math.round((weightKg / (heightCm / 100) ** 2) * 10) / 10 : null;
+}
+
+/**
+ * Age and body size (D-43). Two independent coach panels, working from ACSM's older-adult and
+ * obesity guidance, agreed on these and the template alone missed them:
+ * - from 60 (or from 50 with a BMI of 30+): about 2 sets an exercise, 10–15 reps (strength main
+ *   lifts 5–8), at least 2 reps in reserve;
+ * - 55–59: no exercise above 3 sets, accessories at 2;
+ * - BMI 30+: at least 2 reps in reserve on every set;
+ * - band-loaded exercises in a home-only plan, and bodyweight leg work for a trained person: 12–20 reps when the session has the time;
+ * - avoiding heavy straining: no exercise above 3 sets.
+ */
+/** One sentence for "Why this plan?" when age or body size changed the plan, else null. */
+export function personNote(ageYears: number | undefined, bmi: number | null | undefined): string | null {
+  const age = ageYears ?? 0;
+  const b = bmi ?? 0;
+  if (age >= 60 || (age >= 50 && b >= 30)) return 'Set for your age and build: about 2 sets an exercise, moderate weights, always a couple of reps left. Joints and recovery come first; it still builds strength.';
+  if (age >= 55) return 'Set for your age: no exercise goes above 3 sets, so recovery keeps up.';
+  if (b >= 30) return 'Every set stops at least 2 reps short of failure: easier on the joints while you build up.';
+  return null;
+}
+
+export function personAdjust(slots: ProgramSlot[], input: TemplateInput, phase: 'dose' | 'reps' | 'both' = 'both') {
+  const age = input.ageYears ?? 0;
+  const bmi = input.bmi ?? 0;
+  const gentle = age >= 60 || (age >= 50 && bmi >= 30);
+  const mild = !gentle && age >= 55;
+  const strength = input.primaryGoal === 'strength';
+  // Avoiding heavy straining: no exercise above 3 sets, so hard efforts don't pile up.
+  const straining = [input.gymCtx, input.homeCtx].some((c) => c?.restrictions.some((r) => r.status === 'active' && r.code === 'avoid_heavy_straining'));
+  for (const slot of slots) for (const it of slot.items) {
+    if (it.role === 'warmup' || it.role === 'conditioning') continue;
+    const main = it.role === 'anchor' || it.role === 'primary';
+    const reps = it.repsMin !== null && it.repsMax !== null;
+    if (phase !== 'reps' && gentle) {
+      it.sets = Math.min(it.sets, strength && main ? 3 : 2);
+      if (reps) {
+        const [lo, hi] = strength && main ? [5, 8] : [10, 15];
+        it.repsMin = Math.max(it.repsMin!, lo);
+        it.repsMax = Math.max(it.repsMax!, hi);
+      }
+      if (it.rirTarget !== null) it.rirTarget = Math.max(it.rirTarget, 2);
+    } else if (phase !== 'reps' && mild) {
+      it.sets = Math.min(it.sets, it.role === 'accessory' ? 2 : 3);
+    }
+    if (phase !== 'reps' && bmi >= 30 && it.rirTarget !== null) it.rirTarget = Math.max(it.rirTarget, 2);
+    const home = !it.gymExerciseId && it.homeExerciseId ? input.catalog.get(it.homeExerciseId) : undefined;
+    if (phase === 'dose') continue;
+    // Bodyweight squats, lunges and hinges are light for a trained person: more reps for the same effort.
+    const lightLegs = home?.load.type === 'bodyweight' && ['squat', 'lunge', 'step_up', 'hinge', 'hip_extension'].includes(it.pattern) && input.experience !== 'beginner';
+    if (phase !== 'reps' && straining) it.sets = Math.min(it.sets, 3);
+    if (reps && (home?.load.type === 'band_level' || lightLegs)) {
+      // Only where the session still fits its time: more reps never cost a muscle its sets.
+      const before = [it.repsMin, it.repsMax] as const;
+      it.repsMin = Math.max(it.repsMin!, 12);
+      it.repsMax = Math.max(it.repsMax!, 20);
+      if (input.sessionMinutes && slotSeconds(slot, input.catalog) > input.sessionMinutes * 60) [it.repsMin, it.repsMax] = before;
+    }
+  }
 }
 
 function progressionRule(e: Exercise | null): ProgressionRuleId {
@@ -412,7 +482,8 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   // sessions. The cap keeps an area that is already well trained from piling
   // up sets whose extra benefit is small and whose fatigue is not. Every set
   // placed is charged at its real count, so the budget is the added dose.
-  const balanced = areas.length ? composeFromTemplate({ ...input, focusAreas: [] }) : null;
+  // Measured before spare time goes to higher band reps, so priority work gets that time first.
+  const balanced = areas.length ? composeFromTemplate({ ...input, focusAreas: [], skipRepsPhase: true }) : null;
   const venue: 'gym' | 'home' = input.gymCtx ? 'gym' : 'home';
   const baseCov = balanced ? weeklyCoverage(balanced, input.catalog, venue, input.daysPerWeek) : null;
   const plan = new Map<string, { add: AreaAddon[]; extraSet: AreaAddon[] }>();
@@ -673,12 +744,15 @@ export function composeFromTemplate(input: TemplateInput): ProgramBody {
   });
   ensureMainLift(slots, input, protectedKeys);
   capWeek(slots, input, venue, focusTargets);
+  personAdjust(slots, input, 'dose');
   // A single set of an extra exercise is noise: drop it when the session keeps three lifts.
   for (const slot of slots) {
     const repLifts = () => slot.items.filter((i) => i.role !== 'warmup' && i.role !== 'conditioning' && i.durationSeconds === null).length;
     for (const it of [...slot.items]) if (it.role === 'accessory' && it.sets === 1 && repLifts() > 3 && !protectedKeys.has(it.key) && !extraKeys.has(it.key) && !it.targets.some((t) => focusTargets.has(t))) slot.items.splice(slot.items.indexOf(it), 1);
   }
   if (input.sessionMinutes) fitWeek(slots, input, protectedKeys, extraKeys, baseCov, venue, areas, (cardio?.minMinutesPerSession ?? 10) * 60);
+  // Higher band and bodyweight reps go last, into time the session has spare.
+  if (!input.skipRepsPhase) personAdjust(slots, input, 'reps');
 
   return {
     schemaVersion: 2,
