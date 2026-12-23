@@ -1,0 +1,22 @@
+[
+ {"id":"P01","goal":"muscle_gain","experience":"beginner","days":3,"minutes":60,"setting":"full gym","focus":[],"limits":[]},
+ {"id":"P02","goal":"muscle_gain","experience":"intermediate","days":4,"minutes":60,"setting":"full gym","focus":[],"limits":[]},
+ {"id":"P03","goal":"muscle_gain","experience":"experienced","days":5,"minutes":75,"setting":"full gym","focus":["chest","side_delts"],"limits":[]},
+ {"id":"P04","goal":"muscle_gain","experience":"experienced","days":6,"minutes":60,"setting":"full gym","focus":[],"limits":[]},
+ {"id":"P05","goal":"strength","experience":"intermediate","days":3,"minutes":75,"setting":"full gym","focus":[],"limits":[]},
+ {"id":"P06","goal":"strength","experience":"experienced","days":4,"minutes":75,"setting":"full gym","focus":[],"limits":[]},
+ {"id":"P07","goal":"fat_loss","experience":"beginner","days":3,"minutes":45,"setting":"full gym","focus":[],"limits":[]},
+ {"id":"P08","goal":"fat_loss","experience":"intermediate","days":4,"minutes":60,"setting":"full gym","focus":["glutes"],"limits":[]},
+ {"id":"P09","goal":"general_fitness","experience":"beginner","days":2,"minutes":45,"setting":"full gym","focus":[],"limits":[]},
+ {"id":"P10","goal":"general_fitness","experience":"intermediate","days":3,"minutes":45,"setting":"full gym","focus":[],"limits":["avoid_heavy_straining"]},
+ {"id":"P11","goal":"muscle_gain","experience":"experienced","days":4,"minutes":60,"setting":"full gym","focus":["back","biceps"],"limits":["avoid_heavy_straining"]},
+ {"id":"P12","goal":"muscle_gain","experience":"intermediate","days":4,"minutes":45,"setting":"full gym","focus":["hamstrings"],"limits":["knee_pain"]},
+ {"id":"P13","goal":"muscle_gain","experience":"intermediate","days":4,"minutes":60,"setting":"home: dumbbells, chair, mat","focus":[],"limits":[]},
+ {"id":"P14","goal":"muscle_gain","experience":"intermediate","days":4,"minutes":60,"setting":"home: dumbbells, chair, mat","focus":[],"limits":["avoid_heavy_straining"]},
+ {"id":"P15","goal":"general_fitness","experience":"beginner","days":3,"minutes":30,"setting":"home: bodyweight only, chair, wall, mat","focus":[],"limits":[]},
+ {"id":"P16","goal":"fat_loss","experience":"beginner","days":3,"minutes":45,"setting":"home: mini bands and long bands with door anchor, mat","focus":[],"limits":[]},
+ {"id":"P17","goal":"muscle_gain","experience":"experienced","days":5,"minutes":60,"setting":"home: dumbbells, adjustable bench, pull-up bar","focus":["shoulders"],"limits":[]},
+ {"id":"P18","goal":"strength","experience":"intermediate","days":3,"minutes":60,"setting":"home: dumbbells, flat bench","focus":[],"limits":["shoulder_pain"]},
+ {"id":"P19","goal":"general_fitness","experience":"experienced","days":2,"minutes":60,"setting":"full gym","focus":[],"limits":["no_floor_work"]},
+ {"id":"P20","goal":"muscle_gain","experience":"beginner","days":4,"minutes":45,"setting":"home: long bands with door anchor, chair","focus":["chest"],"limits":[]}
+]

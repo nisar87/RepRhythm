@@ -1,0 +1,14 @@
+[
+{"id":"A01","sex":"female","age":62,"heightCm":160,"weightKg":70,"goal":"general_fitness","experience":"beginner","days":3,"minutes":45,"setting":"full gym","focus":[],"limits":[]},
+{"id":"A02","sex":"male","age":68,"heightCm":172,"weightKg":82,"goal":"strength","experience":"intermediate","days":3,"minutes":60,"setting":"full gym","focus":[],"limits":[]},
+{"id":"A03","sex":"male","age":55,"heightCm":175,"weightKg":95,"goal":"fat_loss","experience":"beginner","days":3,"minutes":45,"setting":"full gym","focus":[],"limits":[]},
+{"id":"A04","sex":"female","age":35,"heightCm":165,"weightKg":105,"goal":"fat_loss","experience":"beginner","days":3,"minutes":45,"setting":"home: dumbbells, chair, mat","focus":[],"limits":[]},
+{"id":"A05","sex":"male","age":19,"heightCm":180,"weightKg":62,"goal":"muscle_gain","experience":"beginner","days":4,"minutes":60,"setting":"full gym","focus":[],"limits":[]},
+{"id":"A06","sex":"female","age":28,"heightCm":158,"weightKg":52,"goal":"muscle_gain","experience":"intermediate","days":4,"minutes":60,"setting":"full gym","focus":["glutes"],"limits":[]},
+{"id":"A07","sex":"male","age":45,"heightCm":178,"weightKg":88,"goal":"muscle_gain","experience":"experienced","days":4,"minutes":60,"setting":"full gym","focus":[],"limits":["avoid_heavy_straining"]},
+{"id":"A08","sex":"female","age":50,"heightCm":163,"weightKg":68,"goal":"strength","experience":"beginner","days":2,"minutes":45,"setting":"home: dumbbells, flat bench","focus":[],"limits":[]},
+{"id":"A09","sex":"male","age":72,"heightCm":170,"weightKg":75,"goal":"general_fitness","experience":"beginner","days":2,"minutes":40,"setting":"home: bodyweight only, chair, wall, mat","focus":[],"limits":[]},
+{"id":"A10","sex":"male","age":40,"heightCm":185,"weightKg":120,"goal":"fat_loss","experience":"intermediate","days":4,"minutes":60,"setting":"full gym","focus":[],"limits":[]},
+{"id":"A11","sex":"female","age":58,"heightCm":168,"weightKg":64,"goal":"muscle_gain","experience":"intermediate","days":3,"minutes":50,"setting":"home: mini bands and long bands with door anchor, mat","focus":[],"limits":[]},
+{"id":"A12","sex":"male","age":32,"heightCm":176,"weightKg":80,"goal":"strength","experience":"experienced","days":4,"minutes":75,"setting":"full gym","focus":[],"limits":[]}
+]

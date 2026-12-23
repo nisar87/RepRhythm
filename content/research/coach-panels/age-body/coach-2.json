@@ -1,0 +1,3457 @@
+{
+ "A01": {
+  "rationale": "62 y, BMI 27.3, beginner: full-body 3x/wk with machines for stability, 2 sets per exercise at 8-15 reps RIR 2-3 (ACSM older adults: moderate intensity, progress gradually). Added step-ups and farmer carries for functional power/balance and bone loading; 150 min/wk moderate cardio per ACSM.",
+  "split": "Full body A/B/A",
+  "cardioMinutesPerWeek": 150,
+  "sessions": [
+   {
+    "title": "Full body A",
+    "exercises": [
+     {
+      "name": "Leg press",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 120
+     },
+     {
+      "name": "Machine chest press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated cable row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell step-up (low box)",
+      "pattern": "step_up",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings",
+       "calves"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dead bug",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [
+       "obliques"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Full body B",
+    "exercises": [
+     {
+      "name": "Goblet squat to box",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Lat pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated dumbbell shoulder press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Glute bridge",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Farmer carry",
+      "pattern": "carry",
+      "primary": [
+       "upper_back",
+       "obliques"
+      ],
+      "secondary": [
+       "abs"
+      ],
+      "sets": 2,
+      "repsMin": 30,
+      "repsMax": 40,
+      "rir": 3,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Full body C",
+    "exercises": [
+     {
+      "name": "Leg press",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 120
+     },
+     {
+      "name": "Incline dumbbell press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Chest-supported dumbbell row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Dumbbell Romanian deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Front plank",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [
+       "obliques"
+      ],
+      "sets": 2,
+      "repsMin": 20,
+      "repsMax": 30,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ "A02": {
+  "rationale": "68 y, BMI 27.7, intermediate strength: full-body 3x/wk with main lifts at 5-8 reps (not 1-3RM), RIR 2, longer rests. Trap-bar deadlift and leg press preferred over back squat for joint/spine tolerance; included power-intent step-ups and carries (sarcopenia/fall-risk evidence). 150 min/wk cardio.",
+  "split": "Full body 3x (heavy/moderate/power)",
+  "cardioMinutesPerWeek": 150,
+  "sessions": [
+   {
+    "title": "Full body - heavy lower",
+    "exercises": [
+     {
+      "name": "Trap-bar deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "glutes",
+       "hamstrings",
+       "quads"
+      ],
+      "secondary": [
+       "lower_back",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 5,
+      "repsMax": 6,
+      "rir": 2,
+      "restSeconds": 180
+     },
+     {
+      "name": "Machine chest press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Seated cable row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Walking lunge (dumbbells)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors",
+       "hamstrings"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Farmer carry",
+      "pattern": "carry",
+      "primary": [
+       "upper_back",
+       "obliques"
+      ],
+      "secondary": [
+       "abs"
+      ],
+      "sets": 2,
+      "repsMin": 30,
+      "repsMax": 40,
+      "rir": 2,
+      "restSeconds": 90
+     }
+    ]
+   },
+   {
+    "title": "Full body - moderate",
+    "exercises": [
+     {
+      "name": "Goblet squat",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell bench press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Lat pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated leg curl",
+      "pattern": "isolation",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Pallof press",
+      "pattern": "core",
+      "primary": [
+       "obliques",
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Full body - strength/power",
+    "exercises": [
+     {
+      "name": "Leg press",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 5,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "Seated dumbbell shoulder press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Chest-supported dumbbell row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell step-up (fast concentric)",
+      "pattern": "step_up",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "calves"
+      ],
+      "sets": 2,
+      "repsMin": 6,
+      "repsMax": 8,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Standing calf raise",
+      "pattern": "isolation",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     }
+    ]
+   }
+  ]
+ },
+ "A03": {
+  "rationale": "55 y, BMI 31.0, beginner fat loss: resistance training to preserve lean mass during deficit; machine-based full body with 10-15 reps, RIR 2-3, short-moderate rests. Avoided high-impact and floor-to-standing transitions; aerobic volume set to 200 min/wk (ACSM obesity guidance 200-300 min for meaningful loss).",
+  "split": "Full body A/B/C",
+  "cardioMinutesPerWeek": 200,
+  "sessions": [
+   {
+    "title": "Full body A",
+    "exercises": [
+     {
+      "name": "Leg press",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Machine chest press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Seated cable row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Seated leg curl",
+      "pattern": "isolation",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Front plank",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [
+       "obliques"
+      ],
+      "sets": 2,
+      "repsMin": 20,
+      "repsMax": 30,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Full body B",
+    "exercises": [
+     {
+      "name": "Goblet squat to box",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Lat pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Machine shoulder press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Glute bridge",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Farmer carry",
+      "pattern": "carry",
+      "primary": [
+       "upper_back",
+       "obliques"
+      ],
+      "secondary": [
+       "abs"
+      ],
+      "sets": 2,
+      "repsMin": 30,
+      "repsMax": 40,
+      "rir": 3,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Full body C",
+    "exercises": [
+     {
+      "name": "Leg press",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Incline dumbbell press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Chest-supported dumbbell row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Dumbbell Romanian deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Pallof press",
+      "pattern": "core",
+      "primary": [
+       "obliques",
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ "A04": {
+  "rationale": "35 y, BMI 38.6 (class II obesity), beginner at home: chair-supported squat and incline push-ups to reduce knee/wrist load and avoid getting up/down from the floor repeatedly; no jumping. 2-3 sets of 10-15 reps RIR 2-3; core done standing or as glute bridge. Cardio 200 min/wk low-impact (ACSM obesity).",
+  "split": "Full body A/B/A",
+  "cardioMinutesPerWeek": 200,
+  "sessions": [
+   {
+    "title": "Full body A",
+    "exercises": [
+     {
+      "name": "Dumbbell box squat to chair",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Incline push-up (hands on chair)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "One-arm dumbbell row (hand on chair)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "rear_delts"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Glute bridge",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dumbbell suitcase hold",
+      "pattern": "carry",
+      "primary": [
+       "obliques"
+      ],
+      "secondary": [
+       "upper_back",
+       "abs"
+      ],
+      "sets": 2,
+      "repsMin": 20,
+      "repsMax": 30,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Full body B",
+    "exercises": [
+     {
+      "name": "Dumbbell Romanian deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated dumbbell shoulder press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Dumbbell split squat (chair support)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Dumbbell bent-over row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Standing Pallof-style dumbbell press-out",
+      "pattern": "core",
+      "primary": [
+       "abs",
+       "obliques"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Full body C",
+    "exercises": [
+     {
+      "name": "Goblet squat to chair",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Floor dumbbell press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "One-arm dumbbell row (hand on chair)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "rear_delts"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dumbbell hip hinge good-morning",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dead bug",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [
+       "obliques"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ "A05": {
+  "rationale": "19 y, BMI 19.1 (lean), beginner muscle gain: upper/lower 4x/wk, 10-16 hard sets/muscle/wk, 6-12 reps at RIR 1-2; no age restrictions. Low body mass: cardio kept minimal (60 min/wk) to protect energy surplus.",
+  "split": "Upper/Lower x2",
+  "cardioMinutesPerWeek": 60,
+  "sessions": [
+   {
+    "title": "Upper A",
+    "exercises": [
+     {
+      "name": "Barbell bench press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "Seated cable row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated dumbbell shoulder press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Lat pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell curl",
+      "pattern": "isolation",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Cable triceps pushdown",
+      "pattern": "isolation",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Lower A",
+    "exercises": [
+     {
+      "name": "Back squat",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors",
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 180
+     },
+     {
+      "name": "Romanian deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Leg extension",
+      "pattern": "isolation",
+      "primary": [
+       "quads"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Seated leg curl",
+      "pattern": "isolation",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Standing calf raise",
+      "pattern": "isolation",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Cable crunch",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Upper B",
+    "exercises": [
+     {
+      "name": "Incline dumbbell press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 120
+     },
+     {
+      "name": "Pull-up (assisted if needed)",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Chest-supported dumbbell row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell lateral raise",
+      "pattern": "isolation",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Cable curl",
+      "pattern": "isolation",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Overhead cable triceps extension",
+      "pattern": "isolation",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Lower B",
+    "exercises": [
+     {
+      "name": "Leg press",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell walking lunge",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Hip thrust",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated leg curl",
+      "pattern": "isolation",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Seated calf raise",
+      "pattern": "isolation",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 60
+     }
+    ]
+   }
+  ]
+ },
+ "A06": {
+  "rationale": "28 y, BMI 20.8, intermediate with glute focus: upper/lower with glutes trained 4x/wk (~16-20 sets/wk) via hip thrust, RDL, split squat, abduction; other muscles at ~10-12 sets. 6-15 reps, RIR 1-2. No age/BMI restrictions; cardio 90 min/wk.",
+  "split": "Lower(glute)/Upper/Lower(glute)/Upper+glute",
+  "cardioMinutesPerWeek": 90,
+  "sessions": [
+   {
+    "title": "Lower A - glute strength",
+    "exercises": [
+     {
+      "name": "Barbell hip thrust",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 4,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 1,
+      "restSeconds": 120
+     },
+     {
+      "name": "Back squat",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "Romanian deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Machine hip abduction",
+      "pattern": "isolation",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Standing calf raise",
+      "pattern": "isolation",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Upper A",
+    "exercises": [
+     {
+      "name": "Dumbbell bench press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Lat pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated cable row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell lateral raise",
+      "pattern": "isolation",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Cable triceps pushdown",
+      "pattern": "isolation",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Dumbbell curl",
+      "pattern": "isolation",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Lower B - glute hypertrophy",
+    "exercises": [
+     {
+      "name": "Bulgarian split squat (glute bias)",
+      "pattern": "lunge",
+      "primary": [
+       "glutes",
+       "quads"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Cable pull-through",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes",
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 75
+     },
+     {
+      "name": "Leg press",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated leg curl",
+      "pattern": "isolation",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Cable crunch",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Upper B + glutes",
+    "exercises": [
+     {
+      "name": "Machine shoulder press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Assisted pull-up",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Chest-supported dumbbell row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 75
+     },
+     {
+      "name": "45-degree back extension (glute bias)",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings",
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Machine hip abduction",
+      "pattern": "isolation",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 15,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Reverse cable fly",
+      "pattern": "isolation",
+      "primary": [
+       "rear_delts"
+      ],
+      "secondary": [
+       "upper_back"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ "A07": {
+  "rationale": "45 y, BMI 27.8, experienced muscle gain with avoid_heavy_straining: hypertrophy driven by volume (12-16 sets/muscle/wk) at 8-15 reps with RIR 3 on everything; machines, leg press and supported rows replace heavy barbell squat/deadlift to avoid Valsalva. Cardio 120 min/wk for cardiometabolic health at BMI ~28.",
+  "split": "Upper/Lower x2",
+  "cardioMinutesPerWeek": 120,
+  "sessions": [
+   {
+    "title": "Upper A",
+    "exercises": [
+     {
+      "name": "Machine chest press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 4,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated cable row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 4,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Machine shoulder press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Lat pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Dumbbell lateral raise",
+      "pattern": "isolation",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Cable curl",
+      "pattern": "isolation",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Cable triceps pushdown",
+      "pattern": "isolation",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Lower A",
+    "exercises": [
+     {
+      "name": "Leg press",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 4,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell Romanian deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Leg extension",
+      "pattern": "isolation",
+      "primary": [
+       "quads"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Seated leg curl",
+      "pattern": "isolation",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Standing calf raise",
+      "pattern": "isolation",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Pallof press",
+      "pattern": "core",
+      "primary": [
+       "obliques",
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Upper B",
+    "exercises": [
+     {
+      "name": "Incline dumbbell press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 4,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 90
+     },
+     {
+      "name": "Chest-supported dumbbell row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Neutral-grip lat pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Cable fly",
+      "pattern": "isolation",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Reverse cable fly",
+      "pattern": "isolation",
+      "primary": [
+       "rear_delts"
+      ],
+      "secondary": [
+       "upper_back"
+      ],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Incline dumbbell curl",
+      "pattern": "isolation",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Overhead cable triceps extension",
+      "pattern": "isolation",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Lower B",
+    "exercises": [
+     {
+      "name": "Hack squat or pendulum squat (moderate load)",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell walking lunge",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Hip thrust (machine or barbell, moderate)",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Lying leg curl",
+      "pattern": "isolation",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Seated calf raise",
+      "pattern": "isolation",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ "A08": {
+  "rationale": "50 y female, BMI 25.6, beginner strength with dumbbells+bench at home: 2x full body hitting every pattern each session (2 days needs high frequency per session), 6-10 reps RIR 2 with progression via heavier dumbbells/tempo; loaded hinge, split squat and carries for bone density (peri/post-menopausal evidence, LIFTMOR). Cardio 150 min/wk.",
+  "split": "Full body A/B",
+  "cardioMinutesPerWeek": 150,
+  "sessions": [
+   {
+    "title": "Full body A",
+    "exercises": [
+     {
+      "name": "Goblet squat",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell bench press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "One-arm dumbbell row (bench supported)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "rear_delts"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell Romanian deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Farmer carry",
+      "pattern": "carry",
+      "primary": [
+       "upper_back",
+       "obliques"
+      ],
+      "secondary": [
+       "abs"
+      ],
+      "sets": 2,
+      "repsMin": 30,
+      "repsMax": 40,
+      "rir": 2,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Full body B",
+    "exercises": [
+     {
+      "name": "Dumbbell Bulgarian split squat",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated dumbbell shoulder press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Chest-supported dumbbell row (incline bench)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Dumbbell hip thrust (bench)",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Front plank",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [
+       "obliques"
+      ],
+      "sets": 2,
+      "repsMin": 20,
+      "repsMax": 40,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ "A09": {
+  "rationale": "72 y, BMI 26.0, beginner bodyweight only: 2 short full-body sessions using chair sit-to-stand, wall push-ups and supported balance/step work for function and fall prevention (ACSM older adults + Otago); 2 sets, 8-15 reps RIR 3, no floor-heavy work except glute bridge. Cardio 150 min/wk (walking).",
+  "split": "Full body A/B",
+  "cardioMinutesPerWeek": 150,
+  "sessions": [
+   {
+    "title": "Full body A",
+    "exercises": [
+     {
+      "name": "Chair sit-to-stand",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 75
+     },
+     {
+      "name": "Wall push-up",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Prone Y-T raise on mat",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "rear_delts"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Glute bridge",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Standing calf raise (chair support)",
+      "pattern": "isolation",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Full body B",
+    "exercises": [
+     {
+      "name": "Supported split squat (chair)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 6,
+      "repsMax": 10,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Incline push-up on chair/counter",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 60
+     },
+     {
+      "name": "Wall slide with lift-off",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts",
+       "upper_back"
+      ],
+      "secondary": [
+       "side_delts"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Standing hip hinge to wall",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 3,
+      "restSeconds": 45
+     },
+     {
+      "name": "Standing marching hold / bird dog",
+      "pattern": "core",
+      "primary": [
+       "abs",
+       "obliques"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ "A10": {
+  "rationale": "40 y, BMI 35.1, intermediate fat loss: resistance training to retain lean mass in deficit, upper/lower 4x, 8-15 reps RIR 2; leg press, supported rows and machines favored over high-impact or bodyweight-heavy moves (pull-ups, jumps) given body mass. Cardio 225 min/wk low-impact (ACSM obesity 200-300).",
+  "split": "Upper/Lower x2",
+  "cardioMinutesPerWeek": 225,
+  "sessions": [
+   {
+    "title": "Upper A",
+    "exercises": [
+     {
+      "name": "Machine chest press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated cable row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Machine shoulder press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Lat pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Cable triceps pushdown",
+      "pattern": "isolation",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Cable curl",
+      "pattern": "isolation",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Lower A",
+    "exercises": [
+     {
+      "name": "Leg press",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell Romanian deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated leg curl",
+      "pattern": "isolation",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Leg extension",
+      "pattern": "isolation",
+      "primary": [
+       "quads"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Farmer carry",
+      "pattern": "carry",
+      "primary": [
+       "upper_back",
+       "obliques"
+      ],
+      "secondary": [
+       "abs"
+      ],
+      "sets": 3,
+      "repsMin": 30,
+      "repsMax": 40,
+      "rir": 2,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Upper B",
+    "exercises": [
+     {
+      "name": "Incline dumbbell press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Chest-supported dumbbell row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Neutral-grip lat pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Dumbbell lateral raise",
+      "pattern": "isolation",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Pallof press",
+      "pattern": "core",
+      "primary": [
+       "obliques",
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Lower B",
+    "exercises": [
+     {
+      "name": "Goblet squat to box",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Hip thrust (machine or barbell)",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Reverse lunge (dumbbells, support if needed)",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Seated calf raise",
+      "pattern": "isolation",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 45
+     },
+     {
+      "name": "Front plank",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [
+       "obliques"
+      ],
+      "sets": 2,
+      "repsMin": 20,
+      "repsMax": 40,
+      "rir": 3,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ "A11": {
+  "rationale": "58 y female, BMI 22.7, intermediate muscle gain with bands only: bands limit load so sets go to RIR 1-2 at 12-25 reps (hypertrophy similar across loads when near failure), ~10-12 sets/muscle/wk over 3 full-body sessions; age-appropriate joint-friendly choices and loaded single-leg work for bone/balance. Cardio 150 min/wk.",
+  "split": "Full body A/B/C",
+  "cardioMinutesPerWeek": 150,
+  "sessions": [
+   {
+    "title": "Full body A",
+    "exercises": [
+     {
+      "name": "Band front squat (band under feet)",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 75
+     },
+     {
+      "name": "Band chest press (door anchor)",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band seated row (door anchor)",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Mini-band glute bridge",
+      "pattern": "hip_extension",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "sets": 3,
+      "repsMin": 15,
+      "repsMax": 25,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Band biceps curl",
+      "pattern": "isolation",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Full body B",
+    "exercises": [
+     {
+      "name": "Band Romanian deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band lat pulldown (high anchor, kneeling)",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band overhead press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band split squat",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band lateral raise",
+      "pattern": "isolation",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 15,
+      "repsMax": 25,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Band Pallof press",
+      "pattern": "core",
+      "primary": [
+       "obliques",
+       "abs"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "title": "Full body C",
+    "exercises": [
+     {
+      "name": "Band squat with pause",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 3,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 2,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band push-up or kneeling push-up",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "triceps",
+       "front_delts"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Band face pull",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "rear_delts",
+       "upper_back"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 15,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Mini-band lateral walk",
+      "pattern": "isolation",
+      "primary": [
+       "glutes"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Band overhead triceps extension",
+      "pattern": "isolation",
+      "primary": [
+       "triceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     },
+     {
+      "name": "Band hamstring curl (prone, anchored)",
+      "pattern": "isolation",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 20,
+      "rir": 1,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ "A12": {
+  "rationale": "32 y, BMI 25.8, experienced strength: upper/lower 4x with heavy (3-5 reps, RIR 1-2, 3-4 min rest) and volume days (6-8 reps), squat/bench/deadlift/OHP plus accessories (Ralston: higher intensity + adequate sets). No age/BMI adjustments needed; cardio 90 min/wk.",
+  "split": "Upper/Lower heavy/volume",
+  "cardioMinutesPerWeek": 90,
+  "sessions": [
+   {
+    "title": "Lower heavy",
+    "exercises": [
+     {
+      "name": "Back squat",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors",
+       "lower_back"
+      ],
+      "sets": 4,
+      "repsMin": 3,
+      "repsMax": 5,
+      "rir": 2,
+      "restSeconds": 240
+     },
+     {
+      "name": "Romanian deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "hamstrings",
+       "glutes"
+      ],
+      "secondary": [
+       "lower_back"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "Leg press",
+      "pattern": "squat",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Ab wheel rollout",
+      "pattern": "core",
+      "primary": [
+       "abs"
+      ],
+      "secondary": [
+       "lats"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 2,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Upper heavy",
+    "exercises": [
+     {
+      "name": "Barbell bench press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 4,
+      "repsMin": 3,
+      "repsMax": 5,
+      "rir": 1,
+      "restSeconds": 240
+     },
+     {
+      "name": "Weighted pull-up",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 4,
+      "repsMin": 4,
+      "repsMax": 6,
+      "rir": 2,
+      "restSeconds": 180
+     },
+     {
+      "name": "Barbell overhead press",
+      "pattern": "vertical_push",
+      "primary": [
+       "front_delts"
+      ],
+      "secondary": [
+       "triceps",
+       "side_delts"
+      ],
+      "sets": 3,
+      "repsMin": 5,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "Barbell row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 6,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 120
+     },
+     {
+      "name": "Dumbbell lateral raise",
+      "pattern": "isolation",
+      "primary": [
+       "side_delts"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 10,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Lower volume (deadlift)",
+    "exercises": [
+     {
+      "name": "Conventional deadlift",
+      "pattern": "hinge",
+      "primary": [
+       "glutes",
+       "hamstrings"
+      ],
+      "secondary": [
+       "lower_back",
+       "quads",
+       "upper_back"
+      ],
+      "sets": 4,
+      "repsMin": 3,
+      "repsMax": 5,
+      "rir": 2,
+      "restSeconds": 240
+     },
+     {
+      "name": "Pause front squat",
+      "pattern": "squat",
+      "primary": [
+       "quads"
+      ],
+      "secondary": [
+       "glutes",
+       "abs"
+      ],
+      "sets": 3,
+      "repsMin": 5,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 180
+     },
+     {
+      "name": "Walking lunge",
+      "pattern": "lunge",
+      "primary": [
+       "quads",
+       "glutes"
+      ],
+      "secondary": [
+       "adductors"
+      ],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 2,
+      "restSeconds": 90
+     },
+     {
+      "name": "Seated leg curl",
+      "pattern": "isolation",
+      "primary": [
+       "hamstrings"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Standing calf raise",
+      "pattern": "isolation",
+      "primary": [
+       "calves"
+      ],
+      "secondary": [],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "title": "Upper volume",
+    "exercises": [
+     {
+      "name": "Close-grip bench press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest",
+       "triceps"
+      ],
+      "secondary": [
+       "front_delts"
+      ],
+      "sets": 4,
+      "repsMin": 6,
+      "repsMax": 8,
+      "rir": 2,
+      "restSeconds": 150
+     },
+     {
+      "name": "Seated cable row",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "upper_back",
+       "lats"
+      ],
+      "secondary": [
+       "rear_delts",
+       "biceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Incline dumbbell press",
+      "pattern": "horizontal_push",
+      "primary": [
+       "chest"
+      ],
+      "secondary": [
+       "front_delts",
+       "triceps"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 10,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Lat pulldown",
+      "pattern": "vertical_pull",
+      "primary": [
+       "lats"
+      ],
+      "secondary": [
+       "biceps",
+       "upper_back"
+      ],
+      "sets": 3,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 90
+     },
+     {
+      "name": "Face pull",
+      "pattern": "horizontal_pull",
+      "primary": [
+       "rear_delts",
+       "upper_back"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 12,
+      "repsMax": 15,
+      "rir": 1,
+      "restSeconds": 60
+     },
+     {
+      "name": "Barbell curl",
+      "pattern": "isolation",
+      "primary": [
+       "biceps"
+      ],
+      "secondary": [],
+      "sets": 2,
+      "repsMin": 8,
+      "repsMax": 12,
+      "rir": 1,
+      "restSeconds": 60
+     }
+    ]
+   }
+  ]
+ }
+}
