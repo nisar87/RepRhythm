@@ -66,8 +66,10 @@ export function Player({ view, onView, onExit }: { view: TodayView; onView: (v: 
   if (!item) return null;
   const onKey = allSets.filter((s) => s.itemKey === item.key);
   // Sets done on the exercise this one replaced (a swap or "This hurts") don't count toward it (UX audit B2).
-  const itemSets = onKey.filter((s) => s.exerciseId === item.exerciseId).sort((a, b) => a.setIndex - b.setIndex);
-  const before = onKey.filter((s) => s.exerciseId !== item.exerciseId);
+  // Cut short by a move to another place: every set done counts, whichever exercise it was on.
+  const closed = item.notes.some((n) => n.includes('the rest continue at'));
+  const itemSets = onKey.filter((s) => closed || s.exerciseId === item.exerciseId).sort((a, b) => a.setIndex - b.setIndex);
+  const before = closed ? [] : onKey.filter((s) => s.exerciseId !== item.exerciseId);
 
   const logSet = (s: Omit<SetLog, 'id' | 'itemKey' | 'exerciseId' | 'setIndex' | 'loggedAt'>) => {
     if (Date.now() - lastLog.current < 800) return false;

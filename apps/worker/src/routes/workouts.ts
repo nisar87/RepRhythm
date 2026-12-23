@@ -4,7 +4,7 @@
  */
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { EquipmentId, LocalDate, Setting, TimeZone, type Restriction, type Workout, type WorkoutItem } from '@reprhythm/contracts';
+import { EquipmentId, equipmentSatisfied, LocalDate, Setting, TimeZone, type Restriction, type Workout, type WorkoutItem } from '@reprhythm/contracts';
 import { CORRECTION_WINDOW_DAYS, addDays, blockPosition, daysBetween, findSubstitutes, nextDueUtc, rankedSubstitutes, ruleSubstitutes, nextSlotIndex, resolveDay, type PlanningContext } from '@reprhythm/planning';
 import type { AppEnv, Env } from '../env.js';
 import { getCatalog } from '../catalog.js';
@@ -131,6 +131,9 @@ async function rebuildActive(env: Env, state: UserState, row: WorkoutRow, overri
     earlierNames: { ...from.earlierNames, ...to.earlierNames, [from.exerciseId]: from.name },
   };
   const baseKey = (key: string) => key.replace(/[hg]+$/, '');
+  // Whether an exercise can be done with the new place's kit.
+  const kit = moved ? planningContext(state, b!.setting)?.inventory : null;
+  const fitsHere = (id: string) => { const e = catalog.view.get(id); return !kit || !e || equipmentSatisfied(e.equipment, kit); };
   for (const it of current.items) {
     const bk = baseKey(it.key);
     if (bk !== it.key) {
@@ -163,7 +166,7 @@ async function rebuildActive(env: Env, state: UserState, row: WorkoutRow, overri
     } else if (!rest && next && next.exerciseId === it.exerciseId && it.notes.some((x) => x.includes(MOVED))) {
       // Back where its remaining sets can be done again.
       items.push({ ...it, sets: Math.max(it.sets, next.sets), notes: it.notes.filter((x) => !x.includes(MOVED)) });
-    } else if (moved && !rest && n < it.sets && !next) {
+    } else if (moved && !rest && n < it.sets && !next && !fitsHere(it.exerciseId)) {
       // Nothing like it at the new place: the sets done stay, the rest is left out (UX audit B1).
       items.push({ ...it, sets: n, notes: [...it.notes.filter((x) => !x.includes(MOVED)), `${n} of ${it.sets} sets done at ${place(current.setting)}; ${MOVED} ${place(b!.setting)} with the next exercise.`] });
     } else items.push(it);
@@ -377,7 +380,7 @@ export function swappedItem(item: WorkoutItem, to: import('@reprhythm/contracts'
     };
 }
 
-async function applySwap(env: Env, state: UserState, date: string, itemKey: string, exerciseId: string, expectedRevision: number) {
+async function applySwap(env: Env, state: UserState, date: string, itemKey: string, exerciseId: string, expectedRevision: number, sets?: number) {
   const catalog = await getCatalog(env);
   const view = await deriveToday(env, state, INTERNAL_NAME, false, null);
   const w = currentWorkout(state, view);
@@ -392,7 +395,7 @@ async function applySwap(env: Env, state: UserState, date: string, itemKey: stri
   const row = activeRow(state, date);
   if (row) {
     const to = catalog.view.get(exerciseId)!;
-    const replaced = swappedItem(item!, to, 'Swapped in today. Choose a weight that leaves about 2 reps in reserve.', ctx.restrictions);
+    const replaced = { ...swappedItem(item!, to, 'Swapped in today. Choose a weight that leaves about 2 reps in reserve.', ctx.restrictions), ...(sets ? { sets } : {}) };
     const snapshot = { ...w, items: w.items.map((i) => (i.key === itemKey ? replaced : i)) };
     snapshot.estimatedMinutes = Math.max(5, Math.round(snapshot.items.reduce((s, i) => s + i.estimatedSeconds, 0) / 60) + 5);
     await updateSnapshot(env, state.accountId, row.id, snapshot, expectedRevision);
@@ -476,7 +479,9 @@ workoutRoutes.post('/days/:date/pain', async (c) => {
   const row = activeRow(state, date);
   if (body.action === 'replace' && body.replacementId) {
     try {
-      await applySwap(c.env, state, date, body.itemKey, body.replacementId, body.expectedRevision);
+      // The replacement does the sets still to go: the sore exercise was cut to the sets done on it (UX audit B2).
+      const doneOn = row ? workoutFromRow(row, state).sets.filter((s) => s.itemKey === body.itemKey).length : 0;
+      await applySwap(c.env, state, date, body.itemKey, body.replacementId, body.expectedRevision, doneOn ? Math.max(1, item!.sets - doneOn) : undefined);
     } catch (e) {
       // A refused replacement leaves no limit behind, so a retry does not save it twice.
       await c.env.DB.prepare('DELETE FROM restrictions WHERE id = ? AND account_id = ?').bind(r.id, acc.id).run();
